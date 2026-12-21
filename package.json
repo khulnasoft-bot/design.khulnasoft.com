@@ -24,7 +24,7 @@
     "lint:react": "turbo lint --filter=@khulnasoft/react",
     "lint:storybook": "dotenv -- turbo lint --filter=@khulnasoft/storybook",
     "format": "prettier --ignore-path .prettierignore --write .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "turbo typecheck --filter './packages/**'",
     "typecheck:react": "turbo typecheck --filter=@khulnasoft/react",
     "typecheck:storybook": "dotenv -- turbo typecheck --filter=@khulnasoft/storybook",
     "test": "vitest run",

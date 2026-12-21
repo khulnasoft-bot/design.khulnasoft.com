@@ -3,6 +3,7 @@
   "extends": "@khulnasoft/standard/tsconfig/react.json",
   "compilerOptions": {
     "jsx": "preserve",
+    "types": ["node"],
     "paths": {
       "@/*": ["./src/*"]
     }
