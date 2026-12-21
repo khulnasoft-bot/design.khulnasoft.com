@@ -113,7 +113,7 @@ export async function runPreAction(command: {args?: string[]; rawArgs?: string[]
         `Available upgrade: v${currentVersion} -> ${chalk.greenBright(
           `v${cliLatestVersion}`,
         )}\nRun \`${chalk.cyan(
-          "npm install -g khulnasoftui-cli@latest",
+          "npm install -g @khulnasoft/design-cli@latest",
         )}\` to upgrade\nChangelog: ${chalk.underline(
           "https://github.com/khulnasoft/design.khulnasoft.com/releases",
         )}`,

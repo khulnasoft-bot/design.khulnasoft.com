@@ -1,5 +1,5 @@
 {
-  "name": "khulnasoftui-cli",
+  "name": "@khulnasoft/design-cli",
   "version": "0.1.0",
   "description": "KhulnasoftUI CLI — initialize, manage, and optimize KhulnasoftUI projects",
   "keywords": [
