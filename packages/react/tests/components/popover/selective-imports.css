@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss";
+@import "@khulnasoft/styles/base" layer(base);
+@import "@khulnasoft/styles/themes/default" layer(theme);
+@import "@khulnasoft/styles/components/popover.css" layer(components);
+@import "@khulnasoft/styles/utilities";
