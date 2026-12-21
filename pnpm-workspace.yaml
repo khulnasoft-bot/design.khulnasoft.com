@@ -1,10 +1,5 @@
 packages:
-  - "apps/*"
   - "packages/*"
-  - "!apps/*/.contentlayer"
-  - "!apps/*/.next"
-  - "!apps/*/.source"
-  - "!apps/*/.turbo"
 
 overrides:
   # Security patches for transitive dependencies. Drop once the parents
@@ -45,7 +40,7 @@ overrides:
   css-what@>=2.0.0 <8.1.0: 8.1.0
   # esbuild: GHSA-g7r4-m6w7-qqqr — via fumadocs-mdx
   esbuild@>=0.27.3 <0.28.1: 0.28.1
-  # next: 17 advisories (GHSA-vcvr-r3jv-pc5j … GHSA-ph3c-p786-j4rp) — via apps/docs
+  # next: 17 advisories (GHSA-vcvr-r3jv-pc5j … GHSA-ph3c-p786-j4rp)
   next@>=16.0.0 <=16.4.4: 16.4.5
   # satori: GHSA-wx4j-mvgx-mqwp — via @vercel/og
   satori@>=0.0.27 <0.33.5: 0.33.5

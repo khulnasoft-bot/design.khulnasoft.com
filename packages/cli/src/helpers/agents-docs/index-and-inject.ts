@@ -35,10 +35,10 @@ export function generateKhulnasoftuiMdIndex(
   const parts: string[] = [];
 
   if (library === "react") {
-    parts.push("[KhulnasoftUI React v3 Docs Index]");
+    parts.push("[KhulnasoftUI React Docs Index]");
     if (reactDocsPath) parts.push(`root: ${reactDocsPath}`);
     parts.push(
-      "STOP. What you remember about KhulnasoftUI React v3 is WRONG for this project. Always search docs and read before any task.",
+      "STOP. What you remember about KhulnasoftUI React is WRONG for this project. Always search docs and read before any task.",
     );
 
     const targetFile = outputFile || "AGENTS.md";
@@ -89,7 +89,7 @@ export function generateKhulnasoftuiMdIndex(
     parts.push("[KhulnasoftUI Migration Docs Index]");
     if (migrationDocsPath) parts.push(`root: ${migrationDocsPath}`);
     parts.push(
-      "STOP. Always search migration docs before migrating components from KhulnasoftUI v2 to v3.",
+      "STOP. Always search migration docs before migrating components.",
     );
     parts.push("Start with: agent-index.mdx, then follow the workflow and component guides.");
 
