@@ -1,14 +1,3 @@
-<p align="center">
-  <a href="https://khulnasoft.com">
-      <img width="20%" src="https://raw.githubusercontent.com/khulnasoft/design.khulnasoft.com/v3/apps/docs/public/icons/readme-logo.png" alt="khulnasoftui" />
-      <h1 align="center">@khulnasoft/codemod</h1>
-  </a>
-</p>
-
-<br />
-
-The CLI provides a comprehensive suite of tools to migrate your codebase from KhulnaSoft to KhulnasoftUI. It renames `@nextui-org/*` packages and APIs to `@khulnasoft/*`. It does not upgrade a project to KhulnasoftUI v3. For the v3 migration guides, run `khulnasoftui agents-md --migration`.
-
 ## Quick Start
 
 > **Note**: `@khulnasoft/codemod` requires [Node.js](https://nodejs.org/en) 22.22.0 or later
