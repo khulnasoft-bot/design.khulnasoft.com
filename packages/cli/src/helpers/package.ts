@@ -1,0 +1,123 @@
+import type {UpgradeOption} from "./actions/upgrade/upgrade-types";
+
+import {readFileSync, statSync} from "node:fs";
+
+import {resolve} from "pathe";
+
+import {KHULNASOFT_UI} from "src/constants/required";
+import {getCacheExecData} from "src/scripts/cache/cache";
+import {getLatestVersion} from "src/scripts/helpers";
+
+import {commandFromArgv, fail} from "./json-output";
+import {colorMatchRegex} from "./output-info";
+import {getVersionAndMode} from "./utils";
+
+export type PackageComponent = {
+  name: string;
+  package: string;
+  version: string;
+  docs: string;
+  description: string;
+  status: string;
+  style: string;
+  peerDependencies: Record<string, string>;
+  versionMode: string;
+};
+
+/**
+ * Get the package information
+ * @param packagePath string
+ */
+export function getPackageInfo(packagePath: string) {
+  if (!packagePath || typeof packagePath !== "string") {
+    fail(commandFromArgv(), "Invalid package.json path. Please provide a valid file path.");
+  }
+
+  try {
+    if (statSync(packagePath).isDirectory()) {
+      packagePath = resolve(packagePath, "package.json");
+    }
+  } catch {
+    // Path doesn't exist, let readFileSync handle the error
+  }
+
+  let pkg;
+
+  try {
+    pkg = JSON.parse(readFileSync(packagePath, "utf-8"));
+  } catch (error) {
+    fail(commandFromArgv(), `Error reading package.json file: ${packagePath} \nError: ${error}`);
+  }
+
+  const devDependencies = pkg.devDependencies || {};
+  const dependencies = pkg.dependencies || {};
+  const allDependencies = {...devDependencies, ...dependencies};
+  const allDependenciesKeys = new Set(Object.keys(allDependencies));
+  const isAllComponents = allDependenciesKeys.has(KHULNASOFT_UI);
+
+  return {
+    allDependencies,
+    allDependenciesKeys,
+    dependencies,
+    devDependencies,
+    isAllComponents,
+    packageJson: pkg,
+  };
+}
+
+/**
+ * Get the package detail information
+ * @param components need package name
+ * @param allDependencies
+ * @param transformVersion boolean
+ */
+export async function transformPackageDetail(
+  components: string[],
+  allDependencies: Record<string, string>,
+  transformVersion = true,
+): Promise<PackageComponent[]> {
+  // Three independent registry lookups per component. Awaiting them one at a
+  // time made `env` and `list` take as long as the sum of every request.
+  const result = await Promise.all(
+    components.map(async (component): Promise<PackageComponent> => {
+      const isInstalled = component in allDependencies;
+      const {currentVersion = "", versionMode = ""} = isInstalled
+        ? getVersionAndMode(allDependencies, component)
+        : {};
+
+      const [docs, description, latestVersion] = await Promise.all([
+        getCacheExecData(`npm show ${component} homepage`),
+        getCacheExecData(`npm show ${component} description`),
+        getLatestVersion(component),
+      ]);
+
+      return {
+        description: ((description || "") as string).replace(/\n/, ""),
+        docs: ((docs || "") as string).replace(/\n/, ""),
+        name: component,
+        package: component,
+        peerDependencies: {},
+        status: "stable",
+        style: "",
+        version:
+          isInstalled && transformVersion
+            ? `${currentVersion} new: ${latestVersion}`
+            : latestVersion,
+        versionMode,
+      };
+    }),
+  );
+
+  return result;
+}
+
+/**
+ * Get the complete version
+ * @example getCompleteVersion({latestVersion: '1.0.0', versionMode: '^'}) --> '^1.0.0'
+ */
+export function getCompleteVersion(upgradeOption: UpgradeOption) {
+  return `${upgradeOption.versionMode || ""}${upgradeOption.latestVersion.replace(
+    colorMatchRegex,
+    "",
+  )}`;
+}

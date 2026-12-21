@@ -1,0 +1,139 @@
+import type {UpgradeOption} from "@helpers/actions/upgrade/upgrade-types";
+import type {CommandOptions} from "@helpers/type";
+
+import chalk from "chalk";
+
+import {detect} from "@helpers/detect";
+import {exec} from "@helpers/exec";
+import {exitWithJson, isJsonMode} from "@helpers/json-output";
+import {Logger} from "@helpers/logger";
+import {outputBox, outputComponents} from "@helpers/output-info";
+import {getPackageInfo, transformPackageDetail} from "@helpers/package";
+import {collectPeerDependencies, resolvePeerVersion} from "@helpers/peer-deps";
+import {getUpgradeVersion} from "@helpers/upgrade";
+import {getVersionAndMode, strip, transformPeerVersion} from "@helpers/utils";
+import {resolver} from "src/constants/path";
+import {KHULNASOFTUI_PACKAGES, KHULNASOFTUI_PACKAGES_LABEL} from "src/constants/required";
+import {store} from "src/constants/store";
+import {getSelect} from "src/prompts";
+import {compareVersions} from "src/scripts/helpers";
+
+async function getPeerDepOptions(
+  packages: string[],
+  allDependencies: Record<string, string>,
+): Promise<UpgradeOption[]> {
+  const peerDepOptions: UpgradeOption[] = [];
+
+  for (const [peerPkg, peerRange] of await collectPeerDependencies(packages)) {
+    const isInstalled = peerPkg in allDependencies;
+
+    const {currentVersion = "", versionMode = ""} = isInstalled
+      ? getVersionAndMode(allDependencies, peerPkg)
+      : {};
+
+    const belowRange =
+      isInstalled && compareVersions(currentVersion, transformPeerVersion(peerRange)) < 0;
+    const satisfied = isInstalled && !belowRange;
+
+    peerDepOptions.push({
+      isLatest: satisfied,
+      latestVersion: satisfied ? currentVersion : await resolvePeerVersion(peerPkg, peerRange),
+      package: peerPkg,
+      version: isInstalled ? currentVersion : "Missing",
+      versionMode,
+    });
+  }
+
+  return peerDepOptions;
+}
+
+export async function installAction(options: CommandOptions) {
+  const {packagePath = resolver("package.json")} = options;
+
+  const {allDependencies, allDependenciesKeys} = getPackageInfo(packagePath);
+
+  const missing = KHULNASOFTUI_PACKAGES.filter((pkg) => !allDependenciesKeys.has(pkg));
+
+  if (!missing.length) {
+    exitWithJson(
+      {alreadyInstalled: true, command: "install", ok: true, packages: [...KHULNASOFTUI_PACKAGES]},
+      0,
+    );
+    Logger.success(`✅ ${KHULNASOFTUI_PACKAGES_LABEL} are already installed`);
+    process.exit(0);
+  }
+
+  const components = await transformPackageDetail([...missing], allDependencies);
+  const peerDepOptions = await getPeerDepOptions([...missing], allDependencies);
+
+  if (!isJsonMode()) {
+    outputComponents({
+      components,
+      message: chalk.cyanBright("📦 Packages to be installed:"),
+    });
+  }
+
+  if (!isJsonMode() && peerDepOptions.length) {
+    const peerDepOutput = getUpgradeVersion(peerDepOptions);
+
+    if (peerDepOutput.length) {
+      Logger.newLine();
+      outputBox({color: "yellow", text: peerDepOutput, title: chalk.yellow("PeerDependencies")});
+    }
+  }
+
+  const isConfirmed = isJsonMode()
+    ? true
+    : await getSelect("Proceed with installation?", [
+        {title: "Yes", value: true},
+        {title: "No", value: false},
+      ]);
+
+  if (!isConfirmed) {
+    exitWithJson({cancelled: true, command: "install", ok: true}, 0);
+    process.exit(0);
+  }
+
+  const currentPkgManager = await detect();
+  const runCmd = currentPkgManager === "npm" ? "install" : "add";
+
+  const missingPeerDeps = peerDepOptions
+    .filter((p) => !p.isLatest)
+    .map((p) => `${p.package}@${strip(p.latestVersion)}`);
+
+  const installTargets = [...missing, ...missingPeerDeps];
+  const installCommand = `${currentPkgManager} ${runCmd} ${installTargets.join(" ")}`;
+
+  if (store.debug) {
+    exitWithJson(
+      {
+        command: "install",
+        debug: true,
+        installed: false,
+        ok: true,
+        packages: [...missing],
+        peerDependencies: missingPeerDeps,
+      },
+      0,
+    );
+    Logger.newLine();
+    Logger.log(`Debug mode skipped dependency installation:\n${installCommand}`);
+    process.exit(0);
+  }
+
+  await exec(installCommand);
+
+  exitWithJson(
+    {
+      command: "install",
+      installed: true,
+      ok: true,
+      packages: [...missing],
+      peerDependencies: missingPeerDeps,
+    },
+    0,
+  );
+  Logger.newLine();
+  Logger.success(`✅ ${KHULNASOFTUI_PACKAGES_LABEL} installed successfully`);
+  process.exit(0);
+}
