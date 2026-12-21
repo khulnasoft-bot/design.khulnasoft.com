@@ -26,7 +26,7 @@ Instructions for AI agents working with the KhulnaSoft UI.
   - `pnpm lint`
   - `pnpm typecheck`
   - `pnpm test`
-  - `pnpm format`
+  - `pnpm format` / `pnpm format:check`
   - `pnpm build`
 
 ## Editing conventions
@@ -47,7 +47,7 @@ Choose the smallest relevant check, then broaden it if shared code or public API
 - Styles-only change: `pnpm --filter @khulnasoft/styles lint`, `pnpm --filter @khulnasoft/styles typecheck`, and `pnpm --filter @khulnasoft/styles build` when build output is relevant.
 - Storybook change: `pnpm --filter @khulnasoft/storybook lint` and `pnpm --filter @khulnasoft/storybook typecheck`.
 - Shared or cross-package change: run the relevant filtered lint/typecheck/test/build commands and, when practical, `pnpm lint`, `pnpm typecheck`, and `pnpm test`.
-- Run `pnpm format` before finalizing when formatting may be affected.
+- Run `pnpm format:check` to verify formatting; use `pnpm format` only when you intend to rewrite files with Prettier.
 
 ## Tests
 
