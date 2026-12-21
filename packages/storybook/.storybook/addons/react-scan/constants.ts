@@ -1,6 +1,6 @@
-export const REACT_SCAN_ADDON_ID = "khulnasoftui-react-scan-addon";
-export const REACT_SCAN_GLOBAL_TYPE_ID = "khulnasoftui-react-scan";
-export const REACT_SCAN_PARAM_KEY = "khulnasoftui-react-scan";
+export const REACT_SCAN_ADDON_ID = "khulnasoft-react-scan-addon";
+export const REACT_SCAN_GLOBAL_TYPE_ID = "khulnasoft-react-scan";
+export const REACT_SCAN_PARAM_KEY = "khulnasoft-react-scan";
 
 export const REACT_SCAN_VALUES = ["true", "false"] as const;
 

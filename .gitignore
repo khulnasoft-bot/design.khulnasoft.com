@@ -101,4 +101,8 @@ packages/react/docs
 
 # Local Claude Code dev-server configs
 .claude/launch.json
-apps/*
+
+# bob build output for packages/native
+packages/native/lib
+packages/native/package.json.backup
+apps/

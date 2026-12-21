@@ -1,6 +1,6 @@
 import path from "path";
 
-import preset from "@khulnasoft/standard/prettier/base.mjs";
+import preset from "@khulnasoft/style-guide/prettier";
 
 /** @type {import("prettier").Config} */
 const config = {
@@ -13,7 +13,7 @@ const config = {
       },
     },
   ],
-  plugins: ["prettier-plugin-tailwindcss"],
+  plugins: ["prettier-plugin-packagejson", "prettier-plugin-tailwindcss"],
   tailwindAttributes: ["className", "classNames"],
   tailwindFunctions: ["tv", "clsx", "cn"],
   tailwindStylesheet: path.resolve(import.meta.dirname, "./packages/styles/index.css"),

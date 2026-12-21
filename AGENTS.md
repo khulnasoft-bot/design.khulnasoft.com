@@ -10,6 +10,9 @@ Instructions for AI agents working with the KhulnaSoft UI.
 - `packages/storybook` contains the local component workbench.
 - `packages/testing` contains shared Vitest and browser test configuration/helpers.
 - `packages/standard` contains shared repository lint and code-style configuration.
+- `packages/native` contains the React Native component library (`khulnasoft-native`, built with react-native-builder-bob).
+- `packages/cli` contains the `khulnasoftui-cli` command-line tool (bundled with tsup; sources use `@helpers/*` and `src/*` path aliases that tsup resolves via `tsconfig.json`).
+- `packages/codemod` contains the `@khulnasoft/codemod` migration CLI; it shares `packages/cli` internals through the same `@helpers/*`/`src/*` aliases.
 
 ## Setup and package commands
 

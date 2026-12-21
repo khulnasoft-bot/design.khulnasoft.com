@@ -26,6 +26,7 @@
         ".next/**",
         ".source/**",
         "dist/**",
+        "lib/**",
         "storybook-static/**",
         "bundle-sizes.json",
         "public/skills/**"
