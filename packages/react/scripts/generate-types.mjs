@@ -26,7 +26,7 @@ async function generateTypes() {
       declarationMap: false,
       outDir: "./dist",
       rootDir: "./src",
-      baseUrl: ".",
+      types: ["node"],
     },
     include: ["src"],
     exclude: ["node_modules", "**/*.stories.*", "**/*.test.*", "dist", ".rollup.cache"],

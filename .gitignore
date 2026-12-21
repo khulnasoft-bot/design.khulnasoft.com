@@ -101,3 +101,4 @@ packages/react/docs
 
 # Local Claude Code dev-server configs
 .claude/launch.json
+apps/*

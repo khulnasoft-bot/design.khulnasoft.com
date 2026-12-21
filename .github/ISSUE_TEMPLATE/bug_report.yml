@@ -1,29 +1,92 @@
----
-name: 🐛 Bug Report
-about: Report an issue to help improve the project.
-title: ''
-labels: 'kind/bug'
-assignees: ''
----
-#### Description
-<!-- A brief description of the issue. -->
+name: Bug report
+description: Report a reproducible bug in Khulnasoft UI
+title: "[Bug]: "
+labels:
+  - kind/bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please provide enough detail for maintainers to reproduce and investigate it.
 
-#### Expected Behavior
-<!-- A brief description of what you expected to happen. -->
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      description: Which package is affected?
+      options:
+        - "@khulnasoft/react"
+        - "@khulnasoft/styles"
+        - "@khulnasoft/storybook"
+        - "@khulnasoft/testing"
+        - "@khulnasoft/standard"
+        - Other
+    validations:
+      required: true
 
-#### Screenshots/Logs
-<!-- Add screenshots, if applicable, to help explain your problem. -->
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
 
-#### Environment:
-- Kubernetes Version:
-- Host OS:
-- Browser:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest set of steps that reproduces the issue.
+      placeholder: |
+        1. Install and import the component.
+        2. Render it with ...
+        3. Trigger ...
+        4. Observe ...
+    validations:
+      required: true
 
-<!-- Optional
-#### To Reproduce
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
--->
+  - type: textarea
+    id: code
+    attributes:
+      label: Reproduction code
+      description: Add a minimal code sample or link to a reproduction.
+      render: jsx
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happens now? Include screenshots or terminal output when helpful.
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include framework, package versions, operating system, and browser.
+      placeholder: |
+        - OS:
+        - Browser:
+        - React:
+        - KhulnasoftUI package:
+        - Tailwind CSS:
+        - Framework:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I can reproduce this with the latest published or repository version.
+          required: true

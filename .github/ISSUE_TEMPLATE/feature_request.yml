@@ -1,0 +1,70 @@
+name: Feature request
+description: Suggest an enhancement or new capability for Khulnasoft UI
+title: "[Feature]: "
+labels:
+  - kind/feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Khulnasoft UI. Describe the user problem and desired outcome before proposing an implementation.
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      description: Which package would this affect?
+      options:
+        - "@khulnasoft/react"
+        - "@khulnasoft/styles"
+        - "@khulnasoft/storybook"
+        - "@khulnasoft/testing"
+        - "@khulnasoft/standard"
+        - Repository-wide
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem or limitation does this address?
+      placeholder: As a user, I need ... because ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or API you would like, including examples when helpful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches have you considered or tried?
+
+  - type: textarea
+    id: api
+    attributes:
+      label: API or usage example
+      description: Add a proposed JSX, CSS, or configuration example if applicable.
+      render: jsx
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Add links, screenshots, or related issues that provide context.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true

@@ -10,7 +10,7 @@ overrides:
   # GHSA-gcqx-w48m-w2h4: the patch below replaces the resolver's only
   # deepmerge call (cloning static defaults) with Node 22+ structuredClone.
   # Remove this override and patch once upstream drops/fixes deepmerge.
-  "@rollup/plugin-node-resolve@16.0.3>deepmerge": "-"
+  "@rollup/plugin-node-resolve@16.1.0>deepmerge": "-"
   # Security patches for transitive dependencies. Drop once the parents
   # (eslint, fumadocs-*, postcss-svgo, next, postcss, css-tree, cssnano,
   # @tailwindcss/typography) ship updated ranges.
@@ -38,6 +38,9 @@ overrides:
   cross-spawn@7: "^7.1.0"
   # GHSA-37g9-w4hg-h9qr — via storybook
   ws@8: "^8.23.0"
+  # TypeScript 7 (native) ships no programmatic JS API, which
+  # @rollup/plugin-typescript and typescript-eslint require. Keep the
+  # `typescript` dependency on the 6.x JS line until those tools support 7.x.
 
 saveExact: true
 
@@ -54,4 +57,4 @@ allowBuilds:
   "unrs-resolver": true
 
 patchedDependencies:
-  "@rollup/plugin-node-resolve@16.0.3": patches/@rollup__plugin-node-resolve@16.0.3.patch
+  "@rollup/plugin-node-resolve@16.1.0": patches/@rollup__plugin-node-resolve@16.1.0.patch
