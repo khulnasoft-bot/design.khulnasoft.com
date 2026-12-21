@@ -4,7 +4,7 @@
   /*
    * == Common Variables ==
    * Identical in every theme, so they are also declared on `:host`: `:root` matches
-   * nothing inside a shadow tree, and the theme blocks below never re-declare these.
+   * nothing inside a shadow tree, and the theme blocks below never redeclare these.
    */
   :root,
   :host {

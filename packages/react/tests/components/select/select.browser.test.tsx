@@ -22,7 +22,7 @@ const disableTransitions = () => {
 const ringOf = (name: string) =>
   getComputedStyle(page.getByRole("option", {name}).element()).boxShadow;
 
-const triggerRing = () =>
+const triggering = () =>
   getComputedStyle(page.getByRole("button", {name: "State"}).element()).boxShadow;
 
 /** How far the option's content box runs under its indicator, which is absolutely positioned
@@ -181,7 +181,7 @@ describe("Select (browser)", () => {
         await render(<SelectFixture defaultValue="california" />);
 
         const trigger = page.getByRole("button", {name: "State"});
-        const unringed = triggerRing();
+        const unringed = triggering();
 
         await trigger.click();
         await expect.element(page.getByRole("listbox")).toBeInTheDocument();
@@ -191,7 +191,7 @@ describe("Select (browser)", () => {
 
         await expect.element(trigger).toHaveFocus();
         await expect.element(trigger).not.toHaveAttribute("data-focus-visible");
-        expect(triggerRing()).toBe(unringed);
+        expect(triggering()).toBe(unringed);
       } finally {
         restore();
       }
@@ -204,7 +204,7 @@ describe("Select (browser)", () => {
         await render(<SelectFixture defaultValue="california" />);
 
         const trigger = page.getByRole("button", {name: "State"});
-        const unringed = triggerRing();
+        const unringed = triggering();
 
         await trigger.click();
         await expect.element(page.getByRole("listbox")).toBeInTheDocument();
@@ -214,7 +214,7 @@ describe("Select (browser)", () => {
         await expect.element(page.getByRole("listbox")).not.toBeInTheDocument();
 
         await expect.element(trigger).toHaveAttribute("data-focus-visible", "true");
-        expect(triggerRing()).not.toBe(unringed);
+        expect(triggering()).not.toBe(unringed);
       } finally {
         restore();
       }
