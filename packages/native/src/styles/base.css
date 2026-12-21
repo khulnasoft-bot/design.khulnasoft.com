@@ -1,0 +1,9 @@
+@layer base {
+  /*
+   * Default font for internal KhulnasoftText. Lives in the base layer so component
+   * styles (e.g. `@apply font-medium`) and user utilities both override it.
+   */
+  .khulnasoft-text {
+    @apply font-normal;
+  }
+}
