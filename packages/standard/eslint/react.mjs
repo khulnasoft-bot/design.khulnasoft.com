@@ -93,11 +93,10 @@ const config = defineConfig([
         },
       ],
       "sort-keys": "off",
-      "sort-keys-fix/sort-keys-fix": "off",
     },
     settings: {
       react: {
-        version: "detect",
+        version: "19.3",
       },
     },
   },

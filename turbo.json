@@ -22,15 +22,7 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        ".next/**",
-        ".source/**",
-        "dist/**",
-        "lib/**",
-        "storybook-static/**",
-        "bundle-sizes.json",
-        "public/skills/**"
-      ]
+      "outputs": ["dist/**", "lib/**", "storybook-static/**", "bundle-sizes.json"]
     },
     "start": {
       "dependsOn": ["^build"],

@@ -28,7 +28,7 @@ describe("store", () => {
     await expect(getStore("cliLatestVersion")).resolves.toBe("4.0.0");
 
     expect(getLatestVersion).toHaveBeenCalledTimes(1);
-    expect(getLatestVersion).toHaveBeenCalledWith("khulnasoftui-cli");
+    expect(getLatestVersion).toHaveBeenCalledWith("@khulnasoft/design-cli");
     expect(getStoreSync("cliLatestVersion")).toBe("4.0.0");
   });
 

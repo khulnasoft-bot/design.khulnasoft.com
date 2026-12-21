@@ -30,10 +30,10 @@ import {compareVersions} from "src/scripts/helpers";
 const DOCS_DIR_NAME = ".khulnasoftui-docs";
 
 function formatSelectionText(selection: DocSelection): string {
-  if (selection === "react") return "KhulnasoftUI React v3";
+  if (selection === "react") return "KhulnasoftUI React";
   if (selection === "native") return "KhulnasoftUI Native";
 
-  return "KhulnasoftUI Migration (v2→v3)";
+  return "KhulnasoftUI Migration";
 }
 
 function formatSize(bytes: number): string {
@@ -58,7 +58,7 @@ function detectInstalledPackages(cwd: string): {
   };
 }
 
-/** First @khulnasoft/react release of the v3 line these docs describe */
+/** First @khulnasoft/react release these docs describe */
 const MIN_KHULNASOFTUI_REACT_VERSION = "3.0.0";
 
 interface ValidationResult {
@@ -94,7 +94,7 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
 
       if (majorVersion < 4) {
         warnings.push(
-          `Tailwind CSS version ${tailwindVersion} is installed, but KhulnasoftUI v3 requires Tailwind CSS v4+.`,
+          `Tailwind CSS version ${tailwindVersion} is installed, but KhulnasoftUI requires Tailwind CSS v4+.`,
         );
       }
     }
@@ -110,14 +110,14 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
 
         if (comparison < 0) {
           warnings.push(
-            `React version ${reactVersion} is installed, but KhulnasoftUI v3 requires React 19+.`,
+            `React version ${reactVersion} is installed, but KhulnasoftUI requires React 19+.`,
           );
         }
       } else {
-        warnings.push("React is not installed. KhulnasoftUI v3 requires React 19+.");
+        warnings.push("React is not installed. KhulnasoftUI requires React 19+.");
       }
 
-      // These docs describe KhulnasoftUI v3, so anything below the first v3 release is
+      // These docs describe KhulnasoftUI, so anything below the first release is
       // a mismatch. Only check if @khulnasoft/react is installed.
       const khulnasoftuiReactVersion = allDeps["@khulnasoft/react"];
 
@@ -131,7 +131,7 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
 
         if (!isDistTag && compareVersions(cleanVersion, MIN_KHULNASOFTUI_REACT_VERSION) < 0) {
           warnings.push(
-            `@khulnasoft/react version ${khulnasoftuiReactVersion} is installed, but these docs are for KhulnasoftUI v3 and require version >= ${MIN_KHULNASOFTUI_REACT_VERSION}, @beta, or @latest.`,
+            `@khulnasoft/react version ${khulnasoftuiReactVersion} is installed, but these docs are for KhulnasoftUI and require version >= ${MIN_KHULNASOFTUI_REACT_VERSION}, @beta, or @latest.`,
           );
         }
       }
@@ -166,13 +166,13 @@ async function confirmRequirements(cwd: string, selection: DocSelection): Promis
     throw new ValidationError(validation.warnings.join("\n"));
   }
 
-  Logger.warn("\n⚠️  KhulnasoftUI v3 requirements not met:");
+  Logger.warn("\n⚠️  KhulnasoftUI requirements not met:");
   for (const warning of validation.warnings) {
     Logger.warn(`  • ${warning}`);
   }
   Logger.newLine();
   Logger.log(
-    "The downloaded documentation is for KhulnasoftUI v3 and may not be compatible with your current setup.",
+    "The downloaded documentation is for KhulnasoftUI and may not be compatible with your current setup.",
   );
   Logger.newLine();
 
@@ -230,7 +230,7 @@ export async function docsAction(options: DocsOptions) {
         // Only React found - use it automatically
         selection = "react";
         if (!isJsonMode()) {
-          Logger.log(chalk.dim("Detected @khulnasoft/react, using KhulnasoftUI React v3 docs"));
+          Logger.log(chalk.dim("Detected @khulnasoft/react, using KhulnasoftUI React docs"));
         }
       } else if (hasNative) {
         // Only Native found - use it automatically
@@ -583,9 +583,9 @@ async function promptForLibrarySelection(neitherFound: boolean = false): Promise
   }
 
   const selection = await getSelect("Select docs to include", [
-    {title: "KhulnasoftUI React v3", value: "react"},
+    {title: "KhulnasoftUI React", value: "react"},
     {title: "KhulnasoftUI Native", value: "native"},
-    {title: "KhulnasoftUI Migration (v2→v3)", value: "migration"},
+    {title: "KhulnasoftUI Migration", value: "migration"},
   ]);
 
   if (selection === undefined) {

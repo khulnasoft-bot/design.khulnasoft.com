@@ -15,8 +15,6 @@ import fs from "fs-extra";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const docsAppDir = path.resolve(rootDir, "../../apps/docs");
-const contentDir = path.join(docsAppDir, "content/docs/en/react");
-const demosDir = path.join(docsAppDir, "src/demos");
 const outDir = path.join(rootDir, "docs");
 
 const SITE_URL = "https://khulnasoft.com";
@@ -90,7 +88,7 @@ async function walk(dir) {
 }
 
 /** Demo name → source file, read from the docs demo registry. */
-async function readDemoRegistry() {
+async function readDemoRegistry(demosDir) {
   const registry = await fs.readFile(path.join(demosDir, "en/index.ts"), "utf-8");
   const demos = new Map();
 
@@ -131,7 +129,7 @@ function parseFrontmatter(raw) {
 }
 
 /** Lists every page that will be written, so links between them can be made relative. */
-async function collectPages() {
+async function collectPages(contentDir) {
   const pages = [];
 
   for (const file of await walk(path.join(contentDir, "components"))) {
@@ -315,7 +313,7 @@ async function renderPage(page, context) {
     if (!file || sources.has(name)) continue;
 
     try {
-      sources.set(name, (await fs.readFile(path.join(demosDir, file), "utf-8")).trim());
+      sources.set(name, (await fs.readFile(path.join(context.demosDir, file), "utf-8")).trim());
     } catch {
       context.missingDemos.add(name);
     }
@@ -382,13 +380,13 @@ function renderIndex(pages, version) {
   };
 
   const lines = [
-    "# KhulnasoftUI v3 (React)",
+    "# KhulnasoftUI (React)",
     "",
     `> Docs for @khulnasoft/react ${version}. These files ship inside the package, so they match the version installed in this project. Paths are relative to this file. Read the page for a component before you use it; do not rely on KhulnasoftUI v2 knowledge.`,
     "",
     "## Rules that always apply",
     "",
-    "- v3 has no provider. Do not add `KhulnasoftUIProvider`, `framer-motion`, or `@khulnasoft/theme`.",
+    "- There is no provider. Do not add `KhulnasoftUIProvider`, `framer-motion`, or `@khulnasoft/theme`.",
     "- Components are compound: `<Card><Card.Header>…</Card.Header></Card>`, not flat props.",
     '- Styles come from `@khulnasoft/styles`. In the app\'s CSS, `@import "tailwindcss";` goes first, then `@import "@khulnasoft/styles";`.',
     "- Labels, descriptions, and errors are shared parts: `Label`, `Description`, `FieldError`.",
@@ -456,15 +454,22 @@ function renderIndex(pages, version) {
 }
 
 async function buildDocs() {
+  const contentDir = path.join(docsAppDir, "content/docs/en/react");
+  const demosDir = path.join(docsAppDir, "src/demos");
+
+  // The docs app is not part of this packages-only checkout. When it is absent there is no
+  // source to generate from, so skip instead of failing `prepack`.
   if (!(await fs.pathExists(contentDir))) {
-    throw new Error(`Docs content not found: ${contentDir}`);
+    console.log(`ℹ️  Skipping agent docs: no docs app at ${docsAppDir}`);
+    return;
   }
 
   const { version } = await fs.readJson(path.join(rootDir, "package.json"));
   const context = {
-    demos: await readDemoRegistry(),
+    demos: await readDemoRegistry(demosDir),
+    demosDir,
     missingDemos: new Set(),
-    pages: await collectPages(),
+    pages: await collectPages(contentDir),
     version,
   };
 

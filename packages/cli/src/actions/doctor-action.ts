@@ -93,7 +93,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: "missingTailwindCSS",
       outputFn: () => {
         Logger.log("Tailwind CSS is not installed.");
-        Logger.log("KhulnasoftUI v3 requires Tailwind CSS v4.");
+        Logger.log("KhulnasoftUI requires Tailwind CSS v4.");
         Logger.newLine();
         Logger.log(`Install it with: npm install ${TAILWINDCSS}@^4`);
         Logger.log(`See: ${chalk.underline(DOCS_INSTALLED)}`);

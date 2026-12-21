@@ -185,8 +185,8 @@ describe("cache contents", () => {
 
     cache.initCache();
 
-    await expect(cache.getCacheExecData("npm view khulnasoftui-cli version")).resolves.toBe("");
-    await expect(cache.getCacheExecData("npm view khulnasoftui-cli version")).resolves.toBe("");
+    await expect(cache.getCacheExecData("npm view @khulnasoft/design-cli version")).resolves.toBe("");
+    await expect(cache.getCacheExecData("npm view @khulnasoft/design-cli version")).resolves.toBe("");
   });
 
   it("removes the stubbed cache directories", async () => {

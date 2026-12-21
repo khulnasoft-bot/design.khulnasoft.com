@@ -1,4 +1,4 @@
-export const KHULNASOFTUI_CLI = "khulnasoftui-cli";
+export const KHULNASOFTUI_CLI = "@khulnasoft/design-cli";
 export const TAILWINDCSS = "tailwindcss";
 
 export const KHULNASOFT_UI = "@khulnasoft/react";

@@ -62,10 +62,10 @@ describe("scripts/helpers", () => {
     );
     const {getLatestVersion, oraExecCmd} = await loadHelpers();
 
-    await expect(oraExecCmd("npm view khulnasoftui-cli version", "Fetching")).resolves.toBe(
+    await expect(oraExecCmd("npm view @khulnasoft/design-cli version", "Fetching")).resolves.toBe(
       "9.9.9",
     );
-    await expect(getLatestVersion("khulnasoftui-cli")).resolves.toBe("9.9.9");
+    await expect(getLatestVersion("@khulnasoft/design-cli")).resolves.toBe("9.9.9");
   });
 
   it("rejects when the command fails", async () => {

@@ -175,7 +175,7 @@ describe("doctorAction", () => {
       }),
     ).rejects.toMatchObject({code: 1});
     expect(log).toHaveBeenCalledWith("Tailwind CSS is not installed.");
-    expect(log).toHaveBeenCalledWith("KhulnasoftUI v3 requires Tailwind CSS v4.");
+    expect(log).toHaveBeenCalledWith("KhulnasoftUI requires Tailwind CSS v4.");
     expect(log).toHaveBeenCalledWith("Install it with: npm install tailwindcss@^4");
   });
 

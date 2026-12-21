@@ -72,7 +72,7 @@ describe("khulnasoftui-agents-md", () => {
       };
       const out = generateKhulnasoftuiMdIndex(data, "react");
 
-      expect(out).toContain("[KhulnasoftUI React v3 Docs Index]");
+      expect(out).toContain("[KhulnasoftUI React Docs Index]");
       expect(out).toContain("root: ./.khulnasoftui-docs/react");
       expect(out).toContain("getting-started.mdx");
       expect(out).toContain("khulnasoftui agents-md --react");
