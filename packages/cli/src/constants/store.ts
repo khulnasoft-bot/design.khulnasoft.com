@@ -10,13 +10,13 @@ export type Store = {
   cliLatestVersion: string;
 };
 
-/* eslint-disable sort-keys-fix/sort-keys-fix, sort-keys */
+/* eslint-disable sort-keys */
 export const store = {
   debug: false,
   json: false,
   cliLatestVersion: "",
 } as Store;
-/* eslint-enable sort-keys-fix/sort-keys-fix, sort-keys */
+/* eslint-enable sort-keys */
 
 export type StoreKeys = keyof Store;
 

@@ -3,11 +3,10 @@ import typescriptPlugin from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import {defineConfig} from "eslint/config";
 import prettierConfig from "eslint-config-prettier";
-import importPlugin from "eslint-plugin-import";
+import importXPlugin from "eslint-plugin-import-x";
 import onlyWarnPlugin from "eslint-plugin-only-warn";
 import prettierPlugin from "eslint-plugin-prettier";
 import sortDestructureKeysPlugin from "eslint-plugin-sort-destructure-keys";
-import sortKeysFixPlugin from "eslint-plugin-sort-keys-fix";
 import unusedImportsPlugin from "eslint-plugin-unused-imports";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -39,11 +38,10 @@ const config = defineConfig([
     },
     plugins: {
       "@typescript-eslint": typescriptPlugin,
-      import: importPlugin,
+      "import-x": importXPlugin,
       "only-warn": onlyWarnPlugin,
       prettier: prettierPlugin,
       "sort-destructure-keys": sortDestructureKeysPlugin,
-      "sort-keys-fix": sortKeysFixPlugin,
       "unused-imports": unusedImportsPlugin,
     },
     rules: {
@@ -51,10 +49,10 @@ const config = defineConfig([
       "@typescript-eslint/no-empty-object-type": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unused-vars": "off",
-      "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
-      "import/newline-after-import": ["error", {count: 1}],
-      "import/no-duplicates": "error",
-      "import/order": [
+      "import-x/consistent-type-specifier-style": ["error", "prefer-top-level"],
+      "import-x/newline-after-import": ["error", {count: 1}],
+      "import-x/no-duplicates": "error",
+      "import-x/order": [
         "error",
         {
           alphabetize: {
@@ -143,7 +141,6 @@ const config = defineConfig([
           natural: false,
         },
       ],
-      "sort-keys-fix/sort-keys-fix": "error",
       "unused-imports/no-unused-imports": "error",
       "unused-imports/no-unused-vars": [
         "error",
@@ -157,7 +154,7 @@ const config = defineConfig([
       ],
     },
     settings: {
-      "import/resolver": {
+      "import-x/resolver": {
         node: true,
         typescript: true,
       },
