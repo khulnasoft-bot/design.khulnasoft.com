@@ -7,10 +7,6 @@ packages:
   - "!apps/*/.turbo"
 
 overrides:
-  # GHSA-gcqx-w48m-w2h4: the patch below replaces the resolver's only
-  # deepmerge call (cloning static defaults) with Node 22+ structuredClone.
-  # Remove this override and patch once upstream drops/fixes deepmerge.
-  "@rollup/plugin-node-resolve@16.1.0>deepmerge": "-"
   # Security patches for transitive dependencies. Drop once the parents
   # (eslint, fumadocs-*, postcss-svgo, next, postcss, css-tree, cssnano,
   # @tailwindcss/typography) ship updated ranges.
@@ -38,6 +34,27 @@ overrides:
   cross-spawn@7: "^7.1.0"
   # GHSA-37g9-w4hg-h9qr — via storybook
   ws@8: "^8.23.0"
+  # `stable` is deprecated upstream (Array#sort is natively stable). svgo@2
+  # still requires it via cssnano > postcss-svgo; rollup-plugin-postcss pins
+  # cssnano 5, so there is no upgrade path. Shim it locally until then.
+  stable: "link:./tools/stable-shim"
+  # Added by `pnpm audit --fix`; drop once parents ship fixed ranges.
+  # @vitest/mocker: GHSA-qxg6-89mg-rqv8, GHSA-xp26-3454-mjgp
+  "@vitest/mocker@>=2.1.0-beta.7 <4.1.12": 4.1.12
+  # css-what: GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff — via svgo>css-select
+  css-what@>=2.0.0 <8.1.0: 8.1.0
+  # esbuild: GHSA-g7r4-m6w7-qqqr — via fumadocs-mdx
+  esbuild@>=0.27.3 <0.28.1: 0.28.1
+  # next: 17 advisories (GHSA-vcvr-r3jv-pc5j … GHSA-ph3c-p786-j4rp) — via apps/docs
+  next@>=16.0.0 <=16.4.4: 16.4.5
+  # satori: GHSA-wx4j-mvgx-mqwp — via @vercel/og
+  satori@>=0.0.27 <0.33.5: 0.33.5
+  # tar: 24 advisories — via many parents; 8.0.2 is the first fixed line
+  tar@<8.0.2: 8.0.2
+  # fflate: GHSA-px8p-9vwx-vf98 — via @vercel/og>satori
+  fflate@>=0.7.0 <0.7.5: 0.7.5
+  # zod: GHSA-mrhx-c7xc-m3w5
+  zod@<4.6.6: 4.6.6
   # TypeScript 7 (native) ships no programmatic JS API, which
   # @rollup/plugin-typescript and typescript-eslint require. Keep the
   # `typescript` dependency on the 6.x JS line until those tools support 7.x.
@@ -55,6 +72,3 @@ allowBuilds:
   "msgpackr-extract": true
   "sharp": true
   "unrs-resolver": true
-
-patchedDependencies:
-  "@rollup/plugin-node-resolve@16.1.0": patches/@rollup__plugin-node-resolve@16.1.0.patch
