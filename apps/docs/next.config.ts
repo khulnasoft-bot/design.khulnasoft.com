@@ -17,6 +17,9 @@ const config: NextConfig = {
     ],
   },
   reactStrictMode: true,
+  async redirects() {
+    return [{ destination: '/en/docs', permanent: false, source: '/' }];
+  },
   async rewrites() {
     return [
       {
