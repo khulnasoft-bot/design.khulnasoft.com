@@ -1,3 +1,5 @@
+'use client';
+
 import { Input } from '@khulnasoft/react';
 
 export function Basic() {

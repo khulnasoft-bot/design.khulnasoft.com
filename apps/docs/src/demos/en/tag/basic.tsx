@@ -1,3 +1,5 @@
+'use client';
+
 import { Tag } from '@khulnasoft/react';
 
 export function Basic() {

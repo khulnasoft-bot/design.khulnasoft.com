@@ -1,3 +1,5 @@
+'use client';
+
 import { Avatar } from '@khulnasoft/react';
 
 export function Basic() {

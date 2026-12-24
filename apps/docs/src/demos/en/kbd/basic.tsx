@@ -1,3 +1,5 @@
+'use client';
+
 import { Kbd } from '@khulnasoft/react';
 
 export function Basic() {

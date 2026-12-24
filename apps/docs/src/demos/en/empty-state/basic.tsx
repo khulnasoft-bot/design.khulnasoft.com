@@ -1,3 +1,5 @@
+'use client';
+
 import { Button, EmptyState } from '@khulnasoft/react';
 
 export function Basic() {

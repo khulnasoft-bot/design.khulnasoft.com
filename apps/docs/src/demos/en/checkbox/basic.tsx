@@ -1,3 +1,5 @@
+'use client';
+
 import { Checkbox } from '@khulnasoft/react';
 
 export function Basic() {

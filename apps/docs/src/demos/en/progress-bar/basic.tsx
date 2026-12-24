@@ -1,3 +1,5 @@
+'use client';
+
 import { Label, ProgressBar } from '@khulnasoft/react';
 
 export function Basic() {

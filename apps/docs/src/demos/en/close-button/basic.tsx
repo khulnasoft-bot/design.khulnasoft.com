@@ -1,3 +1,5 @@
+'use client';
+
 import { CloseButton } from '@khulnasoft/react';
 
 export function Basic() {

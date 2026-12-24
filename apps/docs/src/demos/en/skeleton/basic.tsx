@@ -1,3 +1,5 @@
+'use client';
+
 import { Skeleton } from '@khulnasoft/react';
 
 export function Basic() {

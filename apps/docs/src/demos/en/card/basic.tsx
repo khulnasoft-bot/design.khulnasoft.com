@@ -1,3 +1,5 @@
+'use client';
+
 import { Button, Card, Link } from '@khulnasoft/react';
 
 export function Basic() {

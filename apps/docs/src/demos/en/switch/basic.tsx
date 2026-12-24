@@ -1,3 +1,5 @@
+'use client';
+
 import { Switch } from '@khulnasoft/react';
 
 export function Basic() {

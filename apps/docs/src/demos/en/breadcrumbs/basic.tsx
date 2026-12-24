@@ -1,3 +1,5 @@
+'use client';
+
 import { Breadcrumbs, BreadcrumbsItem } from '@khulnasoft/react';
 
 export function Basic() {

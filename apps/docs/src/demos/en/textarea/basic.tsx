@@ -1,3 +1,5 @@
+'use client';
+
 import { TextArea } from '@khulnasoft/react';
 
 export function Basic() {

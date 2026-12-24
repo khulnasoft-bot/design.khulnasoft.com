@@ -1,3 +1,5 @@
+'use client';
+
 import { Button, Tooltip } from '@khulnasoft/react';
 
 export function Basic() {

@@ -1,23 +1,23 @@
 ---
-title: Installation
-description: Install and configure KhulnaSoft UI in a React project.
+title: ইনস্টলেশন
+description: React প্রজেক্টে KhulnaSoft UI ইনস্টল ও কনফিগার করুন।
 ---
 
-## Requirements
+## প্রয়োজনীয়তা
 
-- React 19 or later
+- React 19 বা পরের ভার্সন
 - Tailwind CSS v4
-- A bundler that supports TypeScript (Vite, Next.js, etc.)
+- এমন একটি বান্ডলার যা TypeScript সাপোর্ট করে (Vite, Next.js ইত্যাদি)
 
-## Install
+## ইনস্টল
 
 ```bash
 pnpm add @khulnasoft/react @khulnasoft/styles
 ```
 
-## Import styles
+## স্টাইল ইম্পোর্ট
 
-Import the stylesheet once, in your app's entry point:
+আপনার অ্যাপের এন্ট্রি পয়েন্টে একবার স্টাইলশিট ইম্পোর্ট করুন:
 
 ```tsx title="main.tsx"
 import '@khulnasoft/styles';
@@ -28,15 +28,15 @@ import App from './App';
 createRoot(document.getElementById('root')!).render(<App />);
 ```
 
-The styles package includes Tailwind CSS v4, the default theme tokens, and all component styles.
+স্টাইলস প্যাকেজে Tailwind CSS v4, ডিফল্ট থিম টোকেন এবং সব কম্পোনেন্টের স্টাইল অন্তর্ভুক্ত।
 
-## Use a component
+## কম্পোনেন্ট ব্যবহার
 
 ```tsx
 import { Button } from '@khulnasoft/react';
 
 export function App() {
-  return <Button variant="primary">Get started</Button>;
+  return <Button variant="primary">শুরু করুন</Button>;
 }
 ```
 
@@ -44,7 +44,7 @@ export function App() {
 
 ## Next.js
 
-For Next.js apps, import the stylesheet in your root layout:
+Next.js অ্যাপের জন্য, আপনার রুট লেআউটে স্টাইলশিট ইম্পোর্ট করুন:
 
 ```tsx title="app/layout.tsx"
 import '@khulnasoft/styles';

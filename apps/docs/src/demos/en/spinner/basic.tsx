@@ -1,3 +1,5 @@
+'use client';
+
 import { Spinner } from '@khulnasoft/react';
 
 export function Basic() {

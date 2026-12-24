@@ -1,3 +1,5 @@
+'use client';
+
 import { Label, Meter } from '@khulnasoft/react';
 
 export function Basic() {

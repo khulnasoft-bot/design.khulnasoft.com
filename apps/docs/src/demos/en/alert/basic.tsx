@@ -1,3 +1,5 @@
+'use client';
+
 import { Alert, Button } from '@khulnasoft/react';
 
 export function Basic() {

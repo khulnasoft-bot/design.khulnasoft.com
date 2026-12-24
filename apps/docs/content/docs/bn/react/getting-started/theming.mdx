@@ -1,13 +1,13 @@
 ---
-title: Theming
-description: Configure light and dark themes and customize design tokens.
+title: থিমিং
+description: লাইট ও ডার্ক থিম কনফিগার করুন এবং ডিজাইন টোকেন কাস্টমাইজ করুন।
 ---
 
-KhulnaSoft UI uses CSS variables for theming. The default theme ships with light and dark palettes that follow the `prefers-color-scheme` media query or a `data-theme` attribute.
+KhulnaSoft UI থিমিংয়ের জন্য CSS ভেরিয়েবল ব্যবহার করে। ডিফল্ট থিমে `prefers-color-scheme` মিডিয়া কোয়েরি বা `data-theme` অ্যাট্রিবিউট অনুযায়ী কাজ করা লাইট ও ডার্ক প্যালেট শিপ হয়।
 
-## Dark mode
+## ডার্ক মোড
 
-Add a `data-theme="dark"` attribute to your `<html>` element, or use a theme provider like `next-themes`:
+আপনার `<html>` এলিমেন্টে `data-theme="dark"` অ্যাট্রিবিউট যোগ করুন, অথবা `next-themes`-এর মতো থিম প্রোভাইডার ব্যবহার করুন:
 
 ```tsx
 import { ThemeProvider } from 'next-themes';
@@ -17,9 +17,9 @@ import { ThemeProvider } from 'next-themes';
 </ThemeProvider>
 ```
 
-## Custom tokens
+## কাস্টম টোকেন
 
-Override any token in your global CSS:
+আপনার গ্লোবাল CSS-এ যেকোনো টোকেন ওভাররাইড করুন:
 
 ```css
 :root {
