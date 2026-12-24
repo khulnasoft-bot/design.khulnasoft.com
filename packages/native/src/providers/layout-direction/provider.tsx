@@ -6,7 +6,7 @@ import type { LayoutDirectionScopeProps } from './types';
  * LayoutDirectionScope Component
  *
  * @description
- * Overrides the layout direction that KhulnasoftUI Native components use for their
+ * Overrides the layout direction that KhulnaSoft UI Native components use for their
  * JS-driven logic within a subtree.
  *
  * `KhulnasoftUINativeProvider` sets one direction for the whole app via `config.isRTL`.

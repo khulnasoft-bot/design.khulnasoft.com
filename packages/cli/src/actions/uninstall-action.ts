@@ -25,7 +25,7 @@ export async function uninstallAction(options: CommandOptions) {
       { command: 'uninstall', ok: true, packages: [], uninstalled: false },
       0,
     );
-    Logger.success('✅ No KhulnasoftUI packages to uninstall');
+    Logger.success('✅ No KhulnaSoft UI packages to uninstall');
     process.exit(0);
   }
 

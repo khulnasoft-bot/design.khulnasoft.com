@@ -1,10 +1,10 @@
 @layer theme, base, components, utilities;
 
-/* KhulnasoftUI v3 Styles - Layered Theme Architecture */
+/* KhulnaSoft UI v3 Styles - Layered Theme Architecture */
 
 /* Base layer - Tailwind CSS v4 */
 @import 'tailwindcss';
-/* Not used by KhulnasoftUI overlays anymore (see base/overlay-motion.css); kept for consumers that rely on its utilities. */
+/* Not used by KhulnaSoft UI overlays anymore (see base/overlay-motion.css); kept for consumers that rely on its utilities. */
 @import 'tw-animate-css';
 
 /* Base styles */

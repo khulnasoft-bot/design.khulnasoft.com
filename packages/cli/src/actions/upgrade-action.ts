@@ -38,7 +38,7 @@ export async function upgradeAction(options: CommandOptions) {
   );
 
   if (!installed.length) {
-    const message = `No KhulnasoftUI packages found. Run \`khulnasoftui install\` to install ${KHULNASOFTUI_PACKAGES_LABEL}.`;
+    const message = `No KhulnaSoft UI packages found. Run \`khulnasoftui install\` to install ${KHULNASOFTUI_PACKAGES_LABEL}.`;
 
     exitWithJson({ command: 'upgrade', error: message, ok: false }, 1);
     Logger.prefix('error', message);

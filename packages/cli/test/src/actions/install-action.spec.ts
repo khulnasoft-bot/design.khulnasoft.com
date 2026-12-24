@@ -67,7 +67,7 @@ describe('installAction', () => {
     return packagePath;
   }
 
-  it('exits when both KhulnasoftUI packages are already installed', async () => {
+  it('exits when both KhulnaSoft UI packages are already installed', async () => {
     installExitMock();
     const packagePath = writePackage({
       dependencies: {

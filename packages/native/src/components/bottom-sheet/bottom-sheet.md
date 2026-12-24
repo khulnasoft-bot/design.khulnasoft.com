@@ -4,7 +4,7 @@ Displays a bottom sheet presented natively — the sheet presentation controller
 
 ## Installation
 
-`BottomSheet` needs the TrueSheet package (an optional peer dependency of KhulnasoftUI Native):
+`BottomSheet` needs the TrueSheet package (an optional peer dependency of KhulnaSoft UI Native):
 
 ```bash
 npx expo install @lodev09/react-native-true-sheet

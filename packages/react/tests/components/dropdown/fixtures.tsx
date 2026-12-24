@@ -37,7 +37,7 @@ export const NarrowViewportDropdownFixture = () => (
   </Dropdown>
 );
 
-/** A KhulnasoftUI `Button` used directly as the trigger, so `button.css` styles it instead of `.dropdown__trigger`. */
+/** A KhulnaSoft UI `Button` used directly as the trigger, so `button.css` styles it instead of `.dropdown__trigger`. */
 export const ButtonTriggerDropdownFixture = () => (
   <Dropdown>
     <Button aria-label="Menu">Actions</Button>

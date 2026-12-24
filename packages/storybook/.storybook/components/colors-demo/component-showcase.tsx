@@ -59,7 +59,7 @@ export function ComponentShowcase({ theme }: { theme: 'light' | 'dark' }) {
           <br />
         </h1>
         <p className="rounded-xl text-sm text-muted">
-          KhulnasoftUI is the modern UI library for web and mobile.
+          KhulnaSoft UI is the modern UI library for web and mobile.
         </p>
         {/* Buttons */}
         <div className="flex flex-wrap gap-2">

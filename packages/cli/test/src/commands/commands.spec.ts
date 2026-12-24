@@ -48,12 +48,12 @@ describe('command registration', () => {
       program.commands
         .find((command) => command.name() === 'info')
         ?.description(),
-    ).toBe('Shows the API Reference for a KhulnasoftUI React component');
+    ).toBe('Shows the API Reference for a KhulnaSoft UI React component');
     expect(
       program.commands
         .find((command) => command.name() === 'doc')
         ?.description(),
-    ).toBe('Shows the documentation for a KhulnasoftUI React component');
+    ).toBe('Shows the documentation for a KhulnaSoft UI React component');
     expect(flags('env', program)).toEqual(['--json']);
     for (const command of program.commands) {
       expect(flags(command.name(), program)?.join(' ')).toContain('--json');

@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 /**
- * Logger utility for KhulnasoftUI Core
+ * Logger utility for KhulnaSoft UI Core
  * Provides formatted console output with levels and prefixes
  */
 

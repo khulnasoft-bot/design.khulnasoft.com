@@ -47,7 +47,7 @@ const { toast } = useToast();
 toast.show({
   variant: 'success',
   label: 'You have upgraded your plan',
-  description: 'You can continue using KhulnasoftUI Chat',
+  description: 'You can continue using KhulnaSoft UI Chat',
   icon: <Icon name="check" />,
   actionLabel: 'Close',
   onActionPress: ({ hide }) => hide(),
@@ -124,7 +124,7 @@ export default function ToastExample() {
           toast.show({
             variant: 'success',
             label: 'You have upgraded your plan',
-            description: 'You can continue using KhulnasoftUI Chat',
+            description: 'You can continue using KhulnaSoft UI Chat',
             actionLabel: 'Close',
             onActionPress: ({ hide }) => hide(),
           })

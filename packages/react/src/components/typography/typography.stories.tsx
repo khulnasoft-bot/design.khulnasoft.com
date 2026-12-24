@@ -45,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    children: 'KhulnasoftUI Typography',
+    children: 'KhulnaSoft UI Typography',
     type: 'body',
   },
 };
@@ -249,7 +249,7 @@ export const ArticleExample: Story = {
       <Typography.Paragraph>
         Start with a base size — <Typography.Code>16px</Typography.Code> (1rem)
         is the industry standard — and derive heading sizes using a consistent
-        ratio. KhulnasoftUI uses a tracking-tight heading stack from{' '}
+        ratio. KhulnaSoft UI uses a tracking-tight heading stack from{' '}
         <Typography.Code>text-base</Typography.Code> through{' '}
         <Typography.Code>text-4xl</Typography.Code>, giving six levels of
         hierarchy.
@@ -264,7 +264,7 @@ export const ArticleExample: Story = {
       <Typography.Paragraph color="muted" size="sm">
         Shorter paragraphs, generous whitespace, and intentional weight contrast
         all contribute to readability. These defaults work out of the box with
-        KhulnasoftUI's Typography primitive.
+        KhulnaSoft's Typography primitive.
       </Typography.Paragraph>
     </article>
   ),
@@ -275,7 +275,7 @@ export const ProseBlock: Story = {
     <Typography.Prose className="max-w-2xl">
       <h1>Getting Started with KhulnasoftUI</h1>
       <p>
-        KhulnasoftUI is a modern React component library built on top of{' '}
+        KhulnaSoft UI is a modern React component library built on top of{' '}
         <strong>Tailwind CSS v4</strong> and <strong>React Aria</strong>. It
         provides accessible, customizable primitives that you can compose into
         complex interfaces.

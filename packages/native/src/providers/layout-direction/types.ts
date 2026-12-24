@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
  */
 export interface LayoutDirectionScopeProps {
   /**
-   * Layout direction applied to KhulnasoftUI Native components in this subtree
+   * Layout direction applied to KhulnaSoft UI Native components in this subtree
    */
   isRTL: boolean;
 

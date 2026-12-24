@@ -77,7 +77,7 @@ describe('khulnasoftui-agents-md', () => {
       };
       const out = generateKhulnasoftuiMdIndex(data, 'migration');
 
-      expect(out).toContain('[KhulnasoftUI Migration Docs Index]');
+      expect(out).toContain('[KhulnaSoft UI Migration Docs Index]');
       expect(out).toContain('root: ./.khulnasoftui-docs/migration');
       expect(out).toContain('Start with: agent-index.mdx');
       expect(out).toContain('.:{agent-index.mdx,hooks.mdx}');
@@ -92,7 +92,7 @@ describe('khulnasoftui-agents-md', () => {
       };
       const out = generateKhulnasoftuiMdIndex(data, 'react');
 
-      expect(out).toContain('[KhulnasoftUI React Docs Index]');
+      expect(out).toContain('[KhulnaSoft UI React Docs Index]');
       expect(out).toContain('root: ./.khulnasoftui-docs/react');
       expect(out).toContain('getting-started.mdx');
       expect(out).toContain('khulnasoftui agents-md --react');
@@ -106,7 +106,7 @@ describe('khulnasoftui-agents-md', () => {
       };
       const out = generateKhulnasoftuiMdIndex(data, 'native');
 
-      expect(out).toContain('[KhulnasoftUI Native Docs Index]');
+      expect(out).toContain('[KhulnaSoft UI Native Docs Index]');
       expect(out).toContain('root: ./.khulnasoftui-docs/native');
       expect(out).toContain('khulnasoftui agents-md --native');
     });
@@ -415,7 +415,7 @@ describe('khulnasoftui-agents-md', () => {
       });
     });
 
-    it('names the workspace type when no KhulnasoftUI package is installed', () => {
+    it('names the workspace type when no KhulnaSoft UI package is installed', () => {
       tmpDir = fs.mkdtempSync(
         path.join(os.tmpdir(), 'khulnasoftui-agents-md-test-'),
       );
@@ -498,7 +498,7 @@ describe('khulnasoftui-agents-md', () => {
       fs.rmSync(nxDir, { recursive: true });
     });
 
-    it('returns error when no KhulnasoftUI packages in simple project', () => {
+    it('returns error when no KhulnaSoft UI packages in simple project', () => {
       tmpDir = fs.mkdtempSync(
         path.join(os.tmpdir(), 'khulnasoftui-agents-md-test-'),
       );

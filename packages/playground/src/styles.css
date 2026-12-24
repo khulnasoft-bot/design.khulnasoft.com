@@ -1,0 +1,9 @@
+@import '@khulnasoft/styles';
+
+@source './**/*.{ts,tsx}';
+@source '../../react/src/**/*.{ts,tsx,js,jsx}';
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}

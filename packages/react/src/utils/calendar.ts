@@ -36,7 +36,7 @@ export function getGregorianYearOffset(identifier: string): number {
 /**
  * Iterates from `start` to `end` using calendar-aware arithmetic so that
  * non-Gregorian calendars (e.g. Japanese, Hebrew) produce correct year
- * boundaries.  Ported from KhulnasoftUI v2.
+ * boundaries.  Ported from KhulnaSoft UI v2.
  */
 export function getYearRange(
   start?: DateValue | null,

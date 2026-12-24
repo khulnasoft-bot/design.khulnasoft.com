@@ -19,7 +19,7 @@ const sizes = ['sm', 'md', 'lg'] as const;
 
 // The padding keeps the tags clear of the viewport edges, where `elementFromPoint` returns null
 // for points that are inside the target but outside the document. It is inline because the
-// compiled stylesheet only ships the utilities KhulnasoftUI itself uses.
+// compiled stylesheet only ships the utilities KhulnaSoft UI itself uses.
 const Padded = ({ children }: { children: ReactNode }) => (
   <div style={{ padding: 24 }}>{children}</div>
 );

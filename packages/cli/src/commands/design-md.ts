@@ -5,7 +5,7 @@ import { designMdAction } from '../actions/docs-action';
 export function registerDesignMdCommand(cmd: Command) {
   cmd
     .command('design-md')
-    .description('Download KhulnasoftUI design guidance for AI coding agents')
+    .description('Download KhulnaSoft UI design guidance for AI coding agents')
     .option('--react', 'Download React design guidance')
     .option('--native', 'Download Native design guidance')
     .option('--output <file>', 'Destination file path', 'DESIGN.md')

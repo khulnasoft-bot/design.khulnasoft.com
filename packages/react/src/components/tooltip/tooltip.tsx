@@ -45,7 +45,7 @@ type TooltipAnimationScopeProps = {
 };
 
 // React Aria sets `shouldSkipAnimation` while its global warmup timer is active, which makes
-// `Tooltip` drop `data-entering` / `data-exiting` when one tooltip replaces another. KhulnasoftUI drives
+// `Tooltip` drop `data-entering` / `data-exiting` when one tooltip replaces another. KhulnaSoft UI drives
 // both phases from CSS keyframes, so the flag is cleared for descendants to keep the fade on swap.
 const TooltipAnimationScope = ({
   children,
@@ -138,7 +138,7 @@ const TooltipContent = ({
   const { slots } = use(TooltipContext);
   const offset = offsetProp ? offsetProp : showArrow ? 7 : 3;
   const state = use(TooltipTriggerStateContext);
-  // KhulnasoftUI clears React Aria's warmup skip unless the caller opts in, so the hold
+  // KhulnaSoft UI clears React Aria's warmup skip unless the caller opts in, so the hold
   // follows that flag and does not force a close animation the caller turned off.
   const { isExiting, ref: overlayRef } = useOverlayExitHold(
     resolveOverlayOpen(isOpen, defaultOpen, state),

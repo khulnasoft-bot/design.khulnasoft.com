@@ -93,12 +93,12 @@ describe('cli program handlers', () => {
 
     await expect(
       runDefaultAction({
-        helpInformation: () => 'KhulnasoftUI CLI v1\n\ninit [name]\n',
+        helpInformation: () => 'KhulnaSoft UI CLI v1\n\ninit [name]\n',
       }),
     ).rejects.toMatchObject({ code: 0 });
     expect(log.mock.calls.flat().join('\n')).toContain('init');
     expect(log.mock.calls.flat().join('\n')).not.toContain(
-      'KhulnasoftUI CLI v',
+      'KhulnaSoft UI CLI v',
     );
   });
 

@@ -37,7 +37,7 @@ export interface ToastQueueOptions {
 /* ------------------------------------------------------------------------------------------------
  * Toast Queue
  * --------------------------------------------------------------------------------------------- */
-// The underlying react-stately queue passed to ToastRegion (not the KhulnasoftUI wrapper).
+// The underlying react-stately queue passed to ToastRegion (not the KhulnaSoft UI wrapper).
 export type StatelyToastQueue<T extends object = ToastContentValue> =
   ToastQueuePrimitiveType<T>;
 
@@ -246,7 +246,7 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
         ExitAwareToastQueue.didWarnMissingNotify = true;
         // eslint-disable-next-line no-console
         console.warn(
-          '[KhulnasoftUI Toast] react-stately no longer exposes updateVisibleToasts; ' +
+          '[KhulnaSoft UI Toast] react-stately no longer exposes updateVisibleToasts; ' +
             'toast updates fall back to a partial re-render.',
         );
       }

@@ -278,7 +278,7 @@ describe('docsAction', () => {
     expect(getSelect).not.toHaveBeenCalled();
   });
 
-  it('fails in JSON mode when KhulnasoftUI requirements are not met', async () => {
+  it('fails in JSON mode when KhulnaSoft UI requirements are not met', async () => {
     installExitMock();
     store.json = true;
     const read = captureStdout();

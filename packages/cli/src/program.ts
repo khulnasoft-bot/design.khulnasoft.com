@@ -61,7 +61,7 @@ export async function runDefaultAction(
     let helpInfoArr = helpInfo.split('\n');
 
     helpInfoArr = helpInfoArr.filter(
-      (info) => info && !info.includes('KhulnasoftUI CLI v'),
+      (info) => info && !info.includes('KhulnaSoft UI CLI v'),
     );
     helpInfoArr = helpInfoArr.map((info) => {
       const commandName = info.match(/(\w+)\s\[/)?.[1];
@@ -125,7 +125,7 @@ export async function runPreAction(command: {
           'https://github.com/khulnasoft/design.khulnasoft.com/releases',
         )}`,
       )}`,
-      title: gradientString('KhulnasoftUI CLI'),
+      title: gradientString('KhulnaSoft UI CLI'),
     });
     Logger.newLine();
   }

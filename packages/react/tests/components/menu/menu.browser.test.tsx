@@ -12,7 +12,7 @@ import '@/styles.css';
 const ICON_SIZE = 16;
 const LONG_WORD = 'Entlassungsanfragebearbeitung';
 
-// Inline sizes: the compiled stylesheet only ships the utilities KhulnasoftUI itself uses.
+// Inline sizes: the compiled stylesheet only ships the utilities KhulnaSoft UI itself uses.
 const Icon = () => (
   <svg aria-hidden data-testid="icon" height={ICON_SIZE} width={ICON_SIZE} />
 );

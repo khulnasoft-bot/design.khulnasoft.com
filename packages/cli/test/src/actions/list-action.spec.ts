@@ -45,14 +45,14 @@ describe('listAction', () => {
     return packagePath;
   }
 
-  it('warns when no KhulnasoftUI packages are installed', async () => {
+  it('warns when no KhulnaSoft UI packages are installed', async () => {
     const warn = vi.spyOn(Logger, 'warn').mockImplementation(() => {});
 
     await expect(
       listAction({ packagePath: writePackage({ dependencies: {} }) }),
     ).resolves.toBeUndefined();
     expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('No KhulnasoftUI packages'),
+      expect.stringContaining('No KhulnaSoft UI packages'),
     );
   });
 

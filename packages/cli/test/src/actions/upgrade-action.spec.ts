@@ -67,7 +67,7 @@ describe('upgradeAction', () => {
     return packagePath;
   }
 
-  it('fails when no KhulnasoftUI packages are installed', async () => {
+  it('fails when no KhulnaSoft UI packages are installed', async () => {
     installExitMock();
     const error = vi.spyOn(Logger, 'prefix').mockImplementation(() => {});
 
@@ -78,7 +78,7 @@ describe('upgradeAction', () => {
     expect(exec).not.toHaveBeenCalled();
   });
 
-  it('prints a JSON error when no KhulnasoftUI packages are installed', async () => {
+  it('prints a JSON error when no KhulnaSoft UI packages are installed', async () => {
     installExitMock();
     store.json = true;
     const read = captureStdout();

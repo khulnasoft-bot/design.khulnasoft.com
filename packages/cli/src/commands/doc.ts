@@ -5,7 +5,7 @@ import { docAction } from '../actions/doc-action';
 export function registerDocCommand(cmd: Command) {
   cmd
     .command('doc')
-    .description('Shows the documentation for a KhulnasoftUI React component')
+    .description('Shows the documentation for a KhulnaSoft UI React component')
     .argument(
       '<component>',
       'Component name, for example button or button-group',

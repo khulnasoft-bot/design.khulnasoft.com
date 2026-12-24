@@ -1,7 +1,7 @@
 {
   "name": "@khulnasoft/styles",
   "version": "1.0.0",
-  "description": "KhulnasoftUI core styles and Tailwind plugin",
+  "description": "KhulnaSoft UI core styles and Tailwind plugin",
   "homepage": "https://khulnasoft.com",
   "repository": {
     "type": "git",

@@ -1,7 +1,7 @@
 {
   "name": "@khulnasoft/design-cli",
   "version": "0.1.0",
-  "description": "KhulnasoftUI CLI — initialize, manage, and optimize KhulnasoftUI projects",
+  "description": "KhulnaSoft UI CLI — initialize, manage, and optimize KhulnaSoft UI projects",
   "keywords": [
     "khulnasoftui",
     "cli",
@@ -19,7 +19,7 @@
     "directory": "packages/cli"
   },
   "license": "MIT",
-  "author": "KhulnasoftUI <support@khulnasoft.com>",
+  "author": "KhulnaSoft UI <support@khulnasoft.com>",
   "type": "module",
   "bin": {
     "khulnasoftui-cli": "./dist/index.js"

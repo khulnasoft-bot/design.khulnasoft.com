@@ -29,7 +29,7 @@ vi.mock('src/analytics', () => ({
 vi.mock('src/analytics/notice', () => ({ showAnalyticsNotice: vi.fn() }));
 
 const markdown =
-  '\uFEFF# KhulnasoftUI design\r\n\r\nUse semantic tokens. 🎨\r\n';
+  '\uFEFF# KhulnaSoft UI design\r\n\r\nUse semantic tokens. 🎨\r\n';
 
 describe('designMdAction', () => {
   let workspace: string;

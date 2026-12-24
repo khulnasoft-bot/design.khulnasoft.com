@@ -374,13 +374,13 @@ export function getKhulnasoftuiVersions(
 
         if (!versions.react && !versions.native) {
           return {
-            error: `No KhulnasoftUI packages found in ${workspace.type} workspace packages.`,
+            error: `No KhulnaSoft UI packages found in ${workspace.type} workspace packages.`,
           };
         }
       } else {
         return {
           error:
-            'KhulnasoftUI packages (@khulnasoft/react or khulnasoftui-native) are not installed in this project.',
+            'KhulnaSoft UI packages (@khulnasoft/react or khulnasoftui-native) are not installed in this project.',
         };
       }
     }

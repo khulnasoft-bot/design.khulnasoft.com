@@ -5,7 +5,7 @@
  * Author: @phamfoo
  * License: MIT
  *
- * This code has been adapted for use in KhulnasoftUI Native with modifications
+ * This code has been adapted for use in KhulnaSoft UI Native with modifications
  * for TypeScript compatibility and integration with the animation system.
  */
 

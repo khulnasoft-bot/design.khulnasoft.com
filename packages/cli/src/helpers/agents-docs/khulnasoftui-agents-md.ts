@@ -1,5 +1,5 @@
 /**
- * khulnasoftui-agents-md: Generate KhulnasoftUI documentation index for AI coding agents.
+ * khulnasoftui-agents-md: Generate KhulnaSoft UI documentation index for AI coding agents.
  *
  * Downloads docs from GitHub via git sparse-checkout, builds a compact
  * index of all doc files, and injects it into CLAUDE.md or AGENTS.md.

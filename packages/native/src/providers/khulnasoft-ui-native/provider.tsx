@@ -31,9 +31,9 @@ function SheetProvider({ children }: { children: React.ReactNode }) {
  * KhulnasoftUINativeProvider Component
  *
  * @description
- * Main provider component for KhulnasoftUI Native that configures the application
+ * Main provider component for KhulnaSoft UI Native that configures the application
  * with global settings. This component should wrap your entire application
- * or the section where you want to use KhulnasoftUI Native components.
+ * or the section where you want to use KhulnaSoft UI Native components.
  *
  * Currently provides:
  * - Global animation settings

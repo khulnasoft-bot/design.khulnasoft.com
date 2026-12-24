@@ -15,7 +15,7 @@ khulnasoftui
   .usage('[command]')
   .description(
     getCommandDescAndLog(
-      `\nKhulnasoftUI Codemod v${pkg.version}\n`,
+      `\nKhulnaSoft UI Codemod v${pkg.version}\n`,
       pkg.description,
     ),
   )

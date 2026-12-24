@@ -6,7 +6,7 @@ export function registerListCommand(cmd: Command) {
   cmd
     .command('list')
     .description(
-      'Lists installed KhulnasoftUI packages (@khulnasoft/react, @khulnasoft/styles)',
+      'Lists installed KhulnaSoft UI packages (@khulnasoft/react, @khulnasoft/styles)',
     )
     .option(
       '-p, --packagePath [string]',

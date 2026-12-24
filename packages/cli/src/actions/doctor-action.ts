@@ -41,7 +41,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
 
   if (!installed.length) {
     const message = `❌ No ${chalk.underline(
-      'KhulnasoftUI packages',
+      'KhulnaSoft UI packages',
     )} found in your project. Please consult the installation guide at: https://khulnasoft.com/docs/react/getting-started/quick-start`;
 
     exitWithJson({ command: 'doctor', error: strip(message), ok: false }, 1);
@@ -74,7 +74,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: 'unsupportedNodeVersion',
       outputFn: () => {
         Logger.log(
-          `Node.js v${nodeVersion} detected, but KhulnasoftUI CLI requires Node.js ${requiredNodeVersion}.`,
+          `Node.js v${nodeVersion} detected, but KhulnaSoft UI CLI requires Node.js ${requiredNodeVersion}.`,
         );
         Logger.newLine();
         Logger.log('Upgrade Node.js: https://nodejs.org/');
@@ -99,7 +99,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: 'missingTailwindCSS',
       outputFn: () => {
         Logger.log('Tailwind CSS is not installed.');
-        Logger.log('KhulnasoftUI requires Tailwind CSS v4.');
+        Logger.log('KhulnaSoft UI requires Tailwind CSS v4.');
         Logger.newLine();
         Logger.log(`Install it with: npm install ${TAILWINDCSS}@^4`);
         Logger.log(`See: ${chalk.underline(DOCS_INSTALLED)}`);
@@ -121,7 +121,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       level: 'warn',
       name: 'missingKhulnasoftUIPackages',
       outputFn: () => {
-        Logger.log('The following KhulnasoftUI packages are not installed:');
+        Logger.log('The following KhulnaSoft UI packages are not installed:');
         missing.forEach((pkg) => {
           Logger.log(`- ${pkg}`);
         });
@@ -171,7 +171,7 @@ export async function doctorAction(options: DoctorCommandOptions) {
       name: 'missingDependencies',
       outputFn: () => {
         Logger.log(
-          'Required peer dependencies could not be resolved from the installed KhulnasoftUI packages:',
+          'Required peer dependencies could not be resolved from the installed KhulnaSoft UI packages:',
         );
         missingPeerDeps.forEach((dependency) => {
           Logger.log(`- ${dependency}`);

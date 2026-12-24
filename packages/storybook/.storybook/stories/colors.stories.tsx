@@ -222,7 +222,7 @@ export const AllColors = () => {
           Color System
         </h1>
         <p className="text-muted">
-          KhulnasoftUI's color palette with CSS variables and computed values
+          KhulnaSoft's color palette with CSS variables and computed values
         </p>
       </div>
 
@@ -274,7 +274,7 @@ AllColors.parameters = {
   docs: {
     description: {
       story:
-        'A comprehensive overview of all color tokens available in the KhulnasoftUI design system. Each color shows its CSS variable name and computed value.',
+        'A comprehensive overview of all color tokens available in the KhulnaSoft UI design system. Each color shows its CSS variable name and computed value.',
     },
   },
 };

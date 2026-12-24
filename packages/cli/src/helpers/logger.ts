@@ -15,7 +15,7 @@ export const defaultColors = ['#F54180', '#338EF7'] as const;
  */
 export const gradientString = _gradientString(...defaultColors);
 
-const logPrefix = gradientString('KhulnasoftUI CLI:');
+const logPrefix = gradientString('KhulnaSoft UI CLI:');
 
 export type PrefixLogType = Extract<
   keyof typeof Logger,
@@ -25,7 +25,7 @@ export type PrefixLogType = Extract<
 type LogArgs = Parameters<typeof console.log>;
 
 /**
- * Centralized logging utility for the KhulnasoftUI CLI.
+ * Centralized logging utility for the KhulnaSoft UI CLI.
  * Provides colored console output methods for different log levels.
  */
 export class Logger {

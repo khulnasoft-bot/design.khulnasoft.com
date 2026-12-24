@@ -92,7 +92,7 @@ function getValidColorSpace(
 
   if (requiredSpace && colorSpace && colorSpace !== requiredSpace) {
     warnInDev(
-      `[KhulnasoftUI ColorSlider] Invalid combination: channel="${channel}" requires colorSpace="${requiredSpace}", ` +
+      `[KhulnaSoft UI ColorSlider] Invalid combination: channel="${channel}" requires colorSpace="${requiredSpace}", ` +
         `but received colorSpace="${colorSpace}". Auto-correcting to "${requiredSpace}".`,
     );
 
@@ -102,7 +102,7 @@ function getValidColorSpace(
   // Check if channel is HSL/HSB only (hue, saturation) but RGB was specified
   if (HSL_HSB_ONLY_CHANNELS.has(channel) && colorSpace === 'rgb') {
     warnInDev(
-      `[KhulnasoftUI ColorSlider] Invalid combination: channel="${channel}" is not available in RGB color space. ` +
+      `[KhulnaSoft UI ColorSlider] Invalid combination: channel="${channel}" is not available in RGB color space. ` +
         `Use colorSpace="hsl" or colorSpace="hsb" instead. Auto-correcting to "hsl".`,
     );
 

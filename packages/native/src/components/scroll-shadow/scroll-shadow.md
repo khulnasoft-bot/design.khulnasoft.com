@@ -204,7 +204,7 @@ Shadows are drawn with the native `backgroundImage` style (`linear-gradient`), s
 | ---------------- | ------------------------------ | -------------------------------------------------------- |
 | `0.87` and newer | `backgroundImage`              | Stable API. Recommended                                  |
 | `0.81` - `0.86`  | `experimental_backgroundImage` | Uses the experimental API these versions provide         |
-| below `0.81`     | Not supported                  | Below the minimum React Native version for KhulnasoftUI Native |
+| below `0.81`     | Not supported                  | Below the minimum React Native version for KhulnaSoft UI Native |
 
 The version is read once from `Platform.constants.reactNativeVersion`, so no configuration is needed.
 

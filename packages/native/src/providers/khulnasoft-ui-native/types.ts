@@ -34,7 +34,7 @@ export interface DevInfoConfig {
  * @extends TextInputComponentContextValue
  *
  * @description
- * Contains configuration options for the KhulnasoftUI Native provider.
+ * Contains configuration options for the KhulnaSoft UI Native provider.
  * Additional configuration options can be added in future versions.
  */
 export interface KhulnasoftUINativeConfig
@@ -67,7 +67,7 @@ export interface KhulnasoftUINativeConfig
    * Layout direction configuration
    *
    * @description
-   * Set to `true` to inform KhulnasoftUI Native components that they are rendered
+   * Set to `true` to inform KhulnaSoft UI Native components that they are rendered
    * in a right-to-left layout. Components rely on Yoga logical properties
    * (`start`/`end`) for positioning, but JS-driven logic such as gesture
    * deltas needs this flag to resolve the effective direction.
@@ -87,7 +87,7 @@ export interface KhulnasoftUINativeConfig
  *
  * @description
  * Main provider component props that wraps the entire application
- * or a section of it to provide KhulnasoftUI Native functionality.
+ * or a section of it to provide KhulnaSoft UI Native functionality.
  *
  * @example
  * ```tsx
@@ -106,7 +106,7 @@ export interface KhulnasoftUINativeProviderProps {
    * Child components to render within the provider
    *
    * @description
-   * All children will have access to KhulnasoftUI Native theme
+   * All children will have access to KhulnaSoft UI Native theme
    * and configuration through the provider.
    */
   children: ReactNode;

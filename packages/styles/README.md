@@ -1,6 +1,6 @@
 # @khulnasoft/styles
 
-The core KhulnasoftUI styles package containing CSS files for components, themes, and utilities. This package provides the foundation for KhulnasoftUI's design system using Tailwind CSS v4 and is framework-agnostic.
+The core KhulnaSoft UI styles package containing CSS files for components, themes, and utilities. This package provides the foundation for KhulnaSoft's design system using Tailwind CSS v4 and is framework-agnostic.
 
 ## Documentation
 
@@ -20,7 +20,7 @@ yarn add @khulnasoft/styles
 
 ### Basic Setup
 
-Import the KhulnasoftUI styles in your main CSS file:
+Import the KhulnaSoft UI styles in your main CSS file:
 
 ```css
 @import "@khulnasoft/styles";
@@ -29,8 +29,8 @@ Import the KhulnasoftUI styles in your main CSS file:
 This will import:
 
 - Tailwind CSS base styles
-- KhulnasoftUI component styles
-- KhulnasoftUI utilities
+- KhulnaSoft UI component styles
+- KhulnaSoft UI utilities
 - Default theme variables
 - Animation utilities from tw-animate-css
 

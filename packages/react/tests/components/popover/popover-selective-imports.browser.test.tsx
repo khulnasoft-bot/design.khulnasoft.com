@@ -8,7 +8,7 @@ import {
 
 import { PopoverFixture } from './fixtures';
 
-// Deliberately omit the full KhulnasoftUI stylesheet: base + theme + a single component.
+// Deliberately omit the full KhulnaSoft UI stylesheet: base + theme + a single component.
 import './selective-imports.css';
 
 describe('Popover (browser)', () => {

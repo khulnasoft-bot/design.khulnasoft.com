@@ -90,7 +90,7 @@ describe('doctorAction', () => {
     writeFileSync(path.join(directory, 'index.js'), '');
   }
 
-  it('fails when no KhulnasoftUI packages are installed', async () => {
+  it('fails when no KhulnaSoft UI packages are installed', async () => {
     installExitMock();
 
     await expect(
@@ -206,7 +206,7 @@ describe('doctorAction', () => {
       }),
     ).rejects.toMatchObject({ code: 1 });
     expect(log).toHaveBeenCalledWith('Tailwind CSS is not installed.');
-    expect(log).toHaveBeenCalledWith('KhulnasoftUI requires Tailwind CSS v4.');
+    expect(log).toHaveBeenCalledWith('KhulnaSoft UI requires Tailwind CSS v4.');
     expect(log).toHaveBeenCalledWith(
       'Install it with: npm install tailwindcss@^4',
     );
@@ -382,7 +382,7 @@ describe('doctorAction', () => {
       code: 1,
     });
     expect(log).toHaveBeenCalledWith(
-      'Required peer dependencies could not be resolved from the installed KhulnasoftUI packages:',
+      'Required peer dependencies could not be resolved from the installed KhulnaSoft UI packages:',
     );
   });
 
@@ -419,7 +419,7 @@ describe('doctorAction', () => {
     ]);
   });
 
-  it('resolves peers from the real location of a symlinked KhulnasoftUI package', async () => {
+  it('resolves peers from the real location of a symlinked KhulnaSoft UI package', async () => {
     const packagePath = writePackage({
       dependencies: {
         '@khulnasoft/react': '3.0.0',
@@ -471,7 +471,7 @@ describe('doctorAction', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('does not treat declared KhulnasoftUI packages as installed', async () => {
+  it('does not treat declared KhulnaSoft UI packages as installed', async () => {
     const packagePath = writePackage({
       dependencies: { '@khulnasoft/react': '3.0.0' },
     });

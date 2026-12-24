@@ -46,7 +46,7 @@ const Template = (props: Disclosure['RootProps']) => {
         <Disclosure.Heading>
           <Button slot="trigger" variant="secondary">
             <Icon icon="gravity-ui:qr-code" />
-            Preview KhulnasoftUI Native
+            Preview KhulnaSoft UI Native
             <Disclosure.Indicator />
           </Button>
         </Disclosure.Heading>

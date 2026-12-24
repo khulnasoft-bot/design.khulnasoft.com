@@ -71,7 +71,7 @@ const Template = () => {
                 variant: 'tertiary',
               },
               description:
-                'Bob sent you an invitation to join KhulnasoftUI team',
+                'Bob sent you an invitation to join KhulnaSoft UI team',
               indicator: <Icon icon="gravity-ui:persons" />,
               variant: 'default',
             });
@@ -105,7 +105,7 @@ const Template = () => {
                 className: 'bg-success text-success-foreground',
                 onPress: () => toast.close(id),
               },
-              description: 'You can continue using KhulnasoftUI Chat',
+              description: 'You can continue using KhulnaSoft UI Chat',
             });
           }}
         >

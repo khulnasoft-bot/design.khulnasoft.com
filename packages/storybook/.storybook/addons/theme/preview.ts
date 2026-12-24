@@ -10,7 +10,7 @@ export { THEME_GLOBAL_TYPE_ID };
 export const themeGlobalType = {
   [THEME_GLOBAL_TYPE_ID]: {
     name: 'Theme',
-    description: 'KhulnasoftUI theme for components',
+    description: 'KhulnaSoft UI theme for components',
     defaultValue: DEFAULT_THEME,
     toolbar: {
       icon: 'paintbrush',

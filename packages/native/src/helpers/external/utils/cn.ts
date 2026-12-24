@@ -8,7 +8,7 @@ import {
 } from 'tailwind-variants';
 
 /**
- * Shared `tailwind-merge` configuration for KhulnasoftUI Native.
+ * Shared `tailwind-merge` configuration for KhulnaSoft UI Native.
  *
  * @see https://www.tailwind-variants.org/docs/config
  */
@@ -26,7 +26,7 @@ export const twMergeConfig: TWMergeConfig = {
  * registered on the global `defaultConfig` of `tailwind-variants`:
  * - `tailwind-variants` v4 rejects a non-empty `twMergeConfig` on its default
  *   entry, but accepts a merge function through `twMerge`.
- * - It no longer leaks KhulnasoftUI's class groups into the app's own `tv` calls.
+ * - It no longer leaks KhulnaSoft's class groups into the app's own `tv` calls.
  */
 const twMerge = extendTailwindMerge({
   extend: {
@@ -87,7 +87,7 @@ const getRecipeConfig = (config: Parameters<TV>[1]): RecipeConfig => {
 };
 
 /**
- * KhulnasoftUI Native `tv` with {@link twMergeConfig} applied to every recipe.
+ * KhulnaSoft UI Native `tv` with {@link twMergeConfig} applied to every recipe.
  *
  * Compatible with `tailwind-variants` v3 and v4.
  *

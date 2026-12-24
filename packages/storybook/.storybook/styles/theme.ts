@@ -1,6 +1,6 @@
 import { create, themes as storybookThemes } from 'storybook/theming';
 
-// KhulnasoftUI Colors (OKLCH -> Hex approximation)
+// KhulnaSoft UI Colors (OKLCH -> Hex approximation)
 const colors = {
   white: '#FFFFFF',
   black: '#000000',

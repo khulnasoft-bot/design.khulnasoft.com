@@ -29,7 +29,7 @@ export async function listAction(options: CommandOptions) {
     if (!installed.length) {
       exitWithJson({ command: 'list', ok: true, packages: [] }, 0);
       Logger.warn(
-        `No KhulnasoftUI packages found. Run \`khulnasoftui install\` to install ${KHULNASOFTUI_PACKAGES_LABEL}.`,
+        `No KhulnaSoft UI packages found. Run \`khulnasoftui install\` to install ${KHULNASOFTUI_PACKAGES_LABEL}.`,
       );
 
       return;
@@ -43,7 +43,7 @@ export async function listAction(options: CommandOptions) {
     );
     outputComponents({
       components,
-      message: 'Installed KhulnasoftUI packages:\n',
+      message: 'Installed KhulnaSoft UI packages:\n',
     });
   } catch (error) {
     rethrowIfExit(error);

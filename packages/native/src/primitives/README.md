@@ -8,16 +8,16 @@ The primitive components in this directory are adapted from **rn-primitives** li
 **Author:** @roninoss  
 **License:** MIT
 
-These primitives have been adapted for use in KhulnasoftUI Native with modifications for:
+These primitives have been adapted for use in KhulnaSoft UI Native with modifications for:
 
 - TypeScript compatibility and stricter typing
-- Integration with KhulnasoftUI Native's theme system
+- Integration with KhulnaSoft UI Native's theme system
 - Enhanced accessibility features
-- Custom styling patterns aligned with KhulnasoftUI design principles
+- Custom styling patterns aligned with KhulnaSoft UI design principles
 
 ## Usage
 
-These primitives serve as the foundation for KhulnasoftUI Native's component library. They provide:
+These primitives serve as the foundation for KhulnaSoft UI Native's component library. They provide:
 
 - Unstyled, accessible base components
 - Flexible composition patterns

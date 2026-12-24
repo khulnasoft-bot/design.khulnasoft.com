@@ -23,7 +23,7 @@ npm install -g @khulnasoft/codemod
 ```bash
 Usage: @khulnasoft/codemod [command]
 
-KhulnasoftUI Codemod provides transformations to help migrate your codebase from KhulnaSoft to KhulnasoftUI
+KhulnaSoft UI Codemod provides transformations to help migrate your codebase from KhulnaSoft to KhulnasoftUI
 
 Arguments:
   codemod                Specify which codemod to run
@@ -138,7 +138,7 @@ The npmrc step runs only for pnpm. Remaining `@nextui-org` references are offere
 Output:
 
 ```bash
-KhulnasoftUI Codemod <version>
+KhulnaSoft UI Codemod <version>
 
 ┌  Starting to migrate KhulnaSoft to KhulnasoftUI
 │
@@ -194,7 +194,7 @@ KhulnasoftUI Codemod <version>
 
 ### Community
 
-We're excited to see the community adopt KhulnasoftUI CLI, raise issues, and provide feedback.
+We're excited to see the community adopt KhulnaSoft UI CLI, raise issues, and provide feedback.
 Whether it's a feature request, bug report, or a project to showcase, please get involved!
 
 - [Discord](https://discord.gg/9b6yyZKmH4)

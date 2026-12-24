@@ -39,10 +39,10 @@ import { compareVersions } from 'src/scripts/helpers';
 const DOCS_DIR_NAME = '.khulnasoftui-docs';
 
 function formatSelectionText(selection: DocSelection): string {
-  if (selection === 'react') return 'KhulnasoftUI React';
-  if (selection === 'native') return 'KhulnasoftUI Native';
+  if (selection === 'react') return 'KhulnaSoft UI React';
+  if (selection === 'native') return 'KhulnaSoft UI Native';
 
-  return 'KhulnasoftUI Migration';
+  return 'KhulnaSoft UI Migration';
 }
 
 function formatSize(bytes: number): string {
@@ -106,7 +106,7 @@ function validateRequirements(
 
       if (majorVersion < 4) {
         warnings.push(
-          `Tailwind CSS version ${tailwindVersion} is installed, but KhulnasoftUI requires Tailwind CSS v4+.`,
+          `Tailwind CSS version ${tailwindVersion} is installed, but KhulnaSoft UI requires Tailwind CSS v4+.`,
         );
       }
     }
@@ -122,12 +122,12 @@ function validateRequirements(
 
         if (comparison < 0) {
           warnings.push(
-            `React version ${reactVersion} is installed, but KhulnasoftUI requires React 19+.`,
+            `React version ${reactVersion} is installed, but KhulnaSoft UI requires React 19+.`,
           );
         }
       } else {
         warnings.push(
-          'React is not installed. KhulnasoftUI requires React 19+.',
+          'React is not installed. KhulnaSoft UI requires React 19+.',
         );
       }
 
@@ -148,7 +148,7 @@ function validateRequirements(
           compareVersions(cleanVersion, MIN_KHULNASOFTUI_REACT_VERSION) < 0
         ) {
           warnings.push(
-            `@khulnasoft/react version ${khulnasoftuiReactVersion} is installed, but these docs are for KhulnasoftUI and require version >= ${MIN_KHULNASOFTUI_REACT_VERSION}, @beta, or @latest.`,
+            `@khulnasoft/react version ${khulnasoftuiReactVersion} is installed, but these docs are for KhulnaSoft UI and require version >= ${MIN_KHULNASOFTUI_REACT_VERSION}, @beta, or @latest.`,
           );
         }
       }
@@ -188,13 +188,13 @@ async function confirmRequirements(
     throw new ValidationError(validation.warnings.join('\n'));
   }
 
-  Logger.warn('\n⚠️  KhulnasoftUI requirements not met:');
+  Logger.warn('\n⚠️  KhulnaSoft UI requirements not met:');
   for (const warning of validation.warnings) {
     Logger.warn(`  • ${warning}`);
   }
   Logger.newLine();
   Logger.log(
-    'The downloaded documentation is for KhulnasoftUI and may not be compatible with your current setup.',
+    'The downloaded documentation is for KhulnaSoft UI and may not be compatible with your current setup.',
   );
   Logger.newLine();
 
@@ -262,7 +262,7 @@ export async function docsAction(options: DocsOptions) {
         if (!isJsonMode()) {
           Logger.log(
             chalk.dim(
-              'Detected @khulnasoft/react, using KhulnasoftUI React docs',
+              'Detected @khulnasoft/react, using KhulnaSoft UI React docs',
             ),
           );
         }
@@ -272,7 +272,7 @@ export async function docsAction(options: DocsOptions) {
         if (!isJsonMode()) {
           Logger.log(
             chalk.dim(
-              'Detected khulnasoftui-native, using KhulnasoftUI Native docs',
+              'Detected khulnasoftui-native, using KhulnaSoft UI Native docs',
             ),
           );
         }
@@ -523,7 +523,7 @@ export async function docsAction(options: DocsOptions) {
       1,
     );
     Logger.newLine();
-    Logger.prefix('error', '❌ Failed to download KhulnasoftUI documentation');
+    Logger.prefix('error', '❌ Failed to download KhulnaSoft UI documentation');
     Logger.log(error instanceof Error ? error.message : String(error));
     if (error instanceof Error && error.stack) {
       Logger.grey(error.stack);
@@ -568,8 +568,8 @@ export async function designMdAction(options: DesignMdOptions) {
         }
 
         const selected = await getSelect('Select design guidance to download', [
-          { title: 'KhulnasoftUI React', value: 'react' },
-          { title: 'KhulnasoftUI Native', value: 'native' },
+          { title: 'KhulnaSoft UI React', value: 'react' },
+          { title: 'KhulnaSoft UI Native', value: 'native' },
         ]);
 
         if (selected === undefined) {
@@ -610,7 +610,7 @@ export async function designMdAction(options: DesignMdOptions) {
       0,
     );
     Logger.success(
-      `Saved KhulnasoftUI ${selection === 'react' ? 'React' : 'Native'} design guidance to ${outputFile}`,
+      `Saved KhulnaSoft UI ${selection === 'react' ? 'React' : 'Native'} design guidance to ${outputFile}`,
     );
     Logger.log(
       'Add a reference in AGENTS.md, CLAUDE.md, or your editor rules:',
@@ -656,9 +656,9 @@ async function promptForLibrarySelection(
   }
 
   const selection = await getSelect('Select docs to include', [
-    { title: 'KhulnasoftUI React', value: 'react' },
-    { title: 'KhulnasoftUI Native', value: 'native' },
-    { title: 'KhulnasoftUI Migration', value: 'migration' },
+    { title: 'KhulnaSoft UI React', value: 'react' },
+    { title: 'KhulnaSoft UI Native', value: 'native' },
+    { title: 'KhulnaSoft UI Migration', value: 'migration' },
   ]);
 
   if (selection === undefined) {
@@ -673,9 +673,9 @@ async function promptForOptions(neitherFound?: boolean): Promise<{
   targetFiles: string[];
 }> {
   if (!isJsonMode()) {
-    Logger.log(chalk.cyan('KhulnasoftUI Documentation for AI Agents'));
+    Logger.log(chalk.cyan('KhulnaSoft UI Documentation for AI Agents'));
     Logger.info(
-      'Download the latest KhulnasoftUI documentation for AI agents to the current project\n',
+      'Download the latest KhulnaSoft UI documentation for AI agents to the current project\n',
     );
   }
 

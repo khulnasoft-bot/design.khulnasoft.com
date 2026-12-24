@@ -4,9 +4,9 @@ import { Typography } from '@/components/typography';
 
 describe('Typography', () => {
   it('renders text content', () => {
-    render(<Typography>KhulnasoftUI Typography</Typography>);
+    render(<Typography>KhulnaSoft UI Typography</Typography>);
 
-    expect(screen.getByText('KhulnasoftUI Typography')).toBeInTheDocument();
+    expect(screen.getByText('KhulnaSoft UI Typography')).toBeInTheDocument();
   });
 
   it('exposes BEM block, data-slot, and data-type', () => {

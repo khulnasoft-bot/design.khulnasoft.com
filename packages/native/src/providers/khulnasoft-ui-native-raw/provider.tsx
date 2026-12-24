@@ -13,7 +13,7 @@ import type { KhulnasoftUINativeProviderRawProps } from './types';
  * KhulnasoftUINativeProviderRaw Component
  *
  * @description
- * Raw provider component for KhulnasoftUI Native that configures the application
+ * Raw provider component for KhulnaSoft UI Native that configures the application
  * with global settings but without ToastProvider and PortalHost.
  * Use this when you need to manage toast and portal functionality separately
  * (e.g. nested providers or custom setups).

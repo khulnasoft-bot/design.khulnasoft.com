@@ -28,7 +28,7 @@ export const Default: Story = {
   render: () => (
     <div className="max-w-md">
       <div className="space-y-1">
-        <h4 className="text-medium font-medium">KhulnasoftUI Components</h4>
+        <h4 className="text-medium font-medium">KhulnaSoft UI Components</h4>
         <p className="text-small text-default-400">
           Beautiful, fast and modern React UI library.
         </p>

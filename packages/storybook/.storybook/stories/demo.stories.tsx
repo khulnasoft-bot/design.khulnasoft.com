@@ -21,7 +21,7 @@ Components.parameters = {
   docs: {
     description: {
       story:
-        'A comprehensive showcase of KhulnasoftUI components in action. These demos demonstrate real-world usage patterns and component combinations.',
+        'A comprehensive showcase of KhulnaSoft UI components in action. These demos demonstrate real-world usage patterns and component combinations.',
     },
   },
 };
