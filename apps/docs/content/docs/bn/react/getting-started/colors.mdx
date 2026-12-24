@@ -1,0 +1,31 @@
+---
+title: Colors
+description: Semantic color tokens and their usage in KhulnaSoft UI.
+---
+
+KhulnaSoft UI colors are semantic: each token describes intent, not appearance. Components derive hover, subtle and foreground values automatically.
+
+## Semantic tokens
+
+<ColorSection
+  name="Semantic colors"
+  accentTooltip="--accent: var(--color-accent-500)"
+  accentForegroundTooltip="--accent-foreground: var(--color-white)"
+  successTooltip="--success: var(--color-success-500)"
+  warningTooltip="--warning: var(--color-warning-500)"
+  dangerTooltip="--danger: var(--color-danger-500)"
+  mutedTooltip="--muted: var(--color-neutral-500)"
+/>
+
+## Surface tokens
+
+<ColorSection
+  name="Surfaces"
+  backgroundTooltip="--background: var(--color-neutral-50)"
+  foregroundTooltip="--foreground: var(--color-neutral-950)"
+  defaultTooltip="--default: var(--color-neutral-100)"
+  overlayTooltip="--overlay: var(--color-white)"
+  borderTooltip="--border: var(--color-neutral-200)"
+/>
+
+Use these tokens through component props (`color="accent"`, `variant="secondary"`) or directly in your CSS via `var(--token)`.

@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "alert",
+    "alert-dialog",
+    "drawer",
+    "dropdown",
+    "menu",
+    "menu-item",
+    "menu-section",
+    "modal",
+    "popover",
+    "sheet",
+    "toast",
+    "tooltip"
+  ],
+  "title": "overlays"
+}

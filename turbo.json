@@ -26,7 +26,8 @@
         "dist/**",
         "lib/**",
         "storybook-static/**",
-        "bundle-sizes.json"
+        "bundle-sizes.json",
+        ".next/**"
       ]
     },
     "start": {

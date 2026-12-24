@@ -1,0 +1,34 @@
+---
+title: Progress Bar
+description: Shows completion progress for a task.
+---
+
+<ComponentPreview name="progress-bar-basic" />
+
+## Usage
+
+```tsx
+<ProgressBar value={60}>
+  <Label>Uploading</Label>
+  <ProgressBar.Output />
+  <ProgressBar.Track>
+    <ProgressBar.Fill />
+  </ProgressBar.Track>
+</ProgressBar>
+```
+
+## Anatomy
+
+`ProgressBar` is a compound component. Its parts:
+
+- `ProgressBar.Root`
+- `ProgressBar.Output`
+- `ProgressBar.Track`
+- `ProgressBar.Fill`
+
+## Source
+
+- [Component source](https://github.com/khulnasoft/design.khulnasoft.com/tree/main/packages/react/src/components/progress-bar)
+- [Stories](https://github.com/khulnasoft/design.khulnasoft.com/tree/main/packages/react/src/components/progress-bar/progress-bar.stories.tsx)
+
+<RelatedComponents component="progress-bar" />

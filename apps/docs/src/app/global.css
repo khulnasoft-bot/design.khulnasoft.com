@@ -1,0 +1,125 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss' source(none);
+@import 'fumadocs-ui/css/black.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'tw-animate-css';
+
+/* KhulnaSoft UI styles — imported per-layer to keep `tailwindcss` source(none)
+   (the package's index.css would re-enable automatic content detection and
+   scan node_modules). */
+@import '@khulnasoft/styles/base/base.css' layer(base);
+@import '@khulnasoft/styles/base/scrollbar.css' layer(base);
+@import '@khulnasoft/styles/components/index.css' layer(components);
+@import '@khulnasoft/styles/themes/default/index.css' layer(theme);
+@import '@khulnasoft/styles/utilities';
+@import '@khulnasoft/styles/variants';
+
+@source '../';
+@source '../../content';
+@source '../../../packages/react/src';
+@source '../../../packages/styles';
+
+:root {
+  --fd-layout-width: 1400px;
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-primary: var(--foreground);
+  --color-fd-secondary: var(--background);
+  --color-fd-card: var(--background);
+  --color-fd-border: var(--border);
+  --color-fd-muted-foreground: var(--muted);
+  --color-fd-popover: var(--overlay);
+  --color-fd-accent: var(--accent);
+  --color-backdrop: var(--backdrop);
+  --spacing-fd-container: 1120px;
+
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --docs-sidebar-width: 264px;
+  --docs-main-width: 892px;
+  --docs-toc-width: 228px;
+  --docs-fg: color-mix(in oklab, var(--foreground) 90%, var(--background));
+  --docs-fg-muted: var(--muted);
+  --docs-fg-subtle: color-mix(in oklab, var(--muted) 82%, var(--background));
+  --docs-fg-faint: color-mix(in oklab, var(--muted) 62%, var(--background));
+  --docs-item-hover: color-mix(
+    in oklab,
+    var(--foreground) 3%,
+    var(--background)
+  );
+  --docs-item-active: color-mix(
+    in oklab,
+    var(--foreground) 5%,
+    var(--background)
+  );
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --docs-card: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --docs-control: var(--default);
+  --docs-control-hover: var(--default-hover);
+  --docs-control-open: color-mix(
+    in oklab,
+    var(--default) 80%,
+    var(--foreground) 12%
+  );
+  --docs-track: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --docs-divider: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --docs-popover: var(--overlay);
+  --docs-demo: var(--docs-card);
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(
+    in oklab,
+    var(--foreground) 24%,
+    var(--background)
+  );
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'],
+.dark {
+  --docs-item-hover: color-mix(
+    in oklab,
+    var(--foreground) 6%,
+    var(--background)
+  );
+  --docs-item-active: color-mix(
+    in oklab,
+    var(--foreground) 11%,
+    var(--background)
+  );
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --docs-card: color-mix(in oklab, var(--foreground) 6.5%, var(--background));
+  --docs-demo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  --docs-track: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --docs-popover: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(
+    in oklab,
+    var(--foreground) 22%,
+    var(--background)
+  );
+}
+
+/* Docs shell: flat note callouts */
+[data-callout] {
+  @apply my-5 flex gap-3 rounded-2xl px-4 py-3 text-sm leading-6;
+  background-color: var(--docs-card);
+  color: var(--docs-fg);
+}
+
+[data-callout] > span[aria-hidden] {
+  @apply flex h-6 shrink-0 items-center;
+
+  & > svg {
+    @apply size-4;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "button",
+    "button-group",
+    "close-button",
+    "link",
+    "toggle-button",
+    "toggle-button-group",
+    "toolbar"
+  ],
+  "title": "actions"
+}

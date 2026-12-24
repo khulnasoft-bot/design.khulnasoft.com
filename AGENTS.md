@@ -13,6 +13,7 @@ Instructions for AI agents working with the KhulnaSoft UI.
 - `packages/native` contains the React Native component library (`khulnasoft-native`, built with react-native-builder-bob).
 - `packages/cli` contains the `@khulnasoft/design-cli` command-line tool (bundled with tsup; sources use `@helpers/*` and `src/*` path aliases that tsup resolves via `tsconfig.json`).
 - `packages/codemod` contains the `@khulnasoft/codemod` migration CLI; it currently shares `packages/cli` internals through the same `@helpers/*`/`src/*` aliases (known coupling to extract into an explicit shared internal package).
+- `apps/docs` contains the documentation site (`@khulnasoft/docs`): Next.js 16 + Fumadocs, locales `en`/`bn` under `src/app/[lang]`, MDX content in `content/docs/<locale>/react`, live demos in `src/demos/<locale>` with a registry at `src/demos/<locale>/index.ts`, and machine-readable endpoints (`/llms.txt`, `/llms-full.txt`, `/llms-components.txt`, `.mdx` variants).
 
 ## Setup and package commands
 
@@ -22,12 +23,15 @@ Instructions for AI agents working with the KhulnaSoft UI.
   - `pnpm --filter @khulnasoft/react <script>`
   - `pnpm --filter @khulnasoft/styles <script>`
   - `pnpm --filter @khulnasoft/storybook <script>`
+  - `pnpm --filter @khulnasoft/docs <script>`
 - Use root scripts for workspace-wide tasks:
   - `pnpm lint`
   - `pnpm typecheck`
   - `pnpm test`
   - `pnpm format` / `pnpm format:check`
   - `pnpm build`
+  - `pnpm dev:docs` / `pnpm build:docs` / `pnpm start:docs` (documentation site)
+  - `pnpm lint:docs` / `pnpm typecheck:docs`
 
 ## Editing conventions
 

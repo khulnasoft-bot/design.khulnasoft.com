@@ -1,0 +1,53 @@
+---
+title: Installation
+description: Install and configure KhulnaSoft UI in a React project.
+---
+
+## Requirements
+
+- React 19 or later
+- Tailwind CSS v4
+- A bundler that supports TypeScript (Vite, Next.js, etc.)
+
+## Install
+
+```bash
+pnpm add @khulnasoft/react @khulnasoft/styles
+```
+
+## Import styles
+
+Import the stylesheet once, in your app's entry point:
+
+```tsx title="main.tsx"
+import '@khulnasoft/styles';
+
+import { createRoot } from 'react-dom/client';
+import App from './App';
+
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
+The styles package includes Tailwind CSS v4, the default theme tokens, and all component styles.
+
+## Use a component
+
+```tsx
+import { Button } from '@khulnasoft/react';
+
+export function App() {
+  return <Button variant="primary">Get started</Button>;
+}
+```
+
+<ComponentPreview name="button-basic" />
+
+## Next.js
+
+For Next.js apps, import the stylesheet in your root layout:
+
+```tsx title="app/layout.tsx"
+import '@khulnasoft/styles';
+```
+
+<ComponentPreview name="card-basic" />

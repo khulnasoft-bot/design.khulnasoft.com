@@ -1,0 +1,34 @@
+---
+title: Meter
+description: Displays a scalar value within a known range.
+---
+
+<ComponentPreview name="meter-basic" />
+
+## Usage
+
+```tsx
+<Meter value={60}>
+  <Label>Storage used</Label>
+  <Meter.Output />
+  <Meter.Track>
+    <Meter.Fill />
+  </Meter.Track>
+</Meter>
+```
+
+## Anatomy
+
+`Meter` is a compound component. Its parts:
+
+- `Meter.Root`
+- `Meter.Output`
+- `Meter.Track`
+- `Meter.Fill`
+
+## Source
+
+- [Component source](https://github.com/khulnasoft/design.khulnasoft.com/tree/main/packages/react/src/components/meter)
+- [Stories](https://github.com/khulnasoft/design.khulnasoft.com/tree/main/packages/react/src/components/meter/meter.stories.tsx)
+
+<RelatedComponents component="meter" />

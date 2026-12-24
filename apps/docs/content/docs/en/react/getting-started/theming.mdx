@@ -1,0 +1,31 @@
+---
+title: Theming
+description: Configure light and dark themes and customize design tokens.
+---
+
+KhulnaSoft UI uses CSS variables for theming. The default theme ships with light and dark palettes that follow the `prefers-color-scheme` media query or a `data-theme` attribute.
+
+## Dark mode
+
+Add a `data-theme="dark"` attribute to your `<html>` element, or use a theme provider like `next-themes`:
+
+```tsx
+import { ThemeProvider } from 'next-themes';
+
+<ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
+  {children}
+</ThemeProvider>
+```
+
+## Custom tokens
+
+Override any token in your global CSS:
+
+```css
+:root {
+  --accent: oklch(0.7 0.25 260);
+  --radius: 0.75rem;
+}
+```
+
+<ComponentPreview name="chip-basic" />

@@ -107,7 +107,7 @@ async function readDemoRegistry(demosDir) {
   const demos = new Map();
 
   for (const match of registry.matchAll(
-    /"([^"]+)":\s*\{[^}]*?file:\s*"([^"]+)"/g,
+    /["']([^"']+)["']:\s*\{[^}]*?file:\s*["']([^"']+)["']/g,
   )) {
     demos.set(match[1], match[2]);
   }
@@ -412,9 +412,9 @@ function renderIndex(pages, version) {
   };
 
   const lines = [
-    '# KhulnasoftUI (React)',
+    '# KhulnaSoft UI (React)',
     '',
-    `> Docs for @khulnasoft/react ${version}. These files ship inside the package, so they match the version installed in this project. Paths are relative to this file. Read the page for a component before you use it; do not rely on KhulnasoftUI v2 knowledge.`,
+    `> Docs for @khulnasoft/react ${version}. These files ship inside the package, so they match the version installed in this project. Paths are relative to this file. Read the page for a component before you use it; do not rely on KhulnaSoft UI v2 knowledge.`,
     '',
     '## Rules that always apply',
     '',
@@ -426,7 +426,7 @@ function renderIndex(pages, version) {
     '',
     '## Where to go',
     '',
-    route('Set up KhulnasoftUI in a project', 'guides', [
+    route('Set up KhulnaSoft UI in a project', 'guides', [
       'quick-start',
       'frameworks',
       'cli',
@@ -443,7 +443,7 @@ function renderIndex(pages, version) {
       'styling',
     ]),
     route('Add motion', 'guides', ['animation']),
-    route('Give a coding agent more KhulnasoftUI context', 'guides', [
+    route('Give a coding agent more KhulnaSoft UI context', 'guides', [
       'agent-skills',
       'mcp-server',
       'agents-md',
