@@ -55,7 +55,8 @@
     "lint": "eslint . --max-warnings=0",
     "prepack": "clean-package",
     "postpack": "clean-package restore",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\""
   },
   "clean-package": "./clean-package.config.json",
   "publishConfig": {

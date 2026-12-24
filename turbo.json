@@ -50,6 +50,7 @@
       "outputs": []
     },
     "test:coverage": {
+      "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "!**/*.stories.*"],
       "outputs": ["coverage/**"]
     },

@@ -12,7 +12,7 @@ Instructions for AI agents working with the KhulnaSoft UI.
 - `packages/standard` contains shared repository lint and code-style configuration.
 - `packages/native` contains the React Native component library (`khulnasoft-native`, built with react-native-builder-bob).
 - `packages/cli` contains the `@khulnasoft/design-cli` command-line tool (bundled with tsup; sources use `@helpers/*` and `src/*` path aliases that tsup resolves via `tsconfig.json`).
-- `packages/codemod` contains the `@khulnasoft/codemod` migration CLI; it shares `packages/cli` internals through the same `@helpers/*`/`src/*` aliases.
+- `packages/codemod` contains the `@khulnasoft/codemod` migration CLI; it currently shares `packages/cli` internals through the same `@helpers/*`/`src/*` aliases (known coupling to extract into an explicit shared internal package).
 
 ## Setup and package commands
 
@@ -47,6 +47,7 @@ Choose the smallest relevant check, then broaden it if shared code or public API
 - Styles-only change: `pnpm --filter @khulnasoft/styles lint`, `pnpm --filter @khulnasoft/styles typecheck`, and `pnpm --filter @khulnasoft/styles build` when build output is relevant.
 - Storybook change: `pnpm --filter @khulnasoft/storybook lint` and `pnpm --filter @khulnasoft/storybook typecheck`.
 - Shared or cross-package change: run the relevant filtered lint/typecheck/test/build commands and, when practical, `pnpm lint`, `pnpm typecheck`, and `pnpm test`.
+- `pnpm test` runs workspace package tests through Turbo (`turbo test --filter './packages/**'`). Use package-level test commands when iterating on a single package.
 - Run `pnpm format:check` to verify formatting; use `pnpm format` only when you intend to rewrite files with Prettier.
 
 ## Tests

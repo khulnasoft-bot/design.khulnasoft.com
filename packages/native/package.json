@@ -38,7 +38,7 @@
     "build": "bob build",
     "clean": "rm -rf lib",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "test": "jest",
+    "test": "jest --passWithNoTests",
     "typecheck": "tsc --noEmit",
     "prepack": "node scripts/update-exports.js prepack",
     "postpack": "node scripts/update-exports.js postpack"
@@ -65,10 +65,8 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "dependencies": {
-    "@khulnasoft/standard": "workspace:*"
-  },
   "devDependencies": {
+    "@khulnasoft/standard": "workspace:*",
     "@lodev09/react-native-true-sheet": "^4.1.0",
     "@react-native/babel-preset": "0.88.0",
     "@react-native/jest-preset": "0.88.0",

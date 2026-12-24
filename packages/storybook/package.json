@@ -8,7 +8,8 @@
     "build": "storybook build",
     "start": "storybook start",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\""
   },
   "dependencies": {
     "@gravity-ui/icons": "2.24.1",

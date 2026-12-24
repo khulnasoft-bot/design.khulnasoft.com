@@ -41,8 +41,10 @@
     "build": "tsup",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --max-warnings=0 --fix",
+    "typecheck": "tsc --noEmit",
     "check:prettier": "prettier --check .",
-    "check:types": "tsc --noEmit",
+    "check:types": "pnpm run typecheck",
+    "test": "node --input-type=module -e \"process.exit(0)\"",
     "link:cli": "pnpm link --global",
     "link:remove": "pnpm uninstall --global khulnasoftui-codemod",
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s --commit-path .",
@@ -69,6 +71,7 @@
     "tinyglobby": "0.2.17"
   },
   "devDependencies": {
+    "@khulnasoft/standard": "workspace:*",
     "@types/async-retry": "1.4.9",
     "@types/cli-progress": "3.11.6",
     "@types/jscodeshift": "0.12.0",

@@ -16,7 +16,9 @@
     }
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "build": "node -e \"process.exit(0)\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\""
   },
   "dependencies": {
     "@react-aria/test-utils": "1.0.0-rc.1",

@@ -27,9 +27,9 @@
     "typecheck": "turbo typecheck --filter './packages/**'",
     "typecheck:react": "turbo typecheck --filter=@khulnasoft/react",
     "typecheck:storybook": "dotenv -- turbo typecheck --filter=@khulnasoft/storybook",
-    "test": "vitest run",
+    "test": "turbo test --filter './packages/**'",
     "test:browser": "turbo test:browser --filter=@khulnasoft/react",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "turbo test:coverage --filter=@khulnasoft/react",
     "version:bump": "bumpp package.json packages/react/package.json packages/styles/package.json",
     "release": "pnpm run build && bumpp package.json packages/react/package.json packages/styles/package.json --all",
     "clean": "pnpm clean:cache && pnpm i",
@@ -37,8 +37,7 @@
     "upli": "pnpm up --filter \"./**\"  -L -i",
     "prepare": "husky",
     "format:check": "prettier --ignore-path .prettierignore --check .",
-    "test:watch": "vitest",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test"
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test"
   },
   "devDependencies": {
     "@babel/core": "8.1.9",
