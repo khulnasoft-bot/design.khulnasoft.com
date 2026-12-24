@@ -1,5 +1,14 @@
-import type {BlurEvent, FocusEvent, PressableProps, TextInputProps} from "react-native";
-import type {SlottableViewProps, TextInputRef, ViewRef} from "../../helpers/internal/types";
+import type {
+  BlurEvent,
+  FocusEvent,
+  PressableProps,
+  TextInputProps,
+} from 'react-native';
+import type {
+  SlottableViewProps,
+  TextInputRef,
+  ViewRef,
+} from '../../helpers/internal/types';
 
 /**
  * Slot data structure for each OTP slot
@@ -32,11 +41,11 @@ export type InputOTPContext = {
   /** Whether the input is in an invalid state */
   isInvalid: boolean;
   /** Variant style for the input OTP */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /** Array of slot data for each position */
   slots: SlotData[];
   /** Placeholder text color for all slots */
-  placeholderTextColor?: TextInputProps["placeholderTextColor"];
+  placeholderTextColor?: TextInputProps['placeholderTextColor'];
   /** Placeholder text class name for all slots */
   placeholderTextClassName?: string | undefined;
   /** Event handlers */
@@ -72,48 +81,48 @@ export type RootProps = {
   /** Whether the input is in an invalid state @default false */
   isInvalid?: boolean;
   /** Variant style for the input OTP */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /** Regex pattern for allowed characters (e.g., REGEXP_ONLY_DIGITS) */
   pattern?: string;
   /** Input mode for the input */
-  inputMode?: TextInputProps["inputMode"];
+  inputMode?: TextInputProps['inputMode'];
   /** Transform pasted text (e.g., remove hyphens) */
   pasteTransformer?: (text: string) => string;
   /** Placeholder text for the input */
-  placeholder?: TextInputProps["placeholder"];
+  placeholder?: TextInputProps['placeholder'];
   /** Placeholder text color for the input */
-  placeholderTextColor?: TextInputProps["placeholderTextColor"];
+  placeholderTextColor?: TextInputProps['placeholderTextColor'];
   /** Placeholder text class name for the input */
   placeholderTextClassName?: string | undefined;
   /** Controlled value */
-  value?: TextInputProps["value"];
+  value?: TextInputProps['value'];
   /** Default value for uncontrolled usage */
-  defaultValue?: TextInputProps["defaultValue"];
+  defaultValue?: TextInputProps['defaultValue'];
   /** Callback when value changes */
-  onChange?: TextInputProps["onChangeText"];
+  onChange?: TextInputProps['onChangeText'];
   /** Handler for focus events */
-  onFocus?: TextInputProps["onFocus"];
+  onFocus?: TextInputProps['onFocus'];
   /** Handler for blur events */
-  onBlur?: TextInputProps["onBlur"];
+  onBlur?: TextInputProps['onBlur'];
   /** Handler called when all slots are filled */
   onComplete?: (value: string) => void;
   /** Rest props to pass to the underlying TextInput component */
   textInputProps?: Omit<
     TextInputProps,
-    | "value"
-    | "onChangeText"
-    | "maxLength"
-    | "placeholder"
-    | "placeholderTextColor"
-    | "placeholderTextClassName"
-    | "style"
-    | "className"
-    | "inputMode"
-    | "onFocus"
-    | "onBlur"
+    | 'value'
+    | 'onChangeText'
+    | 'maxLength'
+    | 'placeholder'
+    | 'placeholderTextColor'
+    | 'placeholderTextClassName'
+    | 'style'
+    | 'className'
+    | 'inputMode'
+    | 'onFocus'
+    | 'onBlur'
   >;
   /** Style to pass to the container Pressable component */
-  style?: PressableProps["style"];
+  style?: PressableProps['style'];
   /** Additional CSS classes for the container Pressable component */
   className?: string;
 };

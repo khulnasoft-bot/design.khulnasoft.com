@@ -1,20 +1,20 @@
-import type {PressableProps, TextProps, ViewProps} from "react-native";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
+import type { PressableProps, TextProps, ViewProps } from 'react-native';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
 
 /**
  * Chip size variants
  */
-export type ChipSize = "sm" | "md" | "lg";
+export type ChipSize = 'sm' | 'md' | 'lg';
 
 /**
  * Chip variant types
  */
-export type ChipVariant = "primary" | "secondary" | "tertiary" | "soft";
+export type ChipVariant = 'primary' | 'secondary' | 'tertiary' | 'soft';
 
 /**
  * Chip color variants
  */
-export type ChipColor = "accent" | "default" | "success" | "warning" | "danger";
+export type ChipColor = 'accent' | 'default' | 'success' | 'warning' | 'danger';
 
 /**
  * Props for the main Chip component

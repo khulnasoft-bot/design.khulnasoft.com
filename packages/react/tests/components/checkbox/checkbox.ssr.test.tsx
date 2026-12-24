@@ -1,11 +1,11 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Checkbox} from "@/components/checkbox";
-import {Label} from "@/components/label";
+import { Checkbox } from '@/components/checkbox';
+import { Label } from '@/components/label';
 
-describe("Checkbox SSR", () => {
-  it("renders without hydration mismatch when defaultSelected", async () => {
-    const {html} = await ssrSmoke(
+describe('Checkbox SSR', () => {
+  it('renders without hydration mismatch when defaultSelected', async () => {
+    const { html } = await ssrSmoke(
       <Checkbox defaultSelected>
         <Checkbox.Content>
           <Checkbox.Control>

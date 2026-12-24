@@ -1,15 +1,15 @@
 /* eslint-disable no-console */
-import {execSync} from "child_process";
-import path from "path";
-import {fileURLToPath} from "url";
+import { execSync } from 'child_process';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-import fs from "fs-extra";
+import fs from 'fs-extra';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "..");
+const rootDir = path.resolve(__dirname, '..');
 
 async function generateTypes() {
-  console.log("📝 Generating TypeScript declarations...");
+  console.log('📝 Generating TypeScript declarations...');
 
   // Extend the shared React tsconfig so declaration emit uses the same strictness
   // as `pnpm typecheck` (verbatimModuleSyntax, noUncheckedIndexedAccess, etc.).
@@ -18,34 +18,40 @@ async function generateTypes() {
   // automatic runtime the `React` imports that only exist for JSX become unused
   // locals, and the inherited noUnusedLocals then fails the emit.
   const tsconfigBuild = {
-    extends: "@khulnasoft/standard/tsconfig/react.json",
+    extends: '@khulnasoft/standard/tsconfig/react.json',
     compilerOptions: {
       noEmit: false,
       emitDeclarationOnly: true,
       declaration: true,
       declarationMap: false,
-      outDir: "./dist",
-      rootDir: "./src",
-      types: ["node"],
+      outDir: './dist',
+      rootDir: './src',
+      types: ['node'],
     },
-    include: ["src"],
-    exclude: ["node_modules", "**/*.stories.*", "**/*.test.*", "dist", ".rollup.cache"],
+    include: ['src'],
+    exclude: [
+      'node_modules',
+      '**/*.stories.*',
+      '**/*.test.*',
+      'dist',
+      '.rollup.cache',
+    ],
   };
 
-  const tsconfigPath = path.join(rootDir, "tsconfig.build.json");
+  const tsconfigPath = path.join(rootDir, 'tsconfig.build.json');
 
-  await fs.writeJson(tsconfigPath, tsconfigBuild, {spaces: 2});
+  await fs.writeJson(tsconfigPath, tsconfigBuild, { spaces: 2 });
 
   try {
-    console.log("Running tsc with tsconfig.build.json...");
-    execSync("pnpm exec tsc --project tsconfig.build.json", {
-      stdio: "inherit",
+    console.log('Running tsc with tsconfig.build.json...');
+    execSync('pnpm exec tsc --project tsconfig.build.json', {
+      stdio: 'inherit',
       cwd: rootDir,
     });
 
-    console.log("✅ TypeScript declarations generated successfully");
+    console.log('✅ TypeScript declarations generated successfully');
   } catch (error) {
-    console.error("❌ Failed to generate TypeScript declarations:", error);
+    console.error('❌ Failed to generate TypeScript declarations:', error);
     throw error;
   } finally {
     await fs.remove(tsconfigPath);
@@ -59,4 +65,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   });
 }
 
-export {generateTypes};
+export { generateTypes };

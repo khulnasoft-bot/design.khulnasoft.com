@@ -1,19 +1,19 @@
-import type {ChalkColor, CommandName} from "./type";
+import type { ChalkColor, CommandName } from './type';
 
-import chalk from "chalk";
-import envinfo from "envinfo";
+import chalk from 'chalk';
+import envinfo from 'envinfo';
 
-import {boxRound} from "src/constants/box";
+import { boxRound } from 'src/constants/box';
 
-import {Logger} from "./logger";
-import {type PackageComponent} from "./package";
-import {PasCalCase, fillAnsiLength, strip} from "./utils";
+import { Logger } from './logger';
+import { type PackageComponent } from './package';
+import { PasCalCase, fillAnsiLength, strip } from './utils';
 
 // eslint-disable-next-line no-control-regex
 export const colorMatchRegex = /\u001b\[[\d;]+m/g;
 
 const rounded = boxRound.round;
-const space = "   ";
+const space = '   ';
 const padStart = `${rounded.vertical}${space}`;
 const padEnd = `${space}${rounded.vertical}${space}`;
 const versionRegex = /([\W\w]+)\snew:/;
@@ -28,7 +28,7 @@ const newVersionRegex = /new:\s([\W\w]+)/;
 export function outputComponents({
   commandName,
   components,
-  message = "Current installed components:\n",
+  message = 'Current installed components:\n',
   warnError = true,
 }: {
   components: PackageComponent[];
@@ -38,16 +38,24 @@ export function outputComponents({
 }) {
   if (!components.length) {
     if (warnError) {
-      Logger.prefix("warn", "No components found");
+      Logger.prefix('warn', 'No components found');
     }
 
     return;
   }
 
-  const orderKhulnasoftUIComponentKeys = ["package", "version", "status", "docs"] as const;
-  const colorKhulnasoftUIComponentKeys = ["package", "version", "status"];
+  const orderKhulnasoftUIComponentKeys = [
+    'package',
+    'version',
+    'status',
+    'docs',
+  ] as const;
+  const colorKhulnasoftUIComponentKeys = ['package', 'version', 'status'];
 
-  const componentKeyLengthMap: Record<keyof PackageComponent | "originVersion", number> = {
+  const componentKeyLengthMap: Record<
+    keyof PackageComponent | 'originVersion',
+    number
+  > = {
     description: 0,
     docs: 0,
     name: 0,
@@ -64,16 +72,18 @@ export function outputComponents({
     for (const key of Object.keys(component) as (keyof PackageComponent)[]) {
       const str = String(component[key]);
 
-      if (key === "version") {
+      if (key === 'version') {
         const newVersion = str.match(newVersionRegex)?.[1];
         const currentVersion = str.match(versionRegex)?.[1];
 
         if (currentVersion && newVersion) {
-          const value = strip(generateComponentOutputVersion(currentVersion, newVersion));
+          const value = strip(
+            generateComponentOutputVersion(currentVersion, newVersion),
+          );
 
           componentKeyLengthMap[key] = Math.max(
             componentKeyLengthMap[key],
-            Math.max(value.length, "version".length),
+            Math.max(value.length, 'version'.length),
           );
           componentKeyLengthMap.originVersion = Math.max(
             componentKeyLengthMap.originVersion,
@@ -82,14 +92,17 @@ export function outputComponents({
         } else {
           componentKeyLengthMap[key] = Math.max(
             componentKeyLengthMap[key],
-            Math.max(str.length, "version".length),
+            Math.max(str.length, 'version'.length),
           );
         }
 
         continue;
       }
 
-      componentKeyLengthMap[key] = Math.max(componentKeyLengthMap[key], str.length);
+      componentKeyLengthMap[key] = Math.max(
+        componentKeyLengthMap[key],
+        str.length,
+      );
     }
   }
 
@@ -100,22 +113,28 @@ export function outputComponents({
       let value = fillAnsiLength(component[key], componentKeyLengthMap[key]);
 
       /** ======================== Replace version to new version ======================== */
-      if (commandName !== "list" && key === "version") {
+      if (commandName !== 'list' && key === 'version') {
         const currentVersion = value.match(versionRegex)?.[1]?.trim();
         const newVersion = value.match(newVersionRegex)?.[1]?.trim();
 
         if (currentVersion && newVersion) {
           if (currentVersion === newVersion) {
-            value = value.replace(/\snew:\s[\W\w]+(\s+)?/, "");
+            value = value.replace(/\snew:\s[\W\w]+(\s+)?/, '');
             value = fillAnsiLength(
               `${fillAnsiLength(value, componentKeyLengthMap.originVersion)} 🚀latest`,
               componentKeyLengthMap[key],
             );
-            value = value.replace("latest", chalk.magentaBright.underline("latest"));
+            value = value.replace(
+              'latest',
+              chalk.magentaBright.underline('latest'),
+            );
           } else {
             value = fillAnsiLength(
               generateComponentOutputVersion(
-                fillAnsiLength(currentVersion, componentKeyLengthMap.originVersion),
+                fillAnsiLength(
+                  currentVersion,
+                  componentKeyLengthMap.originVersion,
+                ),
                 newVersion,
               ),
               componentKeyLengthMap[key],
@@ -125,11 +144,14 @@ export function outputComponents({
       }
 
       /** ======================== Change the color according to different status ======================== */
-      if (component.status === "stable" && colorKhulnasoftUIComponentKeys.includes(key)) {
+      if (
+        component.status === 'stable' &&
+        colorKhulnasoftUIComponentKeys.includes(key)
+      ) {
         value = chalk.greenBright(value);
-      } else if (component.status === "new") {
+      } else if (component.status === 'new') {
         value = chalk.magentaBright(value);
-      } else if (component.status === "updated") {
+      } else if (component.status === 'updated') {
         value = chalk.blueBright(value);
       }
 
@@ -142,13 +164,17 @@ export function outputComponents({
   }, [] as string[]);
 
   /** ======================== Generate box header ======================== */
-  let boxHeader = rounded.topLeft + padStart.replace(/.*/g, rounded.horizontal).slice(1);
+  let boxHeader =
+    rounded.topLeft + padStart.replace(/.*/g, rounded.horizontal).slice(1);
   let boxHeaderSec = padStart;
-  let boxHeaderTrd = rounded.vertical + padStart.replace(/.*/g, rounded.horizontal).slice(1);
+  let boxHeaderTrd =
+    rounded.vertical + padStart.replace(/.*/g, rounded.horizontal).slice(1);
 
   for (const key of orderKhulnasoftUIComponentKeys) {
     boxHeader += `${rounded.horizontal.padEnd(componentKeyLengthMap[key] + 7, rounded.horizontal)}`;
-    boxHeaderSec += chalk.redBright(PasCalCase(key).padEnd(componentKeyLengthMap[key])) + padEnd;
+    boxHeaderSec +=
+      chalk.redBright(PasCalCase(key).padEnd(componentKeyLengthMap[key])) +
+      padEnd;
     boxHeaderTrd += `${rounded.horizontal.padEnd(
       componentKeyLengthMap[key] + 7,
       rounded.horizontal,
@@ -159,7 +185,8 @@ export function outputComponents({
   boxHeaderTrd = boxHeaderTrd.slice(0, -2) + rounded.vertical;
 
   /** ======================== Generate box footer ======================== */
-  let boxFooter = rounded.bottomLeft + padStart.replace(/.*/g, rounded.horizontal).slice(1);
+  let boxFooter =
+    rounded.bottomLeft + padStart.replace(/.*/g, rounded.horizontal).slice(1);
 
   for (const key of orderKhulnasoftUIComponentKeys) {
     boxFooter += `${rounded.horizontal.padEnd(componentKeyLengthMap[key] + 7, rounded.horizontal)}`;
@@ -177,56 +204,66 @@ export function outputComponents({
 
   Logger.info(message);
 
-  Logger.log(transformComponentsOutput.join("\n"));
+  Logger.log(transformComponentsOutput.join('\n'));
 }
 
-const NOT_FOUND = "Not Found";
+const NOT_FOUND = 'Not Found';
 
-type EnvInfoValue = string | {installed?: string | string[]; path?: string; version?: string};
+type EnvInfoValue =
+  string | { installed?: string | string[]; path?: string; version?: string };
 
 function envInfoVersion(value: EnvInfoValue) {
-  if (typeof value === "string") {
+  if (typeof value === 'string') {
     const trimmed = value.trim();
 
-    return trimmed === NOT_FOUND ? trimmed : (trimmed.split(" - ")[0] ?? trimmed);
+    return trimmed === NOT_FOUND
+      ? trimmed
+      : (trimmed.split(' - ')[0] ?? trimmed);
   }
 
-  if (typeof value.version === "string") {
+  if (typeof value.version === 'string') {
     return value.version;
   }
 
   if (Array.isArray(value.installed)) {
-    return value.installed.join(", ");
+    return value.installed.join(', ');
   }
 
-  return typeof value.installed === "string" ? value.installed.trim() : undefined;
+  return typeof value.installed === 'string'
+    ? value.installed.trim()
+    : undefined;
 }
 
-const envInfoSections: {color: (text: string) => string; name: string}[] = [
-  {color: chalk.blueBright, name: "System"},
-  {color: chalk.greenBright, name: "Binaries"},
-  {color: chalk.magentaBright, name: "Browsers"},
-  {color: chalk.cyanBright, name: "npmPackages"},
+const envInfoSections: { color: (text: string) => string; name: string }[] = [
+  { color: chalk.blueBright, name: 'System' },
+  { color: chalk.greenBright, name: 'Binaries' },
+  { color: chalk.magentaBright, name: 'Browsers' },
+  { color: chalk.cyanBright, name: 'npmPackages' },
 ];
 
 /**
  * Environment sections with not-found entries removed.
  */
-export async function collectEnvironment(): Promise<Record<string, Record<string, string>>> {
+export async function collectEnvironment(): Promise<
+  Record<string, Record<string, string>>
+> {
   const raw = await envinfo.run(
     {
-      Binaries: ["Node", "Yarn", "npm", "pnpm", "bun", "Deno"],
-      Browsers: ["Chrome", "Firefox", "Safari", "Edge"],
-      System: ["OS", "CPU"],
+      Binaries: ['Node', 'Yarn', 'npm', 'pnpm', 'bun', 'Deno'],
+      Browsers: ['Chrome', 'Firefox', 'Safari', 'Edge'],
+      System: ['OS', 'CPU'],
       npmPackages:
-        "{@khulnasoft/*,react-aria,react-aria-components,@react-aria/*,@internationalized/date,tailwindcss}",
+        '{@khulnasoft/*,react-aria,react-aria-components,@react-aria/*,@internationalized/date,tailwindcss}',
     },
-    {json: true, showNotFound: false},
+    { json: true, showNotFound: false },
   );
-  const report = JSON.parse(raw) as Record<string, Record<string, EnvInfoValue>>;
+  const report = JSON.parse(raw) as Record<
+    string,
+    Record<string, EnvInfoValue>
+  >;
   const environment: Record<string, Record<string, string>> = {};
 
-  for (const {name} of envInfoSections) {
+  for (const { name } of envInfoSections) {
     const section = report[name];
 
     if (!section) {
@@ -260,9 +297,9 @@ export async function outputInfo() {
   const environment = await collectEnvironment();
 
   Logger.newLine();
-  Logger.log(chalk.redBright("Environment Info:"));
+  Logger.log(chalk.redBright('Environment Info:'));
 
-  for (const {color, name} of envInfoSections) {
+  for (const { color, name } of envInfoSections) {
     const section = environment[name];
 
     if (!section) {
@@ -291,8 +328,8 @@ export async function outputInfo() {
  * @param align
  */
 export function outputBox({
-  align = "center",
-  borderStyle = "round",
+  align = 'center',
+  borderStyle = 'round',
   center = false,
   color,
   log = true,
@@ -307,27 +344,35 @@ export function outputBox({
   title?: string;
   borderStyle?: keyof typeof boxRound;
   padding?: number;
-  align?: "left" | "center" | "right";
+  align?: 'left' | 'center' | 'right';
 }) {
   const rounded = boxRound[borderStyle];
   const mergedRounded = color
-    ? Object.fromEntries(Object.entries(rounded).map(([key, value]) => [key, chalk[color](value)]))
+    ? Object.fromEntries(
+        Object.entries(rounded).map(([key, value]) => [
+          key,
+          chalk[color](value),
+        ]),
+      )
     : rounded;
-  const contentArr = text.split("\n");
-  const transformArr = contentArr.map((c) => c.replace(colorMatchRegex, ""));
+  const contentArr = text.split('\n');
+  const transformArr = contentArr.map((c) => c.replace(colorMatchRegex, ''));
 
   const isPadding = padding > 0;
   const paddingLength = padding;
 
   const mergedPadding = center || isPadding;
 
-  let maxLength = transformArr.reduce((acc, cur) => (cur.length > acc ? cur.length : acc), 0);
+  let maxLength = transformArr.reduce(
+    (acc, cur) => (cur.length > acc ? cur.length : acc),
+    0,
+  );
 
   // Update the padding maxLength
   // paddingLength * 2 because one vertical line == 4 spaces
   maxLength = isPadding ? maxLength + paddingLength * 4 : maxLength;
 
-  const clearColorTitle = title ? title.replace(colorMatchRegex, "") : "";
+  const clearColorTitle = title ? title.replace(colorMatchRegex, '') : '';
   const titleLength = title ? clearColorTitle.length : 0;
   let titleHeaderLength = maxLength - titleLength;
   const spaceLen = 2;
@@ -341,15 +386,17 @@ export function outputBox({
 
   const boxHeaderContent = (() => {
     if (title) {
-      if (align === "center") {
+      if (align === 'center') {
         const spaceFir = Math.floor(titleHeaderLength / 2) - 1;
         const spaceSec = Math.ceil(titleHeaderLength / 2) - 1;
 
-        const padFir = spaceFir > 0 ? mergedRounded.horizontal.repeat(spaceFir) : "";
-        const padSec = spaceSec > 0 ? mergedRounded.horizontal.repeat(spaceSec) : "";
+        const padFir =
+          spaceFir > 0 ? mergedRounded.horizontal.repeat(spaceFir) : '';
+        const padSec =
+          spaceSec > 0 ? mergedRounded.horizontal.repeat(spaceSec) : '';
 
         return `${padFir} ${title} ${padSec}`;
-      } else if (align === "left") {
+      } else if (align === 'left') {
         return ` ${title} ${mergedRounded.horizontal.repeat(titleHeaderLength - 2)}`;
       } else {
         return `${mergedRounded.horizontal.repeat(titleHeaderLength - 2)} ${title} `;
@@ -359,23 +406,24 @@ export function outputBox({
     return mergedRounded.horizontal.repeat(maxLength);
   })();
 
-  const boxHeader = mergedRounded.topLeft + boxHeaderContent + mergedRounded.topRight;
+  const boxHeader =
+    mergedRounded.topLeft + boxHeaderContent + mergedRounded.topRight;
   const boxFooter =
     mergedRounded.bottomLeft +
     mergedRounded.horizontal.repeat(maxLength) +
     mergedRounded.bottomRight;
 
   let boxContent = contentArr.reduce((acc, cur) => {
-    const transformCur = cur.replace(colorMatchRegex, "");
+    const transformCur = cur.replace(colorMatchRegex, '');
     const spaceLength = maxLength - transformCur.length;
 
-    const pad = " ".repeat(spaceLength);
+    const pad = ' '.repeat(spaceLength);
 
     const spaceFir = Math.floor(spaceLength / 2);
     const spaceSec = Math.ceil(spaceLength / 2);
 
-    const padFir = spaceFir > 0 ? " ".repeat(spaceFir) : "";
-    const padSec = spaceSec > 0 ? " ".repeat(spaceSec) : "";
+    const padFir = spaceFir > 0 ? ' '.repeat(spaceFir) : '';
+    const padSec = spaceSec > 0 ? ' '.repeat(spaceSec) : '';
 
     if (center) {
       acc.push(
@@ -387,7 +435,7 @@ export function outputBox({
       const endLen = spaceLength - paddingLength * 2;
 
       acc.push(
-        `${mergedRounded.vertical}${" ".repeat(paddingLength * 2)}${cur}${" ".repeat(endLen)}${
+        `${mergedRounded.vertical}${' '.repeat(paddingLength * 2)}${cur}${' '.repeat(endLen)}${
           mergedRounded.vertical
         }`,
       );
@@ -406,19 +454,24 @@ export function outputBox({
   if (mergedPadding) {
     for (let i = 0; i < paddingLength; i++) {
       boxContent.unshift(
-        `${mergedRounded.vertical}${" ".repeat(maxLength)}${mergedRounded.vertical}`,
+        `${mergedRounded.vertical}${' '.repeat(maxLength)}${mergedRounded.vertical}`,
       );
-      boxContent.push(`${mergedRounded.vertical}${" ".repeat(maxLength)}${mergedRounded.vertical}`);
+      boxContent.push(
+        `${mergedRounded.vertical}${' '.repeat(maxLength)}${mergedRounded.vertical}`,
+      );
     }
   }
 
   boxContent = [boxHeader, ...boxContent, boxFooter];
 
-  log && Logger.log(boxContent.join("\n"));
+  log && Logger.log(boxContent.join('\n'));
 
-  return boxContent.join("\n");
+  return boxContent.join('\n');
 }
 
-function generateComponentOutputVersion(currentVersion: string, newVersion: string) {
+function generateComponentOutputVersion(
+  currentVersion: string,
+  newVersion: string,
+) {
   return `${chalk.white(`${currentVersion} ->`)} ${chalk.yellowBright(`${newVersion} (new)`)}`;
 }

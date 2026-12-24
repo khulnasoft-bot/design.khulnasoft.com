@@ -56,13 +56,13 @@
 
 /* Remove scale transform on active/pressed state for buttons in group */
 .button-group .button:active,
-.button-group .button[data-pressed="true"] {
+.button-group .button[data-pressed='true'] {
   transform: none;
 }
 
 /* Raise focused button so its outward focus ring + gap shows above adjacent buttons */
 .button-group .button:focus-visible:not([data-focused]),
-.button-group .button[data-focus-visible="true"] {
+.button-group .button[data-focus-visible='true'] {
   @apply z-10;
 }
 

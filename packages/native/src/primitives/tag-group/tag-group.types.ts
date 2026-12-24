@@ -5,13 +5,13 @@ import type {
   SlottableViewProps,
   TextRef,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /** Key type for identifying tags within a TagGroup */
 type TagKey = string | number;
 
 /** Selection mode for the TagGroup */
-type SelectionMode = "none" | "single" | "multiple";
+type SelectionMode = 'none' | 'single' | 'multiple';
 
 /**
  * Props for the TagGroup root component.
@@ -45,12 +45,12 @@ type RootProps = SlottableViewProps & {
  * Derived from RootProps with internal Set representation for key collections.
  */
 type RootContextValue = Required<
-  Pick<RootProps, "selectionMode" | "isDisabled" | "isInvalid" | "isRequired">
+  Pick<RootProps, 'selectionMode' | 'isDisabled' | 'isInvalid' | 'isRequired'>
 > &
-  Pick<RootProps, "onRemove"> & {
+  Pick<RootProps, 'onRemove'> & {
     selectedKeys: Set<TagKey>;
     disabledKeys: Set<TagKey>;
-    onSelectionChange: NonNullable<RootProps["onSelectionChange"]>;
+    onSelectionChange: NonNullable<RootProps['onSelectionChange']>;
   };
 
 /**
@@ -65,7 +65,7 @@ type ListProps = SlottableViewProps;
  *
  * @extends SlottablePressableProps Inherits pressable props with asChild support
  */
-type ItemProps = Omit<SlottablePressableProps, "id"> & {
+type ItemProps = Omit<SlottablePressableProps, 'id'> & {
   /** Unique identifier for this tag */
   id: TagKey;
   /** Whether this specific tag is disabled */

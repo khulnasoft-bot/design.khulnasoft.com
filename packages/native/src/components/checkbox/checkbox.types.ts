@@ -1,7 +1,15 @@
-import type {ViewProps} from "react-native";
-import type {AnimatedProps, SharedValue, WithTimingConfig} from "react-native-reanimated";
-import type {Animation, AnimationRoot, AnimationValue} from "../../helpers/internal/types";
-import * as CheckboxPrimitivesTypes from "../../primitives/checkbox/checkbox.types";
+import type { ViewProps } from 'react-native';
+import type {
+  AnimatedProps,
+  SharedValue,
+  WithTimingConfig,
+} from 'react-native-reanimated';
+import type {
+  Animation,
+  AnimationRoot,
+  AnimationValue,
+} from '../../helpers/internal/types';
+import * as CheckboxPrimitivesTypes from '../../primitives/checkbox/checkbox.types';
 
 /**
  * Context value for checkbox animation state
@@ -59,14 +67,18 @@ export type CheckboxRootAnimation = AnimationRoot<{
 /**
  * Props for the main Checkbox component
  */
-export interface CheckboxProps extends Omit<CheckboxPrimitivesTypes.RootProps, "children"> {
+export interface CheckboxProps extends Omit<
+  CheckboxPrimitivesTypes.RootProps,
+  'children'
+> {
   /** Child elements to render inside the checkbox, or a render function */
-  children?: React.ReactNode | ((props: CheckboxRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: CheckboxRenderProps) => React.ReactNode);
 
   /** Variant style for the checkbox
    * @default 'primary'
    */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
 
   /** Custom class name for the checkbox
    *
@@ -177,10 +189,11 @@ export type CheckboxIndicatorAnimation = Animation<{
  * Props for the CheckboxIndicator component
  */
 export interface CheckboxIndicatorProps extends AnimatedProps<
-  Omit<CheckboxPrimitivesTypes.IndicatorProps, "children">
+  Omit<CheckboxPrimitivesTypes.IndicatorProps, 'children'>
 > {
   /** Child elements to render inside the indicator, or a render function */
-  children?: React.ReactNode | ((props: CheckboxRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: CheckboxRenderProps) => React.ReactNode);
 
   /** Custom class name for the indicator
    *

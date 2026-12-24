@@ -1,5 +1,5 @@
-import * as React from "react";
-import {useImperativeHandle, useRef} from "react";
+import * as React from 'react';
+import { useImperativeHandle, useRef } from 'react';
 
 interface AugmentRefProps<T> {
   ref: React.Ref<T>;
@@ -7,13 +7,17 @@ interface AugmentRefProps<T> {
   deps?: any[];
 }
 
-export function useAugmentedRef<T>({ref, methods, deps = []}: AugmentRefProps<T>) {
+export function useAugmentedRef<T>({
+  ref,
+  methods,
+  deps = [],
+}: AugmentRefProps<T>) {
   const augmentedRef = useRef<T>(null);
 
   useImperativeHandle(
     ref,
     () => {
-      if (typeof augmentedRef === "function" || !augmentedRef?.current) {
+      if (typeof augmentedRef === 'function' || !augmentedRef?.current) {
         return {} as T;
       }
       return {

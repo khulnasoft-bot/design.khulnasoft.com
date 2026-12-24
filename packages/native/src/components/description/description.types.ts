@@ -1,6 +1,13 @@
-import type {TextProps} from "react-native";
-import type {AnimatedProps, EntryOrExitLayoutType} from "react-native-reanimated";
-import type {AnimationRoot, AnimationValue, TextRef} from "../../helpers/internal/types";
+import type { TextProps } from 'react-native';
+import type {
+  AnimatedProps,
+  EntryOrExitLayoutType,
+} from 'react-native-reanimated';
+import type {
+  AnimationRoot,
+  AnimationValue,
+  TextRef,
+} from '../../helpers/internal/types';
 
 /**
  * Animation configuration for Description component
@@ -24,7 +31,10 @@ export type DescriptionAnimation = AnimationRoot<{
 /**
  * Props for the Description component
  */
-export interface DescriptionProps extends Omit<AnimatedProps<TextProps>, "entering" | "exiting"> {
+export interface DescriptionProps extends Omit<
+  AnimatedProps<TextProps>,
+  'entering' | 'exiting'
+> {
   /**
    * Description text content
    */

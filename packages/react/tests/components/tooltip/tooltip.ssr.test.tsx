@@ -1,10 +1,10 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Button} from "@/components/button";
-import {Tooltip} from "@/components/tooltip";
+import { Button } from '@/components/button';
+import { Tooltip } from '@/components/tooltip';
 
-describe("Tooltip SSR", () => {
-  it("renders without hydration mismatch when closed", async () => {
+describe('Tooltip SSR', () => {
+  it('renders without hydration mismatch when closed', async () => {
     await ssrSmoke(
       <Tooltip delay={0}>
         <Button>Hover me</Button>
@@ -13,7 +13,7 @@ describe("Tooltip SSR", () => {
     );
   });
 
-  it("renders without hydration mismatch when defaultOpen with an arrow", async () => {
+  it('renders without hydration mismatch when defaultOpen with an arrow', async () => {
     await ssrSmoke(
       <Tooltip defaultOpen delay={0}>
         <Button>Hover me</Button>

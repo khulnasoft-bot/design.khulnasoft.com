@@ -1,20 +1,23 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ColorSwatchPickerVariants} from "@khulnasoft/styles";
-import type {CSSProperties, ComponentPropsWithRef} from "react";
-import type {ColorSwatchPickerItemRenderProps} from "react-aria-components/ColorSwatchPicker";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ColorSwatchPickerVariants } from '@khulnasoft/styles';
+import type { CSSProperties, ComponentPropsWithRef } from 'react';
+import type { ColorSwatchPickerItemRenderProps } from 'react-aria-components/ColorSwatchPicker';
 
-import {colorSwatchPickerVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { colorSwatchPickerVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   ColorSwatchPickerItem as ColorSwatchPickerItemPrimitive,
   ColorSwatchPicker as ColorSwatchPickerPrimitive,
   ColorSwatch as ColorSwatchPrimitive,
-} from "react-aria-components/ColorSwatchPicker";
+} from 'react-aria-components/ColorSwatchPicker';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Context
@@ -32,13 +35,16 @@ interface ColorSwatchPickerItemContext {
   state?: ColorSwatchPickerItemRenderProps;
 }
 
-const ColorSwatchPickerItemContext = createContext<ColorSwatchPickerItemContext>({});
+const ColorSwatchPickerItemContext =
+  createContext<ColorSwatchPickerItemContext>({});
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Root
 | * -----------------------------------------------------------------------------------------------*/
 interface ColorSwatchPickerRootProps
-  extends ComponentPropsWithRef<typeof ColorSwatchPickerPrimitive>, ColorSwatchPickerVariants {}
+  extends
+    ComponentPropsWithRef<typeof ColorSwatchPickerPrimitive>,
+    ColorSwatchPickerVariants {}
 
 const ColorSwatchPickerRoot = ({
   children,
@@ -49,10 +55,10 @@ const ColorSwatchPickerRoot = ({
   ...props
 }: ColorSwatchPickerRootProps) => {
   const slots = React.useMemo(
-    () => colorSwatchPickerVariants({layout, size, variant}),
+    () => colorSwatchPickerVariants({ layout, size, variant }),
     [layout, size, variant],
   );
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <ColorSwatchPickerContext value={contextValue}>
@@ -67,7 +73,7 @@ const ColorSwatchPickerRoot = ({
   );
 };
 
-ColorSwatchPickerRoot.displayName = "KhulnasoftUI.ColorSwatchPicker";
+ColorSwatchPickerRoot.displayName = 'KhulnasoftUI.ColorSwatchPicker';
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Item
@@ -76,8 +82,12 @@ interface ColorSwatchPickerItemProps extends ComponentPropsWithRef<
   typeof ColorSwatchPickerItemPrimitive
 > {}
 
-const ColorSwatchPickerItem = ({children, className, ...props}: ColorSwatchPickerItemProps) => {
-  const {slots} = use(ColorSwatchPickerContext);
+const ColorSwatchPickerItem = ({
+  children,
+  className,
+  ...props
+}: ColorSwatchPickerItemProps) => {
+  const { slots } = use(ColorSwatchPickerContext);
 
   return (
     <ColorSwatchPickerItemPrimitive
@@ -86,28 +96,33 @@ const ColorSwatchPickerItem = ({children, className, ...props}: ColorSwatchPicke
       className={useResolvedClassName(className, slots?.item())}
       style={(renderProps) =>
         ({
-          "--color-swatch-current": renderProps.color.toString("css"),
+          '--color-swatch-current': renderProps.color.toString('css'),
         }) as CSSProperties
       }
     >
       {(renderProps) => (
-        <ColorSwatchPickerItemContext value={{state: renderProps}}>
-          {typeof children === "function" ? children(renderProps) : children}
+        <ColorSwatchPickerItemContext value={{ state: renderProps }}>
+          {typeof children === 'function' ? children(renderProps) : children}
         </ColorSwatchPickerItemContext>
       )}
     </ColorSwatchPickerItemPrimitive>
   );
 };
 
-ColorSwatchPickerItem.displayName = "KhulnasoftUI.ColorSwatchPicker.Item";
+ColorSwatchPickerItem.displayName = 'KhulnasoftUI.ColorSwatchPicker.Item';
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Swatch
 | * -----------------------------------------------------------------------------------------------*/
-interface ColorSwatchPickerSwatchProps extends ComponentPropsWithRef<typeof ColorSwatchPrimitive> {}
+interface ColorSwatchPickerSwatchProps extends ComponentPropsWithRef<
+  typeof ColorSwatchPrimitive
+> {}
 
-const ColorSwatchPickerSwatch = ({className, ...props}: ColorSwatchPickerSwatchProps) => {
-  const {slots} = use(ColorSwatchPickerContext);
+const ColorSwatchPickerSwatch = ({
+  className,
+  ...props
+}: ColorSwatchPickerSwatchProps) => {
+  const { slots } = use(ColorSwatchPickerContext);
 
   return (
     <ColorSwatchPrimitive
@@ -118,15 +133,17 @@ const ColorSwatchPickerSwatch = ({className, ...props}: ColorSwatchPickerSwatchP
   );
 };
 
-ColorSwatchPickerSwatch.displayName = "KhulnasoftUI.ColorSwatchPicker.Swatch";
+ColorSwatchPickerSwatch.displayName = 'KhulnasoftUI.ColorSwatchPicker.Swatch';
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Indicator
 | * -----------------------------------------------------------------------------------------------*/
 interface ColorSwatchPickerIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
-  children?: React.ReactNode | ((props: ColorSwatchPickerItemRenderProps) => React.ReactNode);
+  children?:
+    | React.ReactNode
+    | ((props: ColorSwatchPickerItemRenderProps) => React.ReactNode);
   className?: string;
 }
 
@@ -135,31 +152,40 @@ interface ColorSwatchPickerIndicatorProps<
  * Uses the formula: L = 0.2126 * R + 0.7152 * G + 0.0722 * B
  * Returns a value between 0 (black) and 1 (white)
  */
-function getColorLuminance(color: ColorSwatchPickerItemRenderProps["color"]): number {
+function getColorLuminance(
+  color: ColorSwatchPickerItemRenderProps['color'],
+): number {
   // Get RGB values (0-255 range)
-  const r = color.getChannelValue("red");
-  const g = color.getChannelValue("green");
-  const b = color.getChannelValue("blue");
+  const r = color.getChannelValue('red');
+  const g = color.getChannelValue('green');
+  const b = color.getChannelValue('blue');
 
   // Normalize to 0-1 and calculate luminance
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 }
 
-const ColorSwatchPickerIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const ColorSwatchPickerIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: ColorSwatchPickerIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof ColorSwatchPickerIndicatorProps<E>>) => {
-  const {slots} = use(ColorSwatchPickerContext);
-  const {state} = use(ColorSwatchPickerItemContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof ColorSwatchPickerIndicatorProps<E>
+  >) => {
+  const { slots } = use(ColorSwatchPickerContext);
+  const { state } = use(ColorSwatchPickerItemContext);
 
   // Determine if the background color is light (luminance > 0.5)
   // Use white checkmark on dark backgrounds, black on light backgrounds
-  const isLightColor = state?.color ? getColorLuminance(state.color) > 0.5 : false;
+  const isLightColor = state?.color
+    ? getColorLuminance(state.color) > 0.5
+    : false;
 
   const content =
-    typeof children === "function" ? (
+    typeof children === 'function' ? (
       children(state ?? ({} as ColorSwatchPickerItemRenderProps))
     ) : children ? (
       children
@@ -183,7 +209,7 @@ const ColorSwatchPickerIndicator = <E extends keyof React.JSX.IntrinsicElements 
     <dom.span
       aria-hidden="true"
       className={composeSlotClassName(slots?.indicator, className)}
-      data-light-color={isLightColor ? "true" : undefined}
+      data-light-color={isLightColor ? 'true' : undefined}
       data-slot="color-swatch-picker-indicator"
       {...(props as any)}
     >
@@ -192,7 +218,8 @@ const ColorSwatchPickerIndicator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-ColorSwatchPickerIndicator.displayName = "KhulnasoftUI.ColorSwatchPicker.Indicator";
+ColorSwatchPickerIndicator.displayName =
+  'KhulnasoftUI.ColorSwatchPicker.Indicator';
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

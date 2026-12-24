@@ -11,7 +11,11 @@ export function isEmptyArray(value: any) {
 export function isObject(value: any): value is Dict {
   const type = typeof value;
 
-  return value != null && (type === "object" || type === "function") && !isArray(value);
+  return (
+    value != null &&
+    (type === 'object' || type === 'function') &&
+    !isArray(value)
+  );
 }
 
 export function isEmptyObject(value: any) {
@@ -22,15 +26,15 @@ export function isEmptyObject(value: any) {
 export function isEmpty(value: any): boolean {
   if (isArray(value)) return isEmptyArray(value);
   if (isObject(value)) return isEmptyObject(value);
-  if (value == null || value === "") return true;
+  if (value == null || value === '') return true;
 
   return false;
 }
 
-export type Booleanish = boolean | "true" | "false";
+export type Booleanish = boolean | 'true' | 'false';
 
 export const dataAttr = (condition: boolean | undefined) =>
-  (condition ? "true" : undefined) as Booleanish;
+  (condition ? 'true' : undefined) as Booleanish;
 
 export const isNumeric = (value?: string | number) =>
   value != null && parseInt(value.toString(), 10) > 0;

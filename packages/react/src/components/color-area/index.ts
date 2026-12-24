@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ColorAreaRoot, ColorAreaThumb} from "./color-area";
+import { ColorAreaRoot, ColorAreaThumb } from './color-area';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,17 +19,17 @@ export type ColorArea = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ColorAreaRoot, ColorAreaThumb};
+export { ColorAreaRoot, ColorAreaThumb };
 
 export type {
   ColorAreaRootProps,
   ColorAreaRootProps as ColorAreaProps,
   ColorAreaThumbProps,
-} from "./color-area";
+} from './color-area';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorAreaVariants} from "@khulnasoft/styles";
+export { colorAreaVariants } from '@khulnasoft/styles';
 
-export type {ColorAreaVariants} from "@khulnasoft/styles";
+export type { ColorAreaVariants } from '@khulnasoft/styles';

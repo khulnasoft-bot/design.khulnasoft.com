@@ -1,5 +1,5 @@
-import {act} from "@testing-library/react";
-import {vi} from "vitest";
+import { act } from '@testing-library/react';
+import { vi } from 'vitest';
 
 export const runAllTimers = () => {
   act(() => {

@@ -1,12 +1,15 @@
-import type {ComponentType} from "react";
-import type {ViewProps} from "react-native";
-import type {AnimationRoot, AnimationValue} from "../../helpers/internal/types";
+import type { ComponentType } from 'react';
+import type { ViewProps } from 'react-native';
+import type {
+  AnimationRoot,
+  AnimationValue,
+} from '../../helpers/internal/types';
 
 /**
  * Orientation of the scroll shadow
  * @default 'vertical'
  */
-export type ScrollShadowOrientation = "horizontal" | "vertical";
+export type ScrollShadowOrientation = 'horizontal' | 'vertical';
 
 /**
  * Visibility mode for the scroll shadows
@@ -19,7 +22,8 @@ export type ScrollShadowOrientation = "horizontal" | "vertical";
  * - 'none': Hides all shadows
  * @default 'auto'
  */
-export type ScrollShadowVisibility = "auto" | "top" | "bottom" | "left" | "right" | "both" | "none";
+export type ScrollShadowVisibility =
+  'auto' | 'top' | 'bottom' | 'left' | 'right' | 'both' | 'none';
 
 /**
  * Props passed to a custom `LinearGradientComponent`

@@ -2,19 +2,19 @@
 .search-field {
   @apply flex flex-col gap-1;
 
-  &[data-invalid="true"],
-  &[aria-invalid="true"] {
-    [data-slot="description"] {
+  &[data-invalid='true'],
+  &[aria-invalid='true'] {
+    [data-slot='description'] {
       @apply hidden;
     }
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit;
   }
 
-  &[data-empty="true"] {
-    [data-slot="search-field-clear-button"] {
+  &[data-empty='true'] {
+    [data-slot='search-field-clear-button'] {
       @apply pointer-events-none opacity-0;
     }
   }
@@ -43,7 +43,7 @@
   /* Hover state */
   @media (hover: hover) {
     &:hover:not(:focus-within),
-    &[data-hovered="true"]:not([data-focus-within="true"]) {
+    &[data-hovered='true']:not([data-focus-within='true']) {
       @apply bg-field-hover;
       --search-field-group-bg: var(--search-field-group-bg-hover);
       border-color: var(--field-border-hover);
@@ -51,13 +51,13 @@
   }
 
   /* Focus within state */
-  &[data-focus-within="true"],
+  &[data-focus-within='true'],
   &:focus-within {
     @apply status-focused-field;
   }
 
   /* Invalid state */
-  &[data-invalid="true"] {
+  &[data-invalid='true'] {
     @apply status-invalid-field;
     --search-field-group-bg: var(--search-field-group-bg-focus);
     background-color: var(--search-field-group-bg);
@@ -65,8 +65,8 @@
   }
 
   /* Disabled state */
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -82,12 +82,12 @@
   }
 
   /* Remove border radius on left side when search icon is present */
-  .search-field__group:has([data-slot="search-field-search-icon"]) & {
+  .search-field__group:has([data-slot='search-field-search-icon']) & {
     @apply rounded-s-none ps-2;
   }
 
   /* Remove border radius on right side when clear button is present */
-  .search-field__group:has([slot="clear"]) & {
+  .search-field__group:has([slot='clear']) & {
     @apply rounded-e-none pe-2;
   }
 
@@ -136,7 +136,7 @@
   @apply me-2 size-5 shrink-0;
 
   /* Overrides close button default icon size from 16px to 12px */
-  [data-slot="close-button-icon"] {
+  [data-slot='close-button-icon'] {
     @apply size-3;
   }
 }
@@ -158,27 +158,27 @@
 
   @media (hover: hover) {
     &:hover:not(:focus-within),
-    &[data-hovered="true"]:not([data-focus-within="true"]) {
+    &[data-hovered='true']:not([data-focus-within='true']) {
       --search-field-group-bg: var(--search-field-group-bg-hover);
       background-color: var(--search-field-group-bg);
     }
   }
 
   &:focus-within,
-  &[data-focus-within="true"] {
+  &[data-focus-within='true'] {
     --search-field-group-bg: var(--search-field-group-bg-focus);
     background-color: var(--search-field-group-bg);
   }
 
   /* Invalid state */
-  &[data-invalid="true"] {
+  &[data-invalid='true'] {
     @apply status-invalid-field;
     border-color: var(--color-field-border-invalid);
     --search-field-group-bg: var(--search-field-group-bg-focus);
     background-color: var(--search-field-group-bg);
   }
 
-  [data-slot="search-field-input"] {
+  [data-slot='search-field-input'] {
     @apply bg-transparent;
   }
 }

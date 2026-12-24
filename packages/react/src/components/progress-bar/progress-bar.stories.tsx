@@ -1,20 +1,20 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Label} from "../label";
+import { Label } from '../label';
 
-import {ProgressBar} from "./index";
+import { ProgressBar } from './index';
 
 const meta: Meta<typeof ProgressBar> = {
   argTypes: {
     color: {
-      control: "select",
-      options: ["default", "accent", "success", "warning", "danger"],
+      control: 'select',
+      options: ['default', 'accent', 'success', 'warning', 'danger'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
   },
   component: ProgressBar,
@@ -26,10 +26,10 @@ const meta: Meta<typeof ProgressBar> = {
     ),
   ],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Feedback/ProgressBar",
+  tags: ['autodocs'],
+  title: 'Components/Feedback/ProgressBar',
 };
 
 export default meta;
@@ -140,7 +140,7 @@ export const CustomValue: Story = {
   render: (args) => {
     return (
       <ProgressBar
-        formatOptions={{style: "currency", currency: "USD"}}
+        formatOptions={{ style: 'currency', currency: 'USD' }}
         maxValue={1000}
         minValue={0}
         value={750}

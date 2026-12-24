@@ -1,23 +1,23 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Button} from "../button";
-import {Checkbox} from "../checkbox";
-import {Description} from "../description";
-import {FieldError} from "../field-error";
-import {Form} from "../form";
-import {Label} from "../label";
+import { Button } from '../button';
+import { Checkbox } from '../checkbox';
+import { Description } from '../description';
+import { FieldError } from '../field-error';
+import { Form } from '../form';
+import { Label } from '../label';
 
-import {CheckboxGroup} from "./index";
+import { CheckboxGroup } from './index';
 
 export default {
   argTypes: {},
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
   component: CheckboxGroup,
-  title: "Components/Forms/CheckboxGroup",
+  title: 'Components/Forms/CheckboxGroup',
 } as Meta<typeof CheckboxGroup>;
 
 type Story = StoryObj<typeof CheckboxGroup>;
@@ -67,7 +67,7 @@ export const WithCustomIndicator: Story = {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({isSelected}) =>
+              {({ isSelected }) =>
                 isSelected ? (
                   <svg
                     aria-hidden="true"
@@ -91,7 +91,7 @@ export const WithCustomIndicator: Story = {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({isSelected}) =>
+              {({ isSelected }) =>
                 isSelected ? (
                   <svg
                     aria-hidden="true"
@@ -117,13 +117,15 @@ export const WithCustomIndicator: Story = {
 
 export const Indeterminate: Story = {
   render: () => {
-    const [selected, setSelected] = React.useState(["coding"]);
-    const allOptions = ["coding", "design", "writing"];
+    const [selected, setSelected] = React.useState(['coding']);
+    const allOptions = ['coding', 'design', 'writing'];
 
     return (
       <div>
         <Checkbox
-          isIndeterminate={selected.length > 0 && selected.length < allOptions.length}
+          isIndeterminate={
+            selected.length > 0 && selected.length < allOptions.length
+          }
           isSelected={selected.length === allOptions.length}
           name="select-all"
           onChange={(isSelected: boolean) => {
@@ -179,9 +181,9 @@ export const Validation: Story = {
           e.preventDefault();
 
           const formData = new FormData(e.currentTarget);
-          const values = formData.getAll("preferences");
+          const values = formData.getAll('preferences');
 
-          alert(`Selected preferences: ${values.join(", ")}`);
+          alert(`Selected preferences: ${values.join(', ')}`);
         }}
       >
         <CheckboxGroup isRequired name="preferences">
@@ -211,7 +213,9 @@ export const Validation: Story = {
               Push notifications
             </Checkbox.Content>
           </Checkbox>
-          <FieldError>Please select at least one notification method.</FieldError>
+          <FieldError>
+            Please select at least one notification method.
+          </FieldError>
         </CheckboxGroup>
         <Button type="submit">Submit</Button>
       </Form>
@@ -221,7 +225,7 @@ export const Validation: Story = {
 
 export const Controlled: Story = {
   render: () => {
-    const [selected, setSelected] = React.useState(["coding", "design"]);
+    const [selected, setSelected] = React.useState(['coding', 'design']);
 
     return (
       <CheckboxGroup
@@ -255,7 +259,9 @@ export const Controlled: Story = {
             Writing
           </Checkbox.Content>
         </Checkbox>
-        <p className="my-4 text-sm text-muted">Selected: {selected.join(", ") || "None"}</p>
+        <p className="my-4 text-sm text-muted">
+          Selected: {selected.join(', ') || 'None'}
+        </p>
       </CheckboxGroup>
     );
   },

@@ -1,10 +1,10 @@
-import type {Key} from "react-aria-components";
+import type { Key } from 'react-aria-components';
 
-import {MenuTrigger, Popover} from "react-aria-components/Menu";
+import { MenuTrigger, Popover } from 'react-aria-components/Menu';
 
-import {Button} from "@/components/button";
-import {Label} from "@/components/label";
-import {Menu} from "@/components/menu";
+import { Button } from '@/components/button';
+import { Label } from '@/components/label';
+import { Menu } from '@/components/menu';
 
 export type MenuFixtureProps = {
   onAction?: (key: Key) => void;

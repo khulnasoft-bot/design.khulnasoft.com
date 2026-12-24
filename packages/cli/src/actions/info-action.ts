@@ -1,4 +1,4 @@
-import chalk from "chalk";
+import chalk from 'chalk';
 
 import {
   componentDocsUrl,
@@ -7,10 +7,10 @@ import {
   loadComponentCatalog,
   loadComponentMarkdown,
   toComponentSlug,
-} from "@helpers/component-docs";
-import {exitWithJson, fail, rethrowIfExit} from "@helpers/json-output";
-import {Logger} from "@helpers/logger";
-import {findMostMatchText} from "@helpers/math-diff";
+} from '@helpers/component-docs';
+import { exitWithJson, fail, rethrowIfExit } from '@helpers/json-output';
+import { Logger } from '@helpers/logger';
+import { findMostMatchText } from '@helpers/math-diff';
 
 export async function infoAction(component: string) {
   try {
@@ -29,16 +29,18 @@ export async function infoAction(component: string) {
 
       exitWithJson(
         {
-          command: "info",
+          command: 'info',
           error,
           ok: false,
-          ...(match ? {suggestion: match} : {}),
+          ...(match ? { suggestion: match } : {}),
         },
         1,
       );
 
       if (match) {
-        Logger.error(`Unknown component '${component}', Did you mean '${chalk.underline(match)}'?`);
+        Logger.error(
+          `Unknown component '${component}', Did you mean '${chalk.underline(match)}'?`,
+        );
       } else {
         Logger.error(`Unknown component '${component}'`);
       }
@@ -52,16 +54,22 @@ export async function infoAction(component: string) {
     if (!section) {
       const error = `No API Reference section found for '${page.slug}'. See ${componentDocsUrl(page.slug)}`;
 
-      exitWithJson({command: "info", error, ok: false}, 1);
+      exitWithJson({ command: 'info', error, ok: false }, 1);
       Logger.error(error);
       process.exit(1);
     }
 
-    exitWithJson({api: section, command: "info", component: page.slug, ok: true}, 0);
+    exitWithJson(
+      { api: section, command: 'info', component: page.slug, ok: true },
+      0,
+    );
     Logger.log(section);
   } catch (error) {
     rethrowIfExit(error);
-    fail("info", `An error occurred while fetching the API reference: ${error}`);
+    fail(
+      'info',
+      `An error occurred while fetching the API reference: ${error}`,
+    );
   }
 
   process.exit(0);

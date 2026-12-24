@@ -1,37 +1,37 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "tag-group__root",
+  base: 'tag-group__root',
 });
 
 const list = tv({
-  base: "tag-group__list",
+  base: 'tag-group__list',
 });
 
 const tag = tv({
-  base: "tag-group__tag",
+  base: 'tag-group__tag',
   variants: {
     variant: {
-      default: "tag-group__tag--variant-default",
-      surface: "tag-group__tag--variant-surface",
+      default: 'tag-group__tag--variant-default',
+      surface: 'tag-group__tag--variant-surface',
     },
     size: {
-      sm: "tag-group__tag--size-sm",
-      md: "tag-group__tag--size-md",
-      lg: "tag-group__tag--size-lg",
+      sm: 'tag-group__tag--size-sm',
+      md: 'tag-group__tag--size-md',
+      lg: 'tag-group__tag--size-lg',
     },
     isSelected: {
-      true: "tag-group__tag--is-selected",
+      true: 'tag-group__tag--is-selected',
     },
     isDisabled: {
-      true: "disabled:element-disabled",
+      true: 'disabled:element-disabled',
     },
   },
   defaultVariants: {
-    variant: "default",
-    size: "md",
+    variant: 'default',
+    size: 'md',
     isSelected: false,
     isDisabled: false,
   },
@@ -43,39 +43,39 @@ const tag = tv({
  * or custom content (gradients, images). Radius follows the tag size.
  */
 const tagBackground = tv({
-  base: "tag-group__tag-background",
+  base: 'tag-group__tag-background',
   variants: {
     size: {
-      sm: "tag-group__tag-background--size-sm",
-      md: "tag-group__tag-background--size-md",
-      lg: "tag-group__tag-background--size-lg",
+      sm: 'tag-group__tag-background--size-sm',
+      md: 'tag-group__tag-background--size-md',
+      lg: 'tag-group__tag-background--size-lg',
     },
   },
   defaultVariants: {
-    size: "md",
+    size: 'md',
   },
 });
 
 const tagLabel = tv({
-  base: "tag-group__tag-label",
+  base: 'tag-group__tag-label',
   variants: {
     size: {
-      sm: "tag-group__tag-label--size-sm",
-      md: "tag-group__tag-label--size-md",
-      lg: "tag-group__tag-label--size-lg",
+      sm: 'tag-group__tag-label--size-sm',
+      md: 'tag-group__tag-label--size-md',
+      lg: 'tag-group__tag-label--size-lg',
     },
     isSelected: {
-      true: "tag-group__tag-label--is-selected",
+      true: 'tag-group__tag-label--is-selected',
     },
   },
   defaultVariants: {
-    size: "md",
+    size: 'md',
     isSelected: false,
   },
 });
 
 const removeButton = tv({
-  base: "tag-group__remove-button",
+  base: 'tag-group__remove-button',
 });
 
 export const tagGroupClassNames = combineStyles({
@@ -95,10 +95,10 @@ export const tagGroupStyleSheet = StyleSheet.create({
    * when the tags themselves should sit centered in that width.
    */
   list: {
-    width: "100%",
-    alignItems: "flex-start",
+    width: '100%',
+    alignItems: 'flex-start',
   },
   tag: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

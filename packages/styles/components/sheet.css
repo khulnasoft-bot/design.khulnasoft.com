@@ -31,11 +31,11 @@
   @apply bg-transparent;
 }
 
-.sheet__backdrop[data-stack-index="0"].sheet__backdrop--opaque {
+.sheet__backdrop[data-stack-index='0'].sheet__backdrop--opaque {
   @apply bg-backdrop;
 }
 
-.sheet__backdrop[data-stack-index="0"].sheet__backdrop--blur {
+.sheet__backdrop[data-stack-index='0'].sheet__backdrop--blur {
   @apply bg-background/[0.01] backdrop-blur-sm;
 }
 
@@ -192,18 +192,18 @@
   @apply absolute top-3 right-3 z-10 cursor-(--cursor-interactive) text-muted outline-none no-highlight;
 
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply text-foreground;
     }
   }

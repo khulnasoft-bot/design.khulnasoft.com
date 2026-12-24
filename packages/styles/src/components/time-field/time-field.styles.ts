@@ -1,16 +1,16 @@
-import type {VariantProps} from "tailwind-variants";
+import type { VariantProps } from 'tailwind-variants';
 
-import {tv} from "tailwind-variants";
+import { tv } from 'tailwind-variants';
 
 export const timeFieldVariants = tv({
-  base: "time-field",
+  base: 'time-field',
   defaultVariants: {
     fullWidth: false,
   },
   variants: {
     fullWidth: {
-      false: "",
-      true: "time-field--full-width",
+      false: '',
+      true: 'time-field--full-width',
     },
   },
 });

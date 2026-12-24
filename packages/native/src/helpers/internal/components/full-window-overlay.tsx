@@ -1,7 +1,7 @@
-import type {ReactNode} from "react";
-import {Platform, useWindowDimensions} from "react-native";
-import ReactNativeScreensPackage from "../../../optional/react-native-screens";
-import TrueSheetPackage from "../../../optional/true-sheet";
+import type { ReactNode } from 'react';
+import { Platform, useWindowDimensions } from 'react-native';
+import ReactNativeScreensPackage from '../../../optional/react-native-screens';
+import TrueSheetPackage from '../../../optional/true-sheet';
 
 const NativeFullWindowOverlay = ReactNativeScreensPackage?.FullWindowOverlay;
 const TrueSheetOverlay = TrueSheetPackage?.TrueSheetOverlay;
@@ -11,8 +11,8 @@ const TrueSheetOverlay = TrueSheetPackage?.TrueSheetOverlay;
  * Dialogs, toasts, menus, popovers, and selects pass through here. When
  * TrueSheet is not installed, `children` render where they already do.
  */
-export function AboveNativeSheet({children}: {children: ReactNode}) {
-  const {width, height} = useWindowDimensions();
+export function AboveNativeSheet({ children }: { children: ReactNode }) {
+  const { width, height } = useWindowDimensions();
 
   if (!TrueSheetOverlay) {
     return <>{children}</>;
@@ -25,7 +25,9 @@ export function AboveNativeSheet({children}: {children: ReactNode}) {
    * The window size is the initial size; the native size overrides it as
    * soon as it is reported.
    */
-  return <TrueSheetOverlay style={{width, height}}>{children}</TrueSheetOverlay>;
+  return (
+    <TrueSheetOverlay style={{ width, height }}>{children}</TrueSheetOverlay>
+  );
 }
 
 /**
@@ -79,13 +81,19 @@ export function FullWindowOverlay({
 }: FullWindowOverlayProps) {
   const content = <AboveNativeSheet>{children}</AboveNativeSheet>;
 
-  if (Platform.OS !== "ios" || disableFullWindowOverlay || !NativeFullWindowOverlay) {
+  if (
+    Platform.OS !== 'ios' ||
+    disableFullWindowOverlay ||
+    !NativeFullWindowOverlay
+  ) {
     return content;
   }
 
   return (
     <NativeFullWindowOverlay
-      unstable_accessibilityContainerViewIsModal={unstable_accessibilityContainerViewIsModal}
+      unstable_accessibilityContainerViewIsModal={
+        unstable_accessibilityContainerViewIsModal
+      }
     >
       {content}
     </NativeFullWindowOverlay>

@@ -1,4 +1,4 @@
-import type {SlottableViewProps, ViewRef} from "../../helpers/internal/types";
+import type { SlottableViewProps, ViewRef } from '../../helpers/internal/types';
 
 /**
  * Value type for slider - single number or array for range sliders
@@ -8,7 +8,7 @@ type SliderValue = number | number[];
 /**
  * Orientation of the slider
  */
-type SliderOrientation = "horizontal" | "vertical";
+type SliderOrientation = 'horizontal' | 'vertical';
 
 /**
  * State object provided to render functions
@@ -95,7 +95,7 @@ interface SliderContextValue {
  * Props for the primitive Slider Root component.
  * Manages value state, provides context, and handles accessibility.
  */
-interface RootProps extends Omit<SlottableViewProps, "children"> {
+interface RootProps extends Omit<SlottableViewProps, 'children'> {
   /** Children content */
   children?: React.ReactNode;
 
@@ -149,7 +149,7 @@ interface RootProps extends Omit<SlottableViewProps, "children"> {
  * Props for the primitive Slider Track component.
  * Supports render-function children that receive slider state.
  */
-interface TrackProps extends Omit<SlottableViewProps, "children"> {
+interface TrackProps extends Omit<SlottableViewProps, 'children'> {
   /** Children content or render function receiving slider state */
   children?: React.ReactNode | ((props: SliderRenderProps) => React.ReactNode);
 }
@@ -174,7 +174,7 @@ interface ThumbProps extends SlottableViewProps {
  * Props for the primitive Slider Output component.
  * Supports render-function children that receive slider state.
  */
-interface OutputProps extends Omit<SlottableViewProps, "children"> {
+interface OutputProps extends Omit<SlottableViewProps, 'children'> {
   /** Children content or render function receiving slider state */
   children?: React.ReactNode | ((props: SliderRenderProps) => React.ReactNode);
 }

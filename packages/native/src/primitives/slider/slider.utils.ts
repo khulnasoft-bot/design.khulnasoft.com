@@ -6,7 +6,7 @@
  * @returns The clamped value
  */
 export function clamp(value: number, min: number, max: number): number {
-  "worklet";
+  'worklet';
   return Math.min(Math.max(value, min), max);
 }
 
@@ -17,9 +17,9 @@ export function clamp(value: number, min: number, max: number): number {
  * @returns The number of decimal places
  */
 function getDecimalPlaces(value: number): number {
-  "worklet";
-  const [mantissa = "", exponent = "0"] = String(value).split("e");
-  const decimals = mantissa.split(".")[1]?.length ?? 0;
+  'worklet';
+  const [mantissa = '', exponent = '0'] = String(value).split('e');
+  const decimals = mantissa.split('.')[1]?.length ?? 0;
   return Math.max(0, decimals - Number(exponent));
 }
 
@@ -31,8 +31,13 @@ function getDecimalPlaces(value: number): number {
  * @param step - Step increment
  * @returns The snapped value
  */
-export function snapToStep(value: number, min: number, max: number, step: number): number {
-  "worklet";
+export function snapToStep(
+  value: number,
+  min: number,
+  max: number,
+  step: number,
+): number {
+  'worklet';
   const snapped = Math.round((value - min) / step) * step + min;
   // Round to the precision of `step` and `min` to drop floating point noise
   // (e.g. 3 * 0.1 = 0.30000000000000004)
@@ -47,8 +52,12 @@ export function snapToStep(value: number, min: number, max: number, step: number
  * @param max - Maximum slider value
  * @returns The ratio (0 to 1)
  */
-export function valueToPercent(value: number, min: number, max: number): number {
-  "worklet";
+export function valueToPercent(
+  value: number,
+  min: number,
+  max: number,
+): number {
+  'worklet';
   if (max === min) {
     return 0;
   }
@@ -64,7 +73,10 @@ export function valueToPercent(value: number, min: number, max: number): number 
  * @param formatOptions - Intl.NumberFormat options
  * @returns The formatted string
  */
-export function formatValue(value: number, formatOptions?: Intl.NumberFormatOptions): string {
+export function formatValue(
+  value: number,
+  formatOptions?: Intl.NumberFormatOptions,
+): string {
   if (formatOptions) {
     return new Intl.NumberFormat(undefined, formatOptions).format(value);
   }
@@ -86,7 +98,10 @@ export function normalizeValue(value: number | number[]): number[] {
  * @param wasArray - Whether the original value was an array
  * @returns Single number or array
  */
-export function denormalizeValue(values: number[], wasArray: boolean): number | number[] {
+export function denormalizeValue(
+  values: number[],
+  wasArray: boolean,
+): number | number[] {
   if (wasArray) {
     return values;
   }

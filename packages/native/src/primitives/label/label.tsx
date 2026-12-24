@@ -1,24 +1,24 @@
-import {forwardRef} from "react";
-import {Pressable, Text as RNText} from "react-native";
-import * as Slot from "../slot";
-import type {RootProps, RootRef, TextProps, TextRef} from "./label.types";
+import { forwardRef } from 'react';
+import { Pressable, Text as RNText } from 'react-native';
+import * as Slot from '../slot';
+import type { RootProps, RootRef, TextProps, TextRef } from './label.types';
 
-const Root = forwardRef<RootRef, RootProps>(({asChild, ...props}, ref) => {
+const Root = forwardRef<RootRef, RootProps>(({ asChild, ...props }, ref) => {
   const Component = asChild ? Slot.Pressable : Pressable;
 
   return <Component ref={ref} {...props} />;
 });
 
-Root.displayName = "KhulnasoftUINative.Primitive.Label.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Label.Root';
 
 // --------------------------------------------------
 
-const Text = forwardRef<TextRef, TextProps>(({asChild, ...props}, ref) => {
+const Text = forwardRef<TextRef, TextProps>(({ asChild, ...props }, ref) => {
   const Component = asChild ? Slot.Text : RNText;
 
   return <Component ref={ref} {...props} />;
 });
 
-Text.displayName = "KhulnasoftUINative.Primitive.Label.Text";
+Text.displayName = 'KhulnasoftUINative.Primitive.Label.Text';
 
-export {Root, Text};
+export { Root, Text };

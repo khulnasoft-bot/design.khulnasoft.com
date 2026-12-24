@@ -1,13 +1,13 @@
-import typescriptParser from "@typescript-eslint/parser";
-import {defineConfig} from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
-import reactRefreshPlugin from "eslint-plugin-react-refresh";
-import globals from "globals";
+import typescriptParser from '@typescript-eslint/parser';
+import { defineConfig } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
+import reactPlugin from 'eslint-plugin-react';
+import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import globals from 'globals';
 
-import baseConfig from "./base.mjs";
+import baseConfig from './base.mjs';
 
 const config = defineConfig([
   // Next.js configs - handle both array and object formats
@@ -15,7 +15,7 @@ const config = defineConfig([
   ...(Array.isArray(nextTs) ? nextTs : [nextTs]),
   ...baseConfig,
   {
-    files: ["**/*.{js,mjs,cjs,jsx,ts,tsx}"],
+    files: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'],
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -30,54 +30,54 @@ const config = defineConfig([
     },
     plugins: {
       react: reactPlugin,
-      "react-hooks": reactHooksPlugin,
-      "react-refresh": reactRefreshPlugin,
+      'react-hooks': reactHooksPlugin,
+      'react-refresh': reactRefreshPlugin,
     },
     rules: {
-      "@next/next/no-html-link-for-pages": "off",
-      "@next/next/no-img-element": "off",
-      "no-console": "off",
-      "react-hooks/exhaustive-deps": "off",
-      "react-refresh/only-export-components": "off",
-      "react/jsx-boolean-value": [
-        "error",
-        "never",
+      '@next/next/no-html-link-for-pages': 'off',
+      '@next/next/no-img-element': 'off',
+      'no-console': 'off',
+      'react-hooks/exhaustive-deps': 'off',
+      'react-refresh/only-export-components': 'off',
+      'react/jsx-boolean-value': [
+        'error',
+        'never',
         {
-          always: ["personal"],
+          always: ['personal'],
         },
       ],
-      "react/jsx-curly-brace-presence": [
-        "error",
+      'react/jsx-curly-brace-presence': [
+        'error',
         {
-          children: "never",
-          props: "never",
+          children: 'never',
+          props: 'never',
         },
       ],
-      "react/jsx-no-leaked-render": [
-        "error",
+      'react/jsx-no-leaked-render': [
+        'error',
         {
-          validStrategies: ["coerce", "ternary"],
+          validStrategies: ['coerce', 'ternary'],
         },
       ],
-      "react/jsx-sort-props": [
-        "error",
+      'react/jsx-sort-props': [
+        'error',
         {
           callbacksLast: true,
           ignoreCase: true,
-          locale: "auto",
-          multiline: "last",
+          locale: 'auto',
+          multiline: 'last',
           noSortAlphabetically: false,
           reservedFirst: true,
           shorthandFirst: true,
           shorthandLast: false,
         },
       ],
-      "react/jsx-uses-react": "off",
-      "react/no-unescaped-entities": "off",
-      "react/prop-types": "off",
-      "react/react-in-jsx-scope": "off",
-      "react/self-closing-comp": [
-        "error",
+      'react/jsx-uses-react': 'off',
+      'react/no-unescaped-entities': 'off',
+      'react/prop-types': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react/self-closing-comp': [
+        'error',
         {
           component: true,
           html: true,
@@ -86,7 +86,7 @@ const config = defineConfig([
     },
     settings: {
       react: {
-        version: "19.3",
+        version: '19.3',
       },
     },
   },

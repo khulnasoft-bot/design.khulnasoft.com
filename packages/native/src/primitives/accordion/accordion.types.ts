@@ -4,18 +4,20 @@ import type {
   SlottablePressableProps,
   SlottableViewProps,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Internal context type for the Accordion root component
  */
 type RootContext = {
   /** Whether the accordion allows single or multiple expanded items */
-  selectionMode?: "single" | "multiple";
+  selectionMode?: 'single' | 'multiple';
   /** Currently expanded item(s) - string for single, array for multiple */
   value: (string | undefined) | string[];
   /** Callback when expanded items change */
-  onValueChange: (value: string | undefined) => void | ((value: string[]) => void);
+  onValueChange: (
+    value: string | undefined,
+  ) => void | ((value: string[]) => void);
   /** Whether expanded items can be collapsed */
   isCollapsible: boolean;
   /** Whether all accordion items are disabled */
@@ -27,7 +29,7 @@ type RootContext = {
  */
 type SingleRootProps = {
   /** Single selection mode */
-  selectionMode?: "single";
+  selectionMode?: 'single';
   /** Default expanded item in uncontrolled mode */
   defaultValue?: string | undefined;
   /** Controlled expanded item */
@@ -41,7 +43,7 @@ type SingleRootProps = {
  */
 type MultipleRootProps = {
   /** Multiple selection mode */
-  selectionMode?: "multiple";
+  selectionMode?: 'multiple';
   /** Default expanded items in uncontrolled mode */
   defaultValue?: string[];
   /** Controlled expanded items */
@@ -87,7 +89,7 @@ type HeaderProps = SlottableViewProps;
 type HeaderRef = ViewRef;
 
 /** Props for accordion item trigger */
-type TriggerProps = Omit<SlottablePressableProps, "disabled"> & {
+type TriggerProps = Omit<SlottablePressableProps, 'disabled'> & {
   isDisabled?: boolean;
 };
 /** Ref type for accordion trigger */

@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import type {TagVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {Button as ButtonPrimitive} from "react-aria-components/Button";
+import type { TagVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { Button as ButtonPrimitive } from 'react-aria-components/Button';
 
-import {tagVariants} from "@khulnasoft/styles";
-import React, {Children, createContext, use, useMemo} from "react";
-import {Tag as TagPrimitive} from "react-aria-components/TagGroup";
+import { tagVariants } from '@khulnasoft/styles';
+import React, { Children, createContext, use, useMemo } from 'react';
+import { Tag as TagPrimitive } from 'react-aria-components/TagGroup';
 
-import {pickChildren} from "../../utils/children";
-import {useResolvedClassName} from "../../utils/compose";
-import {CloseButton} from "../close-button";
-import {TagGroupContext} from "../tag-group";
+import { pickChildren } from '../../utils/children';
+import { useResolvedClassName } from '../../utils/compose';
+import { CloseButton } from '../close-button';
+import { TagGroupContext } from '../tag-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Tag Context
@@ -25,21 +25,22 @@ const TagContext = createContext<TagContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Tag Root
  * -----------------------------------------------------------------------------------------------*/
-interface TagRootProps extends ComponentPropsWithRef<typeof TagPrimitive>, TagVariants {}
+interface TagRootProps
+  extends ComponentPropsWithRef<typeof TagPrimitive>, TagVariants {}
 
-const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
-  const {size, variant} = use(TagGroupContext);
+const TagRoot = ({ children, className, ...restProps }: TagRootProps) => {
+  const { size, variant } = use(TagGroupContext);
 
-  const slots = useMemo(() => tagVariants({size, variant}), [size, variant]);
+  const slots = useMemo(() => tagVariants({ size, variant }), [size, variant]);
 
   const textValue = useMemo(() => {
-    if (typeof children === "string") {
+    if (typeof children === 'string') {
       return children;
     }
 
-    if (typeof children === "object") {
+    if (typeof children === 'object') {
       return Children.toArray(children)
-        .filter((node) => typeof node === "string")
+        .filter((node) => typeof node === 'string')
         .at(0);
     }
 
@@ -48,14 +49,14 @@ const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
 
   // Extract custom RemoveButton from children if present
   const [childrenWithoutRemoveButton, removeButtonChildren] = useMemo(() => {
-    if (typeof children === "function") {
+    if (typeof children === 'function') {
       return [children, undefined];
     }
 
     return pickChildren(children, TagRemoveButton);
   }, [children]);
 
-  const contextValue = useMemo(() => ({slots}), [slots]);
+  const contextValue = useMemo(() => ({ slots }), [slots]);
 
   return (
     <TagPrimitive
@@ -66,7 +67,7 @@ const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
     >
       {(renderProps) => (
         <TagContext value={contextValue}>
-          {typeof children === "function" ? (
+          {typeof children === 'function' ? (
             children(renderProps)
           ) : (
             <>
@@ -85,7 +86,7 @@ const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
   );
 };
 
-TagRoot.displayName = "KhulnasoftUI.Tag";
+TagRoot.displayName = 'KhulnasoftUI.Tag';
 
 /* -------------------------------------------------------------------------------------------------
  * Tag Remove Button
@@ -94,8 +95,12 @@ type TagRemoveButtonProps = ComponentPropsWithRef<typeof ButtonPrimitive> & {
   children?: React.ReactNode;
 };
 
-const TagRemoveButton = ({children, className, ...restProps}: TagRemoveButtonProps) => {
-  const {slots} = use(TagContext);
+const TagRemoveButton = ({
+  children,
+  className,
+  ...restProps
+}: TagRemoveButtonProps) => {
+  const { slots } = use(TagContext);
 
   return (
     <CloseButton
@@ -110,11 +115,11 @@ const TagRemoveButton = ({children, className, ...restProps}: TagRemoveButtonPro
   );
 };
 
-TagRemoveButton.displayName = "KhulnasoftUI.Tag.RemoveButton";
+TagRemoveButton.displayName = 'KhulnasoftUI.Tag.RemoveButton';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {TagRoot, TagRemoveButton};
+export { TagRoot, TagRemoveButton };
 
-export type {TagRootProps, TagRemoveButtonProps};
+export type { TagRootProps, TagRemoveButtonProps };

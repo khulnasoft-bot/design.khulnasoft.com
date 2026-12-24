@@ -1,13 +1,16 @@
-import {useEffect} from "react";
+import { useEffect } from 'react';
 import {
   FadeOut,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
-} from "react-native-reanimated";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState, useIsRTL} from "../../helpers/internal/hooks";
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import {
+  useCombinedAnimationDisabledState,
+  useIsRTL,
+} from '../../helpers/internal/hooks';
 import {
   createContext,
   getAnimationState,
@@ -15,8 +18,8 @@ import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
-import {useSubMenuContext as useSubMenu} from "../../primitives/sub-menu";
+} from '../../helpers/internal/utils';
+import { useSubMenuContext as useSubMenu } from '../../primitives/sub-menu';
 import {
   BACKGROUND_EXITING_DURATION,
   DEFAULT_ROOT_CONTENT_MARGIN,
@@ -24,26 +27,27 @@ import {
   DEFAULT_ROOT_CONTENT_PADDING_TOP,
   INDICATOR_SPRING_CONFIG,
   ROOT_CONTENT_SPRING_CONFIG,
-} from "./sub-menu.constants";
+} from './sub-menu.constants';
 import type {
   SubMenuAnimationContextValue,
   SubMenuRootAnimation,
   SubMenuTriggerIndicatorAnimation,
-} from "./sub-menu.types";
+} from './sub-menu.types';
 
-const [SubMenuAnimationProvider, useSubMenuAnimation] = createContext<SubMenuAnimationContextValue>(
-  {
-    name: "SubMenuAnimationContext",
-  },
-);
+const [SubMenuAnimationProvider, useSubMenuAnimation] =
+  createContext<SubMenuAnimationContextValue>({
+    name: 'SubMenuAnimationContext',
+  });
 
 /**
  * Animation hook for SubMenu root component.
  * Handles root-level animation configuration and provides
  * the combined disabled state for child components.
  */
-export function useSubMenuRootAnimation(options: {animation: SubMenuRootAnimation | undefined}) {
-  const {animation} = options;
+export function useSubMenuRootAnimation(options: {
+  animation: SubMenuRootAnimation | undefined;
+}) {
+  const { animation } = options;
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -73,13 +77,15 @@ export function useSubMenuRootAnimation(options: {animation: SubMenuRootAnimatio
 export function useRootContentContainerAnimation(options: {
   animation: SubMenuRootAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
-  const {isOpen} = useSubMenu();
-  const {triggerHeight, contentHeight, contentPaddingTop} = useSubMenuAnimation();
+  const { isOpen } = useSubMenu();
+  const { triggerHeight, contentHeight, contentPaddingTop } =
+    useSubMenuAnimation();
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { isAllAnimationsDisabled } = useAnimationSettings();
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -90,37 +96,37 @@ export function useRootContentContainerAnimation(options: {
 
   const backgroundExitingValue = getAnimationValueProperty({
     animationValue: animationConfig?.background,
-    property: "exiting",
+    property: 'exiting',
     defaultValue: FadeOut.duration(BACKGROUND_EXITING_DURATION),
   });
 
   const marginHorizontalValue = getAnimationValueProperty({
     animationValue: rootContentConfig,
-    property: "marginHorizontal",
+    property: 'marginHorizontal',
     defaultValue: DEFAULT_ROOT_CONTENT_MARGIN,
   });
 
   const marginVerticalValue = getAnimationValueProperty({
     animationValue: rootContentConfig,
-    property: "marginVertical",
+    property: 'marginVertical',
     defaultValue: DEFAULT_ROOT_CONTENT_MARGIN,
   });
 
   const paddingHorizontalValue = getAnimationValueProperty({
     animationValue: rootContentConfig,
-    property: "paddingHorizontal",
+    property: 'paddingHorizontal',
     defaultValue: DEFAULT_ROOT_CONTENT_PADDING_HORIZONTAL,
   });
 
   const paddingTopValue = getAnimationValueProperty({
     animationValue: rootContentConfig,
-    property: "paddingTop",
+    property: 'paddingTop',
     defaultValue: DEFAULT_ROOT_CONTENT_PADDING_TOP,
   });
 
   const springConfig = getAnimationValueMergedConfig({
     animationValue: rootContentConfig,
-    property: "springConfig",
+    property: 'springConfig',
     defaultValue: ROOT_CONTENT_SPRING_CONFIG,
   });
 
@@ -172,7 +178,9 @@ export function useRootContentContainerAnimation(options: {
     rOuterContainerStyle,
     rInnerContentStyle,
     /** Exit animation for the background layer (undefined when disabled) */
-    backgroundExiting: isAnimationDisabledValue ? undefined : backgroundExitingValue,
+    backgroundExiting: isAnimationDisabledValue
+      ? undefined
+      : backgroundExitingValue,
   };
 }
 
@@ -184,11 +192,11 @@ export function useSubMenuTriggerIndicatorAnimation(options: {
   animation: SubMenuTriggerIndicatorAnimation | undefined;
   isOpen: boolean;
 }) {
-  const {animation, isOpen} = options;
+  const { animation, isOpen } = options;
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -197,13 +205,13 @@ export function useSubMenuTriggerIndicatorAnimation(options: {
 
   const rotationValue = getAnimationValueProperty({
     animationValue: animationConfig?.rotation,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 90] as [number, number],
   });
 
   const rotationSpringConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.rotation,
-    property: "springConfig",
+    property: 'springConfig',
     defaultValue: INDICATOR_SPRING_CONFIG,
   });
 
@@ -226,9 +234,14 @@ export function useSubMenuTriggerIndicatorAnimation(options: {
   const rContainerStyle = useAnimatedStyle(() => {
     return {
       transform: [
-        {scaleX: isRTL ? -1 : 1},
+        { scaleX: isRTL ? -1 : 1 },
         {
-          rotate: interpolate(rotation.get(), [0, 1], [rotationValue[0], rotationValue[1]]) + "deg",
+          rotate:
+            interpolate(
+              rotation.get(),
+              [0, 1],
+              [rotationValue[0], rotationValue[1]],
+            ) + 'deg',
         },
       ],
     };
@@ -239,4 +252,8 @@ export function useSubMenuTriggerIndicatorAnimation(options: {
   };
 }
 
-export {SubMenuAnimationProvider, useSubMenuAnimation, type SubMenuAnimationContextValue};
+export {
+  SubMenuAnimationProvider,
+  useSubMenuAnimation,
+  type SubMenuAnimationContextValue,
+};

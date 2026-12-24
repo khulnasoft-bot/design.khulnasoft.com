@@ -1,6 +1,13 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {CardContent, CardDescription, CardFooter, CardHeader, CardRoot, CardTitle} from "./card";
+import {
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardRoot,
+  CardTitle,
+} from './card';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -27,7 +34,14 @@ export type Card = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFooter};
+export {
+  CardRoot,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+};
 
 export type {
   CardRootProps,
@@ -37,11 +51,11 @@ export type {
   CardDescriptionProps,
   CardContentProps,
   CardFooterProps,
-} from "./card";
+} from './card';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {cardVariants} from "@khulnasoft/styles";
+export { cardVariants } from '@khulnasoft/styles';
 
-export type {CardVariants} from "@khulnasoft/styles";
+export type { CardVariants } from '@khulnasoft/styles';

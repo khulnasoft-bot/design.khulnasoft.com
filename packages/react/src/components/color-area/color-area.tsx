@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import type {ColorAreaVariants} from "@khulnasoft/styles";
-import type {CSSProperties, ComponentPropsWithRef} from "react";
+import type { ColorAreaVariants } from '@khulnasoft/styles';
+import type { CSSProperties, ComponentPropsWithRef } from 'react';
 
-import {colorAreaVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { colorAreaVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   ColorArea as ColorAreaPrimitive,
   ColorThumb as ColorThumbPrimitive,
-} from "react-aria-components/ColorArea";
+} from 'react-aria-components/ColorArea';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorArea Context
@@ -27,9 +27,18 @@ const ColorAreaContext = createContext<ColorAreaContext>({});
 interface ColorAreaRootProps
   extends ComponentPropsWithRef<typeof ColorAreaPrimitive>, ColorAreaVariants {}
 
-const ColorAreaRoot = ({children, className, showDots, style, ...props}: ColorAreaRootProps) => {
-  const slots = React.useMemo(() => colorAreaVariants({showDots}), [showDots]);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+const ColorAreaRoot = ({
+  children,
+  className,
+  showDots,
+  style,
+  ...props
+}: ColorAreaRootProps) => {
+  const slots = React.useMemo(
+    () => colorAreaVariants({ showDots }),
+    [showDots],
+  );
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <ColorAreaContext value={contextValue}>
@@ -38,10 +47,11 @@ const ColorAreaRoot = ({children, className, showDots, style, ...props}: ColorAr
         className={useResolvedClassName(className, slots.base())}
         data-slot="color-area"
         style={(renderProps) => {
-          const userStyle = typeof style === "function" ? style(renderProps) : style;
+          const userStyle =
+            typeof style === 'function' ? style(renderProps) : style;
 
           return {
-            "--color-area-background": renderProps.defaultStyle.background,
+            '--color-area-background': renderProps.defaultStyle.background,
             ...userStyle,
           } as CSSProperties;
         }}
@@ -52,25 +62,32 @@ const ColorAreaRoot = ({children, className, showDots, style, ...props}: ColorAr
   );
 };
 
-ColorAreaRoot.displayName = "KhulnasoftUI.ColorArea";
+ColorAreaRoot.displayName = 'KhulnasoftUI.ColorArea';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorArea Thumb
  * -----------------------------------------------------------------------------------------------*/
-interface ColorAreaThumbProps extends ComponentPropsWithRef<typeof ColorThumbPrimitive> {}
+interface ColorAreaThumbProps extends ComponentPropsWithRef<
+  typeof ColorThumbPrimitive
+> {}
 
-const ColorAreaThumb = ({className, style, ...props}: ColorAreaThumbProps) => {
-  const {slots} = use(ColorAreaContext);
+const ColorAreaThumb = ({
+  className,
+  style,
+  ...props
+}: ColorAreaThumbProps) => {
+  const { slots } = use(ColorAreaContext);
 
   return (
     <ColorThumbPrimitive
       className={useResolvedClassName(className, slots?.thumb())}
       data-slot="color-area-thumb"
       style={(renderProps) => {
-        const userStyle = typeof style === "function" ? style(renderProps) : style;
+        const userStyle =
+          typeof style === 'function' ? style(renderProps) : style;
 
         return {
-          "--color-area-thumb-color": renderProps.defaultStyle.backgroundColor,
+          '--color-area-thumb-color': renderProps.defaultStyle.backgroundColor,
           ...userStyle,
         } as CSSProperties;
       }}
@@ -79,11 +96,11 @@ const ColorAreaThumb = ({className, style, ...props}: ColorAreaThumbProps) => {
   );
 };
 
-ColorAreaThumb.displayName = "KhulnasoftUI.ColorArea.Thumb";
+ColorAreaThumb.displayName = 'KhulnasoftUI.ColorArea.Thumb';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ColorAreaRoot, ColorAreaThumb};
+export { ColorAreaRoot, ColorAreaThumb };
 
-export type {ColorAreaRootProps, ColorAreaThumbProps};
+export type { ColorAreaRootProps, ColorAreaThumbProps };

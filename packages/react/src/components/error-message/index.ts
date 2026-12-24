@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ErrorMessageRoot} from "./error-message";
+import { ErrorMessageRoot } from './error-message';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,16 +17,16 @@ export type ErrorMessage = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ErrorMessageRoot};
+export { ErrorMessageRoot };
 
 export type {
   ErrorMessageRootProps,
   ErrorMessageRootProps as ErrorMessageProps,
-} from "./error-message";
+} from './error-message';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {errorMessageVariants} from "@khulnasoft/styles";
+export { errorMessageVariants } from '@khulnasoft/styles';
 
-export type {ErrorMessageVariants} from "@khulnasoft/styles";
+export type { ErrorMessageVariants } from '@khulnasoft/styles';

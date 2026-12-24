@@ -1,4 +1,4 @@
-import type {ButtonRootProps} from "../button/button.types";
+import type { ButtonRootProps } from '../button/button.types';
 
 /**
  * Props for customizing the close icon

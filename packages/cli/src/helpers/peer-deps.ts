@@ -1,7 +1,7 @@
-import {getCacheExecData} from "src/scripts/cache/cache";
-import {getLatestVersion} from "src/scripts/helpers";
+import { getCacheExecData } from 'src/scripts/cache/cache';
+import { getLatestVersion } from 'src/scripts/helpers';
 
-import {safeJsonParse} from "./utils";
+import { safeJsonParse } from './utils';
 
 /**
  * Collect the peer dependencies declared by `packages`, de-duplicated across
@@ -23,7 +23,9 @@ export async function collectPeerDependencies(
   const collected: [string, string][] = [];
 
   for (const pkg of packages) {
-    const raw = await getCacheExecData(`npm show ${pkg} peerDependencies --json`);
+    const raw = await getCacheExecData(
+      `npm show ${pkg} peerDependencies --json`,
+    );
     const peerDeps = safeJsonParse<Record<string, string>>(raw, {});
 
     for (const [peerPkg, peerRange] of Object.entries(peerDeps)) {
@@ -46,14 +48,17 @@ export async function collectPeerDependencies(
  * shell would otherwise interpret, and the resolved value is a plain version
  * so it stays safe to interpolate into the install command.
  */
-export async function resolvePeerVersion(pkg: string, range: string): Promise<string> {
+export async function resolvePeerVersion(
+  pkg: string,
+  range: string,
+): Promise<string> {
   const raw = await getCacheExecData(
     `npm view ${JSON.stringify(`${pkg}@${range}`)} version --json`,
   );
   const parsed = safeJsonParse<string | string[] | undefined>(raw, undefined);
   const resolved = Array.isArray(parsed) ? parsed.at(-1) : parsed;
 
-  if (typeof resolved === "string" && resolved) {
+  if (typeof resolved === 'string' && resolved) {
     return resolved;
   }
 

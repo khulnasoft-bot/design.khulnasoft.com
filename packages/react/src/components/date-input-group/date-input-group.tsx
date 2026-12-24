@@ -1,25 +1,28 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {DateInputGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { DateInputGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type {
   DateInputProps as DateInputPrimitiveProps,
   DateSegmentProps as DateSegmentPrimitiveProps,
   DateInputProps as TimeInputPrimitiveProps,
   DateSegmentProps as TimeSegmentPrimitiveProps,
-} from "react-aria-components/DateField";
+} from 'react-aria-components/DateField';
 
-import {dateInputGroupVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { dateInputGroupVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   DateInput as DateInputPrimitive,
   DateSegment as DateSegmentPrimitive,
-} from "react-aria-components/DateField";
-import {Group as GroupPrimitive} from "react-aria-components/Group";
+} from 'react-aria-components/DateField';
+import { Group as GroupPrimitive } from 'react-aria-components/Group';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Context
@@ -34,7 +37,9 @@ const DateInputGroupContext = createContext<DateInputGroupContext>({});
  * DateInputGroup Root
  * -----------------------------------------------------------------------------------------------*/
 interface DateInputGroupRootProps
-  extends ComponentPropsWithRef<typeof GroupPrimitive>, DateInputGroupVariants {}
+  extends
+    ComponentPropsWithRef<typeof GroupPrimitive>,
+    DateInputGroupVariants {}
 
 const DateInputGroupRoot = ({
   children,
@@ -44,10 +49,10 @@ const DateInputGroupRoot = ({
   ...props
 }: DateInputGroupRootProps) => {
   const slots = React.useMemo(
-    () => dateInputGroupVariants({fullWidth, variant}),
+    () => dateInputGroupVariants({ fullWidth, variant }),
     [fullWidth, variant],
   );
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <DateInputGroupContext value={contextValue}>
@@ -62,25 +67,27 @@ const DateInputGroupRoot = ({
   );
 };
 
-DateInputGroupRoot.displayName = "KhulnasoftUI.DateInputGroup";
+DateInputGroupRoot.displayName = 'KhulnasoftUI.DateInputGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Prefix
  * -----------------------------------------------------------------------------------------------*/
 interface DateInputGroupPrefixProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DateInputGroupPrefix = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DateInputGroupPrefix = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: DateInputGroupPrefixProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof DateInputGroupPrefixProps<E>>) => {
-  const {slots} = use(DateInputGroupContext);
+  const { slots } = use(DateInputGroupContext);
 
   return (
     <dom.div
@@ -93,7 +100,7 @@ const DateInputGroupPrefix = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-DateInputGroupPrefix.displayName = "KhulnasoftUI.DateInputGroup.Prefix";
+DateInputGroupPrefix.displayName = 'KhulnasoftUI.DateInputGroup.Prefix';
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Input
@@ -103,8 +110,11 @@ interface DateInputGroupInputProps
     DateInputPrimitiveProps,
     Partial<Omit<TimeInputPrimitiveProps, keyof DateInputPrimitiveProps>> {}
 
-const DateInputGroupInput = ({className, ...props}: DateInputGroupInputProps) => {
-  const {slots} = use(DateInputGroupContext);
+const DateInputGroupInput = ({
+  className,
+  ...props
+}: DateInputGroupInputProps) => {
+  const { slots } = use(DateInputGroupContext);
 
   // TimeInput and DateInput have compatible interfaces
   // React Aria Components will handle the correct primitive based on parent context (TimeField vs DateField)
@@ -118,7 +128,7 @@ const DateInputGroupInput = ({className, ...props}: DateInputGroupInputProps) =>
   );
 };
 
-DateInputGroupInput.displayName = "KhulnasoftUI.DateInputGroup.Input";
+DateInputGroupInput.displayName = 'KhulnasoftUI.DateInputGroup.Input';
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Segment
@@ -131,8 +141,12 @@ interface DateInputGroupSegmentProps
   className?: string;
 }
 
-const DateInputGroupSegment = ({className, segment, ...props}: DateInputGroupSegmentProps) => {
-  const {slots} = use(DateInputGroupContext);
+const DateInputGroupSegment = ({
+  className,
+  segment,
+  ...props
+}: DateInputGroupSegmentProps) => {
+  const { slots } = use(DateInputGroupContext);
 
   // TimeSegment and DateSegment have compatible interfaces
   // React Aria Components will handle the correct primitive based on parent context
@@ -147,25 +161,30 @@ const DateInputGroupSegment = ({className, segment, ...props}: DateInputGroupSeg
   );
 };
 
-DateInputGroupSegment.displayName = "KhulnasoftUI.DateInputGroup.Segment";
+DateInputGroupSegment.displayName = 'KhulnasoftUI.DateInputGroup.Segment';
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup InputContainer
  * -----------------------------------------------------------------------------------------------*/
 interface DateInputGroupInputContainerProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DateInputGroupInputContainer = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DateInputGroupInputContainer = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: DateInputGroupInputContainerProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof DateInputGroupInputContainerProps<E>>) => {
-  const {slots} = use(DateInputGroupContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof DateInputGroupInputContainerProps<E>
+  >) => {
+  const { slots } = use(DateInputGroupContext);
 
   return (
     <dom.div
@@ -178,25 +197,28 @@ const DateInputGroupInputContainer = <E extends keyof React.JSX.IntrinsicElement
   );
 };
 
-DateInputGroupInputContainer.displayName = "KhulnasoftUI.DateInputGroup.InputContainer";
+DateInputGroupInputContainer.displayName =
+  'KhulnasoftUI.DateInputGroup.InputContainer';
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Suffix
  * -----------------------------------------------------------------------------------------------*/
 interface DateInputGroupSuffixProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DateInputGroupSuffix = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DateInputGroupSuffix = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: DateInputGroupSuffixProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof DateInputGroupSuffixProps<E>>) => {
-  const {slots} = use(DateInputGroupContext);
+  const { slots } = use(DateInputGroupContext);
 
   return (
     <dom.div
@@ -209,7 +231,7 @@ const DateInputGroupSuffix = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-DateInputGroupSuffix.displayName = "KhulnasoftUI.DateInputGroup.Suffix";
+DateInputGroupSuffix.displayName = 'KhulnasoftUI.DateInputGroup.Suffix';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

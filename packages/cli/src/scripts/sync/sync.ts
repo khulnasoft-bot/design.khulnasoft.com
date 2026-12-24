@@ -1,3 +1,3 @@
-import {syncDocs} from ".";
+import { syncDocs } from '.';
 
 syncDocs();

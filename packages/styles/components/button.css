@@ -28,24 +28,24 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Pending state */
-  &[data-pending="true"] {
+  &[data-pending='true'] {
     @apply status-pending;
   }
 
   /* Active / pressed */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     background-color: var(--button-bg-pressed);
   }
 
@@ -54,7 +54,7 @@
    * open, so the scale is skipped on expanded triggers; :active still covers a real press.
    */
   &:active,
-  &[data-pressed="true"]:not([aria-expanded="true"]) {
+  &[data-pressed='true']:not([aria-expanded='true']) {
     @apply will-change-transform;
     transform: scale(0.97);
   }
@@ -62,13 +62,13 @@
   /* Hover */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       background-color: var(--button-bg-hover);
     }
   }
 
   /* SVG icon styling - exclude spinner and link-icon svgs */
-  & svg:not([data-slot="spinner"] svg, [data-slot="link-icon"] svg) {
+  & svg:not([data-slot='spinner'] svg, [data-slot='link-icon'] svg) {
     @apply pointer-events-none -mx-0.5 my-0.5 size-5 shrink-0 self-center sm:my-1 sm:size-4;
   }
 }
@@ -77,12 +77,12 @@
 .button--sm {
   @apply h-9 px-3 md:h-8;
 
-  & svg:not([data-slot="spinner"] svg, [data-slot="link-icon"] svg) {
+  & svg:not([data-slot='spinner'] svg, [data-slot='link-icon'] svg) {
     @apply size-4;
   }
 
   &:active,
-  &[data-pressed="true"]:not([aria-expanded="true"]) {
+  &[data-pressed='true']:not([aria-expanded='true']) {
     transform: scale(0.98);
   }
 }
@@ -95,7 +95,7 @@
   @apply h-11 text-base md:h-10;
 
   &:active,
-  &[data-pressed="true"]:not([aria-expanded="true"]) {
+  &[data-pressed='true']:not([aria-expanded='true']) {
     transform: scale(0.96);
   }
 }

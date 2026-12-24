@@ -1,15 +1,18 @@
-"use client";
+'use client';
 
-import type {CloseButtonVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { CloseButtonVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {closeButtonVariants} from "@khulnasoft/styles";
-import {useMemo} from "react";
-import {ButtonContext, Button as ButtonPrimitive} from "react-aria-components/Button";
-import {useSlottedContext} from "react-aria-components/slots";
+import { closeButtonVariants } from '@khulnasoft/styles';
+import { useMemo } from 'react';
+import {
+  ButtonContext,
+  Button as ButtonPrimitive,
+} from 'react-aria-components/Button';
+import { useSlottedContext } from 'react-aria-components/slots';
 
-import {useResolvedClassName} from "../../utils";
-import {CloseIcon} from "../icons";
+import { useResolvedClassName } from '../../utils';
+import { CloseIcon } from '../icons';
 
 /* -------------------------------------------------------------------------------------------------
  * Close Button Root
@@ -18,7 +21,7 @@ interface CloseButtonRootProps
   extends ComponentPropsWithRef<typeof ButtonPrimitive>, CloseButtonVariants {}
 
 const CloseButtonRoot = ({
-  "aria-label": ariaLabel,
+  'aria-label': ariaLabel,
   children,
   className,
   slot,
@@ -26,14 +29,15 @@ const CloseButtonRoot = ({
   variant,
   ...rest
 }: CloseButtonRootProps) => {
-  const styles = useMemo(() => closeButtonVariants({variant}), [variant]);
+  const styles = useMemo(() => closeButtonVariants({ variant }), [variant]);
   const slotProps = useSlottedContext(ButtonContext, slot);
   const resolvedAriaLabel =
     ariaLabel ??
-    (rest["aria-labelledby"] != null ||
-    (slotProps != null && (slotProps["aria-label"] != null || slotProps["aria-labelledby"] != null))
+    (rest['aria-labelledby'] != null ||
+    (slotProps != null &&
+      (slotProps['aria-label'] != null || slotProps['aria-labelledby'] != null))
       ? undefined
-      : "Close");
+      : 'Close');
 
   return (
     <ButtonPrimitive
@@ -45,18 +49,18 @@ const CloseButtonRoot = ({
       type="button"
       {...rest}
     >
-      {typeof children === "function"
+      {typeof children === 'function'
         ? children
         : (children ?? <CloseIcon data-slot="close-button-icon" />)}
     </ButtonPrimitive>
   );
 };
 
-CloseButtonRoot.displayName = "KhulnasoftUI.CloseButton";
+CloseButtonRoot.displayName = 'KhulnasoftUI.CloseButton';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {CloseButtonRoot};
+export { CloseButtonRoot };
 
-export type {CloseButtonRootProps};
+export type { CloseButtonRootProps };

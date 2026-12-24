@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {TextAreaRoot} from "./textarea";
+import { TextAreaRoot } from './textarea';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type TextArea = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TextAreaRoot};
+export { TextAreaRoot };
 
-export type {TextAreaRootProps, TextAreaRootProps as TextAreaProps} from "./textarea";
+export type {
+  TextAreaRootProps,
+  TextAreaRootProps as TextAreaProps,
+} from './textarea';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {textAreaVariants} from "@khulnasoft/styles";
+export { textAreaVariants } from '@khulnasoft/styles';
 
-export type {TextAreaVariants} from "@khulnasoft/styles";
+export type { TextAreaVariants } from '@khulnasoft/styles';

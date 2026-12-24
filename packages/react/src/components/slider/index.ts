@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   SliderFill,
@@ -9,7 +9,7 @@ import {
   SliderSteps,
   SliderThumb,
   SliderTrack,
-} from "./slider";
+} from './slider';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -61,11 +61,11 @@ export type {
   SliderStepsProps,
   SliderMarksProps,
   SliderMarkProps,
-} from "./slider";
+} from './slider';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {sliderVariants} from "@khulnasoft/styles";
+export { sliderVariants } from '@khulnasoft/styles';
 
-export type {SliderVariants} from "@khulnasoft/styles";
+export type { SliderVariants } from '@khulnasoft/styles';

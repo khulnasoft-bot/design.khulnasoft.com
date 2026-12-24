@@ -1,15 +1,18 @@
-import {forwardRef, useLayoutEffect, useMemo, useState} from "react";
-import {type GestureResponderEvent, View} from "react-native";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {CloseIcon} from "../../helpers/internal/components";
-import {AnimationSettingsProvider, FormFieldProvider} from "../../helpers/internal/contexts";
-import type {TextInputComponent, ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import {Button} from "../button";
-import {Input} from "../input";
-import {useSearchFieldRootAnimation} from "./search-field.animation";
-import {DISPLAY_NAME} from "./search-field.constants";
-import {searchFieldClassNames} from "./search-field.styles";
+import { forwardRef, useLayoutEffect, useMemo, useState } from 'react';
+import { type GestureResponderEvent, View } from 'react-native';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { CloseIcon } from '../../helpers/internal/components';
+import {
+  AnimationSettingsProvider,
+  FormFieldProvider,
+} from '../../helpers/internal/contexts';
+import type { TextInputComponent, ViewRef } from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import { Button } from '../button';
+import { Input } from '../input';
+import { useSearchFieldRootAnimation } from './search-field.animation';
+import { DISPLAY_NAME } from './search-field.constants';
+import { searchFieldClassNames } from './search-field.styles';
 import type {
   SearchFieldClearButtonProps,
   SearchFieldContextType,
@@ -18,18 +21,20 @@ import type {
   SearchFieldProps,
   SearchFieldSearchIconProps,
   SearchFieldSlotsContextType,
-} from "./search-field.types";
-import {SearchIcon} from "./search-icon";
+} from './search-field.types';
+import { SearchIcon } from './search-icon';
 
-const [SearchFieldProvider, useSearchField] = createContext<SearchFieldContextType>({
-  name: "SearchFieldContext",
-  strict: false,
-});
+const [SearchFieldProvider, useSearchField] =
+  createContext<SearchFieldContextType>({
+    name: 'SearchFieldContext',
+    strict: false,
+  });
 
-const [SearchFieldSlotsProvider, useSearchFieldSlots] = createContext<SearchFieldSlotsContextType>({
-  name: "SearchFieldSlotsContext",
-  strict: false,
-});
+const [SearchFieldSlotsProvider, useSearchFieldSlots] =
+  createContext<SearchFieldSlotsContextType>({
+    name: 'SearchFieldSlotsContext',
+    strict: false,
+  });
 
 /**
  * Registers an optional SearchField slot for the lifetime of the caller.
@@ -40,9 +45,11 @@ const [SearchFieldSlotsProvider, useSearchFieldSlots] = createContext<SearchFiel
  * @param setPresent - Slot setter from SearchFieldSlotsContext, or
  *   `undefined` when rendered outside SearchField
  */
-function useRegisterSearchFieldSlot(setPresent: ((isPresent: boolean) => void) | undefined): void {
+function useRegisterSearchFieldSlot(
+  setPresent: ((isPresent: boolean) => void) | undefined,
+): void {
   useLayoutEffect(() => {
-    if (typeof setPresent !== "function") {
+    if (typeof setPresent !== 'function') {
       return;
     }
 
@@ -69,9 +76,9 @@ const SearchFieldRoot = forwardRef<ViewRef, SearchFieldProps>((props, ref) => {
     ...restProps
   } = props;
 
-  const rootClassName = searchFieldClassNames.root({className});
+  const rootClassName = searchFieldClassNames.root({ className });
 
-  const {isAllAnimationsDisabled} = useSearchFieldRootAnimation({
+  const { isAllAnimationsDisabled } = useSearchFieldRootAnimation({
     animation,
   });
 
@@ -79,7 +86,7 @@ const SearchFieldRoot = forwardRef<ViewRef, SearchFieldProps>((props, ref) => {
   const [hasClearButton, setHasClearButton] = useState(false);
 
   const searchFieldContextValue = useMemo<SearchFieldContextType>(
-    () => ({value, onChange, isDisabled, isInvalid, isRequired}),
+    () => ({ value, onChange, isDisabled, isInvalid, isRequired }),
     [value, onChange, isDisabled, isInvalid, isRequired],
   );
 
@@ -94,7 +101,7 @@ const SearchFieldRoot = forwardRef<ViewRef, SearchFieldProps>((props, ref) => {
   );
 
   const formFieldContextValue = useMemo(
-    () => ({isDisabled, isInvalid, isRequired, hasFieldPadding: false}),
+    () => ({ isDisabled, isInvalid, isRequired, hasFieldPadding: false }),
     [isDisabled, isInvalid, isRequired],
   );
 
@@ -122,134 +129,147 @@ const SearchFieldRoot = forwardRef<ViewRef, SearchFieldProps>((props, ref) => {
 
 // --------------------------------------------------
 
-const SearchFieldGroup = forwardRef<ViewRef, SearchFieldGroupProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+const SearchFieldGroup = forwardRef<ViewRef, SearchFieldGroupProps>(
+  (props, ref) => {
+    const { children, className, ...restProps } = props;
 
-  const groupClassName = searchFieldClassNames.group({className});
+    const groupClassName = searchFieldClassNames.group({ className });
 
-  return (
-    <View ref={ref} className={groupClassName} {...restProps}>
-      {children}
-    </View>
-  );
-});
-
-// --------------------------------------------------
-
-const SearchFieldSearchIcon = forwardRef<ViewRef, SearchFieldSearchIconProps>((props, ref) => {
-  const {children, className, iconProps, ...restProps} = props;
-
-  const slots = useSearchFieldSlots();
-  useRegisterSearchFieldSlot(slots?.setHasSearchIcon);
-
-  const searchIconClassName = searchFieldClassNames.searchIcon({className});
-
-  return (
-    <View
-      ref={ref}
-      className={searchIconClassName}
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      {...restProps}
-    >
-      {children ?? <SearchIcon size={iconProps?.size} color={iconProps?.color} />}
-    </View>
-  );
-});
+    return (
+      <View ref={ref} className={groupClassName} {...restProps}>
+        {children}
+      </View>
+    );
+  },
+);
 
 // --------------------------------------------------
 
-const SearchFieldInput: TextInputComponent<SearchFieldInputProps> = forwardRef((props, ref) => {
-  const {
-    className,
-    containerClassName: containerClassNameProp,
-    placeholder = "Search...",
-    returnKeyType = "search",
-    accessibilityRole = "search",
-    accessibilityLabel = "Search",
-    ...restProps
-  } = props;
+const SearchFieldSearchIcon = forwardRef<ViewRef, SearchFieldSearchIconProps>(
+  (props, ref) => {
+    const { children, className, iconProps, ...restProps } = props;
 
-  const searchField = useSearchField();
-  const slots = useSearchFieldSlots();
+    const slots = useSearchFieldSlots();
+    useRegisterSearchFieldSlot(slots?.setHasSearchIcon);
 
-  const inputClassName = searchFieldClassNames.input({
-    hasSearchIcon: slots?.hasSearchIcon ?? false,
-    hasClearButton: slots?.hasClearButton ?? false,
-    className,
-  });
+    const searchIconClassName = searchFieldClassNames.searchIcon({ className });
 
-  const inputContainerClassName = searchFieldClassNames.inputContainer({
-    className: containerClassNameProp,
-  });
-
-  return (
-    <Input
-      ref={ref}
-      className={inputClassName}
-      containerClassName={inputContainerClassName}
-      value={searchField?.value}
-      onChangeText={searchField?.onChange}
-      placeholder={placeholder}
-      returnKeyType={returnKeyType}
-      accessibilityRole={accessibilityRole}
-      accessibilityLabel={accessibilityLabel}
-      {...restProps}
-    />
-  );
-});
+    return (
+      <View
+        ref={ref}
+        className={searchIconClassName}
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        {...restProps}
+      >
+        {children ?? (
+          <SearchIcon size={iconProps?.size} color={iconProps?.color} />
+        )}
+      </View>
+    );
+  },
+);
 
 // --------------------------------------------------
 
-const SearchFieldClearButton = forwardRef<ViewRef, SearchFieldClearButtonProps>((props, ref) => {
-  const {iconProps, className, children, onPress, ...restProps} = props;
+const SearchFieldInput: TextInputComponent<SearchFieldInputProps> = forwardRef(
+  (props, ref) => {
+    const {
+      className,
+      containerClassName: containerClassNameProp,
+      placeholder = 'Search...',
+      returnKeyType = 'search',
+      accessibilityRole = 'search',
+      accessibilityLabel = 'Search',
+      ...restProps
+    } = props;
 
-  const searchField = useSearchField();
-  const slots = useSearchFieldSlots();
-  const themeColorMuted = useThemeColor("muted");
+    const searchField = useSearchField();
+    const slots = useSearchFieldSlots();
 
-  /**
-   * Register before the empty-value early return so composed ClearButtons
-   * keep trailing input padding while they are visually hidden.
-   */
-  useRegisterSearchFieldSlot(slots?.setHasClearButton);
+    const inputClassName = searchFieldClassNames.input({
+      hasSearchIcon: slots?.hasSearchIcon ?? false,
+      hasClearButton: slots?.hasClearButton ?? false,
+      className,
+    });
 
-  if (searchField?.value !== undefined && searchField.value.length === 0) {
-    return null;
-  }
+    const inputContainerClassName = searchFieldClassNames.inputContainer({
+      className: containerClassNameProp,
+    });
 
-  const handlePress = (event: GestureResponderEvent) => {
-    searchField?.onChange?.("");
+    return (
+      <Input
+        ref={ref}
+        className={inputClassName}
+        containerClassName={inputContainerClassName}
+        value={searchField?.value}
+        onChangeText={searchField?.onChange}
+        placeholder={placeholder}
+        returnKeyType={returnKeyType}
+        accessibilityRole={accessibilityRole}
+        accessibilityLabel={accessibilityLabel}
+        {...restProps}
+      />
+    );
+  },
+);
 
-    if (typeof onPress === "function") {
-      onPress(event);
+// --------------------------------------------------
+
+const SearchFieldClearButton = forwardRef<ViewRef, SearchFieldClearButtonProps>(
+  (props, ref) => {
+    const { iconProps, className, children, onPress, ...restProps } = props;
+
+    const searchField = useSearchField();
+    const slots = useSearchFieldSlots();
+    const themeColorMuted = useThemeColor('muted');
+
+    /**
+     * Register before the empty-value early return so composed ClearButtons
+     * keep trailing input padding while they are visually hidden.
+     */
+    useRegisterSearchFieldSlot(slots?.setHasClearButton);
+
+    if (searchField?.value !== undefined && searchField.value.length === 0) {
+      return null;
     }
-  };
 
-  const clearButtonClassName = searchFieldClassNames.clearButton({
-    className,
-  });
+    const handlePress = (event: GestureResponderEvent) => {
+      searchField?.onChange?.('');
 
-  return (
-    <Button
-      ref={ref}
-      variant="tertiary"
-      size="sm"
-      isIconOnly
-      className={clearButtonClassName}
-      hitSlop={8}
-      accessibilityRole="button"
-      accessibilityLabel="Clear search"
-      onPress={handlePress}
-      {...restProps}
-    >
-      {children ?? (
-        <CloseIcon size={iconProps?.size ?? 14} color={iconProps?.color ?? themeColorMuted} />
-      )}
-    </Button>
-  );
-});
+      if (typeof onPress === 'function') {
+        onPress(event);
+      }
+    };
+
+    const clearButtonClassName = searchFieldClassNames.clearButton({
+      className,
+    });
+
+    return (
+      <Button
+        ref={ref}
+        variant="tertiary"
+        size="sm"
+        isIconOnly
+        className={clearButtonClassName}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel="Clear search"
+        onPress={handlePress}
+        {...restProps}
+      >
+        {children ?? (
+          <CloseIcon
+            size={iconProps?.size ?? 14}
+            color={iconProps?.color ?? themeColorMuted}
+          />
+        )}
+      </Button>
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -296,5 +316,5 @@ const CompoundSearchField = Object.assign(SearchFieldRoot, {
   ClearButton: SearchFieldClearButton,
 });
 
-export {useSearchField};
+export { useSearchField };
 export default CompoundSearchField;

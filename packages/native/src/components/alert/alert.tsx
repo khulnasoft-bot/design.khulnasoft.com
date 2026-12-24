@@ -1,15 +1,15 @@
-import {forwardRef} from "react";
+import { forwardRef } from 'react';
 import {
   KhulnasoftText,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import type {ViewRef} from "../../helpers/internal/types";
-import * as AlertPrimitives from "../../primitives/alert";
-import type * as AlertPrimitiveTypes from "../../primitives/alert/alert.types";
-import {DEFAULT_ICON_SIZE, DISPLAY_NAME} from "./alert.constants";
-import {useStatusColor} from "./alert.hooks";
-import {alertClassNames, alertStyleSheet} from "./alert.styles";
+} from '../../helpers/internal/components';
+import type { ViewRef } from '../../helpers/internal/types';
+import * as AlertPrimitives from '../../primitives/alert';
+import type * as AlertPrimitiveTypes from '../../primitives/alert/alert.types';
+import { DEFAULT_ICON_SIZE, DISPLAY_NAME } from './alert.constants';
+import { useStatusColor } from './alert.hooks';
+import { alertClassNames, alertStyleSheet } from './alert.styles';
 import type {
   AlertBackgroundProps,
   AlertContentProps,
@@ -18,8 +18,8 @@ import type {
   AlertIndicatorProps,
   AlertRootProps,
   AlertTitleProps,
-} from "./alert.types";
-import {getStatusIcon} from "./alert.utils";
+} from './alert.types';
+import { getStatusIcon } from './alert.utils';
 
 const useAlert = AlertPrimitives.useRootContext;
 
@@ -32,81 +32,113 @@ const useAlert = AlertPrimitives.useRootContext;
  * nothing. Pass `children` to host arbitrary content (gradients, images)
  * with the container's positioning and clipping applied.
  */
-const AlertBackground = forwardRef<ViewRef, AlertBackgroundProps>(({className, ...props}, ref) => {
-  const backgroundClassName = alertClassNames.background({className});
-
-  return (
-    <ThemeBackground ref={ref} className={backgroundClassName} fallbackColor="surface" {...props} />
-  );
-});
-
-// --------------------------------------------------
-
-const AlertRoot = forwardRef<AlertPrimitiveTypes.RootRef, AlertRootProps>((props, ref) => {
-  const {children, status = "default", className, style, background, ...restProps} = props;
-
-  const hasDefaultThemeBackground = useHasDefaultThemeBackground();
-
-  const rootClassName = alertClassNames.root({className});
-
-  /**
-   * Background layer rendered behind the alert surface.
-   * - `undefined`: theme-aware default when the active theme registers
-   *   default background content
-   * - custom node: replaces the default layer
-   * - `null`: removes the layer
-   */
-  const backgroundElement =
-    background !== undefined ? background : hasDefaultThemeBackground ? <AlertBackground /> : null;
-
-  return (
-    <AlertPrimitives.Root
-      ref={ref}
-      status={status}
-      className={rootClassName}
-      style={[alertStyleSheet.root, style]}
-      {...restProps}
-    >
-      {backgroundElement}
-      {children}
-    </AlertPrimitives.Root>
-  );
-});
-
-// --------------------------------------------------
-
-const AlertIndicator = forwardRef<AlertPrimitiveTypes.IndicatorRef, AlertIndicatorProps>(
-  (props, ref) => {
-    const {children, className, iconProps, ...restProps} = props;
-
-    const {status} = useAlert();
-    const statusColor = useStatusColor(status);
-
-    const indicatorClassName = alertClassNames.indicator({className});
-
-    /** Merge default color with user-provided iconProps */
-    const resolvedIconProps: AlertIconProps = {
-      size: iconProps?.size ?? DEFAULT_ICON_SIZE,
-      color: iconProps?.color ?? statusColor,
-    };
+const AlertBackground = forwardRef<ViewRef, AlertBackgroundProps>(
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = alertClassNames.background({ className });
 
     return (
-      <AlertPrimitives.Indicator ref={ref} className={indicatorClassName} {...restProps}>
-        {children ?? getStatusIcon(status, resolvedIconProps)}
-      </AlertPrimitives.Indicator>
+      <ThemeBackground
+        ref={ref}
+        className={backgroundClassName}
+        fallbackColor="surface"
+        {...props}
+      />
     );
   },
 );
 
 // --------------------------------------------------
 
-const AlertContent = forwardRef<AlertPrimitiveTypes.ContentRef, AlertContentProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+const AlertRoot = forwardRef<AlertPrimitiveTypes.RootRef, AlertRootProps>(
+  (props, ref) => {
+    const {
+      children,
+      status = 'default',
+      className,
+      style,
+      background,
+      ...restProps
+    } = props;
 
-  const contentClassName = alertClassNames.content({className});
+    const hasDefaultThemeBackground = useHasDefaultThemeBackground();
+
+    const rootClassName = alertClassNames.root({ className });
+
+    /**
+     * Background layer rendered behind the alert surface.
+     * - `undefined`: theme-aware default when the active theme registers
+     *   default background content
+     * - custom node: replaces the default layer
+     * - `null`: removes the layer
+     */
+    const backgroundElement =
+      background !== undefined ? (
+        background
+      ) : hasDefaultThemeBackground ? (
+        <AlertBackground />
+      ) : null;
+
+    return (
+      <AlertPrimitives.Root
+        ref={ref}
+        status={status}
+        className={rootClassName}
+        style={[alertStyleSheet.root, style]}
+        {...restProps}
+      >
+        {backgroundElement}
+        {children}
+      </AlertPrimitives.Root>
+    );
+  },
+);
+
+// --------------------------------------------------
+
+const AlertIndicator = forwardRef<
+  AlertPrimitiveTypes.IndicatorRef,
+  AlertIndicatorProps
+>((props, ref) => {
+  const { children, className, iconProps, ...restProps } = props;
+
+  const { status } = useAlert();
+  const statusColor = useStatusColor(status);
+
+  const indicatorClassName = alertClassNames.indicator({ className });
+
+  /** Merge default color with user-provided iconProps */
+  const resolvedIconProps: AlertIconProps = {
+    size: iconProps?.size ?? DEFAULT_ICON_SIZE,
+    color: iconProps?.color ?? statusColor,
+  };
 
   return (
-    <AlertPrimitives.Content ref={ref} className={contentClassName} {...restProps}>
+    <AlertPrimitives.Indicator
+      ref={ref}
+      className={indicatorClassName}
+      {...restProps}
+    >
+      {children ?? getStatusIcon(status, resolvedIconProps)}
+    </AlertPrimitives.Indicator>
+  );
+});
+
+// --------------------------------------------------
+
+const AlertContent = forwardRef<
+  AlertPrimitiveTypes.ContentRef,
+  AlertContentProps
+>((props, ref) => {
+  const { children, className, ...restProps } = props;
+
+  const contentClassName = alertClassNames.content({ className });
+
+  return (
+    <AlertPrimitives.Content
+      ref={ref}
+      className={contentClassName}
+      {...restProps}
+    >
       {children}
     </AlertPrimitives.Content>
   );
@@ -114,39 +146,42 @@ const AlertContent = forwardRef<AlertPrimitiveTypes.ContentRef, AlertContentProp
 
 // --------------------------------------------------
 
-const AlertTitle = forwardRef<AlertPrimitiveTypes.TitleRef, AlertTitleProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
-
-  const {status} = useAlert();
-
-  const titleClassName = alertClassNames.title({status, className});
-
-  return (
-    <AlertPrimitives.Title asChild {...restProps}>
-      <KhulnasoftText ref={ref} className={titleClassName}>
-        {children}
-      </KhulnasoftText>
-    </AlertPrimitives.Title>
-  );
-});
-
-// --------------------------------------------------
-
-const AlertDescription = forwardRef<AlertPrimitiveTypes.DescriptionRef, AlertDescriptionProps>(
+const AlertTitle = forwardRef<AlertPrimitiveTypes.TitleRef, AlertTitleProps>(
   (props, ref) => {
-    const {children, className, ...restProps} = props;
+    const { children, className, ...restProps } = props;
 
-    const descriptionClassName = alertClassNames.description({className});
+    const { status } = useAlert();
+
+    const titleClassName = alertClassNames.title({ status, className });
 
     return (
-      <AlertPrimitives.Description asChild {...restProps}>
-        <KhulnasoftText ref={ref} className={descriptionClassName}>
+      <AlertPrimitives.Title asChild {...restProps}>
+        <KhulnasoftText ref={ref} className={titleClassName}>
           {children}
         </KhulnasoftText>
-      </AlertPrimitives.Description>
+      </AlertPrimitives.Title>
     );
   },
 );
+
+// --------------------------------------------------
+
+const AlertDescription = forwardRef<
+  AlertPrimitiveTypes.DescriptionRef,
+  AlertDescriptionProps
+>((props, ref) => {
+  const { children, className, ...restProps } = props;
+
+  const descriptionClassName = alertClassNames.description({ className });
+
+  return (
+    <AlertPrimitives.Description asChild {...restProps}>
+      <KhulnasoftText ref={ref} className={descriptionClassName}>
+        {children}
+      </KhulnasoftText>
+    </AlertPrimitives.Description>
+  );
+});
 
 // --------------------------------------------------
 
@@ -199,5 +234,5 @@ const CompoundAlert = Object.assign(AlertRoot, {
   Description: AlertDescription,
 });
 
-export {useAlert};
+export { useAlert };
 export default CompoundAlert;

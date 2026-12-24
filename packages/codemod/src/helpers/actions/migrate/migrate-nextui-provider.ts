@@ -1,7 +1,14 @@
-import {KHULNASOFTUI_PROVIDER, NEXTUI_PROVIDER} from '../../../constants/prefix';
-import {getStore, updateAffectedFiles, writeFileAndUpdateStore} from '../../store';
+import {
+  KHULNASOFTUI_PROVIDER,
+  NEXTUI_PROVIDER,
+} from '../../../constants/prefix';
+import {
+  getStore,
+  updateAffectedFiles,
+  writeFileAndUpdateStore,
+} from '../../store';
 
-import {migrateByRegex} from './migrate-common';
+import { migrateByRegex } from './migrate-common';
 
 /**
  * Migrate the KhulnaSoftProvider to KhulnasoftUIProvider will directly write the file
@@ -21,7 +28,11 @@ export function migrateNextuiProvider(paths: string[]) {
 
       // Replace JSX element KhulnaSoftProvider with KhulnasoftUIProvider
       // Replace KhulnaSoftProvider with KhulnasoftUIProvider in import statements
-      ({dirtyFlag, rawContent} = migrateByRegex(rawContent, NEXTUI_PROVIDER, KHULNASOFTUI_PROVIDER));
+      ({ dirtyFlag, rawContent } = migrateByRegex(
+        rawContent,
+        NEXTUI_PROVIDER,
+        KHULNASOFTUI_PROVIDER,
+      ));
 
       if (dirtyFlag) {
         // Write the modified content back to the file

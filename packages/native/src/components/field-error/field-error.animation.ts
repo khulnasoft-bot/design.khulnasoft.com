@@ -1,11 +1,14 @@
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
-import {ENTERING_ANIMATION_CONFIG, EXITING_ANIMATION_CONFIG} from "./field-error.constants";
-import type {FieldErrorRootAnimation} from "./field-error.types";
+} from '../../helpers/internal/utils';
+import {
+  ENTERING_ANIMATION_CONFIG,
+  EXITING_ANIMATION_CONFIG,
+} from './field-error.constants';
+import type { FieldErrorRootAnimation } from './field-error.types';
 
 // --------------------------------------------------
 
@@ -16,9 +19,10 @@ import type {FieldErrorRootAnimation} from "./field-error.types";
 export function useFieldErrorRootAnimation(options: {
   animation: FieldErrorRootAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -29,13 +33,13 @@ export function useFieldErrorRootAnimation(options: {
 
   const enteringValue = getAnimationValueProperty({
     animationValue: animationConfig?.entering,
-    property: "value",
+    property: 'value',
     defaultValue: ENTERING_ANIMATION_CONFIG,
   });
 
   const exitingValue = getAnimationValueProperty({
     animationValue: animationConfig?.exiting,
-    property: "value",
+    property: 'value',
     defaultValue: EXITING_ANIMATION_CONFIG,
   });
 

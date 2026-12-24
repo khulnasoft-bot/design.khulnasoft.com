@@ -1,16 +1,17 @@
-"use client";
+'use client';
 
-import type {LabelVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { LabelVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {labelVariants} from "@khulnasoft/styles";
-import {useMemo} from "react";
-import {Label as LabelPrimitive} from "react-aria-components/Label";
+import { labelVariants } from '@khulnasoft/styles';
+import { useMemo } from 'react';
+import { Label as LabelPrimitive } from 'react-aria-components/Label';
 
 /* -------------------------------------------------------------------------------------------------
  * Label Root
  * -----------------------------------------------------------------------------------------------*/
-interface LabelRootProps extends ComponentPropsWithRef<typeof LabelPrimitive>, LabelVariants {}
+interface LabelRootProps
+  extends ComponentPropsWithRef<typeof LabelPrimitive>, LabelVariants {}
 
 const LabelRoot = ({
   children,
@@ -21,7 +22,7 @@ const LabelRoot = ({
   ...rest
 }: LabelRootProps) => {
   const resolvedClassName = useMemo(
-    () => labelVariants({className, isDisabled, isInvalid, isRequired}),
+    () => labelVariants({ className, isDisabled, isInvalid, isRequired }),
     [className, isDisabled, isInvalid, isRequired],
   );
 
@@ -32,11 +33,11 @@ const LabelRoot = ({
   );
 };
 
-LabelRoot.displayName = "KhulnasoftUI.Label";
+LabelRoot.displayName = 'KhulnasoftUI.Label';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {LabelRoot};
+export { LabelRoot };
 
-export type {LabelRootProps};
+export type { LabelRootProps };

@@ -1,74 +1,83 @@
-import {forwardRef} from "react";
-import Animated from "react-native-reanimated";
-import {KhulnasoftText} from "../../helpers/internal/components";
-import {useFormField} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {childrenToString} from "../../helpers/internal/utils";
-import {useFieldErrorRootAnimation} from "./field-error.animation";
-import {DISPLAY_NAME} from "./field-error.constants";
-import {fieldErrorClassNames} from "./field-error.styles";
-import type {FieldErrorRootProps} from "./field-error.types";
+import { forwardRef } from 'react';
+import Animated from 'react-native-reanimated';
+import { KhulnasoftText } from '../../helpers/internal/components';
+import { useFormField } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { childrenToString } from '../../helpers/internal/utils';
+import { useFieldErrorRootAnimation } from './field-error.animation';
+import { DISPLAY_NAME } from './field-error.constants';
+import { fieldErrorClassNames } from './field-error.styles';
+import type { FieldErrorRootProps } from './field-error.types';
 
 // --------------------------------------------------
 
-const FieldErrorRoot = forwardRef<ViewRef, FieldErrorRootProps>((props, ref) => {
-  const {
-    children,
-    className,
-    classNames,
-    style,
-    styles,
-    textProps,
-    isInvalid: localIsInvalid,
-    animation,
-    ...restProps
-  } = props;
+const FieldErrorRoot = forwardRef<ViewRef, FieldErrorRootProps>(
+  (props, ref) => {
+    const {
+      children,
+      className,
+      classNames,
+      style,
+      styles,
+      textProps,
+      isInvalid: localIsInvalid,
+      animation,
+      ...restProps
+    } = props;
 
-  const formField = useFormField();
+    const formField = useFormField();
 
-  // Merge form field state with local props (local takes precedence)
-  const isInvalid = localIsInvalid !== undefined ? localIsInvalid : (formField?.isInvalid ?? false);
+    // Merge form field state with local props (local takes precedence)
+    const isInvalid =
+      localIsInvalid !== undefined
+        ? localIsInvalid
+        : (formField?.isInvalid ?? false);
 
-  const isInsideField = formField?.hasFieldPadding ?? false;
+    const isInsideField = formField?.hasFieldPadding ?? false;
 
-  const {container, text} = fieldErrorClassNames.root({
-    isInsideField,
-  });
+    const { container, text } = fieldErrorClassNames.root({
+      isInsideField,
+    });
 
-  const containerClassName = container({
-    className: [className, classNames?.container],
-  });
+    const containerClassName = container({
+      className: [className, classNames?.container],
+    });
 
-  const textClassName = text({
-    className: [classNames?.text, textProps?.className],
-  });
+    const textClassName = text({
+      className: [classNames?.text, textProps?.className],
+    });
 
-  const {entering, exiting} = useFieldErrorRootAnimation({animation});
+    const { entering, exiting } = useFieldErrorRootAnimation({ animation });
 
-  if (!isInvalid) return null;
+    if (!isInvalid) return null;
 
-  const stringifiedChildren = childrenToString(children);
-  const renderedChildren = stringifiedChildren ? (
-    <KhulnasoftText className={textClassName} style={styles?.text} {...textProps}>
-      {stringifiedChildren}
-    </KhulnasoftText>
-  ) : (
-    children
-  );
+    const stringifiedChildren = childrenToString(children);
+    const renderedChildren = stringifiedChildren ? (
+      <KhulnasoftText
+        className={textClassName}
+        style={styles?.text}
+        {...textProps}
+      >
+        {stringifiedChildren}
+      </KhulnasoftText>
+    ) : (
+      children
+    );
 
-  return (
-    <Animated.View
-      ref={ref}
-      entering={entering}
-      exiting={exiting}
-      className={containerClassName}
-      style={[style, styles?.container]}
-      {...restProps}
-    >
-      {renderedChildren}
-    </Animated.View>
-  );
-});
+    return (
+      <Animated.View
+        ref={ref}
+        entering={entering}
+        exiting={exiting}
+        className={containerClassName}
+        style={[style, styles?.container]}
+        {...restProps}
+      >
+        {renderedChildren}
+      </Animated.View>
+    );
+  },
+);
 
 // --------------------------------------------------
 

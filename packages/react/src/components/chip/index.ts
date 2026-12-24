@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ChipLabel, ChipRoot} from "./chip";
+import { ChipLabel, ChipRoot } from './chip';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,13 +19,17 @@ export type Chip = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ChipRoot, ChipLabel};
+export { ChipRoot, ChipLabel };
 
-export type {ChipRootProps, ChipRootProps as ChipProps, ChipLabelProps} from "./chip";
+export type {
+  ChipRootProps,
+  ChipRootProps as ChipProps,
+  ChipLabelProps,
+} from './chip';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {chipVariants} from "@khulnasoft/styles";
+export { chipVariants } from '@khulnasoft/styles';
 
-export type {ChipVariants} from "@khulnasoft/styles";
+export type { ChipVariants } from '@khulnasoft/styles';

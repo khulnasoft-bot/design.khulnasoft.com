@@ -1,28 +1,28 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
+const fs = require('fs');
+const path = require('path');
 
-const PACKAGE_JSON_PATH = path.join(__dirname, "..", "package.json");
-const BACKUP_PATH = path.join(__dirname, "..", "package.json.backup");
-const COMPONENTS_DIR = path.join(__dirname, "..", "src", "components");
-const INDEX_TSX_PATH = path.join(__dirname, "..", "src", "index.tsx");
+const PACKAGE_JSON_PATH = path.join(__dirname, '..', 'package.json');
+const BACKUP_PATH = path.join(__dirname, '..', 'package.json.backup');
+const COMPONENTS_DIR = path.join(__dirname, '..', 'src', 'components');
+const INDEX_TSX_PATH = path.join(__dirname, '..', 'src', 'index.tsx');
 
 /**
  * Base exports that should always be preserved at the top
  */
-const BASE_EXPORTS = [".", "./styles", "./styles/vibrant", "./package.json"];
+const BASE_EXPORTS = ['.', './styles', './styles/vibrant', './package.json'];
 
 /**
  * Backup package.json to package.json.backup
  */
 function backupPackageJson() {
   try {
-    const packageJsonContent = fs.readFileSync(PACKAGE_JSON_PATH, "utf8");
-    fs.writeFileSync(BACKUP_PATH, packageJsonContent, "utf8");
-    console.log("✅ Backed up package.json to package.json.backup");
+    const packageJsonContent = fs.readFileSync(PACKAGE_JSON_PATH, 'utf8');
+    fs.writeFileSync(BACKUP_PATH, packageJsonContent, 'utf8');
+    console.log('✅ Backed up package.json to package.json.backup');
   } catch (error) {
-    console.error("❌ Error backing up package.json:", error.message);
+    console.error('❌ Error backing up package.json:', error.message);
     process.exit(1);
   }
 }
@@ -33,11 +33,11 @@ function backupPackageJson() {
 function scanComponents() {
   try {
     if (!fs.existsSync(COMPONENTS_DIR)) {
-      console.warn("⚠️  Components directory not found:", COMPONENTS_DIR);
+      console.warn('⚠️  Components directory not found:', COMPONENTS_DIR);
       return [];
     }
 
-    const entries = fs.readdirSync(COMPONENTS_DIR, {withFileTypes: true});
+    const entries = fs.readdirSync(COMPONENTS_DIR, { withFileTypes: true });
     const components = [];
 
     for (const entry of entries) {
@@ -47,7 +47,11 @@ function scanComponents() {
       }
 
       const componentName = entry.name;
-      const componentIndexPath = path.join(COMPONENTS_DIR, componentName, "index.ts");
+      const componentIndexPath = path.join(
+        COMPONENTS_DIR,
+        componentName,
+        'index.ts',
+      );
 
       // Verify index.ts exists
       if (fs.existsSync(componentIndexPath)) {
@@ -61,7 +65,7 @@ function scanComponents() {
     components.sort();
     return components;
   } catch (error) {
-    console.error("❌ Error scanning components:", error.message);
+    console.error('❌ Error scanning components:', error.message);
     process.exit(1);
   }
 }
@@ -82,9 +86,12 @@ function generateComponentExport(componentName) {
  */
 function generateExportFromSource(sourcePath) {
   // Convert src path to lib paths
-  const relativePath = sourcePath.replace("./src/", "");
-  const typesPath = `./lib/typescript/src/${relativePath}`.replace(/\.tsx?$/, ".d.ts");
-  const defaultPath = `./lib/module/${relativePath}`.replace(/\.tsx?$/, ".js");
+  const relativePath = sourcePath.replace('./src/', '');
+  const typesPath = `./lib/typescript/src/${relativePath}`.replace(
+    /\.tsx?$/,
+    '.d.ts',
+  );
+  const defaultPath = `./lib/module/${relativePath}`.replace(/\.tsx?$/, '.js');
 
   return {
     source: sourcePath,
@@ -99,17 +106,19 @@ function generateExportFromSource(sourcePath) {
 function parseIndexExports() {
   try {
     if (!fs.existsSync(INDEX_TSX_PATH)) {
-      console.warn("⚠️  index.tsx not found:", INDEX_TSX_PATH);
+      console.warn('⚠️  index.tsx not found:', INDEX_TSX_PATH);
       return {};
     }
 
-    const indexContent = fs.readFileSync(INDEX_TSX_PATH, "utf8");
+    const indexContent = fs.readFileSync(INDEX_TSX_PATH, 'utf8');
     const exports = {};
 
     // Parse Portal export: export * from './primitives/portal';
-    const portalMatch = indexContent.match(/export\s+\*\s+from\s+['"]\.\/primitives\/portal['"]/);
+    const portalMatch = indexContent.match(
+      /export\s+\*\s+from\s+['"]\.\/primitives\/portal['"]/,
+    );
     if (portalMatch) {
-      exports.portal = "./src/primitives/portal/index.ts";
+      exports.portal = './src/primitives/portal/index.ts';
     }
 
     // Parse Hooks export: export * from './helpers/external/hooks';
@@ -117,7 +126,7 @@ function parseIndexExports() {
       /export\s+\*\s+from\s+['"]\.\/helpers\/external\/hooks['"]/,
     );
     if (hooksMatch) {
-      exports.hooks = "./src/helpers/external/hooks/index.ts";
+      exports.hooks = './src/helpers/external/hooks/index.ts';
     }
 
     // Parse Contexts export: export * from './helpers/external/contexts';
@@ -125,7 +134,7 @@ function parseIndexExports() {
       /export\s+\*\s+from\s+['"]\.\/helpers\/external\/contexts['"]/,
     );
     if (contextsMatch) {
-      exports.contexts = "./src/helpers/external/contexts/index.ts";
+      exports.contexts = './src/helpers/external/contexts/index.ts';
     }
 
     // Parse Utils export: export * from './helpers/external/utils';
@@ -133,12 +142,12 @@ function parseIndexExports() {
       /export\s+\*\s+from\s+['"]\.\/helpers\/external\/utils['"]/,
     );
     if (utilsMatch) {
-      exports.utils = "./src/helpers/external/utils/index.ts";
+      exports.utils = './src/helpers/external/utils/index.ts';
     }
 
     return exports;
   } catch (error) {
-    console.error("❌ Error parsing index.tsx:", error.message);
+    console.error('❌ Error parsing index.tsx:', error.message);
     return {};
   }
 }
@@ -149,12 +158,12 @@ function parseIndexExports() {
 function updateExports() {
   try {
     // Read package.json
-    const packageJsonContent = fs.readFileSync(PACKAGE_JSON_PATH, "utf8");
+    const packageJsonContent = fs.readFileSync(PACKAGE_JSON_PATH, 'utf8');
     const packageJson = JSON.parse(packageJsonContent);
 
     // Validate structure
     if (!packageJson.exports) {
-      console.error("❌ package.json does not have an exports field");
+      console.error('❌ package.json does not have an exports field');
       process.exit(1);
     }
 
@@ -170,32 +179,35 @@ function updateExports() {
     }
 
     // Add hardcoded provider export
-    newExports["./provider"] = {
-      source: "./src/providers/khulnasoft-ui-native/index.ts",
-      types: "./lib/typescript/src/providers/khulnasoft-ui-native/index.d.ts",
-      default: "./lib/module/providers/khulnasoft-ui-native/index.js",
+    newExports['./provider'] = {
+      source: './src/providers/khulnasoft-ui-native/index.ts',
+      types: './lib/typescript/src/providers/khulnasoft-ui-native/index.d.ts',
+      default: './lib/module/providers/khulnasoft-ui-native/index.js',
     };
 
     // Add hardcoded raw provider export
-    newExports["./provider-raw"] = {
-      source: "./src/providers/khulnasoft-ui-native-raw/index.ts",
-      types: "./lib/typescript/src/providers/khulnasoft-ui-native-raw/index.d.ts",
-      default: "./lib/module/providers/khulnasoft-ui-native-raw/index.js",
+    newExports['./provider-raw'] = {
+      source: './src/providers/khulnasoft-ui-native-raw/index.ts',
+      types:
+        './lib/typescript/src/providers/khulnasoft-ui-native-raw/index.d.ts',
+      default: './lib/module/providers/khulnasoft-ui-native-raw/index.js',
     };
 
     // Parse and add portal, contexts, hooks, utils exports from index.tsx
     const indexExports = parseIndexExports();
     if (indexExports.portal) {
-      newExports["./portal"] = generateExportFromSource(indexExports.portal);
+      newExports['./portal'] = generateExportFromSource(indexExports.portal);
     }
     if (indexExports.contexts) {
-      newExports["./contexts"] = generateExportFromSource(indexExports.contexts);
+      newExports['./contexts'] = generateExportFromSource(
+        indexExports.contexts,
+      );
     }
     if (indexExports.hooks) {
-      newExports["./hooks"] = generateExportFromSource(indexExports.hooks);
+      newExports['./hooks'] = generateExportFromSource(indexExports.hooks);
     }
     if (indexExports.utils) {
-      newExports["./utils"] = generateExportFromSource(indexExports.utils);
+      newExports['./utils'] = generateExportFromSource(indexExports.utils);
     }
 
     // Scan and add component exports
@@ -211,12 +223,14 @@ function updateExports() {
     packageJson.exports = newExports;
 
     // Write updated package.json with proper formatting
-    const updatedContent = JSON.stringify(packageJson, null, 2) + "\n";
-    fs.writeFileSync(PACKAGE_JSON_PATH, updatedContent, "utf8");
+    const updatedContent = JSON.stringify(packageJson, null, 2) + '\n';
+    fs.writeFileSync(PACKAGE_JSON_PATH, updatedContent, 'utf8');
 
-    console.log(`✅ Updated package.json exports with ${components.length} components`);
+    console.log(
+      `✅ Updated package.json exports with ${components.length} components`,
+    );
   } catch (error) {
-    console.error("❌ Error updating exports:", error.message);
+    console.error('❌ Error updating exports:', error.message);
     process.exit(1);
   }
 }
@@ -228,22 +242,22 @@ function restorePackageJson() {
   try {
     // Check if backup exists
     if (!fs.existsSync(BACKUP_PATH)) {
-      console.warn("⚠️  Backup file not found:", BACKUP_PATH);
+      console.warn('⚠️  Backup file not found:', BACKUP_PATH);
       return;
     }
 
     // Read backup
-    const backupContent = fs.readFileSync(BACKUP_PATH, "utf8");
+    const backupContent = fs.readFileSync(BACKUP_PATH, 'utf8');
 
     // Restore package.json
-    fs.writeFileSync(PACKAGE_JSON_PATH, backupContent, "utf8");
-    console.log("✅ Restored package.json from backup");
+    fs.writeFileSync(PACKAGE_JSON_PATH, backupContent, 'utf8');
+    console.log('✅ Restored package.json from backup');
 
     // Delete backup file
     fs.unlinkSync(BACKUP_PATH);
-    console.log("✅ Deleted backup file");
+    console.log('✅ Deleted backup file');
   } catch (error) {
-    console.error("❌ Error restoring package.json:", error.message);
+    console.error('❌ Error restoring package.json:', error.message);
     process.exit(1);
   }
 }
@@ -254,22 +268,24 @@ function restorePackageJson() {
 function main() {
   const command = process.argv[2];
 
-  if (command === "prepack") {
-    console.log("🚀 Running prepack: updating exports...");
+  if (command === 'prepack') {
+    console.log('🚀 Running prepack: updating exports...');
     backupPackageJson();
     updateExports();
-  } else if (command === "postpack") {
-    console.log("🔄 Running postpack: restoring package.json...");
+  } else if (command === 'postpack') {
+    console.log('🔄 Running postpack: restoring package.json...');
     restorePackageJson();
-  } else if (command === "update" || !command) {
+  } else if (command === 'update' || !command) {
     // Allow running without prepack/postpack for testing
-    console.log("🔄 Running update-exports...");
+    console.log('🔄 Running update-exports...');
     backupPackageJson();
     updateExports();
     console.log('✅ Exports updated. Run with "postpack" to restore backup.');
   } else {
     console.error('❌ Invalid command. Use "prepack", "postpack", or "update"');
-    console.error("Usage: node scripts/update-exports.js [prepack|postpack|update]");
+    console.error(
+      'Usage: node scripts/update-exports.js [prepack|postpack|update]',
+    );
     process.exit(1);
   }
 }

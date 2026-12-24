@@ -1,16 +1,16 @@
-import type {ViewProps} from "react-native";
+import type { ViewProps } from 'react-native';
 import type {
   AnimatedProps,
   EasingFunction,
   EntryOrExitLayoutType,
   SharedValue,
-} from "react-native-reanimated";
-import type {Animation, AnimationRoot} from "../../helpers/internal/types";
+} from 'react-native-reanimated';
+import type { Animation, AnimationRoot } from '../../helpers/internal/types';
 
 /**
  * Skeleton animation type - defines the animation style
  */
-export type SkeletonAnimation = "shimmer" | "pulse" | "none";
+export type SkeletonAnimation = 'shimmer' | 'pulse' | 'none';
 
 /**
  * Shimmer animation configuration for Skeleton root component

@@ -2,14 +2,6 @@
   "name": "@khulnasoft/react",
   "version": "1.0.0",
   "description": "🚀 Beautiful and modern React UI library built with Tailwind CSS 4.0.",
-  "license": "Apache-2.0",
-  "type": "module",
-  "sideEffects": false,
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "author": "KhulnaSoft <support@khulnasoft.com>",
-  "homepage": "https://khulnasoft.com",
   "keywords": [
     "next",
     "next ui",
@@ -19,13 +11,19 @@
     "react components",
     "react ui"
   ],
-  "files": [
-    "dist",
-    "docs"
-  ],
-  "publishConfig": {
-    "access": "public"
+  "homepage": "https://khulnasoft.com",
+  "bugs": {
+    "url": "https://github.com/khulnasoft/design.khulnasoft.com/issues"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khulnasoft/design.khulnasoft.com.git",
+    "directory": "packages/react"
+  },
+  "license": "Apache-2.0",
+  "author": "KhulnaSoft <support@khulnasoft.com>",
+  "sideEffects": false,
+  "type": "module",
   "exports": {
     ".": {
       "import": "./src/index.ts"
@@ -36,32 +34,30 @@
       "default": "./src/styles.css"
     }
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/khulnasoft/design.khulnasoft.com.git",
-    "directory": "packages/react"
-  },
-  "bugs": {
-    "url": "https://github.com/khulnasoft/design.khulnasoft.com/issues"
-  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "docs"
+  ],
   "scripts": {
-    "dev": "rollup -c rollup.config.mjs --watch",
-    "build": "node scripts/build.mjs --tsc",
-    "build:fast": "node scripts/build.mjs",
-    "build:agent-docs": "node scripts/build-docs.mjs",
     "add:component": "node scripts/add-component.mjs",
+    "build": "node scripts/build.mjs --tsc",
+    "build:agent-docs": "node scripts/build-docs.mjs",
+    "build:fast": "node scripts/build.mjs",
+    "dev": "rollup -c rollup.config.mjs --watch",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:jsdom": "vitest run --project react-jsdom",
-    "test:browser": "vitest run --project react-browser",
-    "test:coverage": "vitest run --coverage --project react-jsdom",
-    "test:changed": "vitest related --changed --project react-jsdom",
     "prepack": "node scripts/build-docs.mjs && clean-package && node scripts/update-exports.mjs",
-    "postpack": "clean-package restore"
+    "postpack": "clean-package restore",
+    "test": "vitest run",
+    "test:browser": "vitest run --project react-browser",
+    "test:changed": "vitest related --changed --project react-jsdom",
+    "test:coverage": "vitest run --coverage --project react-jsdom",
+    "test:jsdom": "vitest run --project react-jsdom",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
   },
-  "clean-package": "./clean-package.config.json",
   "dependencies": {
     "@khulnasoft/styles": "workspace:*",
     "input-otp": "1.5.0",
@@ -97,5 +93,9 @@
     "react-aria-components": "^1.23.0",
     "react-dom": ">=19.0.0",
     "tailwindcss": ">=4.0.0"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "clean-package": "./clean-package.config.json"
 }

@@ -1,10 +1,10 @@
-import {User, render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { User, render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Checkbox} from "@/components/checkbox";
-import {CheckboxGroup} from "@/components/checkbox-group";
-import {Description} from "@/components/description";
-import {FieldError} from "@/components/field-error";
-import {Label} from "@/components/label";
+import { Checkbox } from '@/components/checkbox';
+import { CheckboxGroup } from '@/components/checkbox-group';
+import { Description } from '@/components/description';
+import { FieldError } from '@/components/field-error';
+import { Label } from '@/components/label';
 
 const renderInterests = (
   props: {
@@ -12,7 +12,7 @@ const renderInterests = (
     isInvalid?: boolean;
     onChange?: (value: string[]) => void;
     defaultValue?: string[];
-    variant?: "primary" | "secondary";
+    variant?: 'primary' | 'secondary';
   } = {},
 ) =>
   render(
@@ -47,27 +47,29 @@ const renderInterests = (
     </CheckboxGroup>,
   );
 
-describe("CheckboxGroup", () => {
+describe('CheckboxGroup', () => {
   let user: ReturnType<typeof setupUser>;
   let testUtilUser: User;
 
   beforeAll(() => {
     user = setupUser();
-    testUtilUser = new User({interactionType: "mouse"});
+    testUtilUser = new User({ interactionType: 'mouse' });
   });
 
-  it("exposes group role, BEM, and data-slot", () => {
+  it('exposes group role, BEM, and data-slot', () => {
     renderInterests();
 
-    const group = screen.getByRole("group", {name: "Select your interests"});
+    const group = screen.getByRole('group', { name: 'Select your interests' });
 
-    expect(group).toHaveAttribute("data-slot", "checkbox-group");
-    expect(group.className).toEqual(expect.stringContaining("checkbox-group"));
-    expect(screen.getByRole("checkbox", {name: "Coding"})).toBeInTheDocument();
-    expect(screen.getByText("Choose all that apply")).toBeInTheDocument();
+    expect(group).toHaveAttribute('data-slot', 'checkbox-group');
+    expect(group.className).toEqual(expect.stringContaining('checkbox-group'));
+    expect(
+      screen.getByRole('checkbox', { name: 'Coding' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Choose all that apply')).toBeInTheDocument();
   });
 
-  it("keeps item Label ids from colliding with the group Label id", () => {
+  it('keeps item Label ids from colliding with the group Label id', () => {
     render(
       <CheckboxGroup name="interests">
         <Label>Select your interests</Label>
@@ -90,73 +92,86 @@ describe("CheckboxGroup", () => {
       </CheckboxGroup>,
     );
 
-    const groupLabelId = screen.getByText("Select your interests").id;
+    const groupLabelId = screen.getByText('Select your interests').id;
 
     expect(groupLabelId).toBeTruthy();
-    expect(screen.getByText("Coding")).not.toHaveAttribute("id", groupLabelId);
-    expect(screen.getByText("Design")).not.toHaveAttribute("id", groupLabelId);
-    expect(screen.getByRole("group", {name: "Select your interests"})).toBeInTheDocument();
-    expect(screen.getByRole("checkbox", {name: "Coding"})).toBeInTheDocument();
+    expect(screen.getByText('Coding')).not.toHaveAttribute('id', groupLabelId);
+    expect(screen.getByText('Design')).not.toHaveAttribute('id', groupLabelId);
+    expect(
+      screen.getByRole('group', { name: 'Select your interests' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', { name: 'Coding' }),
+    ).toBeInTheDocument();
   });
 
-  it("exposes variant BEM modifier", () => {
-    renderInterests({variant: "secondary"});
+  it('exposes variant BEM modifier', () => {
+    renderInterests({ variant: 'secondary' });
 
-    expect(screen.getByTestId("interests").className).toEqual(
-      expect.stringContaining("checkbox-group--secondary"),
+    expect(screen.getByTestId('interests').className).toEqual(
+      expect.stringContaining('checkbox-group--secondary'),
     );
   });
 
-  it("calls onChange when selection is toggled via createTester", async () => {
+  it('calls onChange when selection is toggled via createTester', async () => {
     const onChange = vi.fn();
 
-    renderInterests({onChange});
+    renderInterests({ onChange });
 
-    const tester = testUtilUser.createTester("CheckboxGroup", {
-      root: screen.getByTestId("interests"),
+    const tester = testUtilUser.createTester('CheckboxGroup', {
+      root: screen.getByTestId('interests'),
     });
 
     expect(tester.getCheckboxes()).toHaveLength(2);
 
-    await tester.toggleCheckbox({checkbox: "Coding"});
-    expect(onChange).toHaveBeenCalledWith(["coding"]);
+    await tester.toggleCheckbox({ checkbox: 'Coding' });
+    expect(onChange).toHaveBeenCalledWith(['coding']);
     expect(tester.getSelectedCheckboxes()).toHaveLength(1);
 
-    await tester.toggleCheckbox({checkbox: "Design"});
-    expect(onChange).toHaveBeenCalledWith(["coding", "design"]);
+    await tester.toggleCheckbox({ checkbox: 'Design' });
+    expect(onChange).toHaveBeenCalledWith(['coding', 'design']);
     expect(tester.getSelectedCheckboxes()).toHaveLength(2);
   });
 
-  it("supports keyboard toggle via createTester", async () => {
+  it('supports keyboard toggle via createTester', async () => {
     const onChange = vi.fn();
 
-    renderInterests({onChange});
+    renderInterests({ onChange });
 
-    const tester = testUtilUser.createTester("CheckboxGroup", {
-      root: screen.getByTestId("interests"),
-      interactionType: "keyboard",
+    const tester = testUtilUser.createTester('CheckboxGroup', {
+      root: screen.getByTestId('interests'),
+      interactionType: 'keyboard',
     });
 
-    await tester.toggleCheckbox({checkbox: "Design", interactionType: "keyboard"});
-    expect(onChange).toHaveBeenCalledWith(["design"]);
+    await tester.toggleCheckbox({
+      checkbox: 'Design',
+      interactionType: 'keyboard',
+    });
+    expect(onChange).toHaveBeenCalledWith(['design']);
   });
 
-  it("supports group disabled state", async () => {
+  it('supports group disabled state', async () => {
     const onChange = vi.fn();
 
-    renderInterests({isDisabled: true, onChange});
+    renderInterests({ isDisabled: true, onChange });
 
-    expect(screen.getByTestId("interests")).toHaveAttribute("data-disabled", "true");
-    expect(screen.getByRole("checkbox", {name: "Coding"})).toBeDisabled();
+    expect(screen.getByTestId('interests')).toHaveAttribute(
+      'data-disabled',
+      'true',
+    );
+    expect(screen.getByRole('checkbox', { name: 'Coding' })).toBeDisabled();
 
-    await user.click(screen.getByRole("checkbox", {name: "Coding"}));
+    await user.click(screen.getByRole('checkbox', { name: 'Coding' }));
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("renders FieldError when invalid", () => {
-    renderInterests({isInvalid: true});
+  it('renders FieldError when invalid', () => {
+    renderInterests({ isInvalid: true });
 
-    expect(screen.getByText("Pick at least one")).toBeInTheDocument();
-    expect(screen.getByTestId("interests")).toHaveAttribute("data-invalid", "true");
+    expect(screen.getByText('Pick at least one')).toBeInTheDocument();
+    expect(screen.getByTestId('interests')).toHaveAttribute(
+      'data-invalid',
+      'true',
+    );
   });
 });

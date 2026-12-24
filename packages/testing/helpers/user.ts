@@ -1,5 +1,5 @@
-import {pointerMap} from "@react-aria/test-utils";
-import userEvent from "@testing-library/user-event";
+import { pointerMap } from '@react-aria/test-utils';
+import userEvent from '@testing-library/user-event';
 
 export type SetupUserOptions = Parameters<typeof userEvent.setup>[0];
 

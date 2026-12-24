@@ -1,20 +1,20 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Description} from "../description";
-import {FieldError} from "../field-error";
+import { Description } from '../description';
+import { FieldError } from '../field-error';
 
-import {Switch} from "./index";
+import { Switch } from './index';
 
 export default {
   argTypes: {},
   component: Switch,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Controls/Switch",
+  title: 'Components/Controls/Switch',
 } as Meta<typeof Switch>;
 
 type Story = StoryObj<typeof Switch>;
@@ -84,7 +84,9 @@ export const Controlled: Story = {
             Enable notifications
           </Switch.Content>
         </Switch>
-        <p className="text-sm text-muted">Switch is {isSelected ? "on" : "off"}</p>
+        <p className="text-sm text-muted">
+          Switch is {isSelected ? 'on' : 'off'}
+        </p>
       </div>
     );
   },
@@ -121,7 +123,9 @@ export const Validation: Story = {
     <Switch
       isRequired
       name="terms-switch"
-      validate={(isSelected) => (isSelected ? true : "You must accept to continue")}
+      validate={(isSelected) =>
+        isSelected ? true : 'You must accept to continue'
+      }
     >
       <Switch.Content>
         <Switch.Control>
@@ -197,18 +201,18 @@ export const WithDescription: Story = {
 export const WithCustomStyles: Story = {
   render: () => (
     <Switch aria-label="Power">
-      {({isSelected}) => (
+      {({ isSelected }) => (
         <Switch.Content>
           <Switch.Control
-            className={`h-[31px] w-[51px] bg-blue-500 ${isSelected ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.5)]" : ""}`}
+            className={`h-[31px] w-[51px] bg-blue-500 ${isSelected ? 'bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.5)]' : ''}`}
           >
             <Switch.Thumb
-              className={`size-[27px] bg-white shadow-sm ${isSelected ? "ms-[22px] shadow-lg" : ""}`}
+              className={`size-[27px] bg-white shadow-sm ${isSelected ? 'ms-[22px] shadow-lg' : ''}`}
             >
               <Switch.Icon>
                 <Icon
-                  className={`size-4 ${isSelected ? "text-cyan-600" : "text-blue-600"}`}
-                  icon={isSelected ? "gravity-ui:check" : "gravity-ui:power"}
+                  className={`size-4 ${isSelected ? 'text-cyan-600' : 'text-blue-600'}`}
+                  icon={isSelected ? 'gravity-ui:check' : 'gravity-ui:power'}
                 />
               </Switch.Icon>
             </Switch.Thumb>
@@ -223,34 +227,34 @@ export const WithIcons: Story = {
   render: () => {
     const icons = {
       lock: {
-        off: "gravity-ui:volume-fill",
-        on: "gravity-ui:volume-slash-fill",
-        selectedControlClass: "bg-blue-500",
-        selectedIconClass: "text-blue-600",
+        off: 'gravity-ui:volume-fill',
+        on: 'gravity-ui:volume-slash-fill',
+        selectedControlClass: 'bg-blue-500',
+        selectedIconClass: 'text-blue-600',
       },
       microphone: {
-        off: "gravity-ui:microphone",
-        on: "gravity-ui:microphone-slash",
-        selectedControlClass: "bg-red-500",
-        selectedIconClass: "text-red-600",
+        off: 'gravity-ui:microphone',
+        on: 'gravity-ui:microphone-slash',
+        selectedControlClass: 'bg-red-500',
+        selectedIconClass: 'text-red-600',
       },
       check: {
-        off: "gravity-ui:power",
-        on: "gravity-ui:check",
-        selectedControlClass: "bg-green-500",
-        selectedIconClass: "text-green-600",
+        off: 'gravity-ui:power',
+        on: 'gravity-ui:check',
+        selectedControlClass: 'bg-green-500',
+        selectedIconClass: 'text-green-600',
       },
       darkMode: {
-        off: "gravity-ui:moon",
-        on: "gravity-ui:sun",
-        selectedControlClass: "",
-        selectedIconClass: "",
+        off: 'gravity-ui:moon',
+        on: 'gravity-ui:sun',
+        selectedControlClass: '',
+        selectedIconClass: '',
       },
       notification: {
-        off: "gravity-ui:bell-slash",
-        on: "gravity-ui:bell-fill",
-        selectedControlClass: "bg-purple-500",
-        selectedIconClass: "text-purple-600",
+        off: 'gravity-ui:bell-slash',
+        on: 'gravity-ui:bell-fill',
+        selectedControlClass: 'bg-purple-500',
+        selectedIconClass: 'text-purple-600',
       },
     };
 
@@ -258,13 +262,15 @@ export const WithIcons: Story = {
       <div className="flex gap-3">
         {Object.entries(icons).map(([key, value]) => (
           <Switch key={key} defaultSelected aria-label={key} size="lg">
-            {({isSelected}) => (
+            {({ isSelected }) => (
               <Switch.Content>
-                <Switch.Control className={isSelected ? value.selectedControlClass : ""}>
+                <Switch.Control
+                  className={isSelected ? value.selectedControlClass : ''}
+                >
                   <Switch.Thumb>
                     <Switch.Icon>
                       <Icon
-                        className={`${isSelected ? `opacity-100 ${value.selectedIconClass}` : "opacity-70"} size-3 text-inherit`}
+                        className={`${isSelected ? `opacity-100 ${value.selectedIconClass}` : 'opacity-70'} size-3 text-inherit`}
                         icon={isSelected ? value.on : value.off}
                       />
                     </Switch.Icon>
@@ -282,12 +288,12 @@ export const WithIcons: Story = {
 export const RenderProps: Story = {
   render: () => (
     <Switch>
-      {({isSelected}) => (
+      {({ isSelected }) => (
         <Switch.Content>
           <Switch.Control>
             <Switch.Thumb />
           </Switch.Control>
-          {isSelected ? "Enabled" : "Disabled"}
+          {isSelected ? 'Enabled' : 'Disabled'}
         </Switch.Content>
       )}
     </Switch>

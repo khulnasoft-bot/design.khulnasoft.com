@@ -1,11 +1,11 @@
-export const REDUCE_MOTION_ADDON_ID = "khulnasoftui-reduce-motion-addon";
-export const REDUCE_MOTION_GLOBAL_TYPE_ID = "khulnasoftui-reduce-motion";
-export const REDUCE_MOTION_PARAM_KEY = "khulnasoftui-reduce-motion";
+export const REDUCE_MOTION_ADDON_ID = 'khulnasoftui-reduce-motion-addon';
+export const REDUCE_MOTION_GLOBAL_TYPE_ID = 'khulnasoftui-reduce-motion';
+export const REDUCE_MOTION_PARAM_KEY = 'khulnasoftui-reduce-motion';
 
-export const REDUCE_MOTION_VALUES = ["true", "false"] as const;
+export const REDUCE_MOTION_VALUES = ['true', 'false'] as const;
 export type ReduceMotionKey = (typeof REDUCE_MOTION_VALUES)[number];
 
-export const DEFAULT_REDUCE_MOTION: ReduceMotionKey = "false";
+export const DEFAULT_REDUCE_MOTION: ReduceMotionKey = 'false';
 
 export interface ReduceMotionOption {
   value: ReduceMotionKey;
@@ -15,13 +15,13 @@ export interface ReduceMotionOption {
 
 export const REDUCE_MOTION_OPTIONS: ReduceMotionOption[] = [
   {
-    value: "false",
-    title: "Motion On",
-    icon: "play",
+    value: 'false',
+    title: 'Motion On',
+    icon: 'play',
   },
   {
-    value: "true",
-    title: "Motion Reduced",
-    icon: "stop",
+    value: 'true',
+    title: 'Motion Reduced',
+    icon: 'stop',
   },
 ];

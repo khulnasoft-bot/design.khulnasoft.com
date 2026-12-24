@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ColorInputGroupInput,
   ColorInputGroupPrefix,
   ColorInputGroupRoot,
   ColorInputGroupSuffix,
-} from "./color-input-group";
+} from './color-input-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -28,7 +28,12 @@ export type ColorInputGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ColorInputGroupInput, ColorInputGroupPrefix, ColorInputGroupRoot, ColorInputGroupSuffix};
+export {
+  ColorInputGroupInput,
+  ColorInputGroupPrefix,
+  ColorInputGroupRoot,
+  ColorInputGroupSuffix,
+};
 
 export type {
   ColorInputGroupRootProps,
@@ -36,11 +41,11 @@ export type {
   ColorInputGroupInputProps,
   ColorInputGroupPrefixProps,
   ColorInputGroupSuffixProps,
-} from "./color-input-group";
+} from './color-input-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorInputGroupVariants} from "@khulnasoft/styles";
+export { colorInputGroupVariants } from '@khulnasoft/styles';
 
-export type {ColorInputGroupVariants} from "@khulnasoft/styles";
+export type { ColorInputGroupVariants } from '@khulnasoft/styles';

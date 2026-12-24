@@ -1,44 +1,48 @@
-import type {Meta} from "@storybook/react";
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Button} from "../button";
-import {Chip} from "../chip";
+import { Button } from '../button';
+import { Chip } from '../chip';
 
-import {Disclosure} from "./index";
+import { Disclosure } from './index';
 
 export default {
   argTypes: {
     isDisabled: {
       control: {
-        type: "boolean",
+        type: 'boolean',
       },
     },
     isExpanded: {
       control: {
-        type: "boolean",
+        type: 'boolean',
       },
     },
   },
   component: Disclosure,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Navigation/Disclosure",
+  title: 'Components/Navigation/Disclosure',
 } as Meta<typeof Disclosure>;
 
-const defaultArgs: Disclosure["RootProps"] = {
+const defaultArgs: Disclosure['RootProps'] = {
   isDisabled: false,
   isExpanded: false,
 };
 
-const Template = (props: Disclosure["RootProps"]) => {
+const Template = (props: Disclosure['RootProps']) => {
   const [isExpanded, setIsExpanded] = React.useState(props.isExpanded ?? false);
 
   return (
     <div className="w-full max-w-md text-center">
-      <Disclosure {...props} isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+      <Disclosure
+        {...props}
+        isExpanded={isExpanded}
+        onExpandedChange={setIsExpanded}
+      >
         <Disclosure.Heading>
           <Button slot="trigger" variant="secondary">
             <Icon icon="gravity-ui:qr-code" />
@@ -49,14 +53,17 @@ const Template = (props: Disclosure["RootProps"]) => {
         <Disclosure.Content>
           <Disclosure.Body className="flex flex-col items-center rounded-3xl bg-surface p-2 p-4 text-center shadow-surface">
             <p className="text-sm text-muted">
-              Scan this QR code with your camera app to preview the KhulnasoftUI native components.
+              Scan this QR code with your camera app to preview the KhulnasoftUI
+              native components.
             </p>
             <img
               alt="Expo Go QR Code"
               className="aspect-square w-full max-w-54 object-cover"
               src="https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png"
             />
-            <p className="text-sm text-muted">Expo must be installed on your device.</p>
+            <p className="text-sm text-muted">
+              Expo must be installed on your device.
+            </p>
             <Button className="mt-4" variant="primary">
               <Icon icon="tabler:brand-apple-filled" />
               Download on App Store
@@ -68,20 +75,24 @@ const Template = (props: Disclosure["RootProps"]) => {
   );
 };
 
-const ControlledTemplate = (props: Disclosure["RootProps"]) => {
+const ControlledTemplate = (props: Disclosure['RootProps']) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   return (
     <div className="w-full max-w-md space-y-4">
       <div className="flex items-center gap-4">
         <Button variant="primary" onPress={() => setIsExpanded(!isExpanded)}>
-          {isExpanded ? "Collapse" : "Expand"} from outside
+          {isExpanded ? 'Collapse' : 'Expand'} from outside
         </Button>
-        <Chip color={isExpanded ? "success" : "default"}>
-          State: {isExpanded ? "Expanded" : "Collapsed"}
+        <Chip color={isExpanded ? 'success' : 'default'}>
+          State: {isExpanded ? 'Expanded' : 'Collapsed'}
         </Chip>
       </div>
-      <Disclosure {...props} isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+      <Disclosure
+        {...props}
+        isExpanded={isExpanded}
+        onExpandedChange={setIsExpanded}
+      >
         <Disclosure.Trigger className="mb-2 flex w-full items-center justify-between rounded-md border border-gray-300 px-4 py-2 text-start hover:bg-gray-50">
           <span>Toggle content</span>
           <Icon
@@ -92,8 +103,8 @@ const ControlledTemplate = (props: Disclosure["RootProps"]) => {
         <Disclosure.Content>
           <Disclosure.Body className="rounded-lg border p-4">
             <p className="text-sm">
-              This disclosure is controlled from outside. You can toggle it using the button above
-              or by clicking the trigger.
+              This disclosure is controlled from outside. You can toggle it
+              using the button above or by clicking the trigger.
             </p>
           </Disclosure.Body>
         </Disclosure.Content>
@@ -102,12 +113,16 @@ const ControlledTemplate = (props: Disclosure["RootProps"]) => {
   );
 };
 
-const ProductDetailsTemplate = (props: Disclosure["RootProps"]) => {
+const ProductDetailsTemplate = (props: Disclosure['RootProps']) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   return (
     <div className="w-full max-w-md">
-      <Disclosure {...props} isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
+      <Disclosure
+        {...props}
+        isExpanded={isExpanded}
+        onExpandedChange={setIsExpanded}
+      >
         <Disclosure.Trigger className="flex w-full items-center justify-between rounded-md border border-gray-300 px-4 py-2 text-start hover:bg-gray-50">
           <span className="flex items-center gap-2">
             <Icon icon="gravity-ui:box" />
@@ -115,7 +130,9 @@ const ProductDetailsTemplate = (props: Disclosure["RootProps"]) => {
           </span>
           <Icon
             className="size-4 transition-transform duration-200"
-            icon={isExpanded ? "gravity-ui:chevron-up" : "gravity-ui:chevron-down"}
+            icon={
+              isExpanded ? 'gravity-ui:chevron-up' : 'gravity-ui:chevron-down'
+            }
           />
         </Disclosure.Trigger>
         <Disclosure.Content>

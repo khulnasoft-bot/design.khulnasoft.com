@@ -1,13 +1,13 @@
-import type {AvatarSize} from "./avatar.types";
+import type { AvatarSize } from './avatar.types';
 
 /**
  * Display names for Avatar components
  */
 export const AVATAR_DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.Avatar",
-  IMAGE: "KhulnasoftUINative.Avatar.Image",
-  FALLBACK: "KhulnasoftUINative.Avatar.Fallback",
-  BACKGROUND: "KhulnasoftUINative.Avatar.Background",
+  ROOT: 'KhulnasoftUINative.Avatar',
+  IMAGE: 'KhulnasoftUINative.Avatar.Image',
+  FALLBACK: 'KhulnasoftUINative.Avatar.Fallback',
+  BACKGROUND: 'KhulnasoftUINative.Avatar.Background',
 };
 
 /**

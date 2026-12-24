@@ -29,7 +29,7 @@
 }
 
 /* Disabled state */
-.tag:is([data-disabled="true"], [aria-disabled="true"]) {
+.tag:is([data-disabled='true'], [aria-disabled='true']) {
   @apply status-disabled;
 }
 
@@ -39,16 +39,16 @@
 }
 
 /* Pressed/Active state */
-.tag:is(:active, [data-pressed="true"]) {
+.tag:is(:active, [data-pressed='true']) {
 }
 
 /* Selected state */
-.tag:is([data-selected="true"], [aria-selected="true"]) {
+.tag:is([data-selected='true'], [aria-selected='true']) {
   @apply bg-accent-soft text-accent-soft-foreground;
 
   /* Selected + Hover state */
   @media (hover: hover) {
-    &:is(:hover, [data-hovered="true"]) {
+    &:is(:hover, [data-hovered='true']) {
       @apply bg-accent-soft-hover;
     }
   }
@@ -73,7 +73,9 @@
 
   /* Hover state (when not selected or disabled) */
   @media (hover: hover) {
-    &:is(:hover, [data-hovered="true"]):not([data-selected="true"]):not([data-disabled="true"]) {
+    &:is(:hover, [data-hovered='true']):not([data-selected='true']):not(
+        [data-disabled='true']
+      ) {
       @apply bg-default-hover;
     }
   }
@@ -84,7 +86,9 @@
 
   /* Hover state (when not selected or disabled) */
   @media (hover: hover) {
-    &:is(:hover, [data-hovered="true"]):not([data-selected="true"]):not([data-disabled="true"]) {
+    &:is(:hover, [data-hovered='true']):not([data-selected='true']):not(
+        [data-disabled='true']
+      ) {
       @apply bg-surface-hover;
     }
   }

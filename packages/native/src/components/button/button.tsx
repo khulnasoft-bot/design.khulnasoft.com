@@ -1,32 +1,36 @@
-import {forwardRef, useMemo} from "react";
-import type {PressableStateCallbackType} from "react-native";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {colorKit} from "../../helpers/external/utils";
+import { forwardRef, useMemo } from 'react';
+import type { PressableStateCallbackType } from 'react-native';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { colorKit } from '../../helpers/external/utils';
 import {
   KhulnasoftText,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import {childrenToString, createContext} from "../../helpers/internal/utils";
+} from '../../helpers/internal/components';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import { childrenToString, createContext } from '../../helpers/internal/utils';
 import {
   PressableFeedback,
   type PressableFeedbackHighlightAnimation,
   type PressableFeedbackRippleAnimation,
   type PressableFeedbackScaleAnimation,
-} from "../pressable-feedback";
-import {DISPLAY_NAME} from "./button.constants";
-import {buttonClassNames, buttonStyleSheet} from "./button.styles";
+} from '../pressable-feedback';
+import { DISPLAY_NAME } from './button.constants';
+import { buttonClassNames, buttonStyleSheet } from './button.styles';
 import type {
   ButtonBackgroundProps,
   ButtonContextValue,
   ButtonLabelProps,
   ButtonRootProps,
-} from "./button.types";
-import {isAnimationDisabled, resolveAnimationObject} from "./button.utils";
+} from './button.types';
+import { isAnimationDisabled, resolveAnimationObject } from './button.utils';
 
 const [ButtonProvider, useButton] = createContext<ButtonContextValue>({
-  name: "ButtonContext",
+  name: 'ButtonContext',
 });
 
 // --------------------------------------------------
@@ -40,8 +44,8 @@ const [ButtonProvider, useButton] = createContext<ButtonContextValue>({
  * applied.
  */
 const ButtonBackground = forwardRef<ViewRef, ButtonBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const {size} = useButton();
+  ({ className, ...props }, ref) => {
+    const { size } = useButton();
 
     const backgroundClassName = buttonClassNames.background({
       size,
@@ -64,16 +68,16 @@ const ButtonBackground = forwardRef<ViewRef, ButtonBackgroundProps>(
 const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
   const {
     children,
-    variant = "primary",
-    feedbackVariant = "scale-highlight",
+    variant = 'primary',
+    feedbackVariant = 'scale-highlight',
     animation,
-    size = "md",
+    size = 'md',
     isIconOnly = false,
     isDisabled = false,
     className,
     style,
     background,
-    accessibilityRole = "button",
+    accessibilityRole = 'button',
     ...restProps
   } = props;
 
@@ -84,7 +88,12 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
     themeColorDefaultHover,
     themeColorDangerHover,
     themeColorDangerSoftHover,
-  ] = useThemeColor(["accent-hover", "default-hover", "danger-hover", "danger-soft-hover"]);
+  ] = useThemeColor([
+    'accent-hover',
+    'default-hover',
+    'danger-hover',
+    'danger-soft-hover',
+  ]);
 
   const stringifiedChildren = childrenToString(children);
 
@@ -101,30 +110,36 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
 
   const highlightColorMap = useMemo(() => {
     switch (variant) {
-      case "primary":
+      case 'primary':
         return themeColorAccentHover;
       // Themes with default background content (e.g. glass) render a
       // translucent surface, so the hover overlay uses a subtler alpha to
       // avoid washing out the blur layer underneath.
-      case "secondary":
+      case 'secondary':
         return hasDefaultThemeBackground
           ? colorKit.setAlpha(themeColorDefaultHover, 0.2).hex()
           : themeColorDefaultHover;
-      case "tertiary":
+      case 'tertiary':
         return hasDefaultThemeBackground
           ? colorKit.setAlpha(themeColorDefaultHover, 0.2).hex()
           : themeColorDefaultHover;
-      case "outline":
+      case 'outline':
         return colorKit
-          .setAlpha(themeColorDefaultHover, hasDefaultThemeBackground ? 0.05 : 0.3)
+          .setAlpha(
+            themeColorDefaultHover,
+            hasDefaultThemeBackground ? 0.05 : 0.3,
+          )
           .hex();
-      case "ghost":
+      case 'ghost':
         return colorKit
-          .setAlpha(themeColorDefaultHover, hasDefaultThemeBackground ? 0.05 : 0.3)
+          .setAlpha(
+            themeColorDefaultHover,
+            hasDefaultThemeBackground ? 0.05 : 0.3,
+          )
           .hex();
-      case "danger":
+      case 'danger':
         return themeColorDangerHover;
-      case "danger-soft":
+      case 'danger-soft':
         return themeColorDangerSoftHover;
     }
   }, [
@@ -137,14 +152,14 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
   ]);
 
   const highlightAnimationConfig = useMemo(() => {
-    if (feedbackVariant !== "scale-highlight") {
+    if (feedbackVariant !== 'scale-highlight') {
       return undefined;
     }
 
-    const highlightAnimation = resolvedAnimation?.["highlight"] as
+    const highlightAnimation = resolvedAnimation?.['highlight'] as
       PressableFeedbackHighlightAnimation | undefined;
 
-    if (highlightAnimation === false || highlightAnimation === "disabled") {
+    if (highlightAnimation === false || highlightAnimation === 'disabled') {
       return undefined;
     }
 
@@ -157,7 +172,7 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
       },
     };
 
-    if (typeof highlightAnimation === "object" && highlightAnimation !== null) {
+    if (typeof highlightAnimation === 'object' && highlightAnimation !== null) {
       return {
         backgroundColor: {
           ...defaultConfig.backgroundColor,
@@ -171,26 +186,26 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
     }
 
     return defaultConfig;
-  }, [feedbackVariant, highlightColorMap, resolvedAnimation?.["highlight"]]);
+  }, [feedbackVariant, highlightColorMap, resolvedAnimation?.['highlight']]);
 
   const rippleAnimationConfig = useMemo(() => {
-    if (feedbackVariant !== "scale-ripple") {
+    if (feedbackVariant !== 'scale-ripple') {
       return undefined;
     }
 
-    const rippleAnimation = resolvedAnimation?.["ripple"] as
+    const rippleAnimation = resolvedAnimation?.['ripple'] as
       PressableFeedbackRippleAnimation | undefined;
 
-    if (rippleAnimation === false || rippleAnimation === "disabled") {
+    if (rippleAnimation === false || rippleAnimation === 'disabled') {
       return undefined;
     }
 
     const defaultConfig = {
-      backgroundColor: {value: highlightColorMap},
-      opacity: {value: [0, 1, 0] as [number, number, number]},
+      backgroundColor: { value: highlightColorMap },
+      opacity: { value: [0, 1, 0] as [number, number, number] },
     };
 
-    if (typeof rippleAnimation === "object" && rippleAnimation !== null) {
+    if (typeof rippleAnimation === 'object' && rippleAnimation !== null) {
       return {
         backgroundColor: {
           ...defaultConfig.backgroundColor,
@@ -210,23 +225,23 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
     }
 
     return defaultConfig;
-  }, [feedbackVariant, highlightColorMap, resolvedAnimation?.["ripple"]]);
+  }, [feedbackVariant, highlightColorMap, resolvedAnimation?.['ripple']]);
 
-  const scaleAnimation = resolvedAnimation?.["scale"] as
+  const scaleAnimation = resolvedAnimation?.['scale'] as
     PressableFeedbackScaleAnimation | undefined;
 
   const rootAnimation = useMemo(() => {
     if (allAnimationsDisabled) {
-      return "disable-all" as const;
+      return 'disable-all' as const;
     }
-    if (feedbackVariant === "none") {
+    if (feedbackVariant === 'none') {
       return false as const;
     }
-    if (scaleAnimation === false || scaleAnimation === "disabled") {
+    if (scaleAnimation === false || scaleAnimation === 'disabled') {
       return false as const;
     }
-    if (typeof scaleAnimation === "object" && scaleAnimation !== null) {
-      return {scale: scaleAnimation};
+    if (typeof scaleAnimation === 'object' && scaleAnimation !== null) {
+      return { scale: scaleAnimation };
     }
     return undefined;
   }, [allAnimationsDisabled, feedbackVariant, scaleAnimation]);
@@ -240,7 +255,11 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
     [size, variant, isDisabled],
   );
 
-  const content = stringifiedChildren ? <ButtonLabel>{stringifiedChildren}</ButtonLabel> : children;
+  const content = stringifiedChildren ? (
+    <ButtonLabel>{stringifiedChildren}</ButtonLabel>
+  ) : (
+    children
+  );
 
   /**
    * Background layer rendered behind the button surface.
@@ -252,7 +271,8 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
   const backgroundElement =
     background !== undefined ? (
       background
-    ) : hasDefaultThemeBackground && (variant === "secondary" || variant === "tertiary") ? (
+    ) : hasDefaultThemeBackground &&
+      (variant === 'secondary' || variant === 'tertiary') ? (
       <ButtonBackground />
     ) : null;
 
@@ -263,22 +283,27 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
         isDisabled={isDisabled}
         className={rootClassName}
         style={
-          typeof style === "function"
-            ? (state: PressableStateCallbackType) => [buttonStyleSheet.buttonRoot, style(state)]
+          typeof style === 'function'
+            ? (state: PressableStateCallbackType) => [
+                buttonStyleSheet.buttonRoot,
+                style(state),
+              ]
             : [buttonStyleSheet.buttonRoot, style]
         }
         accessibilityRole={accessibilityRole}
-        accessibilityState={{disabled: isDisabled}}
+        accessibilityState={{ disabled: isDisabled }}
         animation={rootAnimation}
         {...restProps}
       >
         {backgroundElement}
-        {feedbackVariant === "scale-highlight" && highlightAnimationConfig !== undefined && (
-          <PressableFeedback.Highlight animation={highlightAnimationConfig} />
-        )}
-        {feedbackVariant === "scale-ripple" && rippleAnimationConfig !== undefined && (
-          <PressableFeedback.Ripple animation={rippleAnimationConfig} />
-        )}
+        {feedbackVariant === 'scale-highlight' &&
+          highlightAnimationConfig !== undefined && (
+            <PressableFeedback.Highlight animation={highlightAnimationConfig} />
+          )}
+        {feedbackVariant === 'scale-ripple' &&
+          rippleAnimationConfig !== undefined && (
+            <PressableFeedback.Ripple animation={rippleAnimationConfig} />
+          )}
         {content}
       </PressableFeedback>
     </ButtonProvider>
@@ -288,9 +313,9 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
 // --------------------------------------------------
 
 const ButtonLabel = forwardRef<TextRef, ButtonLabelProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const {size, variant} = useButton();
+  const { size, variant } = useButton();
 
   const labelClassName = buttonClassNames.label({
     size,
@@ -339,5 +364,5 @@ const CompoundButton = Object.assign(ButtonRoot, {
   Background: ButtonBackground,
 });
 
-export {useButton};
+export { useButton };
 export default CompoundButton;

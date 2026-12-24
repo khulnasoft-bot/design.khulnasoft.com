@@ -1,26 +1,26 @@
-import type {Meta, StoryObj} from "@storybook/react";
-import type {Selection} from "react-aria-components";
+import type { Meta, StoryObj } from '@storybook/react';
+import type { Selection } from 'react-aria-components';
 
-import {Icon} from "@iconify/react";
-import * as React from "react";
-import {ListLayout, Virtualizer} from "react-aria-components/Virtualizer";
+import { Icon } from '@iconify/react';
+import * as React from 'react';
+import { ListLayout, Virtualizer } from 'react-aria-components/Virtualizer';
 
-import {Avatar, AvatarFallback, AvatarImage} from "../avatar";
-import {Description} from "../description";
-import {Header} from "../header";
-import {Kbd} from "../kbd";
-import {Label} from "../label";
-import {Separator} from "../separator";
-import {Surface} from "../surface";
+import { Avatar, AvatarFallback, AvatarImage } from '../avatar';
+import { Description } from '../description';
+import { Header } from '../header';
+import { Kbd } from '../kbd';
+import { Label } from '../label';
+import { Separator } from '../separator';
+import { Surface } from '../surface';
 
-import {ListBox} from "./index";
+import { ListBox } from './index';
 
 const meta: Meta<typeof ListBox> = {
   component: ListBox,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Collections/ListBox",
+  title: 'Components/Collections/ListBox',
 };
 
 export default meta;
@@ -88,7 +88,10 @@ export const WithSections: Story = {
           <Header>Actions</Header>
           <ListBox.Item id="new-file" textValue="New file">
             <div className="flex h-8 items-start justify-center pt-px">
-              <Icon className="size-4 shrink-0 text-muted" icon="gravity-ui:square-plus" />
+              <Icon
+                className="size-4 shrink-0 text-muted"
+                icon="gravity-ui:square-plus"
+              />
             </div>
             <div className="flex flex-col">
               <Label>New file</Label>
@@ -101,7 +104,10 @@ export const WithSections: Story = {
           </ListBox.Item>
           <ListBox.Item id="edit-file" textValue="Edit file">
             <div className="flex h-8 items-start justify-center pt-px">
-              <Icon className="size-4 shrink-0 text-muted" icon="gravity-ui:pencil" />
+              <Icon
+                className="size-4 shrink-0 text-muted"
+                icon="gravity-ui:pencil"
+              />
             </div>
             <div className="flex flex-col">
               <Label>Edit file</Label>
@@ -116,9 +122,16 @@ export const WithSections: Story = {
         <Separator isDecorative />
         <ListBox.Section>
           <Header>Danger zone</Header>
-          <ListBox.Item id="delete-file" textValue="Delete file" variant="danger">
+          <ListBox.Item
+            id="delete-file"
+            textValue="Delete file"
+            variant="danger"
+          >
             <div className="flex h-8 items-start justify-center pt-px">
-              <Icon className="size-4 shrink-0 text-danger" icon="gravity-ui:trash-bin" />
+              <Icon
+                className="size-4 shrink-0 text-danger"
+                icon="gravity-ui:trash-bin"
+              />
             </div>
             <div className="flex flex-col">
               <Label>Delete file</Label>
@@ -142,7 +155,7 @@ export const WithDisabledItems: Story = {
       <ListBox
         aria-label="File actions"
         className="w-full p-2"
-        disabledKeys={["delete-file"]}
+        disabledKeys={['delete-file']}
         selectionMode="none"
         onAction={(key) => alert(`Selected item: ${key}`)}
       >
@@ -150,7 +163,10 @@ export const WithDisabledItems: Story = {
           <Header>Actions</Header>
           <ListBox.Item id="new-file" textValue="New file">
             <div className="flex h-8 items-start justify-center pt-px">
-              <Icon className="size-4 shrink-0 text-muted" icon="gravity-ui:square-plus" />
+              <Icon
+                className="size-4 shrink-0 text-muted"
+                icon="gravity-ui:square-plus"
+              />
             </div>
             <div className="flex flex-col">
               <Label>New file</Label>
@@ -163,7 +179,10 @@ export const WithDisabledItems: Story = {
           </ListBox.Item>
           <ListBox.Item id="edit-file" textValue="Edit file">
             <div className="flex h-8 items-start justify-center pt-px">
-              <Icon className="size-4 shrink-0 text-muted" icon="gravity-ui:pencil" />
+              <Icon
+                className="size-4 shrink-0 text-muted"
+                icon="gravity-ui:pencil"
+              />
             </div>
             <div className="flex flex-col">
               <Label>Edit file</Label>
@@ -178,9 +197,16 @@ export const WithDisabledItems: Story = {
         <Separator isDecorative />
         <ListBox.Section>
           <Header>Danger zone</Header>
-          <ListBox.Item id="delete-file" textValue="Delete file" variant="danger">
+          <ListBox.Item
+            id="delete-file"
+            textValue="Delete file"
+            variant="danger"
+          >
             <div className="flex h-8 items-start justify-center pt-px">
-              <Icon className="size-4 shrink-0 text-danger" icon="gravity-ui:trash-bin" />
+              <Icon
+                className="size-4 shrink-0 text-danger"
+                icon="gravity-ui:trash-bin"
+              />
             </div>
             <div className="flex flex-col">
               <Label>Delete file</Label>
@@ -266,8 +292,10 @@ export const CustomCheckIcon: Story = {
             <Description>bob@khulnasoft.com</Description>
           </div>
           <ListBox.ItemIndicator>
-            {({isSelected}) =>
-              isSelected ? <Icon className="size-4 text-accent" icon="gravity-ui:check" /> : null
+            {({ isSelected }) =>
+              isSelected ? (
+                <Icon className="size-4 text-accent" icon="gravity-ui:check" />
+              ) : null
             }
           </ListBox.ItemIndicator>
         </ListBox.Item>
@@ -284,8 +312,10 @@ export const CustomCheckIcon: Story = {
             <Description>fred@khulnasoft.com</Description>
           </div>
           <ListBox.ItemIndicator>
-            {({isSelected}) =>
-              isSelected ? <Icon className="size-4 text-accent" icon="gravity-ui:check" /> : null
+            {({ isSelected }) =>
+              isSelected ? (
+                <Icon className="size-4 text-accent" icon="gravity-ui:check" />
+              ) : null
             }
           </ListBox.ItemIndicator>
         </ListBox.Item>
@@ -302,8 +332,10 @@ export const CustomCheckIcon: Story = {
             <Description>martha@khulnasoft.com</Description>
           </div>
           <ListBox.ItemIndicator>
-            {({isSelected}) =>
-              isSelected ? <Icon className="size-4 text-accent" icon="gravity-ui:check" /> : null
+            {({ isSelected }) =>
+              isSelected ? (
+                <Icon className="size-4 text-accent" icon="gravity-ui:check" />
+              ) : null
             }
           </ListBox.ItemIndicator>
         </ListBox.Item>
@@ -314,7 +346,7 @@ export const CustomCheckIcon: Story = {
 
 export const Controlled: Story = {
   render: () => {
-    const [selected, setSelected] = React.useState<Selection>(new Set(["1"]));
+    const [selected, setSelected] = React.useState<Selection>(new Set(['1']));
 
     const selectedItems = Array.from(selected);
 
@@ -340,9 +372,12 @@ export const Controlled: Story = {
                 <Description>bob@khulnasoft.com</Description>
               </div>
               <ListBox.ItemIndicator>
-                {({isSelected}) =>
+                {({ isSelected }) =>
                   isSelected ? (
-                    <Icon className="size-4 text-accent" icon="gravity-ui:check" />
+                    <Icon
+                      className="size-4 text-accent"
+                      icon="gravity-ui:check"
+                    />
                   ) : null
                 }
               </ListBox.ItemIndicator>
@@ -360,9 +395,12 @@ export const Controlled: Story = {
                 <Description>fred@khulnasoft.com</Description>
               </div>
               <ListBox.ItemIndicator>
-                {({isSelected}) =>
+                {({ isSelected }) =>
                   isSelected ? (
-                    <Icon className="size-4 text-accent" icon="gravity-ui:check" />
+                    <Icon
+                      className="size-4 text-accent"
+                      icon="gravity-ui:check"
+                    />
                   ) : null
                 }
               </ListBox.ItemIndicator>
@@ -380,9 +418,12 @@ export const Controlled: Story = {
                 <Description>martha@khulnasoft.com</Description>
               </div>
               <ListBox.ItemIndicator>
-                {({isSelected}) =>
+                {({ isSelected }) =>
                   isSelected ? (
-                    <Icon className="size-4 text-accent" icon="gravity-ui:check" />
+                    <Icon
+                      className="size-4 text-accent"
+                      icon="gravity-ui:check"
+                    />
                   ) : null
                 }
               </ListBox.ItemIndicator>
@@ -390,7 +431,8 @@ export const Controlled: Story = {
           </ListBox>
         </Surface>
         <p className="text-sm text-muted">
-          Selected: {selectedItems.length > 0 ? selectedItems.join(", ") : "None"}
+          Selected:{' '}
+          {selectedItems.length > 0 ? selectedItems.join(', ') : 'None'}
         </p>
       </div>
     );
@@ -400,49 +442,49 @@ export const Controlled: Story = {
 export const Virtualization: Story = {
   render: () => {
     const firstNames = [
-      "Emma",
-      "Liam",
-      "Olivia",
-      "Noah",
-      "Ava",
-      "James",
-      "Sophia",
-      "Oliver",
-      "Isabella",
-      "Lucas",
-      "Mia",
-      "Ethan",
-      "Charlotte",
-      "Mason",
-      "Amelia",
-      "Logan",
-      "Harper",
-      "Alexander",
-      "Ella",
-      "Benjamin",
+      'Emma',
+      'Liam',
+      'Olivia',
+      'Noah',
+      'Ava',
+      'James',
+      'Sophia',
+      'Oliver',
+      'Isabella',
+      'Lucas',
+      'Mia',
+      'Ethan',
+      'Charlotte',
+      'Mason',
+      'Amelia',
+      'Logan',
+      'Harper',
+      'Alexander',
+      'Ella',
+      'Benjamin',
     ];
 
     const lastNames = [
-      "Smith",
-      "Johnson",
-      "Williams",
-      "Brown",
-      "Jones",
-      "Garcia",
-      "Miller",
-      "Davis",
-      "Rodriguez",
-      "Martinez",
-      "Anderson",
-      "Taylor",
-      "Thomas",
-      "Jackson",
-      "White",
-      "Harris",
-      "Clark",
-      "Lewis",
-      "Robinson",
-      "Walker",
+      'Smith',
+      'Johnson',
+      'Williams',
+      'Brown',
+      'Jones',
+      'Garcia',
+      'Miller',
+      'Davis',
+      'Rodriguez',
+      'Martinez',
+      'Anderson',
+      'Taylor',
+      'Thomas',
+      'Jackson',
+      'White',
+      'Harris',
+      'Clark',
+      'Lewis',
+      'Robinson',
+      'Walker',
     ];
 
     interface User {
@@ -456,7 +498,8 @@ export const Virtualization: Story = {
 
       for (let i = 0; i < n; i++) {
         const firstName = firstNames[i % firstNames.length];
-        const lastName = lastNames[Math.floor(i / firstNames.length) % lastNames.length];
+        const lastName =
+          lastNames[Math.floor(i / firstNames.length) % lastNames.length];
         const name = `${firstName} ${lastName}`;
 
         users.push({
@@ -472,7 +515,7 @@ export const Virtualization: Story = {
     const users = generateUsers(1000);
 
     return (
-      <Virtualizer layout={ListLayout} layoutOptions={{rowHeight: 50}}>
+      <Virtualizer layout={ListLayout} layoutOptions={{ rowHeight: 50 }}>
         <ListBox
           aria-label="Virtualized list with 1000 items"
           className="h-[400px] w-[300px] overflow-y-auto"

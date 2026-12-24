@@ -1,19 +1,19 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Label} from "../label";
+import { Label } from '../label';
 
-import {Slider} from "./index";
+import { Slider } from './index';
 
 const meta: Meta<typeof Slider> = {
   argTypes: {
     isDisabled: {
-      control: {type: "boolean"},
+      control: { type: 'boolean' },
     },
     orientation: {
-      control: {type: "select"},
-      options: ["horizontal", "vertical"],
+      control: { type: 'select' },
+      options: ['horizontal', 'vertical'],
     },
   },
   component: Slider,
@@ -25,10 +25,10 @@ const meta: Meta<typeof Slider> = {
     ),
   ],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Controls/Slider",
+  tags: ['autodocs'],
+  title: 'Components/Controls/Slider',
 };
 
 export default meta;
@@ -91,7 +91,7 @@ export const Range: Story = {
     return (
       <Slider
         defaultValue={[100, 500]}
-        formatOptions={{currency: "USD", style: "currency"}}
+        formatOptions={{ currency: 'USD', style: 'currency' }}
         maxValue={1000}
         minValue={0}
         step={50}
@@ -100,7 +100,7 @@ export const Range: Story = {
         <Label>Price Range</Label>
         <Slider.Output />
         <Slider.Track>
-          {({state}) => (
+          {({ state }) => (
             <>
               <Slider.Fill />
               {state.values.map((_, i) => (
@@ -153,7 +153,7 @@ export const WithStepsAndMarks: Story = {
       <Label>Volume</Label>
       <Slider.Output />
       <Slider.Track>
-        {({state}) => (
+        {({ state }) => (
           <>
             <Slider.Fill />
             <Slider.Steps />
@@ -174,12 +174,12 @@ export const WithStepsAndMarks: Story = {
 
 export const RangeWithStepsAndMarks: Story = {
   ...WithStepsAndMarks,
-  args: {defaultValue: [0.2, 0.8]},
+  args: { defaultValue: [0.2, 0.8] },
 };
 
 export const VerticalWithStepsAndMarks: Story = {
   ...WithStepsAndMarks,
-  args: {orientation: "vertical"},
+  args: { orientation: 'vertical' },
   decorators: [
     (Story) => (
       <div className="h-72">

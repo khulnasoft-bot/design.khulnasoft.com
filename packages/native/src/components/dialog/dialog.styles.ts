@@ -1,9 +1,9 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const portal = tv({
-  base: "dialog__portal",
+  base: 'dialog__portal',
 });
 
 /**
@@ -26,15 +26,15 @@ const portal = tv({
  * set `isAnimatedStyleActive={false}` on `Dialog.Overlay`.
  */
 const overlay = tv({
-  base: "dialog__overlay",
+  base: 'dialog__overlay',
   variants: {
     variant: {
-      default: "",
-      blur: "dialog__overlay--variant-blur",
+      default: '',
+      blur: 'dialog__overlay--variant-blur',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -60,7 +60,7 @@ const overlay = tv({
  * set `isAnimatedStyleActive={false}` on `Dialog.Content`.
  */
 const content = tv({
-  base: "dialog__content",
+  base: 'dialog__content',
 });
 
 /**
@@ -69,15 +69,15 @@ const content = tv({
  * custom content (gradients, images).
  */
 const contentBackground = tv({
-  base: "dialog__content-background",
+  base: 'dialog__content-background',
 });
 
 const label = tv({
-  base: "dialog__label",
+  base: 'dialog__label',
 });
 
 const description = tv({
-  base: "dialog__description",
+  base: 'dialog__description',
 });
 
 export const dialogClassNames = combineStyles({
@@ -91,6 +91,6 @@ export const dialogClassNames = combineStyles({
 
 export const dialogStyleSheet = StyleSheet.create({
   contentContainer: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

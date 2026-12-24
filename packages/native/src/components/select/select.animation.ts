@@ -1,21 +1,30 @@
-import {useEffect} from "react";
-import {interpolate, useAnimatedStyle, useSharedValue, withSpring} from "react-native-reanimated";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
+import { useEffect } from 'react';
+import {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
 import {
   createContext,
   getAnimationState,
   getAnimationValueMergedConfig,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
-} from "../../helpers/internal/utils";
-import {INDICATOR_SPRING_CONFIG} from "./select.constants";
-import type {SelectAnimationContextValue, SelectTriggerIndicatorAnimation} from "./select.types";
+} from '../../helpers/internal/utils';
+import { INDICATOR_SPRING_CONFIG } from './select.constants';
+import type {
+  SelectAnimationContextValue,
+  SelectTriggerIndicatorAnimation,
+} from './select.types';
 
-const [SelectAnimationProvider, useSelectAnimation] = createContext<SelectAnimationContextValue>({
-  name: "SelectAnimationContext",
-});
+const [SelectAnimationProvider, useSelectAnimation] =
+  createContext<SelectAnimationContextValue>({
+    name: 'SelectAnimationContext',
+  });
 
-export {SelectAnimationProvider, useSelectAnimation};
+export { SelectAnimationProvider, useSelectAnimation };
 
 // --------------------------------------------------
 
@@ -27,12 +36,12 @@ export function useSelectTriggerIndicatorAnimation(options: {
   animation: SelectTriggerIndicatorAnimation | undefined;
   isOpen: boolean;
 }) {
-  const {animation, isOpen} = options;
+  const { animation, isOpen } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -42,13 +51,13 @@ export function useSelectTriggerIndicatorAnimation(options: {
   // Rotation animation values
   const rotationValue = getAnimationValueProperty({
     animationValue: animationConfig?.rotation,
-    property: "value",
+    property: 'value',
     defaultValue: [0, -180] as [number, number],
   });
 
   const rotationSpringConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.rotation,
-    property: "springConfig",
+    property: 'springConfig',
     defaultValue: INDICATOR_SPRING_CONFIG,
   });
 
@@ -66,7 +75,12 @@ export function useSelectTriggerIndicatorAnimation(options: {
     return {
       transform: [
         {
-          rotate: interpolate(rotation.get(), [0, 1], [rotationValue[0], rotationValue[1]]) + "deg",
+          rotate:
+            interpolate(
+              rotation.get(),
+              [0, 1],
+              [rotationValue[0], rotationValue[1]],
+            ) + 'deg',
         },
       ],
     };

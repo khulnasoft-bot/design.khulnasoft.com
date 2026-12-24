@@ -1,19 +1,23 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {CalendarVariants} from "@khulnasoft/styles";
-import type {CalendarIdentifier} from "@internationalized/date";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { CalendarVariants } from '@khulnasoft/styles';
+import type { CalendarIdentifier } from '@internationalized/date';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type {
   CalendarSelectionMode,
   DateValue,
   CalendarProps as RACCalendarProps,
-} from "react-aria-components/Calendar";
+} from 'react-aria-components/Calendar';
 
-import {calendarVariants} from "@khulnasoft/styles";
-import {CalendarDate, DateFormatter, createCalendar} from "@internationalized/date";
-import React, {createContext, use} from "react";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
+import { calendarVariants } from '@khulnasoft/styles';
+import {
+  CalendarDate,
+  DateFormatter,
+  createCalendar,
+} from '@internationalized/date';
+import React, { createContext, use } from 'react';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
 import {
   CalendarCell as CalendarCellPrimitive,
   CalendarGridBody as CalendarGridBodyPrimitive,
@@ -22,29 +26,32 @@ import {
   CalendarHeaderCell as CalendarHeaderCellPrimitive,
   CalendarHeading as CalendarHeadingPrimitive,
   Calendar as CalendarPrimitive,
-} from "react-aria-components/Calendar";
-import {useLocale} from "react-aria-components/I18nProvider";
-import {cx} from "tailwind-variants";
+} from 'react-aria-components/Calendar';
+import { useLocale } from 'react-aria-components/I18nProvider';
+import { cx } from 'tailwind-variants';
 
-import {getGregorianYearOffset} from "../../utils/calendar";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {useControlledState} from "../../utils/use-controlled-state";
-import {YearPickerContext} from "../calendar-year-picker/year-picker-context";
-import {IconChevronLeft, IconChevronRight} from "../icons";
+import { getGregorianYearOffset } from '../../utils/calendar';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { useControlledState } from '../../utils/use-controlled-state';
+import { YearPickerContext } from '../calendar-year-picker/year-picker-context';
+import { IconChevronLeft, IconChevronRight } from '../icons';
 
-import {CalendarDayViewGridBody} from "./calendar-day-view-grid-body";
-import {CalendarDayViewGridHeader} from "./calendar-day-view-grid-header";
+import { CalendarDayViewGridBody } from './calendar-day-view-grid-body';
+import { CalendarDayViewGridHeader } from './calendar-day-view-grid-header';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Context
 | * -----------------------------------------------------------------------------------------------*/
 interface CalendarDayViewContext {
   days: number;
-  firstDayOfWeek?: CalendarRootProps["firstDayOfWeek"];
+  firstDayOfWeek?: CalendarRootProps['firstDayOfWeek'];
   timeZone: string;
-  visibleRange: {end: DateValue; start: DateValue};
-  weekdayStyle?: "narrow" | "short" | "long";
+  visibleRange: { end: DateValue; start: DateValue };
+  weekdayStyle?: 'narrow' | 'short' | 'long';
 }
 
 interface CalendarContext {
@@ -56,10 +63,10 @@ const CalendarContext = createContext<CalendarContext>({});
 
 interface CalendarContextProviderProps {
   children: ReactNode;
-  dayViewBase?: Pick<CalendarDayViewContext, "days" | "firstDayOfWeek">;
+  dayViewBase?: Pick<CalendarDayViewContext, 'days' | 'firstDayOfWeek'>;
   slots: ReturnType<typeof calendarVariants>;
   timeZone: string;
-  visibleRange: {end: DateValue; start: DateValue};
+  visibleRange: { end: DateValue; start: DateValue };
 }
 
 /**
@@ -76,12 +83,18 @@ const CalendarContextProvider = ({
   // React Aria rebuilds visibleRange on every render, but the start/end dates it
   // holds are stable, so keying off those keeps the value stable in day view too.
   // Outside day view this collapses to undefined, which is stable either way.
-  const {end, start} = visibleRange;
+  const { end, start } = visibleRange;
   const dayView = React.useMemo(
-    () => (dayViewBase ? {...dayViewBase, timeZone, visibleRange: {end, start}} : undefined),
+    () =>
+      dayViewBase
+        ? { ...dayViewBase, timeZone, visibleRange: { end, start } }
+        : undefined,
     [dayViewBase, timeZone, end, start],
   );
-  const value = React.useMemo<CalendarContext>(() => ({dayView, slots}), [dayView, slots]);
+  const value = React.useMemo<CalendarContext>(
+    () => ({ dayView, slots }),
+    [dayView, slots],
+  );
 
   return <CalendarContext value={value}>{children}</CalendarContext>;
 };
@@ -91,7 +104,7 @@ const CalendarContextProvider = ({
 | * -----------------------------------------------------------------------------------------------*/
 interface CalendarRootProps<
   T extends DateValue = DateValue,
-  M extends CalendarSelectionMode = "single",
+  M extends CalendarSelectionMode = 'single',
 >
   extends RACCalendarProps<T, M>, CalendarVariants {
   isYearPickerOpen?: boolean;
@@ -99,7 +112,10 @@ interface CalendarRootProps<
   defaultYearPickerOpen?: boolean;
 }
 
-function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelectionMode = "single">({
+function CalendarRoot<
+  T extends DateValue = DateValue,
+  M extends CalendarSelectionMode = 'single',
+>({
   children,
   className,
   defaultYearPickerOpen: defaultYearPickerOpenProp = false,
@@ -114,7 +130,7 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
   const isWeekView = visibleDuration?.weeks != null;
   const isDayView = visibleDuration?.days != null;
   const visibleDays = visibleDuration?.days;
-  const {locale} = useLocale();
+  const { locale } = useLocale();
   const slots = React.useMemo(() => calendarVariants(), []);
   const calendarRef = React.useRef<HTMLDivElement>(null);
   const [isYearPickerOpen, setIsYearPickerOpen] = useControlledState(
@@ -137,22 +153,35 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
   const minValue = React.useMemo(
     () =>
       minValueProp ??
-      (new CalendarDate(calendarProp, 1900 + gregorianYearOffset, 1, 1) as unknown as T),
+      (new CalendarDate(
+        calendarProp,
+        1900 + gregorianYearOffset,
+        1,
+        1,
+      ) as unknown as T),
     [minValueProp, calendarProp, gregorianYearOffset],
   );
   const maxValue = React.useMemo(
     () =>
       maxValueProp ??
-      (new CalendarDate(calendarProp, 2099 + gregorianYearOffset, 12, 31) as unknown as T),
+      (new CalendarDate(
+        calendarProp,
+        2099 + gregorianYearOffset,
+        12,
+        31,
+      ) as unknown as T),
     [maxValueProp, calendarProp, gregorianYearOffset],
   );
   const dayViewBase = React.useMemo(
-    () => (isDayView && visibleDays != null ? {days: visibleDays, firstDayOfWeek} : undefined),
+    () =>
+      isDayView && visibleDays != null
+        ? { days: visibleDays, firstDayOfWeek }
+        : undefined,
     [isDayView, visibleDays, firstDayOfWeek],
   );
   const yearPickerContext = React.useMemo(
     () => ({
-      calendarGridSlot: "calendar-grid" as const,
+      calendarGridSlot: 'calendar-grid' as const,
       isYearPickerOpen,
       setIsYearPickerOpen,
       calendarRef,
@@ -172,7 +201,11 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
         {...rest}
         className={useResolvedClassName(
           className,
-          cx(slots.base(), isWeekView && "calendar--week-view", isDayView && "calendar--day-view"),
+          cx(
+            slots.base(),
+            isWeekView && 'calendar--week-view',
+            isDayView && 'calendar--day-view',
+          ),
         )}
       >
         {(values) => (
@@ -182,7 +215,7 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
             timeZone={values.state.timeZone}
             visibleRange={values.state.visibleRange}
           >
-            {typeof children === "function" ? children(values) : children}
+            {typeof children === 'function' ? children(values) : children}
           </CalendarContextProvider>
         )}
       </CalendarPrimitive>
@@ -190,24 +223,25 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
   );
 }
 
-CalendarRoot.displayName = "KhulnasoftUI.Calendar";
+CalendarRoot.displayName = 'KhulnasoftUI.Calendar';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Header
 | * -----------------------------------------------------------------------------------------------*/
 interface CalendarHeaderProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const CalendarHeader = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: CalendarHeaderProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof CalendarHeaderProps<E>>) => {
-  const {slots} = use(CalendarContext);
+}: CalendarHeaderProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof CalendarHeaderProps<E>>) => {
+  const { slots } = use(CalendarContext);
 
   return (
     <dom.div
@@ -220,15 +254,17 @@ const CalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CalendarHeader.displayName = "KhulnasoftUI.Calendar.Header";
+CalendarHeader.displayName = 'KhulnasoftUI.Calendar.Header';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Heading
 | * -----------------------------------------------------------------------------------------------*/
-interface CalendarHeadingProps extends ComponentPropsWithRef<typeof CalendarHeadingPrimitive> {}
+interface CalendarHeadingProps extends ComponentPropsWithRef<
+  typeof CalendarHeadingPrimitive
+> {}
 
-const CalendarHeading = ({className, ...props}: CalendarHeadingProps) => {
-  const {slots} = use(CalendarContext);
+const CalendarHeading = ({ className, ...props }: CalendarHeadingProps) => {
+  const { slots } = use(CalendarContext);
 
   return (
     <CalendarHeadingPrimitive
@@ -239,17 +275,24 @@ const CalendarHeading = ({className, ...props}: CalendarHeadingProps) => {
   );
 };
 
-CalendarHeading.displayName = "KhulnasoftUI.Calendar.Heading";
+CalendarHeading.displayName = 'KhulnasoftUI.Calendar.Heading';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Nav Button
 | * -----------------------------------------------------------------------------------------------*/
-interface CalendarNavButtonProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {
-  slot?: "previous" | "next";
+interface CalendarNavButtonProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {
+  slot?: 'previous' | 'next';
 }
 
-const CalendarNavButton = ({children, className, slot, ...props}: CalendarNavButtonProps) => {
-  const {slots} = use(CalendarContext);
+const CalendarNavButton = ({
+  children,
+  className,
+  slot,
+  ...props
+}: CalendarNavButtonProps) => {
+  const { slots } = use(CalendarContext);
 
   return (
     <ButtonPrimitive
@@ -259,7 +302,7 @@ const CalendarNavButton = ({children, className, slot, ...props}: CalendarNavBut
       className={useResolvedClassName(className, slots?.navButton())}
     >
       {children ||
-        (slot === "previous" ? (
+        (slot === 'previous' ? (
           <IconChevronLeft
             className={slots?.navButtonIcon()}
             data-slot="calendar-nav-button-icon"
@@ -274,25 +317,27 @@ const CalendarNavButton = ({children, className, slot, ...props}: CalendarNavBut
   );
 };
 
-CalendarNavButton.displayName = "KhulnasoftUI.Calendar.NavButton";
+CalendarNavButton.displayName = 'KhulnasoftUI.Calendar.NavButton';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid
 | * -----------------------------------------------------------------------------------------------*/
-interface CalendarGridProps extends ComponentPropsWithRef<typeof CalendarGridPrimitive> {}
+interface CalendarGridProps extends ComponentPropsWithRef<
+  typeof CalendarGridPrimitive
+> {}
 
 const CalendarGrid = ({
   children,
   className,
-  weekdayStyle = "short",
+  weekdayStyle = 'short',
   ...props
 }: CalendarGridProps) => {
   const calendarContext = use(CalendarContext);
-  const {dayView, slots} = calendarContext;
+  const { dayView, slots } = calendarContext;
   const contextValue = React.useMemo(
     () => ({
       ...calendarContext,
-      dayView: dayView ? {...dayView, weekdayStyle} : undefined,
+      dayView: dayView ? { ...dayView, weekdayStyle } : undefined,
     }),
     [calendarContext, dayView, weekdayStyle],
   );
@@ -311,7 +356,7 @@ const CalendarGrid = ({
   );
 };
 
-CalendarGrid.displayName = "KhulnasoftUI.Calendar.Grid";
+CalendarGrid.displayName = 'KhulnasoftUI.Calendar.Grid';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid Header
@@ -320,10 +365,14 @@ interface CalendarGridHeaderProps extends ComponentPropsWithRef<
   typeof CalendarGridHeaderPrimitive
 > {}
 
-const CalendarGridHeader = ({children, className, ...props}: CalendarGridHeaderProps) => {
-  const {dayView, slots} = use(CalendarContext);
+const CalendarGridHeader = ({
+  children,
+  className,
+  ...props
+}: CalendarGridHeaderProps) => {
+  const { dayView, slots } = use(CalendarContext);
 
-  if (dayView && dayView.days >= 7 && typeof children === "function") {
+  if (dayView && dayView.days >= 7 && typeof children === 'function') {
     return (
       <CalendarDayViewGridHeader
         className={composeSlotClassName(slots?.gridHeader, className)}
@@ -349,17 +398,23 @@ const CalendarGridHeader = ({children, className, ...props}: CalendarGridHeaderP
   );
 };
 
-CalendarGridHeader.displayName = "KhulnasoftUI.Calendar.GridHeader";
+CalendarGridHeader.displayName = 'KhulnasoftUI.Calendar.GridHeader';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid Body
 | * -----------------------------------------------------------------------------------------------*/
-interface CalendarGridBodyProps extends ComponentPropsWithRef<typeof CalendarGridBodyPrimitive> {}
+interface CalendarGridBodyProps extends ComponentPropsWithRef<
+  typeof CalendarGridBodyPrimitive
+> {}
 
-const CalendarGridBody = ({children, className, ...props}: CalendarGridBodyProps) => {
-  const {dayView, slots} = use(CalendarContext);
+const CalendarGridBody = ({
+  children,
+  className,
+  ...props
+}: CalendarGridBodyProps) => {
+  const { dayView, slots } = use(CalendarContext);
 
-  if (dayView && dayView.days >= 7 && typeof children === "function") {
+  if (dayView && dayView.days >= 7 && typeof children === 'function') {
     return (
       <CalendarDayViewGridBody
         className={composeSlotClassName(slots?.gridBody, className)}
@@ -383,7 +438,7 @@ const CalendarGridBody = ({children, className, ...props}: CalendarGridBodyProps
   );
 };
 
-CalendarGridBody.displayName = "KhulnasoftUI.Calendar.GridBody";
+CalendarGridBody.displayName = 'KhulnasoftUI.Calendar.GridBody';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Header Cell
@@ -392,8 +447,11 @@ interface CalendarHeaderCellProps extends ComponentPropsWithRef<
   typeof CalendarHeaderCellPrimitive
 > {}
 
-const CalendarHeaderCell = ({className, ...props}: CalendarHeaderCellProps) => {
-  const {slots} = use(CalendarContext);
+const CalendarHeaderCell = ({
+  className,
+  ...props
+}: CalendarHeaderCellProps) => {
+  const { slots } = use(CalendarContext);
 
   return (
     <CalendarHeaderCellPrimitive
@@ -404,15 +462,17 @@ const CalendarHeaderCell = ({className, ...props}: CalendarHeaderCellProps) => {
   );
 };
 
-CalendarHeaderCell.displayName = "KhulnasoftUI.Calendar.HeaderCell";
+CalendarHeaderCell.displayName = 'KhulnasoftUI.Calendar.HeaderCell';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Cell
 | * -----------------------------------------------------------------------------------------------*/
-interface CalendarCellProps extends ComponentPropsWithRef<typeof CalendarCellPrimitive> {}
+interface CalendarCellProps extends ComponentPropsWithRef<
+  typeof CalendarCellPrimitive
+> {}
 
-const CalendarCell = ({children, className, ...props}: CalendarCellProps) => {
-  const {slots} = use(CalendarContext);
+const CalendarCell = ({ children, className, ...props }: CalendarCellProps) => {
+  const { slots } = use(CalendarContext);
 
   return (
     <CalendarCellPrimitive
@@ -421,32 +481,39 @@ const CalendarCell = ({children, className, ...props}: CalendarCellProps) => {
       className={useResolvedClassName(className, slots?.cell())}
     >
       {(values) => {
-        const {formattedDate} = values;
+        const { formattedDate } = values;
 
-        return typeof children === "function" ? children(values) : children || formattedDate;
+        return typeof children === 'function'
+          ? children(values)
+          : children || formattedDate;
       }}
     </CalendarCellPrimitive>
   );
 };
 
-CalendarCell.displayName = "KhulnasoftUI.Calendar.Cell";
+CalendarCell.displayName = 'KhulnasoftUI.Calendar.Cell';
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Cell Indicator
 | * -----------------------------------------------------------------------------------------------*/
 interface CalendarCellIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const CalendarCellIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   className,
   ...props
 }: CalendarCellIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof CalendarCellIndicatorProps<E>>) => {
-  const {slots} = use(CalendarContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof CalendarCellIndicatorProps<E>
+  >) => {
+  const { slots } = use(CalendarContext);
 
   return (
     <dom.span
@@ -458,7 +525,7 @@ const CalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements = "sp
   );
 };
 
-CalendarCellIndicator.displayName = "KhulnasoftUI.Calendar.CellIndicator";
+CalendarCellIndicator.displayName = 'KhulnasoftUI.Calendar.CellIndicator';
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

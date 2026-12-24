@@ -1,38 +1,38 @@
-import {syncDocs} from "src/scripts/sync";
-import {afterEach, describe, expect, it, vi} from "vitest";
+import { syncDocs } from 'src/scripts/sync';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const fsState = vi.hoisted(() => {
   const readme = [
-    "Usage: khulnasoftui [command]",
-    "",
-    "init a project",
-    "",
-    "```bash",
-    "khulnasoftui init",
-    "```",
-    "",
-    "## Documentation",
-    "",
-  ].join("\n");
+    'Usage: khulnasoftui [command]',
+    '',
+    'init a project',
+    '',
+    '```bash',
+    'khulnasoftui init',
+    '```',
+    '',
+    '## Documentation',
+    '',
+  ].join('\n');
   const routes = {
     routes: [
       {
-        key: "api-references",
-        routes: [{key: "cli-api", updated: false}],
+        key: 'api-references',
+        routes: [{ key: 'cli-api', updated: false }],
       },
     ],
   };
 
   return {
-    missing: "",
+    missing: '',
     readme,
     routes,
     writes: new Map<string, string>(),
   };
 });
 
-vi.mock("node:fs", async () => {
-  const actual = (await vi.importActual("node:fs")) as {
+vi.mock('node:fs', async () => {
+  const actual = (await vi.importActual('node:fs')) as {
     existsSync: (file: unknown) => boolean;
     readFileSync: (file: unknown, encoding?: unknown) => string;
     writeFileSync: (file: unknown, data: unknown) => void;
@@ -47,9 +47,9 @@ vi.mock("node:fs", async () => {
         return false;
       }
       if (
-        target.endsWith("README.md") ||
-        target.endsWith("cli-api.mdx") ||
-        target.endsWith("routes.json")
+        target.endsWith('README.md') ||
+        target.endsWith('cli-api.mdx') ||
+        target.endsWith('routes.json')
       ) {
         return true;
       }
@@ -59,13 +59,13 @@ vi.mock("node:fs", async () => {
     readFileSync: ((file: unknown) => {
       const target = String(file);
 
-      if (target.endsWith("README.md")) {
+      if (target.endsWith('README.md')) {
         return fsState.readme;
       }
-      if (target.endsWith("cli-api.mdx")) {
-        return "prefix Usage: khulnasoftui [command]\nold content";
+      if (target.endsWith('cli-api.mdx')) {
+        return 'prefix Usage: khulnasoftui [command]\nold content';
       }
-      if (target.endsWith("routes.json")) {
+      if (target.endsWith('routes.json')) {
         return JSON.stringify(fsState.routes);
       }
 
@@ -77,33 +77,39 @@ vi.mock("node:fs", async () => {
   };
 });
 
-describe("syncDocs", () => {
+describe('syncDocs', () => {
   afterEach(() => {
-    fsState.missing = "";
+    fsState.missing = '';
     fsState.writes.clear();
   });
 
-  it("rewrites the CLI reference and marks the route updated", () => {
+  it('rewrites the CLI reference and marks the route updated', () => {
     syncDocs();
 
-    const mdx = [...fsState.writes.values()].find((value) => value.includes("codeBlock bash"));
-    const routeFile = [...fsState.writes.values()].find((value) => value.includes("cli-api"));
+    const mdx = [...fsState.writes.values()].find((value) =>
+      value.includes('codeBlock bash'),
+    );
+    const routeFile = [...fsState.writes.values()].find((value) =>
+      value.includes('cli-api'),
+    );
 
-    expect(mdx).toContain("init a project");
-    expect(mdx).toContain("```codeBlock bash");
-    expect(mdx).not.toContain("old content");
-    expect(JSON.parse(routeFile ?? "{}").routes[0].routes[0].updated).toBe(true);
+    expect(mdx).toContain('init a project');
+    expect(mdx).toContain('```codeBlock bash');
+    expect(mdx).not.toContain('old content');
+    expect(JSON.parse(routeFile ?? '{}').routes[0].routes[0].updated).toBe(
+      true,
+    );
   });
 
-  it("throws when the API reference is missing", () => {
-    fsState.missing = "cli-api.mdx";
+  it('throws when the API reference is missing', () => {
+    fsState.missing = 'cli-api.mdx';
 
-    expect(() => syncDocs()).toThrow("CLI API reference");
+    expect(() => syncDocs()).toThrow('CLI API reference');
   });
 
-  it("throws when the routes config is missing", () => {
-    fsState.missing = "routes.json";
+  it('throws when the routes config is missing', () => {
+    fsState.missing = 'routes.json';
 
-    expect(() => syncDocs()).toThrow("docs routes config");
+    expect(() => syncDocs()).toThrow('docs routes config');
   });
 });

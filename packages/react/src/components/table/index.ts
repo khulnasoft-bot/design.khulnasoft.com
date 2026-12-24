@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   TableBody,
@@ -16,7 +16,7 @@ import {
   TableRow,
   TableScrollContainer,
   TableSortableColumnHeader,
-} from "./table";
+} from './table';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -95,11 +95,11 @@ export type {
   TableResizableContainerProps,
   TableSortableColumnHeaderProps,
   TableSortDirection,
-} from "./table";
+} from './table';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {tableVariants} from "@khulnasoft/styles";
+export { tableVariants } from '@khulnasoft/styles';
 
-export type {TableVariants} from "@khulnasoft/styles";
+export type { TableVariants } from '@khulnasoft/styles';

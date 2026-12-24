@@ -1,6 +1,6 @@
-import {useCallback, useRef} from "react";
-import type {GestureResponderEvent} from "react-native";
-import type {SharedValue} from "react-native-reanimated";
+import { useCallback, useRef } from 'react';
+import type { GestureResponderEvent } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 import {
   Easing,
   interpolate,
@@ -8,10 +8,10 @@ import {
   useDerivedValue,
   useSharedValue,
   withTiming,
-} from "react-native-reanimated";
-import {useUniwind} from "uniwind";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+} from 'react-native-reanimated';
+import { useUniwind } from 'uniwind';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   createContext,
   getAnimationState,
@@ -19,25 +19,30 @@ import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
+} from '../../helpers/internal/utils';
 import {
   BASE_RIPPLE_PROGRESS_DURATION,
   BASE_RIPPLE_PROGRESS_DURATION_MIN,
-} from "./pressable-feedback.constants";
+} from './pressable-feedback.constants';
 import type {
   PressableFeedbackHighlightAnimation,
   PressableFeedbackRippleAnimation,
   PressableFeedbackRootAnimation,
   PressableFeedbackRootAnimationContextValue,
   PressableFeedbackScaleAnimation,
-} from "./pressable-feedback.types";
+} from './pressable-feedback.types';
 
-const [PressableFeedbackRootAnimationProvider, usePressableFeedbackRootAnimationContext] =
-  createContext<PressableFeedbackRootAnimationContextValue>({
-    name: "PressableFeedbackRootAnimationContext",
-  });
+const [
+  PressableFeedbackRootAnimationProvider,
+  usePressableFeedbackRootAnimationContext,
+] = createContext<PressableFeedbackRootAnimationContextValue>({
+  name: 'PressableFeedbackRootAnimationContext',
+});
 
-export {PressableFeedbackRootAnimationProvider, usePressableFeedbackRootAnimationContext};
+export {
+  PressableFeedbackRootAnimationProvider,
+  usePressableFeedbackRootAnimationContext,
+};
 
 // --------------------------------------------------
 
@@ -56,25 +61,26 @@ function useScaleAnimatedStyle(options: {
   animation?: PressableFeedbackScaleAnimation;
   isAnimationDisabledValue: boolean;
 }) {
-  const {isPressed, containerWidth, animation, isAnimationDisabledValue} = options;
+  const { isPressed, containerWidth, animation, isAnimationDisabledValue } =
+    options;
 
-  const {animationConfig} = getAnimationState(animation);
+  const { animationConfig } = getAnimationState(animation);
 
   const scaleValue = getAnimationValueProperty({
     animationValue: animationConfig,
-    property: "value",
+    property: 'value',
     defaultValue: 0.985,
   });
 
   const scaleTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig,
-    property: "timingConfig",
-    defaultValue: {duration: 300, easing: Easing.out(Easing.ease)},
+    property: 'timingConfig',
+    defaultValue: { duration: 300, easing: Easing.out(Easing.ease) },
   });
 
   const ignoreScaleCoefficient = getAnimationValueProperty({
     animationValue: animationConfig,
-    property: "ignoreScaleCoefficient",
+    property: 'ignoreScaleCoefficient',
     defaultValue: false,
   });
 
@@ -90,20 +96,23 @@ function useScaleAnimatedStyle(options: {
   const rScaleStyle = useAnimatedStyle(() => {
     if (isAnimationDisabledValue) {
       return {
-        transform: [{scale: 1}],
+        transform: [{ scale: 1 }],
       };
     }
 
     return {
       transform: [
         {
-          scale: withTiming(isPressed.get() ? adjustedScaleValue.get() : 1, scaleTimingConfig),
+          scale: withTiming(
+            isPressed.get() ? adjustedScaleValue.get() : 1,
+            scaleTimingConfig,
+          ),
         },
       ],
     };
   });
 
-  return {rScaleStyle};
+  return { rScaleStyle };
 }
 
 // --------------------------------------------------
@@ -117,7 +126,7 @@ function useScaleAnimatedStyle(options: {
 export function usePressableFeedbackRootAnimation(options: {
   animation?: PressableFeedbackRootAnimation;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -134,21 +143,22 @@ export function usePressableFeedbackRootAnimation(options: {
   }, [isPressed]);
 
   // Extract root-level config to check for built-in scale
-  const {animationConfig: rootConfig, isAnimationDisabled: isRootDisabled} =
+  const { animationConfig: rootConfig, isAnimationDisabled: isRootDisabled } =
     getRootAnimationState(animation);
 
   const scaleAnimation = rootConfig?.scale;
   const hasRootScale = scaleAnimation !== undefined;
 
   // Resolve scale-specific disabled state (root disabled OR scale's own disabled OR cascade)
-  const {isAnimationDisabled: isScaleOwnDisabled} = getAnimationState(scaleAnimation);
+  const { isAnimationDisabled: isScaleOwnDisabled } =
+    getAnimationState(scaleAnimation);
 
   const isScaleDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled: isRootDisabled || isScaleOwnDisabled,
     isAllAnimationsDisabled,
   });
 
-  const {rScaleStyle} = useScaleAnimatedStyle({
+  const { rScaleStyle } = useScaleAnimatedStyle({
     isPressed,
     containerWidth,
     animation: scaleAnimation,
@@ -177,20 +187,21 @@ export function usePressableFeedbackRootAnimation(options: {
 export function usePressableFeedbackScaleAnimation(options: {
   animation?: PressableFeedbackScaleAnimation;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {isPressed, containerWidth} = usePressableFeedbackRootAnimationContext();
+  const { isPressed, containerWidth } =
+    usePressableFeedbackRootAnimationContext();
 
-  const {isAnimationDisabled} = getAnimationState(animation);
+  const { isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
     isAllAnimationsDisabled,
   });
 
-  const {rScaleStyle} = useScaleAnimatedStyle({
+  const { rScaleStyle } = useScaleAnimatedStyle({
     isPressed,
     containerWidth,
     animation,
@@ -211,15 +222,15 @@ export function usePressableFeedbackScaleAnimation(options: {
 export function usePressableFeedbackHighlightAnimation(options: {
   animation?: PressableFeedbackHighlightAnimation;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
-  const {theme} = useUniwind();
+  const { theme } = useUniwind();
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {isPressed} = usePressableFeedbackRootAnimationContext();
+  const { isPressed } = usePressableFeedbackRootAnimationContext();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -227,25 +238,25 @@ export function usePressableFeedbackHighlightAnimation(options: {
   });
 
   // Background color
-  const defaultColor = theme === "dark" ? "#d4d4d8" : "#3f3f46";
+  const defaultColor = theme === 'dark' ? '#d4d4d8' : '#3f3f46';
 
   const backgroundColor = getAnimationValueProperty({
     animationValue: animationConfig?.backgroundColor,
-    property: "value",
+    property: 'value',
     defaultValue: defaultColor,
   });
 
   // Opacity animation
   const opacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 0.1] as [number, number],
   });
 
   const opacityTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.opacity,
-    property: "timingConfig",
-    defaultValue: {duration: 200},
+    property: 'timingConfig',
+    defaultValue: { duration: 200 },
   });
 
   const rContainerStyle = useAnimatedStyle(() => {
@@ -255,7 +266,10 @@ export function usePressableFeedbackHighlightAnimation(options: {
 
     return {
       backgroundColor,
-      opacity: withTiming(isPressed.get() ? opacityValue[1] : opacityValue[0], opacityTimingConfig),
+      opacity: withTiming(
+        isPressed.get() ? opacityValue[1] : opacityValue[0],
+        opacityTimingConfig,
+      ),
     };
   });
 
@@ -279,7 +293,7 @@ function computeRippleLayerStyle(
   opacityValues: readonly [number, number, number],
   scaleValues: readonly [number, number, number],
 ) {
-  "worklet";
+  'worklet';
   const circleRadius = Math.sqrt(containerW ** 2 + containerH ** 2) * 1.25;
 
   const translateX = centerX - circleRadius;
@@ -295,10 +309,14 @@ function computeRippleLayerStyle(
       [opacityValues[0], opacityValues[1], opacityValues[2]],
     ),
     transform: [
-      {translateX},
-      {translateY},
+      { translateX },
+      { translateY },
       {
-        scale: interpolate(progress, [0, 1, 2], [scaleValues[0], scaleValues[1], scaleValues[2]]),
+        scale: interpolate(
+          progress,
+          [0, 1, 2],
+          [scaleValues[0], scaleValues[1], scaleValues[2]],
+        ),
       },
     ],
   };
@@ -312,13 +330,14 @@ function computeRippleLayerStyle(
 export function usePressableFeedbackRippleAnimation(options: {
   animation?: PressableFeedbackRippleAnimation;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
-  const {theme} = useUniwind();
+  const { theme } = useUniwind();
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {containerWidth, containerHeight} = usePressableFeedbackRootAnimationContext();
+  const { containerWidth, containerHeight } =
+    usePressableFeedbackRootAnimationContext();
 
   const layer0CenterX = useSharedValue(0);
   const layer0CenterY = useSharedValue(0);
@@ -330,7 +349,7 @@ export function usePressableFeedbackRippleAnimation(options: {
 
   const activeLayerRef = useRef(0);
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -339,19 +358,19 @@ export function usePressableFeedbackRippleAnimation(options: {
 
   const rippleProgressBaseDuration = getAnimationValueProperty({
     animationValue: animationConfig?.progress,
-    property: "baseDuration",
+    property: 'baseDuration',
     defaultValue: BASE_RIPPLE_PROGRESS_DURATION,
   });
 
   const ignoreDurationCoefficient = getAnimationValueProperty({
     animationValue: animationConfig?.progress,
-    property: "ignoreDurationCoefficient",
+    property: 'ignoreDurationCoefficient',
     defaultValue: false,
   });
 
   const rippleProgressMinBaseDuration = getAnimationValueProperty({
     animationValue: animationConfig?.progress,
-    property: "minBaseDuration",
+    property: 'minBaseDuration',
     defaultValue: BASE_RIPPLE_PROGRESS_DURATION_MIN,
   });
 
@@ -359,7 +378,9 @@ export function usePressableFeedbackRippleAnimation(options: {
     if (ignoreDurationCoefficient) return 1;
 
     const baseDiagonal = 450;
-    const currentDiagonal = Math.sqrt(containerWidth.get() ** 2 + containerHeight.get() ** 2);
+    const currentDiagonal = Math.sqrt(
+      containerWidth.get() ** 2 + containerHeight.get() ** 2,
+    );
     return currentDiagonal > 0 ? currentDiagonal / baseDiagonal : 1;
   });
 
@@ -372,7 +393,11 @@ export function usePressableFeedbackRippleAnimation(options: {
       ),
       rippleProgressBaseDuration * 2,
     );
-  }, [durationCoefficient, rippleProgressBaseDuration, rippleProgressMinBaseDuration]);
+  }, [
+    durationCoefficient,
+    rippleProgressBaseDuration,
+    rippleProgressMinBaseDuration,
+  ]);
 
   const animationOnTouchStart = useCallback(
     (event: GestureResponderEvent) => {
@@ -385,7 +410,7 @@ export function usePressableFeedbackRippleAnimation(options: {
       const prevProgress = prevLayer === 0 ? layer0Progress : layer1Progress;
       const prevProgressVal = prevProgress.get();
       if (prevProgressVal > 0 && prevProgressVal < 2) {
-        prevProgress.set(withTiming(2, {duration: adjustedDuration}));
+        prevProgress.set(withTiming(2, { duration: adjustedDuration }));
       }
 
       const nextCenterX = nextLayer === 0 ? layer0CenterX : layer1CenterX;
@@ -395,7 +420,7 @@ export function usePressableFeedbackRippleAnimation(options: {
       nextCenterX.set(event.nativeEvent.locationX);
       nextCenterY.set(event.nativeEvent.locationY);
       nextProgress.set(0);
-      nextProgress.set(withTiming(1, {duration: adjustedDuration}));
+      nextProgress.set(withTiming(1, { duration: adjustedDuration }));
     },
     [
       getAdjustedDuration,
@@ -410,30 +435,31 @@ export function usePressableFeedbackRippleAnimation(options: {
 
   const animationOnTouchEnd = useCallback(() => {
     const adjustedDuration = getAdjustedDuration();
-    const activeProgress = activeLayerRef.current === 0 ? layer0Progress : layer1Progress;
-    activeProgress.set(withTiming(2, {duration: adjustedDuration}));
+    const activeProgress =
+      activeLayerRef.current === 0 ? layer0Progress : layer1Progress;
+    activeProgress.set(withTiming(2, { duration: adjustedDuration }));
   }, [getAdjustedDuration, layer0Progress, layer1Progress]);
 
   // Background color
-  const defaultColor = theme === "dark" ? "#d4d4d8" : "#3f3f46";
+  const defaultColor = theme === 'dark' ? '#d4d4d8' : '#3f3f46';
 
   const backgroundColor = getAnimationValueProperty({
     animationValue: animationConfig?.backgroundColor,
-    property: "value",
+    property: 'value',
     defaultValue: defaultColor,
   });
 
   // Opacity animation
   const opacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 0.1, 0] as [number, number, number],
   });
 
   // Scale animation
   const scaleValue = getAnimationValueProperty({
     animationValue: animationConfig?.scale,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 1, 1] as [number, number, number],
   });
 

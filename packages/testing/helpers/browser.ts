@@ -1,1 +1,1 @@
-export {render} from "vitest-browser-react";
+export { render } from 'vitest-browser-react';

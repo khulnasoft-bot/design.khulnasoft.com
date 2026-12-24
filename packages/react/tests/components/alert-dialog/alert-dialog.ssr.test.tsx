@@ -1,13 +1,13 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {AlertDialogFixture} from "./fixtures";
+import { AlertDialogFixture } from './fixtures';
 
-describe("AlertDialog SSR", () => {
-  it("renders without hydration mismatch when closed", async () => {
+describe('AlertDialog SSR', () => {
+  it('renders without hydration mismatch when closed', async () => {
     await ssrSmoke(<AlertDialogFixture />);
   });
 
-  it("renders without hydration mismatch when defaultOpen", async () => {
+  it('renders without hydration mismatch when defaultOpen', async () => {
     await ssrSmoke(<AlertDialogFixture defaultOpen />);
   });
 });

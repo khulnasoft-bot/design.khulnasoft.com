@@ -1,4 +1,4 @@
-import type {TextInputProps} from "react-native";
+import type { TextInputProps } from 'react-native';
 
 /**
  * Global text input component configuration props.
@@ -15,7 +15,7 @@ export type TextInputComponentProps = {
    *
    * @default true
    */
-  allowFontScaling?: TextInputProps["allowFontScaling"];
+  allowFontScaling?: TextInputProps['allowFontScaling'];
   /**
    * Specifies the largest possible scale a font can reach when `allowFontScaling` is enabled.
    *
@@ -27,7 +27,7 @@ export type TextInputComponentProps = {
    *
    * @default `undefined`
    */
-  maxFontSizeMultiplier?: TextInputProps["maxFontSizeMultiplier"];
+  maxFontSizeMultiplier?: TextInputProps['maxFontSizeMultiplier'];
 };
 
 /**

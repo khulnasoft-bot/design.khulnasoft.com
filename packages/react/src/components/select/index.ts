@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   SelectClearButton,
@@ -7,7 +7,7 @@ import {
   SelectRoot,
   SelectTrigger,
   SelectValue,
-} from "./select";
+} from './select';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -34,7 +34,14 @@ export type Select<T extends object = object> = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SelectClearButton, SelectIndicator, SelectPopover, SelectRoot, SelectTrigger, SelectValue};
+export {
+  SelectClearButton,
+  SelectIndicator,
+  SelectPopover,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+};
 
 export type {
   SelectRootProps,
@@ -44,11 +51,11 @@ export type {
   SelectIndicatorProps,
   SelectClearButtonProps,
   SelectPopoverProps,
-} from "./select";
+} from './select';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {selectVariants} from "@khulnasoft/styles";
+export { selectVariants } from '@khulnasoft/styles';
 
-export type {SelectVariants} from "@khulnasoft/styles";
+export type { SelectVariants } from '@khulnasoft/styles';

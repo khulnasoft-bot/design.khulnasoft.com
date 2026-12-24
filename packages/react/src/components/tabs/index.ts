@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   Tab,
@@ -8,7 +8,7 @@ import {
   TabPanel,
   TabSeparator,
   TabsRoot,
-} from "./tabs";
+} from './tabs';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -37,7 +37,15 @@ export type Tabs = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TabsRoot, TabListContainer, TabList, Tab, TabIndicator, TabSeparator, TabPanel};
+export {
+  TabsRoot,
+  TabListContainer,
+  TabList,
+  Tab,
+  TabIndicator,
+  TabSeparator,
+  TabPanel,
+};
 
 export type {
   TabsRootProps,
@@ -48,11 +56,11 @@ export type {
   TabIndicatorProps,
   TabSeparatorProps,
   TabPanelProps,
-} from "./tabs";
+} from './tabs';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {tabsVariants} from "@khulnasoft/styles";
+export { tabsVariants } from '@khulnasoft/styles';
 
-export type {TabsVariants} from "@khulnasoft/styles";
+export type { TabsVariants } from '@khulnasoft/styles';

@@ -1,5 +1,5 @@
-import {getOptionsValue} from './options';
-import {getStore, writeFileAndUpdateStore} from './store';
+import { getOptionsValue } from './options';
+import { getStore, writeFileAndUpdateStore } from './store';
 
 async function tryImportPackage(packageName: string) {
   try {
@@ -15,7 +15,7 @@ export async function lintWithESLint(filePaths: string[]) {
   if (eslintPkg) {
     const ESLint = eslintPkg.ESLint;
     const eslint = new ESLint({
-      fix: true
+      fix: true,
     });
     const result = await eslint.lintFiles(filePaths);
 
@@ -35,11 +35,11 @@ export async function lintWithPrettier(filePaths: string[]) {
         const rawContent = getStore(filePath, 'rawContent');
         const formattedContent = await prettier.format(rawContent, {
           options,
-          parser: 'typescript'
+          parser: 'typescript',
         });
 
         writeFileAndUpdateStore(filePath, 'rawContent', formattedContent);
-      })
+      }),
     );
   }
 }

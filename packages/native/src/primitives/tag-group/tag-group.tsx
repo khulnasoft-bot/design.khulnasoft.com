@@ -1,6 +1,18 @@
-import {createContext, forwardRef, useCallback, useContext, useMemo, useState} from "react";
-import {Pressable, Text, View, type GestureResponderEvent} from "react-native";
-import * as Slot from "../slot";
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
+import {
+  Pressable,
+  Text,
+  View,
+  type GestureResponderEvent,
+} from 'react-native';
+import * as Slot from '../slot';
 import type {
   ItemLabelProps,
   ItemLabelRef,
@@ -14,7 +26,7 @@ import type {
   RootProps,
   RootRef,
   TagKey,
-} from "./tag-group.types";
+} from './tag-group.types';
 
 // --------------------------------------------------
 // Root Context
@@ -33,7 +45,7 @@ export function useRootContext() {
 
   if (!context) {
     throw new Error(
-      "TagGroup compound components cannot be rendered outside the TagGroup component",
+      'TagGroup compound components cannot be rendered outside the TagGroup component',
     );
   }
 
@@ -63,7 +75,9 @@ export function useItemContext() {
   const context = useContext(ItemContext);
 
   if (!context) {
-    throw new Error("TagGroup.Item compound components cannot be rendered outside TagGroup.Item");
+    throw new Error(
+      'TagGroup.Item compound components cannot be rendered outside TagGroup.Item',
+    );
   }
 
   return context;
@@ -77,7 +91,7 @@ const Root = forwardRef<RootRef, RootProps>(
   (
     {
       asChild,
-      selectionMode = "none",
+      selectionMode = 'none',
       selectedKeys: selectedKeysProp,
       defaultSelectedKeys,
       onSelectionChange: onSelectionChangeProp,
@@ -92,16 +106,20 @@ const Root = forwardRef<RootRef, RootProps>(
   ) => {
     const isControlled = selectedKeysProp !== undefined;
 
-    const [internalSelectedKeys, setInternalSelectedKeys] = useState<Set<TagKey>>(
-      () => new Set(defaultSelectedKeys ?? []),
-    );
+    const [internalSelectedKeys, setInternalSelectedKeys] = useState<
+      Set<TagKey>
+    >(() => new Set(defaultSelectedKeys ?? []));
 
     const selectedKeys = useMemo(
-      () => (isControlled ? new Set(selectedKeysProp ?? []) : internalSelectedKeys),
+      () =>
+        isControlled ? new Set(selectedKeysProp ?? []) : internalSelectedKeys,
       [isControlled, selectedKeysProp, internalSelectedKeys],
     );
 
-    const disabledKeys = useMemo(() => new Set(disabledKeysProp ?? []), [disabledKeysProp]);
+    const disabledKeys = useMemo(
+      () => new Set(disabledKeysProp ?? []),
+      [disabledKeysProp],
+    );
 
     const onSelectionChange = useCallback(
       (keys: Set<TagKey>) => {
@@ -146,19 +164,19 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.TagGroup.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.TagGroup.Root';
 
 // --------------------------------------------------
 // List
 // --------------------------------------------------
 
-const List = forwardRef<ListRef, ListProps>(({asChild, ...props}, ref) => {
+const List = forwardRef<ListRef, ListProps>(({ asChild, ...props }, ref) => {
   const Component = asChild ? Slot.View : View;
 
   return <Component ref={ref} role="list" {...props} />;
 });
 
-List.displayName = "KhulnasoftUINative.Primitive.TagGroup.List";
+List.displayName = 'KhulnasoftUINative.Primitive.TagGroup.List';
 
 // --------------------------------------------------
 // Item
@@ -166,7 +184,13 @@ List.displayName = "KhulnasoftUINative.Primitive.TagGroup.List";
 
 const Item = forwardRef<ItemRef, ItemProps>(
   (
-    {asChild, id: itemId, isDisabled: isDisabledProp = false, onPress: onPressProp, ...props},
+    {
+      asChild,
+      id: itemId,
+      isDisabled: isDisabledProp = false,
+      onPress: onPressProp,
+      ...props
+    },
     ref,
   ) => {
     const {
@@ -178,7 +202,8 @@ const Item = forwardRef<ItemRef, ItemProps>(
       onRemove,
     } = useRootContext();
 
-    const effectiveDisabled = isGroupDisabled || isDisabledProp || disabledKeys.has(itemId);
+    const effectiveDisabled =
+      isGroupDisabled || isDisabledProp || disabledKeys.has(itemId);
     const isSelected = selectedKeys.has(itemId);
     const allowsRemoving = onRemove !== undefined;
 
@@ -186,10 +211,12 @@ const Item = forwardRef<ItemRef, ItemProps>(
       (ev: GestureResponderEvent) => {
         if (effectiveDisabled) return;
 
-        if (selectionMode === "single") {
-          const newKeys = isSelected ? new Set<TagKey>() : new Set<TagKey>([itemId]);
+        if (selectionMode === 'single') {
+          const newKeys = isSelected
+            ? new Set<TagKey>()
+            : new Set<TagKey>([itemId]);
           onSelectionChange(newKeys);
-        } else if (selectionMode === "multiple") {
+        } else if (selectionMode === 'multiple') {
           const newKeys = new Set(selectedKeys);
           if (isSelected) {
             newKeys.delete(itemId);
@@ -243,28 +270,30 @@ const Item = forwardRef<ItemRef, ItemProps>(
   },
 );
 
-Item.displayName = "KhulnasoftUINative.Primitive.TagGroup.Item";
+Item.displayName = 'KhulnasoftUINative.Primitive.TagGroup.Item';
 
 // --------------------------------------------------
 // ItemLabel
 // --------------------------------------------------
 
-const ItemLabel = forwardRef<ItemLabelRef, ItemLabelProps>(({asChild, ...props}, ref) => {
-  const Component = asChild ? Slot.Text : Text;
+const ItemLabel = forwardRef<ItemLabelRef, ItemLabelProps>(
+  ({ asChild, ...props }, ref) => {
+    const Component = asChild ? Slot.Text : Text;
 
-  return <Component ref={ref} {...props} />;
-});
+    return <Component ref={ref} {...props} />;
+  },
+);
 
-ItemLabel.displayName = "KhulnasoftUINative.Primitive.TagGroup.ItemLabel";
+ItemLabel.displayName = 'KhulnasoftUINative.Primitive.TagGroup.ItemLabel';
 
 // --------------------------------------------------
 // RemoveButton
 // --------------------------------------------------
 
 const RemoveButton = forwardRef<RemoveButtonRef, RemoveButtonProps>(
-  ({asChild, onPress: onPressProp, ...props}, ref) => {
-    const {onRemove} = useRootContext();
-    const {id, isDisabled} = useItemContext();
+  ({ asChild, onPress: onPressProp, ...props }, ref) => {
+    const { onRemove } = useRootContext();
+    const { id, isDisabled } = useItemContext();
 
     const onPress = useCallback(
       (ev: GestureResponderEvent) => {
@@ -290,6 +319,6 @@ const RemoveButton = forwardRef<RemoveButtonRef, RemoveButtonProps>(
   },
 );
 
-RemoveButton.displayName = "KhulnasoftUINative.Primitive.TagGroup.RemoveButton";
+RemoveButton.displayName = 'KhulnasoftUINative.Primitive.TagGroup.RemoveButton';
 
-export {Item, ItemLabel, List, RemoveButton, Root};
+export { Item, ItemLabel, List, RemoveButton, Root };

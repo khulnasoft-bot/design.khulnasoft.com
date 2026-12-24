@@ -1,29 +1,30 @@
-import conventional from "@commitlint/config-conventional";
+import conventional from '@commitlint/config-conventional';
 
 /**
  * Commitlint config
  */
 const commitLintConfig = {
-  extends: ["@commitlint/config-conventional"],
-  helpUrl: "https://github.com/khulnasoft/design.khulnasoft.com/blob/main/CONTRIBUTING.md#commit-convention",
+  extends: ['@commitlint/config-conventional'],
+  helpUrl:
+    'https://github.com/khulnasoft/design.khulnasoft.com/blob/main/CONTRIBUTING.md#commit-convention',
   rules: {
     ...conventional.rules,
-    "header-max-length": [0],
-    "type-enum": [
+    'header-max-length': [0],
+    'type-enum': [
       2,
-      "always",
+      'always',
       [
-        "feat",
-        "fix",
-        "refactor",
-        "style",
-        "docs",
-        "test",
-        "build",
-        "ci",
-        "chore",
-        "revert",
-        "feature",
+        'feat',
+        'fix',
+        'refactor',
+        'style',
+        'docs',
+        'test',
+        'build',
+        'ci',
+        'chore',
+        'revert',
+        'feature',
       ],
     ],
   },

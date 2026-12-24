@@ -1,11 +1,11 @@
-import type {ViewProps} from "react-native";
-import type {AnimatedProps, WithTimingConfig} from "react-native-reanimated";
+import type { ViewProps } from 'react-native';
+import type { AnimatedProps, WithTimingConfig } from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRootDisableAll,
   AnimationValue,
-} from "../../helpers/internal/types";
-import type {RootProps as RadioPrimitiveRootProps} from "../../primitives/radio";
+} from '../../helpers/internal/types';
+import type { RootProps as RadioPrimitiveRootProps } from '../../primitives/radio';
 
 /**
  * Render function props for Radio children
@@ -26,7 +26,7 @@ export interface RadioRenderProps {
  * - **Standalone**: Uses `isSelected` / `onSelectedChange` directly.
  * - **Inside RadioGroup**: Uses `value` prop; `isSelected` is derived from group context.
  */
-export interface RadioProps extends Omit<RadioPrimitiveRootProps, "children"> {
+export interface RadioProps extends Omit<RadioPrimitiveRootProps, 'children'> {
   /** Radio content, or a render function */
   children?: React.ReactNode | ((props: RadioRenderProps) => React.ReactNode);
   /** Custom class name */
@@ -92,7 +92,10 @@ export type RadioIndicatorThumbAnimation = Animation<{
 /**
  * Props for Radio.IndicatorThumb component
  */
-export interface RadioIndicatorThumbProps extends Omit<AnimatedProps<ViewProps>, "children"> {
+export interface RadioIndicatorThumbProps extends Omit<
+  AnimatedProps<ViewProps>,
+  'children'
+> {
   /** Custom class name
    *
    * @note The following style properties are occupied by animations and cannot be set via className:

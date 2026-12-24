@@ -1,11 +1,11 @@
-import {installPointerEvent} from "@react-aria/test-utils";
-import "@testing-library/jest-dom/vitest";
+import { installPointerEvent } from '@react-aria/test-utils';
+import '@testing-library/jest-dom/vitest';
 
 // RAC usePress needs PointerEvent in jsdom.
 installPointerEvent();
 
 // Common jsdom gaps used by overlays / measured layouts / OTP.
-if (typeof globalThis.ResizeObserver === "undefined") {
+if (typeof globalThis.ResizeObserver === 'undefined') {
   globalThis.ResizeObserver = class {
     observe() {}
     unobserve() {}
@@ -13,8 +13,8 @@ if (typeof globalThis.ResizeObserver === "undefined") {
   };
 }
 
-if (typeof window.matchMedia !== "function") {
-  Object.defineProperty(window, "matchMedia", {
+if (typeof window.matchMedia !== 'function') {
+  Object.defineProperty(window, 'matchMedia', {
     value: (query: string) => ({
       addEventListener() {},
       addListener() {},
@@ -31,10 +31,10 @@ if (typeof window.matchMedia !== "function") {
   });
 }
 
-if (typeof document.elementFromPoint !== "function") {
+if (typeof document.elementFromPoint !== 'function') {
   document.elementFromPoint = () => null;
 }
 
-if (typeof Element.prototype.getAnimations !== "function") {
+if (typeof Element.prototype.getAnimations !== 'function') {
   Element.prototype.getAnimations = () => [];
 }

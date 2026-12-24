@@ -1,28 +1,28 @@
-"use client";
+'use client';
 
-import type {AvatarGroupContextValue} from "./avatar-group-context";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {AvatarGroupVariants, AvatarVariants} from "@khulnasoft/styles";
-import type {ReactElement, ReactNode} from "react";
+import type { AvatarGroupContextValue } from './avatar-group-context';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { AvatarGroupVariants, AvatarVariants } from '@khulnasoft/styles';
+import type { ReactElement, ReactNode } from 'react';
 
-import {avatarGroupVariants} from "@khulnasoft/styles";
-import React, {Children, isValidElement, use, useMemo} from "react";
+import { avatarGroupVariants } from '@khulnasoft/styles';
+import React, { Children, isValidElement, use, useMemo } from 'react';
 
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {Avatar} from "../avatar";
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { Avatar } from '../avatar';
 
-import {AVATAR_GROUP_CHILD, AvatarGroupContext} from "./avatar-group-context";
+import { AVATAR_GROUP_CHILD, AvatarGroupContext } from './avatar-group-context';
 
 /* -------------------------------------------------------------------------------------------------
  * AvatarGroup Count
  * -----------------------------------------------------------------------------------------------*/
 interface AvatarGroupCountProps extends Omit<
   React.ComponentPropsWithRef<typeof Avatar>,
-  "color" | "children"
+  'color' | 'children'
 > {
   children?: ReactNode;
-  color?: AvatarVariants["color"];
+  color?: AvatarVariants['color'];
 }
 
 const AvatarGroupCount = ({
@@ -52,14 +52,16 @@ const AvatarGroupCount = ({
   );
 };
 
-AvatarGroupCount.displayName = "KhulnasoftUI.AvatarGroup.Count";
+AvatarGroupCount.displayName = 'KhulnasoftUI.AvatarGroup.Count';
 
 const isCountElement = (el: ReactElement) => el.type === AvatarGroupCount;
 
 /* -------------------------------------------------------------------------------------------------
  * AvatarGroup Root
  * -----------------------------------------------------------------------------------------------*/
-interface AvatarGroupRootProps<E extends keyof React.JSX.IntrinsicElements = "div">
+interface AvatarGroupRootProps<
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>
   extends DOMRenderProps<E, undefined>, AvatarGroupVariants {
   children?: ReactNode;
   className?: string;
@@ -68,11 +70,11 @@ interface AvatarGroupRootProps<E extends keyof React.JSX.IntrinsicElements = "di
    * Defaults to `md` to stay in sync with Avatar.
    * @default "md"
    */
-  size?: AvatarVariants["size"];
+  size?: AvatarVariants['size'];
   /** Color applied to child Avatars (and the overflow count) when they omit color. */
-  color?: AvatarVariants["color"];
+  color?: AvatarVariants['color'];
   /** Variant applied to child Avatars (and the overflow count) when they omit variant. */
-  variant?: AvatarVariants["variant"];
+  variant?: AvatarVariants['variant'];
   /**
    * Maximum number of avatar children to render.
    * Omit to show all children (no truncation).
@@ -85,25 +87,28 @@ interface AvatarGroupRootProps<E extends keyof React.JSX.IntrinsicElements = "di
    * Has no effect when `isGrid` is true.
    * @default "clip"
    */
-  overlap?: AvatarGroupVariants["overlap"];
+  overlap?: AvatarGroupVariants['overlap'];
 }
 
-const AvatarGroupRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const AvatarGroupRoot = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   color,
   isGrid = false,
   max,
-  overlap = "clip",
-  size = "md",
+  overlap = 'clip',
+  size = 'md',
   variant,
   ...props
 }: AvatarGroupRootProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof AvatarGroupRootProps<E>>) => {
-  const slots = useMemo(() => avatarGroupVariants({isGrid, overlap}), [isGrid, overlap]);
+  const slots = useMemo(
+    () => avatarGroupVariants({ isGrid, overlap }),
+    [isGrid, overlap],
+  );
 
   const context = useMemo<AvatarGroupContextValue>(
-    () => ({slots, size, color, variant}),
+    () => ({ slots, size, color, variant }),
     [slots, size, color, variant],
   );
 
@@ -116,9 +121,13 @@ const AvatarGroupRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
     else avatarChildren.push(child);
   }
 
-  const visibleChildren = max == null ? avatarChildren : avatarChildren.slice(0, Math.max(0, max));
+  const visibleChildren =
+    max == null ? avatarChildren : avatarChildren.slice(0, Math.max(0, max));
 
-  const remaining = max == null ? 0 : Math.max(0, avatarChildren.length - visibleChildren.length);
+  const remaining =
+    max == null
+      ? 0
+      : Math.max(0, avatarChildren.length - visibleChildren.length);
 
   const wrappedChildren = visibleChildren.map((child) =>
     React.cloneElement(child, {
@@ -136,7 +145,11 @@ const AvatarGroupRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
 
   return (
     <AvatarGroupContext value={context}>
-      <dom.div className={slots.base({className})} data-slot="avatar-group" {...(props as any)}>
+      <dom.div
+        className={slots.base({ className })}
+        data-slot="avatar-group"
+        {...(props as any)}
+      >
         {wrappedChildren}
         {countContent}
       </dom.div>
@@ -144,12 +157,17 @@ const AvatarGroupRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AvatarGroupRoot.displayName = "KhulnasoftUI.AvatarGroup";
+AvatarGroupRoot.displayName = 'KhulnasoftUI.AvatarGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {AvatarGroupRoot, AvatarGroupCount, AvatarGroupContext, AVATAR_GROUP_CHILD};
+export {
+  AvatarGroupRoot,
+  AvatarGroupCount,
+  AvatarGroupContext,
+  AVATAR_GROUP_CHILD,
+};
 
-export type {AvatarGroupRootProps, AvatarGroupCountProps};
-export type {AvatarGroupContextValue} from "./avatar-group-context";
+export type { AvatarGroupRootProps, AvatarGroupCountProps };
+export type { AvatarGroupContextValue } from './avatar-group-context';

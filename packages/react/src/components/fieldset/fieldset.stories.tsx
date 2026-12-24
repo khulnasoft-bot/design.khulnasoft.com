@@ -1,26 +1,26 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Button} from "../button";
-import {Description} from "../description";
-import {FieldError} from "../field-error";
-import {Form} from "../form";
-import {Input} from "../input";
-import {Label} from "../label";
-import {TextArea} from "../textarea";
-import {TextField} from "../textfield";
+import { Button } from '../button';
+import { Description } from '../description';
+import { FieldError } from '../field-error';
+import { Form } from '../form';
+import { Input } from '../input';
+import { Label } from '../label';
+import { TextArea } from '../textarea';
+import { TextField } from '../textfield';
 
-import {Fieldset} from "./index";
+import { Fieldset } from './index';
 
 const meta: Meta<typeof Fieldset> = {
   component: Fieldset,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Forms/Fieldset",
+  tags: ['autodocs'],
+  title: 'Components/Forms/Fieldset',
 };
 
 export default meta;
@@ -38,7 +38,7 @@ export const Default: Story = {
         data[key] = value.toString();
       });
 
-      alert("Form submitted successfully!");
+      alert('Form submitted successfully!');
     };
 
     return (
@@ -52,7 +52,7 @@ export const Default: Story = {
               name="name"
               validate={(value) => {
                 if (value.length < 3) {
-                  return "Name must be at least 3 characters";
+                  return 'Name must be at least 3 characters';
                 }
 
                 return null;
@@ -72,7 +72,7 @@ export const Default: Story = {
               name="bio"
               validate={(value) => {
                 if (value.length < 10) {
-                  return "Bio must be at least 10 characters";
+                  return 'Bio must be at least 10 characters';
                 }
 
                 return null;

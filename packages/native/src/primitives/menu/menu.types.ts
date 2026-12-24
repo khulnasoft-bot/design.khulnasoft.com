@@ -1,5 +1,5 @@
-import type {LayoutRectangle} from "react-native";
-import type {LayoutPosition} from "../../helpers/internal/hooks";
+import type { LayoutRectangle } from 'react-native';
+import type { LayoutPosition } from '../../helpers/internal/hooks';
 import type {
   ForceMountable,
   PositionedContentProps,
@@ -9,7 +9,7 @@ import type {
   SlottableViewProps,
   TextRef,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Content sizing strategy
@@ -18,7 +18,7 @@ import type {
  * - 'full': 100% width
  * - number: Fixed width in pixels
  */
-type ContentSizing = "trigger" | "content-fit" | "full" | number;
+type ContentSizing = 'trigger' | 'content-fit' | 'full' | number;
 
 /**
  * Internal context interface for managing menu state and positioning
@@ -66,7 +66,7 @@ interface IRootContext {
    * - 'bottom-sheet': Bottom sheet modal presentation
    * @default 'popover'
    */
-  presentation: "popover" | "bottom-sheet";
+  presentation: 'popover' | 'bottom-sheet';
   /**
    * Whether a child SubMenu is currently open (derived from `openSubMenuId`).
    * Used for coordinating animations and interactions between
@@ -102,7 +102,7 @@ type RootProps = SlottableViewProps & {
    * - 'bottom-sheet': Bottom sheet modal presentation
    * @default 'popover'
    */
-  presentation?: "popover" | "bottom-sheet";
+  presentation?: 'popover' | 'bottom-sheet';
   /**
    * The controlled open state of the menu
    */
@@ -150,7 +150,7 @@ type OverlayProps = ForceMountable &
 /**
  * Props for the Menu Trigger component
  */
-type TriggerProps = Omit<SlottablePressableProps, "disabled"> & {
+type TriggerProps = Omit<SlottablePressableProps, 'disabled'> & {
   isDisabled?: boolean;
 };
 
@@ -183,7 +183,7 @@ type CloseProps = SlottablePressableProps;
 type MenuKey = string | number;
 
 /** Selection mode for a Menu Group */
-type GroupSelectionMode = "none" | "single" | "multiple";
+type GroupSelectionMode = 'none' | 'single' | 'multiple';
 
 // --------------------------------------------------
 // Group
@@ -228,13 +228,15 @@ type GroupProps = SlottableViewProps & {
  * Internal context value for a Menu Group.
  * Holds resolved selection state and callbacks.
  */
-type GroupContextValue = Required<Pick<GroupProps, "selectionMode" | "isDisabled">> & {
+type GroupContextValue = Required<
+  Pick<GroupProps, 'selectionMode' | 'isDisabled'>
+> & {
   /** Resolved set of currently selected keys */
   selectedKeys: Set<MenuKey>;
   /** Resolved set of disabled keys */
   disabledKeys: Set<MenuKey>;
   /** Callback to update the selection */
-  onSelectionChange: NonNullable<GroupProps["onSelectionChange"]>;
+  onSelectionChange: NonNullable<GroupProps['onSelectionChange']>;
   /**
    * Group-level close-on-select preference.
    * `undefined` means no group-level override (use default behavior).
@@ -255,7 +257,7 @@ type GroupContextValue = Required<Pick<GroupProps, "selectionMode" | "isDisabled
  * - `'default'` – Standard menu item styling.
  * - `'danger'`  – Destructive-action styling (e.g. red text).
  */
-type ItemVariant = "default" | "danger";
+type ItemVariant = 'default' | 'danger';
 
 /**
  * Internal context value exposed to Menu Item children
@@ -282,7 +284,7 @@ interface IItemContext {
  *
  * @extends SlottablePressableProps Inherits pressable props except 'disabled'
  */
-type ItemProps = Omit<SlottablePressableProps, "disabled"> & {
+type ItemProps = Omit<SlottablePressableProps, 'disabled'> & {
   /**
    * Unique identifier for this item. Required when inside a Menu Group.
    */

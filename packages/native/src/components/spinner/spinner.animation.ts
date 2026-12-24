@@ -1,4 +1,4 @@
-import {useEffect, useMemo} from "react";
+import { useEffect, useMemo } from 'react';
 import {
   cancelAnimation,
   Easing,
@@ -7,21 +7,24 @@ import {
   withRepeat,
   withSequence,
   withTiming,
-} from "react-native-reanimated";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   getAnimationState,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
+} from '../../helpers/internal/utils';
 import {
   DEFAULT_ROTATION_DURATION,
   DEFAULT_SPINNER_INDICATOR_ENTERING,
   DEFAULT_SPINNER_INDICATOR_EXITING,
-} from "./spinner.constants";
-import type {SpinnerIndicatorAnimation, SpinnerRootAnimation} from "./spinner.types";
+} from './spinner.constants';
+import type {
+  SpinnerIndicatorAnimation,
+  SpinnerRootAnimation,
+} from './spinner.types';
 
 // --------------------------------------------------
 
@@ -29,10 +32,13 @@ import type {SpinnerIndicatorAnimation, SpinnerRootAnimation} from "./spinner.ty
  * Animation hook for Spinner root component
  * Handles entering and exiting animations for the spinner container
  */
-export function useSpinnerRootAnimation(options: {animation: SpinnerRootAnimation | undefined}) {
-  const {animation} = options;
+export function useSpinnerRootAnimation(options: {
+  animation: SpinnerRootAnimation | undefined;
+}) {
+  const { animation } = options;
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -44,14 +50,14 @@ export function useSpinnerRootAnimation(options: {animation: SpinnerRootAnimatio
   // Entering animation
   const enteringValue = getAnimationValueProperty({
     animationValue: animationConfig?.entering,
-    property: "value",
+    property: 'value',
     defaultValue: DEFAULT_SPINNER_INDICATOR_ENTERING,
   });
 
   // Exiting animation
   const exitingValue = getAnimationValueProperty({
     animationValue: animationConfig?.exiting,
-    property: "value",
+    property: 'value',
     defaultValue: DEFAULT_SPINNER_INDICATOR_EXITING,
   });
 
@@ -72,12 +78,12 @@ export function useSpinnerIndicatorAnimation(options: {
   animation: SpinnerIndicatorAnimation | undefined;
   isLoading: boolean;
 }) {
-  const {animation, isLoading} = options;
+  const { animation, isLoading } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -87,13 +93,13 @@ export function useSpinnerIndicatorAnimation(options: {
   // Rotation animation configuration
   const rotationSpeed = getAnimationValueProperty({
     animationValue: animationConfig?.rotation,
-    property: "speed",
+    property: 'speed',
     defaultValue: 1.1,
   });
 
   const rotationEasing = getAnimationValueProperty({
     animationValue: animationConfig?.rotation,
-    property: "easing",
+    property: 'easing',
     defaultValue: Easing.linear,
   });
 
@@ -111,10 +117,16 @@ export function useSpinnerIndicatorAnimation(options: {
       if (isAnimationDisabledValue) {
         rotation.set(0);
       } else {
-        rotation.set(withRepeat(withSequence(withTiming(360, rotationTimingConfig)), -1, false));
+        rotation.set(
+          withRepeat(
+            withSequence(withTiming(360, rotationTimingConfig)),
+            -1,
+            false,
+          ),
+        );
       }
     } else {
-      rotation.set(withTiming(0, {duration: 300}));
+      rotation.set(withTiming(0, { duration: 300 }));
     }
 
     return () => {

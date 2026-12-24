@@ -1,4 +1,7 @@
-import type {ButtonLabelProps, ButtonRootPropsScaleHighlight} from "../button/button.types";
+import type {
+  ButtonLabelProps,
+  ButtonRootPropsScaleHighlight,
+} from '../button/button.types';
 
 /**
  * Props for the LinkButton component.
@@ -6,7 +9,7 @@ import type {ButtonLabelProps, ButtonRootPropsScaleHighlight} from "../button/bu
  * Extends ButtonRootPropsScaleHighlight with `variant` omitted — the ghost
  * variant is enforced internally and cannot be overridden by consumers.
  */
-export type LinkButtonProps = Omit<ButtonRootPropsScaleHighlight, "variant">;
+export type LinkButtonProps = Omit<ButtonRootPropsScaleHighlight, 'variant'>;
 
 /**
  * Props for the LinkButton.Label sub-component.

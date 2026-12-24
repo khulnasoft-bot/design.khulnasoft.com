@@ -2,18 +2,18 @@
 .combo-box {
   @apply flex flex-col gap-1;
 
-  &[data-invalid="true"],
-  &[aria-invalid="true"] {
-    [data-slot="description"] {
+  &[data-invalid='true'],
+  &[aria-invalid='true'] {
+    [data-slot='description'] {
       @apply hidden;
     }
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit;
   }
 
-  [data-slot="input"] {
+  [data-slot='input'] {
     @apply min-w-0 flex-1;
 
     /* Add inline-end padding when trigger is present */
@@ -61,7 +61,7 @@
     /* Disabled state */
     &:disabled,
     &[data-disabled],
-    &[aria-disabled="true"] {
+    &[aria-disabled='true'] {
       @apply status-disabled;
     }
   }
@@ -74,12 +74,12 @@
 .combo-box__value {
   @apply text-sm wrap-break-word text-field-foreground empty:hidden;
 
-  &[data-placeholder="true"] {
+  &[data-placeholder='true'] {
     @apply text-field-placeholder;
   }
 
   /* Removes the list-box-item indicator element from the combo-box value */
-  [data-slot="list-box-item-indicator"] {
+  [data-slot='list-box-item-indicator'] {
     @apply hidden;
   }
 }
@@ -93,35 +93,35 @@
   /* Hover state */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply text-field-foreground;
     }
   }
 
   /* Focus visible state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply rounded ring-2 ring-focus ring-offset-2 ring-offset-background outline-none;
   }
 
   /* Pressed state */
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     @apply opacity-70;
   }
 
   /* Disabled state */
   &:disabled,
   &[data-disabled],
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply cursor-not-allowed opacity-50;
   }
 
-  [data-slot="combo-box-trigger-default-icon"] {
+  [data-slot='combo-box-trigger-default-icon'] {
     @apply size-4 transition-transform duration-150 motion-reduce:transition-none;
   }
 
   /* Rotate icon when trigger is open */
-  &[data-open="true"] [data-slot="combo-box-trigger-default-icon"] {
+  &[data-open='true'] [data-slot='combo-box-trigger-default-icon'] {
     @apply rotate-180;
   }
 }
@@ -134,64 +134,64 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply outline-none;
   }
 
   /* Entering animations */
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation: khulnasoftui-overlay-enter-95 150ms var(--ease-smooth);
 
     /* Placement-specific translations */
-    &[data-placement="top"] {
+    &[data-placement='top'] {
       animation-name: khulnasoftui-overlay-enter-95-y;
     }
 
-    &[data-placement="bottom"] {
+    &[data-placement='bottom'] {
       animation-name: khulnasoftui-overlay-enter-95-ny;
     }
 
-    &[data-placement="left"] {
+    &[data-placement='left'] {
       animation-name: khulnasoftui-overlay-enter-95-x;
     }
 
-    &[data-placement="right"] {
+    &[data-placement='right'] {
       animation-name: khulnasoftui-overlay-enter-95-nx;
     }
   }
 
   /* Exit must outrank the placement `animation-name` above. Fill stays `none` so WebKit plays it. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement] {
     animation: khulnasoftui-overlay-exit 100ms var(--ease-smooth);
     /* Stays non-interactive while closing, even if the exit animation is interrupted. */
     @apply pointer-events-none;
   }
 
   /* Arrow styling */
-  & [data-slot="popover-overlay-arrow"] {
+  & [data-slot='popover-overlay-arrow'] {
     fill: var(--overlay);
   }
 
   /* Arrow rotation based on placement */
-  &[data-placement="bottom"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='bottom'] [data-slot='popover-overlay-arrow'] {
     rotate: 180deg;
   }
 
-  &[data-placement="left"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='left'] [data-slot='popover-overlay-arrow'] {
     rotate: -90deg;
   }
 
-  &[data-placement="right"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='right'] [data-slot='popover-overlay-arrow'] {
     rotate: 90deg;
   }
 
   /* Keep scrolling on the input-controlled listbox so virtual focus can reveal options. */
-  [data-slot="list-box"] {
+  [data-slot='list-box'] {
     @apply min-h-0 scroll-py-1 scrollbar overflow-y-auto overscroll-contain p-1.5 outline-none;
   }
 
-  [data-slot="list-box-item"] {
+  [data-slot='list-box-item'] {
     @apply px-2.5;
 
     /* list-box-item.css is imported earlier and at equal specificity, so the shorthand above
@@ -201,7 +201,7 @@
     }
 
     /* As the combo-box is single-select, we don't need to animate the checkmark */
-    [data-slot="list-box-item-indicator--checkmark"] {
+    [data-slot='list-box-item-indicator--checkmark'] {
       @apply transition-none;
     }
   }

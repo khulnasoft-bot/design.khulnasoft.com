@@ -1,9 +1,9 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Disclosure} from "@/components/disclosure";
-import {DisclosureGroup} from "@/components/disclosure-group";
+import { Disclosure } from '@/components/disclosure';
+import { DisclosureGroup } from '@/components/disclosure-group';
 
 const renderGroup = (props: ComponentProps<typeof DisclosureGroup> = {}) =>
   render(
@@ -33,72 +33,79 @@ const renderGroup = (props: ComponentProps<typeof DisclosureGroup> = {}) =>
     </DisclosureGroup>,
   );
 
-describe("DisclosureGroup", () => {
+describe('DisclosureGroup', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
     user = setupUser();
   });
 
-  it("exposes data-slot and BEM block", () => {
+  it('exposes data-slot and BEM block', () => {
     renderGroup();
 
-    const group = screen.getByTestId("disclosure-group");
+    const group = screen.getByTestId('disclosure-group');
 
-    expect(group).toHaveAttribute("data-slot", "disclosure-group");
-    expect(group.className).toEqual(expect.stringContaining("disclosure-group"));
+    expect(group).toHaveAttribute('data-slot', 'disclosure-group');
+    expect(group.className).toEqual(
+      expect.stringContaining('disclosure-group'),
+    );
   });
 
-  it("renders each Disclosure trigger", () => {
+  it('renders each Disclosure trigger', () => {
     renderGroup();
 
-    expect(screen.getByRole("button", {name: "Preview"})).toBeInTheDocument();
-    expect(screen.getByRole("button", {name: "Download"})).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Preview' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Download' }),
+    ).toBeInTheDocument();
   });
 
-  it("supports single expanded item by default", async () => {
+  it('supports single expanded item by default', async () => {
     renderGroup();
 
-    const preview = screen.getByRole("button", {name: "Preview"});
-    const download = screen.getByRole("button", {name: "Download"});
+    const preview = screen.getByRole('button', { name: 'Preview' });
+    const download = screen.getByRole('button', { name: 'Download' });
 
     await user.click(preview);
-    expect(preview).toHaveAttribute("aria-expanded", "true");
+    expect(preview).toHaveAttribute('aria-expanded', 'true');
 
     await user.click(download);
-    expect(download).toHaveAttribute("aria-expanded", "true");
-    expect(preview).toHaveAttribute("aria-expanded", "false");
+    expect(download).toHaveAttribute('aria-expanded', 'true');
+    expect(preview).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it("supports multiple expanded items with allowsMultipleExpanded", async () => {
-    renderGroup({allowsMultipleExpanded: true});
+  it('supports multiple expanded items with allowsMultipleExpanded', async () => {
+    renderGroup({ allowsMultipleExpanded: true });
 
-    const preview = screen.getByRole("button", {name: "Preview"});
-    const download = screen.getByRole("button", {name: "Download"});
+    const preview = screen.getByRole('button', { name: 'Preview' });
+    const download = screen.getByRole('button', { name: 'Download' });
 
     await user.click(preview);
     await user.click(download);
 
-    expect(preview).toHaveAttribute("aria-expanded", "true");
-    expect(download).toHaveAttribute("aria-expanded", "true");
+    expect(preview).toHaveAttribute('aria-expanded', 'true');
+    expect(download).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it("supports controlled expandedKeys + onExpandedChange", async () => {
+  it('supports controlled expandedKeys + onExpandedChange', async () => {
     const onExpandedChange = vi.fn();
 
-    renderGroup({expandedKeys: new Set(["preview"]), onExpandedChange});
+    renderGroup({ expandedKeys: new Set(['preview']), onExpandedChange });
 
-    expect(screen.getByRole("button", {name: "Preview"})).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole('button', { name: 'Preview' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
 
-    await user.click(screen.getByRole("button", {name: "Download"}));
+    await user.click(screen.getByRole('button', { name: 'Download' }));
 
-    expect(onExpandedChange).toHaveBeenCalledWith(new Set(["download"]));
+    expect(onExpandedChange).toHaveBeenCalledWith(new Set(['download']));
   });
 
-  it("supports group disabled state on all items", () => {
-    renderGroup({isDisabled: true});
+  it('supports group disabled state on all items', () => {
+    renderGroup({ isDisabled: true });
 
-    expect(screen.getByRole("button", {name: "Preview"})).toBeDisabled();
-    expect(screen.getByRole("button", {name: "Download"})).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Preview' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Download' })).toBeDisabled();
   });
 });

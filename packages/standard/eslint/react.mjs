@@ -1,18 +1,18 @@
-import typescriptParser from "@typescript-eslint/parser";
-import {defineConfig} from "eslint/config";
-import jsxA11yPlugin from "eslint-plugin-jsx-a11y";
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
-import reactRefreshPlugin from "eslint-plugin-react-refresh";
-import storybookPlugin from "eslint-plugin-storybook";
-import globals from "globals";
+import typescriptParser from '@typescript-eslint/parser';
+import { defineConfig } from 'eslint/config';
+import jsxA11yPlugin from 'eslint-plugin-jsx-a11y';
+import reactPlugin from 'eslint-plugin-react';
+import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import storybookPlugin from 'eslint-plugin-storybook';
+import globals from 'globals';
 
-import baseConfig from "./base.mjs";
+import baseConfig from './base.mjs';
 
 const config = defineConfig([
   ...baseConfig,
   {
-    files: ["**/*.{js,mjs,cjs,jsx,ts,tsx}"],
+    files: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'],
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -28,10 +28,10 @@ const config = defineConfig([
       },
     },
     plugins: {
-      "jsx-a11y": jsxA11yPlugin,
+      'jsx-a11y': jsxA11yPlugin,
       react: reactPlugin,
-      "react-hooks": reactHooksPlugin,
-      "react-refresh": reactRefreshPlugin,
+      'react-hooks': reactHooksPlugin,
+      'react-refresh': reactRefreshPlugin,
       storybook: storybookPlugin,
     },
     rules: {
@@ -42,61 +42,64 @@ const config = defineConfig([
       // Storybook recommended rules
       ...storybookPlugin.configs.recommended.rules,
       // Custom overrides
-      "jsx-a11y/alt-text": "off",
-      "jsx-a11y/click-events-have-key-events": "warn",
-      "jsx-a11y/interactive-supports-focus": "warn",
-      "jsx-a11y/no-autofocus": "off",
-      "react-hooks/exhaustive-deps": "warn",
-      "react-refresh/only-export-components": ["warn", {allowConstantExport: true}],
-      "react/jsx-boolean-value": [
-        "error",
-        "never",
+      'jsx-a11y/alt-text': 'off',
+      'jsx-a11y/click-events-have-key-events': 'warn',
+      'jsx-a11y/interactive-supports-focus': 'warn',
+      'jsx-a11y/no-autofocus': 'off',
+      'react-hooks/exhaustive-deps': 'warn',
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
+      'react/jsx-boolean-value': [
+        'error',
+        'never',
         {
-          always: ["personal"],
+          always: ['personal'],
         },
       ],
-      "react/jsx-curly-brace-presence": [
-        "error",
+      'react/jsx-curly-brace-presence': [
+        'error',
         {
-          children: "never",
-          props: "never",
+          children: 'never',
+          props: 'never',
         },
       ],
-      "react/jsx-no-leaked-render": [
-        "error",
+      'react/jsx-no-leaked-render': [
+        'error',
         {
-          validStrategies: ["coerce", "ternary"],
+          validStrategies: ['coerce', 'ternary'],
         },
       ],
-      "react/jsx-sort-props": [
-        "error",
+      'react/jsx-sort-props': [
+        'error',
         {
           callbacksLast: true,
           ignoreCase: true,
-          locale: "auto",
-          multiline: "last",
+          locale: 'auto',
+          multiline: 'last',
           noSortAlphabetically: false,
           reservedFirst: true,
           shorthandFirst: true,
           shorthandLast: false,
         },
       ],
-      "react/jsx-uses-react": "off",
-      "react/no-unescaped-entities": "off",
-      "react/prop-types": "off",
-      "react/react-in-jsx-scope": "off",
-      "react/self-closing-comp": [
-        "error",
+      'react/jsx-uses-react': 'off',
+      'react/no-unescaped-entities': 'off',
+      'react/prop-types': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react/self-closing-comp': [
+        'error',
         {
           component: true,
           html: true,
         },
       ],
-      "sort-keys": "off",
+      'sort-keys': 'off',
     },
     settings: {
       react: {
-        version: "19.3",
+        version: '19.3',
       },
     },
   },

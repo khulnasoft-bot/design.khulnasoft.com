@@ -1,22 +1,28 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SwitchVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {SwitchButtonRenderProps, SwitchFieldRenderProps} from "react-aria-components/Switch";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SwitchVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type {
+  SwitchButtonRenderProps,
+  SwitchFieldRenderProps,
+} from 'react-aria-components/Switch';
 
-import {switchVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {LabelContext} from "react-aria-components/Label";
+import { switchVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { LabelContext } from 'react-aria-components/Label';
 import {
   SwitchButton as SwitchButtonPrimitive,
   SwitchField as SwitchFieldPrimitive,
-} from "react-aria-components/Switch";
+} from 'react-aria-components/Switch';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
-const LABEL_SPAN_CONTEXT = {elementType: "span" as const};
+const LABEL_SPAN_CONTEXT = { elementType: 'span' as const };
 
 interface SwitchContext {
   slots?: ReturnType<typeof switchVariants>;
@@ -31,8 +37,13 @@ const SwitchContext = createContext<SwitchContext>({});
 interface SwitchRootProps
   extends ComponentPropsWithRef<typeof SwitchFieldPrimitive>, SwitchVariants {}
 
-const SwitchRoot = ({children, className, size, ...props}: SwitchRootProps) => {
-  const slots = React.useMemo(() => switchVariants({size}), [size]);
+const SwitchRoot = ({
+  children,
+  className,
+  size,
+  ...props
+}: SwitchRootProps) => {
+  const slots = React.useMemo(() => switchVariants({ size }), [size]);
 
   return (
     <SwitchFieldPrimitive
@@ -41,24 +52,30 @@ const SwitchRoot = ({children, className, size, ...props}: SwitchRootProps) => {
       className={useResolvedClassName(className, slots.base())}
     >
       {(state) => (
-        <SwitchContext value={{slots, state}}>
-          {typeof children === "function" ? children(state) : children}
+        <SwitchContext value={{ slots, state }}>
+          {typeof children === 'function' ? children(state) : children}
         </SwitchContext>
       )}
     </SwitchFieldPrimitive>
   );
 };
 
-SwitchRoot.displayName = "KhulnasoftUI.Switch";
+SwitchRoot.displayName = 'KhulnasoftUI.Switch';
 
 /* -------------------------------------------------------------------------------------------------
  * Switch.Content — the clickable `SwitchButton` label wrapping the control + `Label`.
  * Keep `Description`/`FieldError` as siblings of `Switch.Content`.
  * -----------------------------------------------------------------------------------------------*/
-interface SwitchContentProps extends ComponentPropsWithRef<typeof SwitchButtonPrimitive> {}
+interface SwitchContentProps extends ComponentPropsWithRef<
+  typeof SwitchButtonPrimitive
+> {}
 
-const SwitchContent = ({children, className, ...props}: SwitchContentProps) => {
-  const {slots} = use(SwitchContext);
+const SwitchContent = ({
+  children,
+  className,
+  ...props
+}: SwitchContentProps) => {
+  const { slots } = use(SwitchContext);
 
   return (
     <SwitchButtonPrimitive
@@ -68,30 +85,31 @@ const SwitchContent = ({children, className, ...props}: SwitchContentProps) => {
     >
       {(state) => (
         <LabelContext value={LABEL_SPAN_CONTEXT}>
-          {typeof children === "function" ? children(state) : children}
+          {typeof children === 'function' ? children(state) : children}
         </LabelContext>
       )}
     </SwitchButtonPrimitive>
   );
 };
 
-SwitchContent.displayName = "KhulnasoftUI.Switch.Content";
+SwitchContent.displayName = 'KhulnasoftUI.Switch.Content';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface SwitchControlProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const SwitchControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const SwitchControl = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: SwitchControlProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SwitchControlProps<E>>) => {
-  const {slots} = use(SwitchContext);
+}: SwitchControlProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SwitchControlProps<E>>) => {
+  const { slots } = use(SwitchContext);
 
   return (
     <dom.span
@@ -104,23 +122,24 @@ const SwitchControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SwitchControl.displayName = "KhulnasoftUI.Switch.Control";
+SwitchControl.displayName = 'KhulnasoftUI.Switch.Control';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface SwitchThumbProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const SwitchThumb = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const SwitchThumb = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: SwitchThumbProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SwitchThumbProps<E>>) => {
-  const {slots} = use(SwitchContext);
+}: SwitchThumbProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SwitchThumbProps<E>>) => {
+  const { slots } = use(SwitchContext);
 
   return (
     <dom.span
@@ -133,23 +152,24 @@ const SwitchThumb = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SwitchThumb.displayName = "KhulnasoftUI.Switch.Thumb";
+SwitchThumb.displayName = 'KhulnasoftUI.Switch.Thumb';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface SwitchIconProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const SwitchIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const SwitchIcon = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: SwitchIconProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SwitchIconProps<E>>) => {
-  const {slots} = use(SwitchContext);
+}: SwitchIconProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SwitchIconProps<E>>) => {
+  const { slots } = use(SwitchContext);
 
   return (
     <dom.span
@@ -162,11 +182,11 @@ const SwitchIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SwitchIcon.displayName = "KhulnasoftUI.Switch.Icon";
+SwitchIcon.displayName = 'KhulnasoftUI.Switch.Icon';
 
 /* ----------------------------------------------------------------------------------------------*/
 
-export {SwitchRoot, SwitchContent, SwitchControl, SwitchThumb, SwitchIcon};
+export { SwitchRoot, SwitchContent, SwitchControl, SwitchThumb, SwitchIcon };
 export type {
   SwitchRootProps,
   SwitchContentProps,

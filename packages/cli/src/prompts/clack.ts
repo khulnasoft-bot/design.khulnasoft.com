@@ -1,17 +1,31 @@
-import type {SAFE_ANY} from "@helpers/type";
+import type { SAFE_ANY } from '@helpers/type';
 
-import {spinner as _spinner, cancel, confirm, isCancel, select, text} from "@clack/prompts";
-import chalk from "chalk";
+import {
+  spinner as _spinner,
+  cancel,
+  confirm,
+  isCancel,
+  select,
+  text,
+} from '@clack/prompts';
+import chalk from 'chalk';
 
-import {commandFromArgv, exitWithJson, isJsonMode} from "@helpers/json-output";
+import {
+  commandFromArgv,
+  exitWithJson,
+  isJsonMode,
+} from '@helpers/json-output';
 
 export const cancelClack = (value: SAFE_ANY) => {
   if (isCancel(value)) {
     const command = commandFromArgv();
 
-    exitWithJson({cancelled: true, ...(command ? {command} : {}), ok: true}, 0);
+    exitWithJson(
+      { cancelled: true, ...(command ? { command } : {}), ok: true },
+      0,
+    );
     if (!isJsonMode()) {
-      cancel(`${chalk.red("✖")} Operation cancelled`);
+      cancel(`${chalk.red('✖')} Operation cancelled`);
     }
     process.exit(0);
   }
@@ -43,7 +57,7 @@ export interface TaskClackOptions<T> {
 }
 
 export const taskClack = async <T>(opts: TaskClackOptions<T>) => {
-  const {failText, successText, task, text} = opts;
+  const { failText, successText, task, text } = opts;
 
   let result: string | null = null;
 
@@ -54,7 +68,7 @@ export const taskClack = async <T>(opts: TaskClackOptions<T>) => {
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
 
-    spinner.stop(failText ?? result ?? "Task failed");
+    spinner.stop(failText ?? result ?? 'Task failed');
     cancel(reason);
     process.exit(1);
   }

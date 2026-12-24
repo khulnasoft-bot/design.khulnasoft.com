@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import type {MenuVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { MenuVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {menuVariants} from "@khulnasoft/styles";
-import React from "react";
-import {Menu as MenuPrimitive} from "react-aria-components/Menu";
+import { menuVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { Menu as MenuPrimitive } from 'react-aria-components/Menu';
 
-import {useResolvedClassName} from "../../utils";
+import { useResolvedClassName } from '../../utils';
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Root
@@ -17,7 +17,7 @@ interface MenuRootProps<T extends object>
   className?: string;
 }
 
-function MenuRoot<T extends object>({className, ...props}: MenuRootProps<T>) {
+function MenuRoot<T extends object>({ className, ...props }: MenuRootProps<T>) {
   const styles = React.useMemo(() => menuVariants(), []);
 
   return (
@@ -29,11 +29,11 @@ function MenuRoot<T extends object>({className, ...props}: MenuRootProps<T>) {
   );
 }
 
-MenuRoot.displayName = "KhulnasoftUI.Menu";
+MenuRoot.displayName = 'KhulnasoftUI.Menu';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {MenuRoot};
+export { MenuRoot };
 
-export type {MenuRootProps};
+export type { MenuRootProps };

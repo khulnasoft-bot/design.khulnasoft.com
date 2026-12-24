@@ -1,23 +1,32 @@
-export const getErrorMessage = (error: unknown, fallbackMessage = "Unknown error"): string => {
+export const getErrorMessage = (
+  error: unknown,
+  fallbackMessage = 'Unknown error',
+): string => {
   if (!error) {
     return fallbackMessage;
   }
 
-  if (typeof error === "string") {
+  if (typeof error === 'string') {
     return error;
   }
 
-  if (typeof error === "object") {
+  if (typeof error === 'object') {
     const errorObj = error as Record<string, unknown>;
 
-    if (Array.isArray(errorObj["messages"])) {
-      return errorObj["messages"].join(", ");
+    if (Array.isArray(errorObj['messages'])) {
+      return errorObj['messages'].join(', ');
     }
 
-    const messageProperties = ["message", "error", "err", "errorMessage", "errorMsg"];
+    const messageProperties = [
+      'message',
+      'error',
+      'err',
+      'errorMessage',
+      'errorMsg',
+    ];
 
     for (const prop of messageProperties) {
-      if (typeof errorObj[prop] === "string") {
+      if (typeof errorObj[prop] === 'string') {
         return errorObj[prop] as string;
       }
     }

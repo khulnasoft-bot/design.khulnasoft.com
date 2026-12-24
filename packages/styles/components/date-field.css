@@ -2,14 +2,14 @@
 .date-field {
   @apply flex flex-col gap-1;
 
-  &[data-invalid="true"],
-  &[aria-invalid="true"] {
-    [data-slot="description"] {
+  &[data-invalid='true'],
+  &[aria-invalid='true'] {
+    [data-slot='description'] {
       @apply hidden;
     }
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit;
   }
 }

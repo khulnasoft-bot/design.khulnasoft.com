@@ -9,13 +9,13 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -29,7 +29,7 @@
   @apply transition duration-250 motion-reduce:transition-none;
 
   /* Expanded state for indicator rotation */
-  &[data-expanded="true"] {
+  &[data-expanded='true'] {
     @apply -rotate-180;
   }
 }
@@ -48,7 +48,7 @@
     opacity 200ms var(--ease-out);
   @apply motion-reduce:transition-none;
 
-  &[data-expanded="true"] {
+  &[data-expanded='true'] {
     will-change: height, opacity;
     opacity: 1;
   }

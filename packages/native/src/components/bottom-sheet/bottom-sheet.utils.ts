@@ -1,7 +1,7 @@
-import {Children, isValidElement, type ReactNode} from "react";
-import {getElementByDisplayName} from "../../helpers/internal/utils";
-import {DISPLAY_NAME} from "./bottom-sheet.constants";
-import type {BottomSheetContentProps} from "./bottom-sheet.types";
+import { Children, isValidElement, type ReactNode } from 'react';
+import { getElementByDisplayName } from '../../helpers/internal/utils';
+import { DISPLAY_NAME } from './bottom-sheet.constants';
+import type { BottomSheetContentProps } from './bottom-sheet.types';
 
 /**
  * Returns the sticky `BottomSheet.Header` / `BottomSheet.Footer` among the
@@ -29,14 +29,16 @@ export function getStickyPart(
  */
 export function isStickyPart(child: ReactNode) {
   return (
-    isValidElement<{isSticky?: boolean}>(child) &&
+    isValidElement<{ isSticky?: boolean }>(child) &&
     child.props.isSticky === true &&
-    (hasDisplayName(child, DISPLAY_NAME.HEADER) || hasDisplayName(child, DISPLAY_NAME.FOOTER))
+    (hasDisplayName(child, DISPLAY_NAME.HEADER) ||
+      hasDisplayName(child, DISPLAY_NAME.FOOTER))
   );
 }
 
 function hasDisplayName(child: ReactNode, displayName: string) {
   return (
-    isValidElement(child) && (child.type as {displayName?: string}).displayName === displayName
+    isValidElement(child) &&
+    (child.type as { displayName?: string }).displayName === displayName
   );
 }

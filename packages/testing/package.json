@@ -1,7 +1,7 @@
 {
   "name": "@khulnasoft/testing",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "exports": {
     "./configs/base": "./configs/base.mjs",
@@ -17,8 +17,8 @@
   },
   "scripts": {
     "build": "node -e \"process.exit(0)\"",
-    "typecheck": "tsc --noEmit",
-    "test": "node -e \"process.exit(0)\""
+    "test": "node -e \"process.exit(0)\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@react-aria/test-utils": "1.0.0-rc.1",
@@ -31,11 +31,6 @@
     "playwright": "1.66.1",
     "vitest-browser-react": "2.3.0"
   },
-  "peerDependencies": {
-    "react": ">=19.0.0",
-    "react-dom": ">=19.0.0",
-    "vitest": "^5.0.5"
-  },
   "devDependencies": {
     "@khulnasoft/standard": "workspace:*",
     "@types/react": "19.3.4",
@@ -44,5 +39,10 @@
     "react-dom": "19.3.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "vitest": "^5.0.5"
   }
 }

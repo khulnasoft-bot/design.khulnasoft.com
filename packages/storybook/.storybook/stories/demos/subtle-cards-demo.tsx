@@ -1,19 +1,19 @@
-import {Avatar, Card} from "@khulnasoft/react";
-import React from "react";
-import {tv} from "tailwind-variants";
+import { Avatar, Card } from '@khulnasoft/react';
+import React from 'react';
+import { tv } from 'tailwind-variants';
 
 const cardStyles = tv({
   slots: {
-    avatar: "size-[56px] rounded-xl",
-    card: "min-w-0 flex-1 basis-[140px]",
-    cardContent: "items-start",
-    footer: "items-center gap-2",
-    footerAvatar: "size-4",
+    avatar: 'size-[56px] rounded-xl',
+    card: 'min-w-0 flex-1 basis-[140px]',
+    cardContent: 'items-start',
+    footer: 'items-center gap-2',
+    footerAvatar: 'size-4',
   },
 });
 
 export function SubtleCardsDemo() {
-  const {avatar, card, cardContent, footer, footerAvatar} = cardStyles();
+  const { avatar, card, cardContent, footer, footerAvatar } = cardStyles();
 
   return (
     <div className="flex w-full flex-row flex-wrap gap-4">

@@ -1,10 +1,10 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Input} from "@/components/input";
+import { Input } from '@/components/input';
 
-describe("Input", () => {
+describe('Input', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
@@ -14,42 +14,42 @@ describe("Input", () => {
   const renderInput = (props: ComponentProps<typeof Input> = {}) =>
     render(<Input aria-label="Name" placeholder="John" {...props} />);
 
-  it("renders with textbox role and accessible name", () => {
+  it('renders with textbox role and accessible name', () => {
     renderInput();
 
-    expect(screen.getByRole("textbox", {name: "Name"})).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     renderInput();
-    const input = screen.getByRole("textbox", {name: "Name"});
+    const input = screen.getByRole('textbox', { name: 'Name' });
 
-    expect(input).toHaveAttribute("data-slot", "input");
-    expect(input.className).toEqual(expect.stringContaining("input"));
+    expect(input).toHaveAttribute('data-slot', 'input');
+    expect(input.className).toEqual(expect.stringContaining('input'));
   });
 
-  it("exposes variant BEM modifier", () => {
-    renderInput({variant: "secondary"});
+  it('exposes variant BEM modifier', () => {
+    renderInput({ variant: 'secondary' });
 
-    expect(screen.getByRole("textbox", {name: "Name"}).className).toEqual(
-      expect.stringContaining("input--secondary"),
+    expect(screen.getByRole('textbox', { name: 'Name' }).className).toEqual(
+      expect.stringContaining('input--secondary'),
     );
   });
 
-  it("supports typing and calls onChange", async () => {
+  it('supports typing and calls onChange', async () => {
     const onChange = vi.fn();
 
-    renderInput({onChange});
-    const input = screen.getByRole("textbox", {name: "Name"});
+    renderInput({ onChange });
+    const input = screen.getByRole('textbox', { name: 'Name' });
 
-    await user.type(input, "Ada");
-    expect(input).toHaveValue("Ada");
+    await user.type(input, 'Ada');
+    expect(input).toHaveValue('Ada');
     expect(onChange).toHaveBeenCalled();
   });
 
-  it("supports disabled state", () => {
-    renderInput({disabled: true});
+  it('supports disabled state', () => {
+    renderInput({ disabled: true });
 
-    expect(screen.getByRole("textbox", {name: "Name"})).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: 'Name' })).toBeDisabled();
   });
 });

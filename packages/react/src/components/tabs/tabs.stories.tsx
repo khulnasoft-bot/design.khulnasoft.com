@@ -1,30 +1,30 @@
-import type {Key} from "../rac";
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Key } from '../rac';
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
-import {cn} from "tailwind-variants";
+import React from 'react';
+import { cn } from 'tailwind-variants';
 
-import {Tabs} from "./index";
+import { Tabs } from './index';
 
 const meta = {
   argTypes: {
     align: {
-      control: {type: "select"},
-      options: ["start", "center", "end"],
+      control: { type: 'select' },
+      options: ['start', 'center', 'end'],
     },
   },
   component: Tabs,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Navigation/Tabs",
+  title: 'Components/Navigation/Tabs',
 } satisfies Meta<typeof Tabs>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const DefaultTemplate = (args: Story["args"]) => {
+const DefaultTemplate = (args: Story['args']) => {
   return (
     <div className="w-[600px]">
       <Tabs {...args}>
@@ -59,18 +59,18 @@ const DefaultTemplate = (args: Story["args"]) => {
 };
 
 const overflowItems = [
-  {id: "overview", label: "Overview"},
-  {id: "analytics", label: "Analytics"},
-  {id: "reports", label: "Reports"},
-  {id: "performance", label: "Performance"},
-  {id: "engagement", label: "Engagement"},
-  {id: "audience", label: "Audience"},
-  {id: "acquisition", label: "Acquisition"},
-  {id: "retention", label: "Retention"},
-  {id: "settings", label: "Settings"},
+  { id: 'overview', label: 'Overview' },
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'reports', label: 'Reports' },
+  { id: 'performance', label: 'Performance' },
+  { id: 'engagement', label: 'Engagement' },
+  { id: 'audience', label: 'Audience' },
+  { id: 'acquisition', label: 'Acquisition' },
+  { id: 'retention', label: 'Retention' },
+  { id: 'settings', label: 'Settings' },
 ];
 
-const OverflowTemplate = (args: Story["args"]) => {
+const OverflowTemplate = (args: Story['args']) => {
   return (
     <div className="w-[400px]">
       <Tabs {...args}>
@@ -94,7 +94,7 @@ const OverflowTemplate = (args: Story["args"]) => {
   );
 };
 
-const VerticalTemplate = (args: Story["args"]) => {
+const VerticalTemplate = (args: Story['args']) => {
   return (
     <div className="w-[600px]">
       <Tabs {...args} orientation="vertical">
@@ -120,7 +120,9 @@ const VerticalTemplate = (args: Story["args"]) => {
         </Tabs.ListContainer>
         <Tabs.Panel className="px-4" id="account">
           <h3 className="mb-2 font-semibold">Account Settings</h3>
-          <p className="text-sm text-gray-600">Manage your account information and preferences.</p>
+          <p className="text-sm text-gray-600">
+            Manage your account information and preferences.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel className="px-4" id="security">
           <h3 className="mb-2 font-semibold">Security Settings</h3>
@@ -145,7 +147,7 @@ const VerticalTemplate = (args: Story["args"]) => {
   );
 };
 
-const DisabledTabTemplate = (args: Story["args"]) => (
+const DisabledTabTemplate = (args: Story['args']) => (
   <div className="w-[600px]">
     <Tabs {...args}>
       <Tabs.ListContainer>
@@ -177,7 +179,7 @@ const DisabledTabTemplate = (args: Story["args"]) => (
   </div>
 );
 
-const DefaultSelectedTemplate = (args: Story["args"]) => (
+const DefaultSelectedTemplate = (args: Story['args']) => (
   <div className="w-[600px]">
     <Tabs defaultSelectedKey="default" {...args}>
       <Tabs.ListContainer>
@@ -209,13 +211,17 @@ const DefaultSelectedTemplate = (args: Story["args"]) => (
   </div>
 );
 
-const ControlledSelectionTemplate = (args: Story["args"]) => {
-  const [selectedKey, setSelectedKey] = React.useState<Key>("controlled");
+const ControlledSelectionTemplate = (args: Story['args']) => {
+  const [selectedKey, setSelectedKey] = React.useState<Key>('controlled');
 
   return (
     <div className="w-[600px]">
       <p className="my-2">Selected: {selectedKey}</p>
-      <Tabs selectedKey={selectedKey} onSelectionChange={setSelectedKey} {...args}>
+      <Tabs
+        selectedKey={selectedKey}
+        onSelectionChange={setSelectedKey}
+        {...args}
+      >
         <Tabs.ListContainer>
           <Tabs.List aria-label="Tabs with controlled options">
             <Tabs.Tab id="active">
@@ -246,7 +252,7 @@ const ControlledSelectionTemplate = (args: Story["args"]) => {
   );
 };
 
-const CustomStyleTemplate = (args: Story["args"]) => {
+const CustomStyleTemplate = (args: Story['args']) => {
   return (
     <div className="w-[380px]">
       <Tabs {...args}>
@@ -274,10 +280,10 @@ const CustomStyleTemplate = (args: Story["args"]) => {
           </Tabs.List>
         </Tabs.ListContainer>
         {[
-          ["daily", "Daily activity"],
-          ["weekly", "Weekly activity"],
-          ["bi-weekly", "Bi-weekly activity"],
-          ["monthly", "Monthly activity"],
+          ['daily', 'Daily activity'],
+          ['weekly', 'Weekly activity'],
+          ['bi-weekly', 'Bi-weekly activity'],
+          ['monthly', 'Monthly activity'],
         ].map(([id, label]) => (
           <Tabs.Panel key={id} className="pt-4" id={id}>
             {label}
@@ -288,7 +294,7 @@ const CustomStyleTemplate = (args: Story["args"]) => {
   );
 };
 
-const WithSeparatorTemplate = (args: Story["args"]) => {
+const WithSeparatorTemplate = (args: Story['args']) => {
   return (
     <div className="w-[600px]">
       <Tabs {...args}>
@@ -324,7 +330,7 @@ const WithSeparatorTemplate = (args: Story["args"]) => {
   );
 };
 
-const SecondaryTemplate = (args: Story["args"]) => {
+const SecondaryTemplate = (args: Story['args']) => {
   return (
     <div className="w-[600px]">
       <Tabs {...args} variant="secondary">
@@ -358,7 +364,7 @@ const SecondaryTemplate = (args: Story["args"]) => {
   );
 };
 
-const SecondaryVerticalTemplate = (args: Story["args"]) => {
+const SecondaryVerticalTemplate = (args: Story['args']) => {
   return (
     <div className="w-[600px]">
       <Tabs {...args} orientation="vertical" variant="secondary">
@@ -384,7 +390,9 @@ const SecondaryVerticalTemplate = (args: Story["args"]) => {
         </Tabs.ListContainer>
         <Tabs.Panel className="px-4" id="account">
           <h3 className="mb-2 font-semibold">Account Settings</h3>
-          <p className="text-sm text-gray-600">Manage your account information and preferences.</p>
+          <p className="text-sm text-gray-600">
+            Manage your account information and preferences.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel className="px-4" id="security">
           <h3 className="mb-2 font-semibold">Security Settings</h3>
@@ -409,35 +417,35 @@ const SecondaryVerticalTemplate = (args: Story["args"]) => {
   );
 };
 
-const Showcase1Template = (args: Story["args"]) => {
-  const DEFAULT_ZOOM = "200";
+const Showcase1Template = (args: Story['args']) => {
+  const DEFAULT_ZOOM = '200';
   const [selectedZoom, setSelectedZoom] = React.useState<Key>(DEFAULT_ZOOM);
 
-  const zoomLevels = [200, 100, 48, 35, 28, 24, 13, "macro"];
+  const zoomLevels = [200, 100, 48, 35, 28, 24, 13, 'macro'];
 
-  const zoomXMap: Record<number | "macro", string> = {
-    [200]: "8x",
-    [100]: "4x",
-    [48]: "2x",
-    [35]: "1.5x",
-    [28]: "1.2x",
-    [24]: "1x",
-    [13]: "0.5x",
-    ["macro"]: "0.2x",
+  const zoomXMap: Record<number | 'macro', string> = {
+    [200]: '8x',
+    [100]: '4x',
+    [48]: '2x',
+    [35]: '1.5x',
+    [28]: '1.2x',
+    [24]: '1x',
+    [13]: '0.5x',
+    ['macro']: '0.2x',
   };
 
-  const zoomImgMap: Record<number | "macro", string> = {
+  const zoomImgMap: Record<number | 'macro', string> = {
     [200]:
-      "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/200mm__c8kya18imsqe_large_2x.jpg",
+      'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/200mm__c8kya18imsqe_large_2x.jpg',
     [100]:
-      "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/100mm__cykxcenbhvue_large_2x.jpg",
-    [48]: "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/48mm__bmrwps1q6w76_large_2x.jpg",
-    [35]: "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/35mm__k375wbkrjp2e_large_2x.jpg",
-    [28]: "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/28mm__fylmxo06jq6i_large_2x.jpg",
-    [24]: "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/24mm__e54cxtdkdrwy_large_2x.jpg",
-    [13]: "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/13mm__dzafu9h1kaye_large_2x.jpg",
-    ["macro"]:
-      "https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/macro__bb7oud7ri2o2_large_2x.jpg",
+      'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/100mm__cykxcenbhvue_large_2x.jpg',
+    [48]: 'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/48mm__bmrwps1q6w76_large_2x.jpg',
+    [35]: 'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/35mm__k375wbkrjp2e_large_2x.jpg',
+    [28]: 'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/28mm__fylmxo06jq6i_large_2x.jpg',
+    [24]: 'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/24mm__e54cxtdkdrwy_large_2x.jpg',
+    [13]: 'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/13mm__dzafu9h1kaye_large_2x.jpg',
+    ['macro']:
+      'https://www.apple.com/v/iphone-17-pro/a/images/overview/cameras/zoom/macro__bb7oud7ri2o2_large_2x.jpg',
   };
 
   return (
@@ -456,10 +464,10 @@ const Showcase1Template = (args: Story["args"]) => {
             {zoomLevels.map((zoom) => (
               <Tabs.Tab
                 key={zoom}
-                className={zoom === "macro" ? "capitalize" : ""}
+                className={zoom === 'macro' ? 'capitalize' : ''}
                 id={zoom.toString()}
               >
-                {zoom} {zoom === "macro" ? "" : "mm"}
+                {zoom} {zoom === 'macro' ? '' : 'mm'}
                 <Tabs.Indicator className="rounded-full bg-white shadow-none duration-[320ms]" />
               </Tabs.Tab>
             ))}
@@ -467,7 +475,12 @@ const Showcase1Template = (args: Story["args"]) => {
         </Tabs.ListContainer>
         <div className="relative order-first aspect-[7/5] w-full max-w-[840px] sm:h-[400px] md:h-[500px] lg:h-[600px]">
           {Object.keys(zoomImgMap).map((key) => (
-            <Tabs.Panel key={key} shouldForceMount className="absolute inset-0" id={key}>
+            <Tabs.Panel
+              key={key}
+              shouldForceMount
+              className="absolute inset-0"
+              id={key}
+            >
               <img
                 alt={`Camera sample at ${zoomXMap[key]} zoom`}
                 aria-hidden={selectedZoom !== key}
@@ -485,9 +498,9 @@ const Showcase1Template = (args: Story["args"]) => {
               aria-hidden={selectedZoom !== key}
               data-selected={selectedZoom === key}
               className={cn(
-                "absolute start-1/2 top-1/2 origin-center -translate-x-1/2 -translate-y-1/2 scale-75 text-[21px] font-medium text-foreground opacity-0 transition-[scale,opacity] duration-[300ms] ease-[cubic-bezier(0.33,1,0.68,1)] ease-in-out-quad data-[selected=true]:scale-100 data-[selected=true]:opacity-100 data-[selected=true]:delay-200",
+                'absolute start-1/2 top-1/2 origin-center -translate-x-1/2 -translate-y-1/2 scale-75 text-[21px] font-medium text-foreground opacity-0 transition-[scale,opacity] duration-[300ms] ease-[cubic-bezier(0.33,1,0.68,1)] ease-in-out-quad data-[selected=true]:scale-100 data-[selected=true]:opacity-100 data-[selected=true]:delay-200',
                 {
-                  "sr-only": selectedZoom !== key,
+                  'sr-only': selectedZoom !== key,
                 },
               )}
             >
@@ -496,7 +509,11 @@ const Showcase1Template = (args: Story["args"]) => {
           ))}
         </div>
         <footer className="mt-4 w-full px-4 text-center text-xs text-muted/30 sm:text-sm">
-          <a href="https://www.apple.com/iphone-17-pro/" rel="noopener noreferrer" target="_blank">
+          <a
+            href="https://www.apple.com/iphone-17-pro/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
             Showcase based on Apple&apos;s iPhone 17 Pro camera zoom showcase
           </a>
         </footer>
@@ -522,17 +539,17 @@ export const Overflow: Story = {
 export const Vertical: Story = {
   args: {
     children: null,
-    orientation: "vertical",
+    orientation: 'vertical',
   },
   render: VerticalTemplate,
 };
 
 export const VerticalAlign: Story = {
   args: {
-    align: "end",
+    align: 'end',
     children: null,
-    orientation: "vertical",
-    variant: "secondary",
+    orientation: 'vertical',
+    variant: 'secondary',
   },
   render: VerticalTemplate,
 };
@@ -577,13 +594,13 @@ export const Showcase1: Story = {
     children: null,
   },
   render: Showcase1Template,
-  name: "Showcases/Apple iPhone 17 Pro cameras",
+  name: 'Showcases/Apple iPhone 17 Pro cameras',
 };
 
 export const Secondary: Story = {
   args: {
     children: null,
-    variant: "secondary",
+    variant: 'secondary',
   },
   render: SecondaryTemplate,
 };
@@ -591,8 +608,8 @@ export const Secondary: Story = {
 export const SecondaryVertical: Story = {
   args: {
     children: null,
-    orientation: "vertical",
-    variant: "secondary",
+    orientation: 'vertical',
+    variant: 'secondary',
   },
   render: SecondaryVerticalTemplate,
 };

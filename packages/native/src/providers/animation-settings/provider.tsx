@@ -1,18 +1,18 @@
-import React from "react";
-import {useReducedMotion} from "react-native-reanimated";
-import {createContext} from "../../helpers/internal/utils";
+import React from 'react';
+import { useReducedMotion } from 'react-native-reanimated';
+import { createContext } from '../../helpers/internal/utils';
 import type {
   GlobalAnimationSettingsContextValue,
   GlobalAnimationSettingsProviderProps,
-} from "./types";
+} from './types';
 
 const [GlobalAnimationSettingsProvider, useGlobalAnimationSettings] =
   createContext<GlobalAnimationSettingsContextValue>({
-    name: "GlobalAnimationSettingsContext",
+    name: 'GlobalAnimationSettingsContext',
     strict: false,
   });
 
-export {useGlobalAnimationSettings};
+export { useGlobalAnimationSettings };
 
 /**
  * GlobalAnimationSettingsProvider Component
@@ -32,12 +32,13 @@ export {useGlobalAnimationSettings};
  */
 export const GlobalAnimationSettingsProviderComponent: React.FC<
   GlobalAnimationSettingsProviderProps
-> = ({animation, children}) => {
+> = ({ animation, children }) => {
   const reducedMotion = useReducedMotion();
-  const globalIsAllAnimationsDisabled = animation === "disable-all" || reducedMotion;
+  const globalIsAllAnimationsDisabled =
+    animation === 'disable-all' || reducedMotion;
 
   return (
-    <GlobalAnimationSettingsProvider value={{globalIsAllAnimationsDisabled}}>
+    <GlobalAnimationSettingsProvider value={{ globalIsAllAnimationsDisabled }}>
       {children}
     </GlobalAnimationSettingsProvider>
   );

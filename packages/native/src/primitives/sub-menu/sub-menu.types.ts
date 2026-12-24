@@ -4,7 +4,7 @@ import type {
   SlottablePressableProps,
   SlottableViewProps,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Internal context interface for managing sub-menu state.
@@ -64,7 +64,7 @@ type RootProps = SlottableViewProps & {
  *
  * @extends SlottablePressableProps Inherits pressable props except 'disabled'
  */
-type TriggerProps = Omit<SlottablePressableProps, "disabled"> & {
+type TriggerProps = Omit<SlottablePressableProps, 'disabled'> & {
   /**
    * Accessible text value describing the sub-menu trigger.
    * Announced by screen readers when the element receives focus.

@@ -1,12 +1,12 @@
-import React from "react";
-import Svg, {Path} from "react-native-svg";
-import type {AlertIconProps} from "./alert.types";
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
+import type { AlertIconProps } from './alert.types';
 
 /**
  * Warning triangle icon for the Alert indicator.
  * Used for the "warning" status value.
  */
-export const WarningIcon: React.FC<AlertIconProps> = ({size = 20, color}) => {
+export const WarningIcon: React.FC<AlertIconProps> = ({ size = 20, color }) => {
   return (
     <Svg
       width={size}
@@ -25,4 +25,4 @@ export const WarningIcon: React.FC<AlertIconProps> = ({size = 20, color}) => {
   );
 };
 
-WarningIcon.displayName = "KhulnasoftUINative.Alert.WarningIcon";
+WarningIcon.displayName = 'KhulnasoftUINative.Alert.WarningIcon';

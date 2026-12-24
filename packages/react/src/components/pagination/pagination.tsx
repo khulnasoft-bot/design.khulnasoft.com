@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {PaginationVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { PaginationVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {paginationVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
+import { paginationVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
 
-import {useResolvedClassName} from "../../utils";
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {IconChevronLeft, IconChevronRight} from "../icons";
+import { useResolvedClassName } from '../../utils';
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { IconChevronLeft, IconChevronRight } from '../icons';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Context
@@ -26,22 +26,23 @@ const PaginationContext = createContext<PaginationContext>({});
  * Pagination Root
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "nav",
+  E extends keyof React.JSX.IntrinsicElements = 'nav',
 > extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
   /** Pagination size. */
-  size?: PaginationVariants["size"];
+  size?: PaginationVariants['size'];
 }
 
-const PaginationRoot = <E extends keyof React.JSX.IntrinsicElements = "nav">({
+const PaginationRoot = <E extends keyof React.JSX.IntrinsicElements = 'nav'>({
   children,
   className,
   size,
   ...props
-}: PaginationRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof PaginationRootProps<E>>) => {
-  const slots = React.useMemo(() => paginationVariants({size}), [size]);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+}: PaginationRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof PaginationRootProps<E>>) => {
+  const slots = React.useMemo(() => paginationVariants({ size }), [size]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <PaginationContext value={contextValue}>
@@ -58,25 +59,27 @@ const PaginationRoot = <E extends keyof React.JSX.IntrinsicElements = "nav">({
   );
 };
 
-PaginationRoot.displayName = "KhulnasoftUI.Pagination";
+PaginationRoot.displayName = 'KhulnasoftUI.Pagination';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Summary
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationSummaryProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
 }
 
-const PaginationSummary = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const PaginationSummary = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: PaginationSummaryProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof PaginationSummaryProps<E>>) => {
-  const {slots} = use(PaginationContext);
+  const { slots } = use(PaginationContext);
 
   return (
     <dom.div
@@ -93,25 +96,25 @@ const PaginationSummary = <E extends keyof React.JSX.IntrinsicElements = "div">(
   );
 };
 
-PaginationSummary.displayName = "KhulnasoftUI.Pagination.Summary";
+PaginationSummary.displayName = 'KhulnasoftUI.Pagination.Summary';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Content
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationContentProps<
-  E extends keyof React.JSX.IntrinsicElements = "ul",
+  E extends keyof React.JSX.IntrinsicElements = 'ul',
 > extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
 }
 
-const PaginationContent = <E extends keyof React.JSX.IntrinsicElements = "ul">({
+const PaginationContent = <E extends keyof React.JSX.IntrinsicElements = 'ul'>({
   children,
   className,
   ...props
 }: PaginationContentProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof PaginationContentProps<E>>) => {
-  const {slots} = use(PaginationContext);
+  const { slots } = use(PaginationContext);
 
   return (
     <dom.ul
@@ -124,24 +127,25 @@ const PaginationContent = <E extends keyof React.JSX.IntrinsicElements = "ul">({
   );
 };
 
-PaginationContent.displayName = "KhulnasoftUI.Pagination.Content";
+PaginationContent.displayName = 'KhulnasoftUI.Pagination.Content';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Item
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationItemProps<
-  E extends keyof React.JSX.IntrinsicElements = "li",
+  E extends keyof React.JSX.IntrinsicElements = 'li',
 > extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
 }
 
-const PaginationItem = <E extends keyof React.JSX.IntrinsicElements = "li">({
+const PaginationItem = <E extends keyof React.JSX.IntrinsicElements = 'li'>({
   children,
   className,
   ...props
-}: PaginationItemProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof PaginationItemProps<E>>) => {
-  const {slots} = use(PaginationContext);
+}: PaginationItemProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof PaginationItemProps<E>>) => {
+  const { slots } = use(PaginationContext);
 
   return (
     <dom.li
@@ -154,25 +158,32 @@ const PaginationItem = <E extends keyof React.JSX.IntrinsicElements = "li">({
   );
 };
 
-PaginationItem.displayName = "KhulnasoftUI.Pagination.Item";
+PaginationItem.displayName = 'KhulnasoftUI.Pagination.Item';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Link
  * -----------------------------------------------------------------------------------------------*/
-interface PaginationLinkProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {
+interface PaginationLinkProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {
   className?: string;
   children: React.ReactNode;
   isActive?: boolean;
 }
 
-const PaginationLink = ({children, className, isActive, ...props}: PaginationLinkProps) => {
-  const {slots} = use(PaginationContext);
+const PaginationLink = ({
+  children,
+  className,
+  isActive,
+  ...props
+}: PaginationLinkProps) => {
+  const { slots } = use(PaginationContext);
 
   return (
     <ButtonPrimitive
-      aria-current={isActive ? "page" : undefined}
+      aria-current={isActive ? 'page' : undefined}
       className={useResolvedClassName(className, slots?.link())}
-      data-active={isActive ? "true" : undefined}
+      data-active={isActive ? 'true' : undefined}
       data-slot="pagination-link"
       {...props}
     >
@@ -181,19 +192,25 @@ const PaginationLink = ({children, className, isActive, ...props}: PaginationLin
   );
 };
 
-PaginationLink.displayName = "KhulnasoftUI.Pagination.Link";
+PaginationLink.displayName = 'KhulnasoftUI.Pagination.Link';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Previous
  * -----------------------------------------------------------------------------------------------*/
-interface PaginationPreviousProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {
+interface PaginationPreviousProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {
   className?: string;
   children: React.ReactNode;
 }
 
-const PaginationPrevious = ({children, className, ...props}: PaginationPreviousProps) => {
-  const {slots} = use(PaginationContext);
-  const baseClass = `${slots?.link() ?? ""} pagination__link--nav`.trim();
+const PaginationPrevious = ({
+  children,
+  className,
+  ...props
+}: PaginationPreviousProps) => {
+  const { slots } = use(PaginationContext);
+  const baseClass = `${slots?.link() ?? ''} pagination__link--nav`.trim();
 
   return (
     <ButtonPrimitive
@@ -206,24 +223,29 @@ const PaginationPrevious = ({children, className, ...props}: PaginationPreviousP
   );
 };
 
-PaginationPrevious.displayName = "KhulnasoftUI.Pagination.Previous";
+PaginationPrevious.displayName = 'KhulnasoftUI.Pagination.Previous';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Previous Icon
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationPreviousIconProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const PaginationPreviousIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const PaginationPreviousIcon = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: PaginationPreviousIconProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof PaginationPreviousIconProps<E>>) => {
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof PaginationPreviousIconProps<E>
+  >) => {
   return (
     <dom.span
       aria-hidden="true"
@@ -236,19 +258,25 @@ const PaginationPreviousIcon = <E extends keyof React.JSX.IntrinsicElements = "s
   );
 };
 
-PaginationPreviousIcon.displayName = "KhulnasoftUI.Pagination.PreviousIcon";
+PaginationPreviousIcon.displayName = 'KhulnasoftUI.Pagination.PreviousIcon';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Next
  * -----------------------------------------------------------------------------------------------*/
-interface PaginationNextProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {
+interface PaginationNextProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {
   className?: string;
   children: React.ReactNode;
 }
 
-const PaginationNext = ({children, className, ...props}: PaginationNextProps) => {
-  const {slots} = use(PaginationContext);
-  const baseClass = `${slots?.link() ?? ""} pagination__link--nav`.trim();
+const PaginationNext = ({
+  children,
+  className,
+  ...props
+}: PaginationNextProps) => {
+  const { slots } = use(PaginationContext);
+  const baseClass = `${slots?.link() ?? ''} pagination__link--nav`.trim();
 
   return (
     <ButtonPrimitive
@@ -261,19 +289,21 @@ const PaginationNext = ({children, className, ...props}: PaginationNextProps) =>
   );
 };
 
-PaginationNext.displayName = "KhulnasoftUI.Pagination.Next";
+PaginationNext.displayName = 'KhulnasoftUI.Pagination.Next';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Next Icon
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationNextIconProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const PaginationNextIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const PaginationNextIcon = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
@@ -291,23 +321,25 @@ const PaginationNextIcon = <E extends keyof React.JSX.IntrinsicElements = "span"
   );
 };
 
-PaginationNextIcon.displayName = "KhulnasoftUI.Pagination.NextIcon";
+PaginationNextIcon.displayName = 'KhulnasoftUI.Pagination.NextIcon';
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Ellipsis
  * -----------------------------------------------------------------------------------------------*/
 interface PaginationEllipsisProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
 }
 
-const PaginationEllipsis = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const PaginationEllipsis = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   className,
   ...props
 }: PaginationEllipsisProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof PaginationEllipsisProps<E>>) => {
-  const {slots} = use(PaginationContext);
+  const { slots } = use(PaginationContext);
 
   return (
     <dom.span
@@ -321,7 +353,7 @@ const PaginationEllipsis = <E extends keyof React.JSX.IntrinsicElements = "span"
   );
 };
 
-PaginationEllipsis.displayName = "KhulnasoftUI.Pagination.Ellipsis";
+PaginationEllipsis.displayName = 'KhulnasoftUI.Pagination.Ellipsis';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

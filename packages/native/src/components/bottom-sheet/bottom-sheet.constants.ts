@@ -1,23 +1,23 @@
-import type {SheetDetent} from "@lodev09/react-native-true-sheet";
+import type { SheetDetent } from '@lodev09/react-native-true-sheet';
 
 /**
  * Display names for BottomSheet components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.BottomSheet.Root",
-  CONTENT: "KhulnasoftUINative.BottomSheet.Content",
-  HEADER: "KhulnasoftUINative.BottomSheet.Header",
-  BODY: "KhulnasoftUINative.BottomSheet.Body",
-  FOOTER: "KhulnasoftUINative.BottomSheet.Footer",
-  CLOSE: "KhulnasoftUINative.BottomSheet.Close",
-  TITLE: "KhulnasoftUINative.BottomSheet.Title",
-  DESCRIPTION: "KhulnasoftUINative.BottomSheet.Description",
+  ROOT: 'KhulnasoftUINative.BottomSheet.Root',
+  CONTENT: 'KhulnasoftUINative.BottomSheet.Content',
+  HEADER: 'KhulnasoftUINative.BottomSheet.Header',
+  BODY: 'KhulnasoftUINative.BottomSheet.Body',
+  FOOTER: 'KhulnasoftUINative.BottomSheet.Footer',
+  CLOSE: 'KhulnasoftUINative.BottomSheet.Close',
+  TITLE: 'KhulnasoftUINative.BottomSheet.Title',
+  DESCRIPTION: 'KhulnasoftUINative.BottomSheet.Description',
 };
 
 /**
  * Detents used when `BottomSheet` gets none: size the sheet to its content.
  */
-export const DEFAULT_DETENTS: SheetDetent[] = ["auto"];
+export const DEFAULT_DETENTS: SheetDetent[] = ['auto'];
 
 /**
  * Thrown when `@lodev09/react-native-true-sheet` is not installed.

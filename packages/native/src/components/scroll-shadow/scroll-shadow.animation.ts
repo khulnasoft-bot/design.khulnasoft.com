@@ -6,19 +6,19 @@ import {
   useDerivedValue,
   useSharedValue,
   withTiming,
-} from "react-native-reanimated";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+} from 'react-native-reanimated';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
-import {SHADOW_EXIT_ANIMATION_DURATION} from "./scroll-shadow.constants";
+} from '../../helpers/internal/utils';
+import { SHADOW_EXIT_ANIMATION_DURATION } from './scroll-shadow.constants';
 import type {
   ScrollShadowOrientation,
   ScrollShadowRootAnimation,
   ScrollShadowVisibility,
-} from "./scroll-shadow.types";
+} from './scroll-shadow.types';
 
 // --------------------------------------------------
 
@@ -33,9 +33,10 @@ export function useScrollShadowRootAnimation(options: {
   visibility: ScrollShadowVisibility;
   isEnabled: boolean;
 }) {
-  const {animation, orientation, size, visibility, isEnabled} = options;
+  const { animation, orientation, size, visibility, isEnabled } = options;
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -47,12 +48,15 @@ export function useScrollShadowRootAnimation(options: {
   // Opacity animation values
   const topOpacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 1] as [number, number],
   });
 
   // Reverse array for bottom shadow: [1, 0]
-  const bottomOpacityValue: [number, number] = [topOpacityValue[1], topOpacityValue[0]];
+  const bottomOpacityValue: [number, number] = [
+    topOpacityValue[1],
+    topOpacityValue[0],
+  ];
 
   const scrollOffset = useSharedValue(0);
   const contentSize = useSharedValue(0);
@@ -60,28 +64,38 @@ export function useScrollShadowRootAnimation(options: {
 
   const localScrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
-      const offset = orientation === "vertical" ? event.contentOffset.y : event.contentOffset.x;
+      const offset =
+        orientation === 'vertical'
+          ? event.contentOffset.y
+          : event.contentOffset.x;
       scrollOffset.set(offset);
     },
   });
 
   const hideShadow = () => {
-    "worklet";
-    return isAnimationDisabledValue ? 0 : withTiming(0, {duration: SHADOW_EXIT_ANIMATION_DURATION});
+    'worklet';
+    return isAnimationDisabledValue
+      ? 0
+      : withTiming(0, { duration: SHADOW_EXIT_ANIMATION_DURATION });
   };
 
   const topShadowOpacity = useDerivedValue(() => {
     if (!isEnabled) return hideShadow();
-    if (visibility === "none") return hideShadow();
-    if (visibility === "bottom" || visibility === "right") return hideShadow();
+    if (visibility === 'none') return hideShadow();
+    if (visibility === 'bottom' || visibility === 'right') return hideShadow();
 
-    return interpolate(scrollOffset.get(), [0, size / 4], topOpacityValue, Extrapolation.CLAMP);
+    return interpolate(
+      scrollOffset.get(),
+      [0, size / 4],
+      topOpacityValue,
+      Extrapolation.CLAMP,
+    );
   });
 
   const bottomShadowOpacity = useDerivedValue(() => {
     if (!isEnabled) return hideShadow();
-    if (visibility === "none") return hideShadow();
-    if (visibility === "top" || visibility === "left") return hideShadow();
+    if (visibility === 'none') return hideShadow();
+    if (visibility === 'top' || visibility === 'left') return hideShadow();
 
     return interpolate(
       scrollOffset.get() + containerSize.get(),

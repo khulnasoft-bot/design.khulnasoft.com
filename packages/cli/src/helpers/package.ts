@@ -1,16 +1,16 @@
-import type {UpgradeOption} from "./actions/upgrade/upgrade-types";
+import type { UpgradeOption } from './actions/upgrade/upgrade-types';
 
-import {readFileSync, statSync} from "node:fs";
+import { readFileSync, statSync } from 'node:fs';
 
-import {resolve} from "pathe";
+import { resolve } from 'pathe';
 
-import {KHULNASOFT_UI} from "src/constants/required";
-import {getCacheExecData} from "src/scripts/cache/cache";
-import {getLatestVersion} from "src/scripts/helpers";
+import { KHULNASOFT_UI } from 'src/constants/required';
+import { getCacheExecData } from 'src/scripts/cache/cache';
+import { getLatestVersion } from 'src/scripts/helpers';
 
-import {commandFromArgv, fail} from "./json-output";
-import {colorMatchRegex} from "./output-info";
-import {getVersionAndMode} from "./utils";
+import { commandFromArgv, fail } from './json-output';
+import { colorMatchRegex } from './output-info';
+import { getVersionAndMode } from './utils';
 
 export type PackageComponent = {
   name: string;
@@ -29,13 +29,16 @@ export type PackageComponent = {
  * @param packagePath string
  */
 export function getPackageInfo(packagePath: string) {
-  if (!packagePath || typeof packagePath !== "string") {
-    fail(commandFromArgv(), "Invalid package.json path. Please provide a valid file path.");
+  if (!packagePath || typeof packagePath !== 'string') {
+    fail(
+      commandFromArgv(),
+      'Invalid package.json path. Please provide a valid file path.',
+    );
   }
 
   try {
     if (statSync(packagePath).isDirectory()) {
-      packagePath = resolve(packagePath, "package.json");
+      packagePath = resolve(packagePath, 'package.json');
     }
   } catch {
     // Path doesn't exist, let readFileSync handle the error
@@ -44,14 +47,17 @@ export function getPackageInfo(packagePath: string) {
   let pkg;
 
   try {
-    pkg = JSON.parse(readFileSync(packagePath, "utf-8"));
+    pkg = JSON.parse(readFileSync(packagePath, 'utf-8'));
   } catch (error) {
-    fail(commandFromArgv(), `Error reading package.json file: ${packagePath} \nError: ${error}`);
+    fail(
+      commandFromArgv(),
+      `Error reading package.json file: ${packagePath} \nError: ${error}`,
+    );
   }
 
   const devDependencies = pkg.devDependencies || {};
   const dependencies = pkg.dependencies || {};
-  const allDependencies = {...devDependencies, ...dependencies};
+  const allDependencies = { ...devDependencies, ...dependencies };
   const allDependenciesKeys = new Set(Object.keys(allDependencies));
   const isAllComponents = allDependenciesKeys.has(KHULNASOFT_UI);
 
@@ -81,7 +87,7 @@ export async function transformPackageDetail(
   const result = await Promise.all(
     components.map(async (component): Promise<PackageComponent> => {
       const isInstalled = component in allDependencies;
-      const {currentVersion = "", versionMode = ""} = isInstalled
+      const { currentVersion = '', versionMode = '' } = isInstalled
         ? getVersionAndMode(allDependencies, component)
         : {};
 
@@ -92,13 +98,13 @@ export async function transformPackageDetail(
       ]);
 
       return {
-        description: ((description || "") as string).replace(/\n/, ""),
-        docs: ((docs || "") as string).replace(/\n/, ""),
+        description: ((description || '') as string).replace(/\n/, ''),
+        docs: ((docs || '') as string).replace(/\n/, ''),
         name: component,
         package: component,
         peerDependencies: {},
-        status: "stable",
-        style: "",
+        status: 'stable',
+        style: '',
         version:
           isInstalled && transformVersion
             ? `${currentVersion} new: ${latestVersion}`
@@ -116,8 +122,8 @@ export async function transformPackageDetail(
  * @example getCompleteVersion({latestVersion: '1.0.0', versionMode: '^'}) --> '^1.0.0'
  */
 export function getCompleteVersion(upgradeOption: UpgradeOption) {
-  return `${upgradeOption.versionMode || ""}${upgradeOption.latestVersion.replace(
+  return `${upgradeOption.versionMode || ''}${upgradeOption.latestVersion.replace(
     colorMatchRegex,
-    "",
+    '',
   )}`;
 }

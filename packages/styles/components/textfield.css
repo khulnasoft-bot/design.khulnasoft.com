@@ -3,9 +3,9 @@
 .textfield {
   @apply flex flex-col gap-1;
 
-  &[data-invalid="true"],
-  &[aria-invalid="true"] {
-    [data-slot="description"] {
+  &[data-invalid='true'],
+  &[aria-invalid='true'] {
+    [data-slot='description'] {
       @apply hidden;
     }
   }
@@ -16,8 +16,8 @@
   @apply w-full;
 
   /* Automatically make Input full width when TextField is full width */
-  [data-slot="input"],
-  [data-slot="textarea"] {
+  [data-slot='input'],
+  [data-slot='textarea'] {
     @apply w-full;
   }
 }

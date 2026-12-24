@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {InputRoot} from "./input";
+import { InputRoot } from './input';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,13 @@ export type Input = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {InputRoot};
+export { InputRoot };
 
-export type {InputRootProps, InputRootProps as InputProps} from "./input";
+export type { InputRootProps, InputRootProps as InputProps } from './input';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {inputVariants} from "@khulnasoft/styles";
+export { inputVariants } from '@khulnasoft/styles';
 
-export type {InputVariants} from "@khulnasoft/styles";
+export type { InputVariants } from '@khulnasoft/styles';

@@ -1,22 +1,22 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SpinnerVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SpinnerVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {spinnerVariants} from "@khulnasoft/styles";
-import React, {useId, useMemo} from "react";
+import { spinnerVariants } from '@khulnasoft/styles';
+import React, { useId, useMemo } from 'react';
 
-import {dom} from "../../utils/dom";
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Internal
  * -------------------------------------------------------------------------------------------------
  * Spinner Primitive
  * -----------------------------------------------------------------------------------------------*/
-interface SpinnerPrimitiveProps extends ComponentPropsWithRef<"svg"> {}
+interface SpinnerPrimitiveProps extends ComponentPropsWithRef<'svg'> {}
 
-const SpinnerPrimitive = ({...props}: SpinnerPrimitiveProps) => {
+const SpinnerPrimitive = ({ ...props }: SpinnerPrimitiveProps) => {
   const id = useId();
 
   return (
@@ -64,21 +64,22 @@ const SpinnerPrimitive = ({...props}: SpinnerPrimitiveProps) => {
  * Spinner Root
  * -----------------------------------------------------------------------------------------------*/
 interface SpinnerRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
   /** Spinner color. */
-  color?: SpinnerVariants["color"];
+  color?: SpinnerVariants['color'];
   /** Spinner size. */
-  size?: SpinnerVariants["size"];
+  size?: SpinnerVariants['size'];
 }
 
-const SpinnerRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const SpinnerRoot = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   className,
   color,
   size,
   ...props
-}: SpinnerRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SpinnerRootProps<E>>) => {
+}: SpinnerRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SpinnerRootProps<E>>) => {
   const resolvedClassName = useMemo(
     () =>
       spinnerVariants({
@@ -102,11 +103,11 @@ const SpinnerRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SpinnerRoot.displayName = "KhulnasoftUI.Spinner";
+SpinnerRoot.displayName = 'KhulnasoftUI.Spinner';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {SpinnerRoot};
+export { SpinnerRoot };
 
-export type {SpinnerRootProps};
+export type { SpinnerRootProps };

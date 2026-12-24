@@ -1,16 +1,19 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ProgressBarVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {ProgressBarRenderProps} from "react-aria-components/ProgressBar";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ProgressBarVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ProgressBarRenderProps } from 'react-aria-components/ProgressBar';
 
-import {progressBarVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {ProgressBar as ProgressBarPrimitive} from "react-aria-components/ProgressBar";
+import { progressBarVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { ProgressBar as ProgressBarPrimitive } from 'react-aria-components/ProgressBar';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressBar Context
@@ -26,10 +29,21 @@ const ProgressBarContext = createContext<ProgressBarContext>({});
  * ProgressBar Root
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressBarRootProps
-  extends ComponentPropsWithRef<typeof ProgressBarPrimitive>, ProgressBarVariants {}
+  extends
+    ComponentPropsWithRef<typeof ProgressBarPrimitive>,
+    ProgressBarVariants {}
 
-const ProgressBarRoot = ({children, className, color, size, ...props}: ProgressBarRootProps) => {
-  const slots = React.useMemo(() => progressBarVariants({color, size}), [color, size]);
+const ProgressBarRoot = ({
+  children,
+  className,
+  color,
+  size,
+  ...props
+}: ProgressBarRootProps) => {
+  const slots = React.useMemo(
+    () => progressBarVariants({ color, size }),
+    [color, size],
+  );
 
   return (
     <ProgressBarPrimitive
@@ -38,33 +52,35 @@ const ProgressBarRoot = ({children, className, color, size, ...props}: ProgressB
       className={useResolvedClassName(className, slots.base())}
     >
       {(values) => (
-        <ProgressBarContext value={{slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <ProgressBarContext value={{ slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </ProgressBarContext>
       )}
     </ProgressBarPrimitive>
   );
 };
 
-ProgressBarRoot.displayName = "KhulnasoftUI.ProgressBar";
+ProgressBarRoot.displayName = 'KhulnasoftUI.ProgressBar';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressBar Output
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressBarOutputProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ProgressBarOutput = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const ProgressBarOutput = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: ProgressBarOutputProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ProgressBarOutputProps<E>>) => {
-  const {slots, state} = use(ProgressBarContext);
+  const { slots, state } = use(ProgressBarContext);
 
   return (
     <dom.span
@@ -77,25 +93,25 @@ const ProgressBarOutput = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
-ProgressBarOutput.displayName = "KhulnasoftUI.ProgressBar.Output";
+ProgressBarOutput.displayName = 'KhulnasoftUI.ProgressBar.Output';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressBar Track
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressBarTrackProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ProgressBarTrack = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ProgressBarTrack = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
 }: ProgressBarTrackProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ProgressBarTrackProps<E>>) => {
-  const {slots} = use(ProgressBarContext);
+  const { slots } = use(ProgressBarContext);
 
   return (
     <dom.div
@@ -108,26 +124,26 @@ const ProgressBarTrack = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ProgressBarTrack.displayName = "KhulnasoftUI.ProgressBar.Track";
+ProgressBarTrack.displayName = 'KhulnasoftUI.ProgressBar.Track';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressBar Fill
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressBarFillProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
   style?: React.CSSProperties;
 }
 
-const ProgressBarFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ProgressBarFill = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   style,
   ...props
 }: ProgressBarFillProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ProgressBarFillProps<E>>) => {
-  const {slots, state} = use(ProgressBarContext);
+  const { slots, state } = use(ProgressBarContext);
 
   return (
     <dom.div
@@ -135,19 +151,26 @@ const ProgressBarFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
       data-slot="progress-bar-fill"
       style={{
         ...style,
-        width: state?.isIndeterminate ? undefined : `${state?.percentage ?? 0}%`,
+        width: state?.isIndeterminate
+          ? undefined
+          : `${state?.percentage ?? 0}%`,
       }}
       {...(props as any)}
     />
   );
 };
 
-ProgressBarFill.displayName = "KhulnasoftUI.ProgressBar.Fill";
+ProgressBarFill.displayName = 'KhulnasoftUI.ProgressBar.Fill';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ProgressBarRoot, ProgressBarOutput, ProgressBarTrack, ProgressBarFill};
+export {
+  ProgressBarRoot,
+  ProgressBarOutput,
+  ProgressBarTrack,
+  ProgressBarFill,
+};
 
 export type {
   ProgressBarRootProps,

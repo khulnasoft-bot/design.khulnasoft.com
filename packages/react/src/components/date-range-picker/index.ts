@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   DateRangePickerPopover,
@@ -6,7 +6,7 @@ import {
   DateRangePickerRoot,
   DateRangePickerTrigger,
   DateRangePickerTriggerIndicator,
-} from "./date-range-picker";
+} from './date-range-picker';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -46,11 +46,11 @@ export type {
   DateRangePickerTriggerIndicatorProps,
   DateRangePickerRangeSeparatorProps,
   DateRangePickerPopoverProps,
-} from "./date-range-picker";
+} from './date-range-picker';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dateRangePickerVariants} from "@khulnasoft/styles";
+export { dateRangePickerVariants } from '@khulnasoft/styles';
 
-export type {DateRangePickerVariants} from "@khulnasoft/styles";
+export type { DateRangePickerVariants } from '@khulnasoft/styles';

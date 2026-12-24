@@ -9,21 +9,21 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-} from "react";
-import {View} from "react-native";
-import {useSharedValue} from "react-native-reanimated";
-import {scheduleOnUI} from "react-native-worklets";
-import {DefaultToast} from "../../components/toast/toast";
-import {InsetsContainer} from "./insets-container";
-import {ToastConfigContext} from "./toast-config.context";
-import {ToastItemRenderer} from "./toast-item-renderer";
-import type {ToastItemContextValue} from "./toast-item.context";
+} from 'react';
+import { View } from 'react-native';
+import { useSharedValue } from 'react-native-reanimated';
+import { scheduleOnUI } from 'react-native-worklets';
+import { DefaultToast } from '../../components/toast/toast';
+import { InsetsContainer } from './insets-container';
+import { ToastConfigContext } from './toast-config.context';
+import { ToastItemRenderer } from './toast-item-renderer';
+import type { ToastItemContextValue } from './toast-item.context';
 import {
   DEFAULT_TOAST_DURATION,
   ToastStore,
   type ToastStackState,
   type ToastStoreEntry,
-} from "./toast-store";
+} from './toast-store';
 import type {
   ToastComponentProps,
   ToasterContextValue,
@@ -32,7 +32,7 @@ import type {
   ToastShowConfig,
   ToastShowOptions,
   ToastShowOptionsWithComponent,
-} from "./types";
+} from './types';
 
 /**
  * How long the overlay stays mounted after the last toast is hidden, so the
@@ -47,7 +47,7 @@ const OVERLAY_UNMOUNT_DELAY = 400;
  * consumers through it.
  */
 const ToasterContext = createContext<{
-  toast: ToasterContextValue["toast"];
+  toast: ToasterContextValue['toast'];
   store: ToastStore;
 } | null>(null);
 
@@ -61,7 +61,7 @@ function mergeToastConfig(
   globalConfig: ToastGlobalConfig | undefined,
   localConfig: Partial<ToastGlobalConfig>,
 ): Partial<ToastGlobalConfig> {
-  const result: Partial<ToastGlobalConfig> = {...globalConfig};
+  const result: Partial<ToastGlobalConfig> = { ...globalConfig };
 
   // Only override with defined values from localConfig
   if (localConfig.variant !== undefined) {
@@ -89,7 +89,7 @@ function createStringToastComponent(
 ): (props: ToastComponentProps) => React.ReactElement {
   return (props: ToastComponentProps) => {
     const mergedConfig = mergeToastConfig(globalConfig, {
-      variant: "default",
+      variant: 'default',
     });
     return (
       <DefaultToast
@@ -145,7 +145,7 @@ function toStoreEntry(
   options: string | ToastShowOptions,
   globalConfig: ToastGlobalConfig | undefined,
 ): ToastStoreEntry {
-  if (typeof options === "string") {
+  if (typeof options === 'string') {
     return {
       component: createStringToastComponent(options, globalConfig),
       duration: DEFAULT_TOAST_DURATION,
@@ -153,7 +153,7 @@ function toStoreEntry(
     };
   }
 
-  if (!("component" in options) || options.component === undefined) {
+  if (!('component' in options) || options.component === undefined) {
     const config = options as ToastShowConfig;
     return {
       id: config.id,
@@ -206,12 +206,19 @@ export function ToastProvider({
 
   useEffect(() => store.dispose, [store]);
 
-  const {toasts} = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+  const { toasts } = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getSnapshot,
+  );
 
   /**
    * Memoize global config to prevent unnecessary re-renders
    */
-  const globalConfig = useMemo<ToastGlobalConfig | undefined>(() => defaultProps, [defaultProps]);
+  const globalConfig = useMemo<ToastGlobalConfig | undefined>(
+    () => defaultProps,
+    [defaultProps],
+  );
 
   const globalConfigRef = useRef(globalConfig);
   globalConfigRef.current = globalConfig;
@@ -251,17 +258,17 @@ export function ToastProvider({
       store.subscribeStack((nextStack) => {
         // The snapshot is copied to the UI thread once per change
         scheduleOnUI((uiStack: ToastStackState) => {
-          "worklet";
+          'worklet';
           stack.set(uiStack);
           frontDrag.set(0);
           total.set(uiStack.total);
-          const {positions} = uiStack;
+          const { positions } = uiStack;
           heights.modify((value) => {
-            "worklet";
+            'worklet';
             let next: Record<string, number> | undefined;
             for (const id in value) {
               if (positions[id] === undefined) {
-                if (!next) next = {...value};
+                if (!next) next = { ...value };
                 delete next[id];
               }
             }
@@ -280,10 +287,13 @@ export function ToastProvider({
 
   const hide = store.remove;
 
-  const contextValue = useMemo(() => ({toast: {show, hide}, store}), [show, hide, store]);
+  const contextValue = useMemo(
+    () => ({ toast: { show, hide }, store }),
+    [show, hide, store],
+  );
 
-  const timers = useMemo<ToastItemContextValue["timers"]>(
-    () => ({pause: store.pauseTimer, resume: store.resumeTimer}),
+  const timers = useMemo<ToastItemContextValue['timers']>(
+    () => ({ pause: store.pauseTimer, resume: store.resumeTimer }),
     [store],
   );
 
@@ -299,7 +309,10 @@ export function ToastProvider({
 
   useEffect(() => {
     if (hasToasts || !isOverlayMounted) return;
-    const timeout = setTimeout(() => setIsOverlayMounted(false), OVERLAY_UNMOUNT_DELAY);
+    const timeout = setTimeout(
+      () => setIsOverlayMounted(false),
+      OVERLAY_UNMOUNT_DELAY,
+    );
     return () => clearTimeout(timeout);
   }, [hasToasts, isOverlayMounted]);
 
@@ -321,7 +334,9 @@ export function ToastProvider({
             insets={insets}
             contentWrapper={contentWrapper}
             disableFullWindowOverlay={disableFullWindowOverlay}
-            unstable_accessibilityContainerViewIsModal={unstable_accessibilityContainerViewIsModal}
+            unstable_accessibilityContainerViewIsModal={
+              unstable_accessibilityContainerViewIsModal
+            }
           >
             <View className="flex-1">
               {toasts.slice(firstMountedIndex).map((toastItem, offset) => {
@@ -377,10 +392,10 @@ export function useToast(): ToasterContextValue {
   const context = useContext(ToasterContext);
 
   if (!context) {
-    throw new Error("useToast must be used within a ToastProvider provider");
+    throw new Error('useToast must be used within a ToastProvider provider');
   }
 
-  const {toast, store} = context;
+  const { toast, store } = context;
 
   const [, forceRender] = useReducer((count: number) => count + 1, 0);
 

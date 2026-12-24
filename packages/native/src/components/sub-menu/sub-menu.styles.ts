@@ -1,12 +1,12 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "sub-menu__root",
+  base: 'sub-menu__root',
   variants: {
     isOpen: {
-      true: "sub-menu__root--is-open",
+      true: 'sub-menu__root--is-open',
     },
   },
   defaultVariants: {
@@ -20,18 +20,18 @@ const root = tv({
  * custom content (gradients, images).
  */
 const background = tv({
-  base: "sub-menu__background",
+  base: 'sub-menu__background',
 });
 
 /** Trigger styled as a menu item row. */
 const trigger = tv({
-  base: "sub-menu__trigger",
+  base: 'sub-menu__trigger',
   variants: {
     isDisabled: {
-      true: "sub-menu__trigger--is-disabled",
+      true: 'sub-menu__trigger--is-disabled',
     },
     isOtherSubMenuOpen: {
-      true: "sub-menu__trigger--is-other-sub-menu-open",
+      true: 'sub-menu__trigger--is-other-sub-menu-open',
     },
   },
 });
@@ -47,12 +47,12 @@ const trigger = tv({
  *   className variant (a className transform would be overridden by the animation).
  */
 const triggerIndicator = tv({
-  base: "sub-menu__trigger-indicator",
+  base: 'sub-menu__trigger-indicator',
 });
 
 /** SubMenu content positioned absolutely below the trigger. */
 const content = tv({
-  base: "sub-menu__content",
+  base: 'sub-menu__content',
 });
 
 export const subMenuClassNames = combineStyles({
@@ -65,6 +65,6 @@ export const subMenuClassNames = combineStyles({
 
 export const subMenuStyleSheet = StyleSheet.create({
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ModalBackdrop,
@@ -12,7 +12,7 @@ import {
   ModalIcon,
   ModalRoot,
   ModalTrigger,
-} from "./modal";
+} from './modal';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -76,11 +76,11 @@ export type {
   ModalBodyProps,
   ModalFooterProps,
   ModalCloseTriggerProps,
-} from "./modal";
+} from './modal';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {modalVariants} from "@khulnasoft/styles";
+export { modalVariants } from '@khulnasoft/styles';
 
-export type {ModalVariants} from "@khulnasoft/styles";
+export type { ModalVariants } from '@khulnasoft/styles';

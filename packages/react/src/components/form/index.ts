@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {FormRoot} from "./form";
+import { FormRoot } from './form';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,6 +17,6 @@ export type Form = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {FormRoot};
+export { FormRoot };
 
-export type {FormRootProps, FormRootProps as FormProps} from "./form";
+export type { FormRootProps, FormRootProps as FormProps } from './form';

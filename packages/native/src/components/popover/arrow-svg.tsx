@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
-import type {ViewStyle} from "react-native";
-import Svg, {Path} from "react-native-svg";
+import type { ComponentProps } from 'react';
+import type { ViewStyle } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 export interface ArrowSvgProps {
   width: number;
   height: number;
-  placement: "top" | "bottom" | "left" | "right";
+  placement: 'top' | 'bottom' | 'left' | 'right';
   fill: string;
   stroke?: string;
   strokeWidth?: number;
@@ -29,7 +29,7 @@ export const ArrowSvg = ({
     const baselineInset = strokeWidth;
 
     switch (placement) {
-      case "top": {
+      case 'top': {
         const tipX = width / 2;
         const tipY = height - strokePadding;
 
@@ -58,7 +58,7 @@ export const ArrowSvg = ({
         };
       }
 
-      case "bottom": {
+      case 'bottom': {
         const tipX = width / 2;
         const tipY = strokePadding;
 
@@ -87,7 +87,7 @@ export const ArrowSvg = ({
         };
       }
 
-      case "left": {
+      case 'left': {
         const tipX = height - strokePadding;
         const tipY = width / 2;
 
@@ -116,7 +116,7 @@ export const ArrowSvg = ({
         };
       }
 
-      case "right": {
+      case 'right': {
         const tipX = strokePadding;
         const tipY = width / 2;
 
@@ -147,19 +147,25 @@ export const ArrowSvg = ({
 
       default:
         return {
-          fillPath: "",
-          strokePath: "",
-          viewBox: "0 0 0 0",
+          fillPath: '',
+          strokePath: '',
+          viewBox: '0 0 0 0',
           svgWidth: 0,
           svgHeight: 0,
         };
     }
   };
 
-  const {fillPath, strokePath, viewBox, svgWidth, svgHeight} = getPaths();
+  const { fillPath, strokePath, viewBox, svgWidth, svgHeight } = getPaths();
 
   return (
-    <Svg width={svgWidth} height={svgHeight} viewBox={viewBox} style={style} {...svgProps}>
+    <Svg
+      width={svgWidth}
+      height={svgHeight}
+      viewBox={viewBox}
+      style={style}
+      {...svgProps}
+    >
       <Path d={fillPath} fill={fill} stroke="none" />
       <Path
         d={strokePath}

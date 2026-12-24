@@ -1,21 +1,30 @@
-"use client";
+'use client';
 
-import type {ComponentPropsWithRef} from "react";
+import type { ComponentPropsWithRef } from 'react';
 
-import {listboxSectionVariants} from "@khulnasoft/styles";
-import React from "react";
-import {ListBoxSection as ListBoxSectionPrimitive} from "react-aria-components/ListBox";
+import { listboxSectionVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { ListBoxSection as ListBoxSectionPrimitive } from 'react-aria-components/ListBox';
 
 /* -------------------------------------------------------------------------------------------------
  * ListBox Section Root
  * -----------------------------------------------------------------------------------------------*/
-interface ListBoxSectionRootProps extends ComponentPropsWithRef<typeof ListBoxSectionPrimitive> {
+interface ListBoxSectionRootProps extends ComponentPropsWithRef<
+  typeof ListBoxSectionPrimitive
+> {
   className?: string;
 }
 
-const ListBoxSectionRoot = ({children, className, ...props}: ListBoxSectionRootProps) => {
+const ListBoxSectionRoot = ({
+  children,
+  className,
+  ...props
+}: ListBoxSectionRootProps) => {
   const styles = React.useMemo(
-    () => listboxSectionVariants({class: typeof className === "string" ? className : undefined}),
+    () =>
+      listboxSectionVariants({
+        class: typeof className === 'string' ? className : undefined,
+      }),
     [className],
   );
 
@@ -26,11 +35,11 @@ const ListBoxSectionRoot = ({children, className, ...props}: ListBoxSectionRootP
   );
 };
 
-ListBoxSectionRoot.displayName = "KhulnasoftUI.ListBoxSection";
+ListBoxSectionRoot.displayName = 'KhulnasoftUI.ListBoxSection';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ListBoxSectionRoot};
+export { ListBoxSectionRoot };
 
-export type {ListBoxSectionRootProps};
+export type { ListBoxSectionRootProps };

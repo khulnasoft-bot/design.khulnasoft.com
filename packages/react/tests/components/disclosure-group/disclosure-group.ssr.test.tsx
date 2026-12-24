@@ -1,12 +1,15 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Disclosure} from "@/components/disclosure";
-import {DisclosureGroup} from "@/components/disclosure-group";
+import { Disclosure } from '@/components/disclosure';
+import { DisclosureGroup } from '@/components/disclosure-group';
 
-describe("DisclosureGroup SSR", () => {
-  it("renders without hydration mismatch with one expanded item", async () => {
-    const {html} = await ssrSmoke(
-      <DisclosureGroup data-testid="disclosure-group" defaultExpandedKeys={["preview"]}>
+describe('DisclosureGroup SSR', () => {
+  it('renders without hydration mismatch with one expanded item', async () => {
+    const { html } = await ssrSmoke(
+      <DisclosureGroup
+        data-testid="disclosure-group"
+        defaultExpandedKeys={['preview']}
+      >
         <Disclosure aria-label="Preview" id="preview">
           <Disclosure.Heading>
             <Disclosure.Trigger>

@@ -1,12 +1,15 @@
-import type {SAFE_ANY} from "@helpers/type";
+import type { SAFE_ANY } from '@helpers/type';
 
-import {exec} from "node:child_process";
+import { exec } from 'node:child_process';
 
-import chalk from "chalk";
-import {compareVersions as InternalCompareVersions, validate} from "compare-versions";
-import {createSpinner} from "nanospinner";
+import chalk from 'chalk';
+import {
+  compareVersions as InternalCompareVersions,
+  validate,
+} from 'compare-versions';
+import { createSpinner } from 'nanospinner';
 
-import {getPackageVersion} from "./cache/cache";
+import { getPackageVersion } from './cache/cache';
 
 export type Dependencies = Record<string, string>;
 
@@ -22,7 +25,7 @@ export type Dependencies = Record<string, string>;
  * @param version1
  * @param version2
  */
-export function compareVersions(version1 = "", version2 = "") {
+export function compareVersions(version1 = '', version2 = '') {
   if (!validate(version1) || !validate(version2)) {
     return 0;
   }
@@ -34,12 +37,15 @@ export function compareVersions(version1 = "", version2 = "") {
   }
 }
 
-export async function oraExecCmd(cmd: string, text?: string): Promise<SAFE_ANY> {
+export async function oraExecCmd(
+  cmd: string,
+  text?: string,
+): Promise<SAFE_ANY> {
   text = text ?? `Executing ${cmd}`;
 
   const spinner = createSpinner(chalk.gray(text), {
-    color: "gray",
-    frames: ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"],
+    color: 'gray',
+    frames: ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'],
     interval: 150,
   });
 
@@ -49,7 +55,11 @@ export async function oraExecCmd(cmd: string, text?: string): Promise<SAFE_ANY> 
     return await new Promise<SAFE_ANY>((resolve, reject) => {
       exec(cmd, (error, stdout, stderr) => {
         if (error) {
-          reject(new Error(`Failed to execute \`${cmd}\`: ${stderr.trim() || error.message}`));
+          reject(
+            new Error(
+              `Failed to execute \`${cmd}\`: ${stderr.trim() || error.message}`,
+            ),
+          );
 
           return;
         }

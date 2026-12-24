@@ -1,10 +1,10 @@
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Label} from "@/components/label";
-import {Switch} from "@/components/switch";
-import {SwitchGroup} from "@/components/switch-group";
+import { Label } from '@/components/label';
+import { Switch } from '@/components/switch';
+import { SwitchGroup } from '@/components/switch-group';
 
-const GroupedSwitch = ({label}: {label: string}) => {
+const GroupedSwitch = ({ label }: { label: string }) => {
   return (
     <Switch>
       <Switch.Content>
@@ -17,14 +17,14 @@ const GroupedSwitch = ({label}: {label: string}) => {
   );
 };
 
-describe("SwitchGroup", () => {
+describe('SwitchGroup', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
     user = setupUser();
   });
 
-  it("exposes data-slot and BEM block", () => {
+  it('exposes data-slot and BEM block', () => {
     render(
       <SwitchGroup>
         <GroupedSwitch label="Wifi" />
@@ -34,35 +34,37 @@ describe("SwitchGroup", () => {
     const group = document.querySelector('[data-slot="switch-group"]');
 
     expect(group).not.toBeNull();
-    expect(group?.className).toEqual(expect.stringContaining("switch-group"));
-    expect(document.querySelector('[data-slot="switch-group-items"]')).not.toBeNull();
+    expect(group?.className).toEqual(expect.stringContaining('switch-group'));
+    expect(
+      document.querySelector('[data-slot="switch-group-items"]'),
+    ).not.toBeNull();
   });
 
-  it("exposes vertical orientation BEM by default", () => {
+  it('exposes vertical orientation BEM by default', () => {
     render(
       <SwitchGroup>
         <GroupedSwitch label="Wifi" />
       </SwitchGroup>,
     );
 
-    expect(document.querySelector('[data-slot="switch-group"]')?.className).toEqual(
-      expect.stringContaining("switch-group--vertical"),
-    );
+    expect(
+      document.querySelector('[data-slot="switch-group"]')?.className,
+    ).toEqual(expect.stringContaining('switch-group--vertical'));
   });
 
-  it("exposes horizontal orientation BEM", () => {
+  it('exposes horizontal orientation BEM', () => {
     render(
       <SwitchGroup orientation="horizontal">
         <GroupedSwitch label="Wifi" />
       </SwitchGroup>,
     );
 
-    expect(document.querySelector('[data-slot="switch-group"]')?.className).toEqual(
-      expect.stringContaining("switch-group--horizontal"),
-    );
+    expect(
+      document.querySelector('[data-slot="switch-group"]')?.className,
+    ).toEqual(expect.stringContaining('switch-group--horizontal'));
   });
 
-  it("renders children switches", () => {
+  it('renders children switches', () => {
     render(
       <SwitchGroup>
         <GroupedSwitch label="Wifi" />
@@ -70,11 +72,13 @@ describe("SwitchGroup", () => {
       </SwitchGroup>,
     );
 
-    expect(screen.getByRole("switch", {name: "Wifi"})).toBeInTheDocument();
-    expect(screen.getByRole("switch", {name: "Bluetooth"})).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Wifi' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('switch', { name: 'Bluetooth' }),
+    ).toBeInTheDocument();
   });
 
-  it("supports independent switch toggles", async () => {
+  it('supports independent switch toggles', async () => {
     render(
       <SwitchGroup>
         <GroupedSwitch label="Wifi" />
@@ -82,8 +86,8 @@ describe("SwitchGroup", () => {
       </SwitchGroup>,
     );
 
-    const wifi = screen.getByRole("switch", {name: "Wifi"});
-    const bluetooth = screen.getByRole("switch", {name: "Bluetooth"});
+    const wifi = screen.getByRole('switch', { name: 'Wifi' });
+    const bluetooth = screen.getByRole('switch', { name: 'Bluetooth' });
 
     await user.click(wifi);
 

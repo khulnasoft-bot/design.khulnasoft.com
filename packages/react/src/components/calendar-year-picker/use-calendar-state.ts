@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import {use} from "react";
-import {CalendarStateContext} from "react-aria-components/Calendar";
-import {RangeCalendarStateContext} from "react-aria-components/RangeCalendar";
+import { use } from 'react';
+import { CalendarStateContext } from 'react-aria-components/Calendar';
+import { RangeCalendarStateContext } from 'react-aria-components/RangeCalendar';
 
 /**
  * Returns the active Calendar or RangeCalendar state from RAC context.
@@ -15,11 +15,11 @@ function useCalendarOrRangeState() {
 
   if (!state) {
     throw new Error(
-      "useCalendarOrRangeState must be used within a <Calendar> or <RangeCalendar> component.",
+      'useCalendarOrRangeState must be used within a <Calendar> or <RangeCalendar> component.',
     );
   }
 
   return state;
 }
 
-export {useCalendarOrRangeState};
+export { useCalendarOrRangeState };

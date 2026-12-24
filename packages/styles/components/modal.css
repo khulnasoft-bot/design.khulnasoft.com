@@ -21,19 +21,19 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Active/pressed scale; RAC keeps data-pressed while the dialog is open, so skip expanded */
   &:active,
-  &[data-pressed="true"]:not([aria-expanded="true"]) {
+  &[data-pressed='true']:not([aria-expanded='true']) {
     transform: scale(0.97);
   }
 }
@@ -47,12 +47,12 @@
   @apply h-(--visual-viewport-height) w-full;
 
   /* Entering animation */
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation: khulnasoftui-overlay-fade-in 150ms var(--ease-out);
   }
 
   /* Exiting animation */
-  &[data-exiting="true"] {
+  &[data-exiting='true'] {
     animation: khulnasoftui-overlay-fade-out 100ms var(--ease-out);
   }
 
@@ -60,8 +60,8 @@
    * Reduce Animation
    * CRITICAL: motion-reduce must be AFTER animate for correct override specificity
    */
-  &[data-exiting="true"],
-  &[data-entering="true"] {
+  &[data-exiting='true'],
+  &[data-entering='true'] {
     @apply motion-reduce:animate-none;
   }
 }
@@ -93,8 +93,8 @@
    * apply the blur once the overlay has settled.
    */
   @media (hover: none) and (pointer: coarse) {
-    &[data-entering="true"],
-    &[data-exiting="true"] {
+    &[data-entering='true'],
+    &[data-exiting='true'] {
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
@@ -112,10 +112,10 @@
   @apply pointer-events-none;
 
   /* Entering animation */
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation: khulnasoftui-overlay-enter-105 250ms var(--ease-out-quad);
 
-    &[data-placement="auto"] {
+    &[data-placement='auto'] {
       animation-name: khulnasoftui-overlay-enter-105-y;
 
       @variant sm {
@@ -123,22 +123,22 @@
       }
     }
 
-    &[data-placement="top"] {
+    &[data-placement='top'] {
       animation-name: khulnasoftui-overlay-enter-105-ny;
     }
 
-    &[data-placement="center"] {
+    &[data-placement='center'] {
       animation-name: khulnasoftui-overlay-enter-105;
     }
 
-    &[data-placement="bottom"] {
+    &[data-placement='bottom'] {
       animation-name: khulnasoftui-overlay-enter-105-y;
     }
   }
 
   /* Exit must outrank the placement `animation-name` above. Fill stays `none` so WebKit plays it. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement] {
     animation: khulnasoftui-overlay-exit 100ms var(--ease-out-quad);
   }
 
@@ -146,10 +146,10 @@
    * Reduce Animation
    * CRITICAL: motion-reduce must be AFTER animate for correct override specificity
    */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement],
-  &[data-entering="true"],
-  &[data-entering="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement],
+  &[data-entering='true'],
+  &[data-entering='true'][data-placement] {
     @apply motion-reduce:animate-none;
   }
 }
@@ -177,11 +177,11 @@
   @apply p-0 sm:p-0;
 
   /* Entering animation */
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation-name: khulnasoftui-overlay-enter-100;
 
     /* Same placement offsets as the base container, with no scale. */
-    &[data-placement="auto"] {
+    &[data-placement='auto'] {
       animation-name: khulnasoftui-overlay-enter-100-y;
 
       @variant sm {
@@ -189,30 +189,30 @@
       }
     }
 
-    &[data-placement="top"] {
+    &[data-placement='top'] {
       animation-name: khulnasoftui-overlay-enter-100-ny;
     }
 
-    &[data-placement="center"] {
+    &[data-placement='center'] {
       animation-name: khulnasoftui-overlay-enter-100;
     }
 
-    &[data-placement="bottom"] {
+    &[data-placement='bottom'] {
       animation-name: khulnasoftui-overlay-enter-100-y;
     }
   }
 
   /* Same specificity as the base exit, so the fade still replaces the scale. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement] {
     animation-name: khulnasoftui-overlay-fade-out;
   }
 
   /* The name overrides above outrank the base reduced-motion rule, so repeat it. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement],
-  &[data-entering="true"],
-  &[data-entering="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement],
+  &[data-entering='true'],
+  &[data-entering='true'][data-placement] {
     @apply motion-reduce:animate-none;
   }
 }
@@ -228,20 +228,20 @@
   @apply p-6;
   @apply pointer-events-auto;
 
-  &[data-placement="auto"] {
+  &[data-placement='auto'] {
     @apply mt-auto;
     @apply sm:my-auto;
   }
 
-  &[data-placement="center"] {
+  &[data-placement='center'] {
     @apply my-auto;
   }
 
-  &[data-placement="bottom"] {
+  &[data-placement='bottom'] {
     @apply mt-auto;
   }
 
-  &[data-placement="top"] {
+  &[data-placement='top'] {
     @apply mt-0;
   }
 }

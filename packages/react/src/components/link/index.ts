@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {LinkIcon, LinkRoot} from "./link";
+import { LinkIcon, LinkRoot } from './link';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,13 +19,17 @@ export type Link = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {LinkRoot, LinkIcon};
+export { LinkRoot, LinkIcon };
 
-export type {LinkRootProps, LinkIconProps, LinkRootProps as LinkProps} from "./link";
+export type {
+  LinkRootProps,
+  LinkIconProps,
+  LinkRootProps as LinkProps,
+} from './link';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {linkVariants} from "@khulnasoft/styles";
+export { linkVariants } from '@khulnasoft/styles';
 
-export type {LinkVariants} from "@khulnasoft/styles";
+export type { LinkVariants } from '@khulnasoft/styles';

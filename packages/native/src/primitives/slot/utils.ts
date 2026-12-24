@@ -1,14 +1,15 @@
-import {type PressableStateCallbackType} from "react-native";
-import type {AnyProps, Style} from "./types";
+import { type PressableStateCallbackType } from 'react-native';
+import type { AnyProps, Style } from './types';
 
 // --------------------------------------------------
 
 export function isTextChildren(
-  children: React.ReactNode | ((state: PressableStateCallbackType) => React.ReactNode),
+  children:
+    React.ReactNode | ((state: PressableStateCallbackType) => React.ReactNode),
 ) {
   return Array.isArray(children)
-    ? children.every((child) => typeof child === "string")
-    : typeof children === "string";
+    ? children.every((child) => typeof child === 'string')
+    : typeof children === 'string';
 }
 
 // --------------------------------------------------
@@ -16,7 +17,7 @@ export function isTextChildren(
 export function composeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
   return (node: T) =>
     refs.forEach((ref) => {
-      if (typeof ref === "function") {
+      if (typeof ref === 'function') {
         ref(node);
       } else if (ref != null) {
         (ref as React.MutableRefObject<T>).current = node;
@@ -28,7 +29,7 @@ export function composeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
 
 export function mergeProps(slotProps: AnyProps, childProps: AnyProps) {
   // all child props should override
-  const overrideProps = {...childProps};
+  const overrideProps = { ...childProps };
 
   for (const propName in childProps) {
     const slotPropValue = slotProps[propName];
@@ -49,14 +50,16 @@ export function mergeProps(slotProps: AnyProps, childProps: AnyProps) {
       }
     }
     // if it's `style`, we merge them
-    else if (propName === "style") {
+    else if (propName === 'style') {
       overrideProps[propName] = combineStyles(slotPropValue, childPropValue);
-    } else if (propName === "className") {
-      overrideProps[propName] = [slotPropValue, childPropValue].filter(Boolean).join(" ");
+    } else if (propName === 'className') {
+      overrideProps[propName] = [slotPropValue, childPropValue]
+        .filter(Boolean)
+        .join(' ');
     }
   }
 
-  return {...slotProps, ...overrideProps};
+  return { ...slotProps, ...overrideProps };
 }
 
 // --------------------------------------------------
@@ -70,17 +73,17 @@ export function mergeProps(slotProps: AnyProps, childProps: AnyProps) {
  * React Native natively handles nested style arrays, so an array is safe here.
  */
 function combineStyles(slotStyle?: Style, childValue?: Style) {
-  if (typeof slotStyle === "function" && typeof childValue === "function") {
+  if (typeof slotStyle === 'function' && typeof childValue === 'function') {
     return (state: PressableStateCallbackType) => {
       return [slotStyle(state), childValue(state)];
     };
   }
-  if (typeof slotStyle === "function") {
+  if (typeof slotStyle === 'function') {
     return (state: PressableStateCallbackType) => {
       return childValue ? [slotStyle(state), childValue] : slotStyle(state);
     };
   }
-  if (typeof childValue === "function") {
+  if (typeof childValue === 'function') {
     return (state: PressableStateCallbackType) => {
       return slotStyle ? [slotStyle, childValue(state)] : childValue(state);
     };

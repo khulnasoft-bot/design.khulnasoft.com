@@ -1,11 +1,12 @@
-import type {ReactNode} from "react";
-import type {ViewProps} from "react-native";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
+import type { ReactNode } from 'react';
+import type { ViewProps } from 'react-native';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
 
 /**
  * Variant options for the Surface component
  */
-export type SurfaceVariant = "default" | "secondary" | "tertiary" | "transparent";
+export type SurfaceVariant =
+  'default' | 'secondary' | 'tertiary' | 'transparent';
 
 /**
  * Props for the Surface.Background sub-component.

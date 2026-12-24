@@ -1,7 +1,7 @@
 /* Arcade Theme Variables */
 
 .arcade-light,
-[data-theme="arcade-light"] {
+[data-theme='arcade-light'] {
   color-scheme: light;
 
   /* Primitives: tinted ink and paper instead of neutral black and white */
@@ -48,7 +48,11 @@
   --danger-foreground: var(--snow);
 
   /* Calculated token, re-declared: the default mix is too pale on cream */
-  --accent-soft-foreground: color-mix(in oklab, var(--accent) 45%, var(--foreground) 55%);
+  --accent-soft-foreground: color-mix(
+    in oklab,
+    var(--accent) 45%,
+    var(--foreground) 55%
+  );
 
   /* Fields: flat wells with an ink outline */
   --field-background: var(--surface);
@@ -79,7 +83,7 @@
 }
 
 .arcade-dark,
-[data-theme="arcade-dark"] {
+[data-theme='arcade-dark'] {
   color-scheme: dark;
 
   --snow: oklch(0.985 0.012 95);

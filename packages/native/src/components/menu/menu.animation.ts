@@ -1,21 +1,31 @@
-import {useCallback, useEffect} from "react";
-import {useAnimatedStyle, useSharedValue, withSpring, withTiming} from "react-native-reanimated";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {colorKit} from "../../helpers/external/utils";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import type {PopupPopoverContentAnimation} from "../../helpers/internal/types";
+import { useCallback, useEffect } from 'react';
+import {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { colorKit } from '../../helpers/external/utils';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import type { PopupPopoverContentAnimation } from '../../helpers/internal/types';
 import {
   createContext,
   getAnimationState,
   getAnimationValueMergedConfig,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
-} from "../../helpers/internal/utils";
-import type {MenuAnimationContextValue, MenuItemAnimation, MenuItemVariant} from "./menu.types";
+} from '../../helpers/internal/utils';
+import type {
+  MenuAnimationContextValue,
+  MenuItemAnimation,
+  MenuItemVariant,
+} from './menu.types';
 
-const [MenuAnimationProvider, useMenuAnimation] = createContext<MenuAnimationContextValue>({
-  name: "MenuAnimationContext",
-});
+const [MenuAnimationProvider, useMenuAnimation] =
+  createContext<MenuAnimationContextValue>({
+    name: 'MenuAnimationContext',
+  });
 
 // --------------------------------------------------
 
@@ -24,14 +34,14 @@ function useMenuItemAnimation(options: {
   variant: MenuItemVariant;
   isInsideSubMenu: boolean;
 }) {
-  const {animation, variant, isInsideSubMenu} = options;
+  const { animation, variant, isInsideSubMenu } = options;
 
-  const themeColorDefault = useThemeColor("default");
-  const themeColorDanger = useThemeColor("danger-soft");
+  const themeColorDefault = useThemeColor('default');
+  const themeColorDanger = useThemeColor('danger-soft');
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -51,28 +61,30 @@ function useMenuItemAnimation(options: {
   // -- Scale --
   const scaleValue = getAnimationValueProperty({
     animationValue: animationConfig?.scale,
-    property: "value",
+    property: 'value',
     defaultValue: 0.98,
   });
 
   const scaleTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.scale,
-    property: "timingConfig",
-    defaultValue: {duration: 150},
+    property: 'timingConfig',
+    defaultValue: { duration: 150 },
   });
 
   // -- Background color --
   const bgColorValue = getAnimationValueProperty({
     animationValue: animationConfig?.backgroundColor,
-    property: "value",
+    property: 'value',
     defaultValue:
-      variant === "danger" ? colorKit.setAlpha(themeColorDanger, 0.1).hex() : themeColorDefault,
+      variant === 'danger'
+        ? colorKit.setAlpha(themeColorDanger, 0.1).hex()
+        : themeColorDefault,
   });
 
   const bgTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.backgroundColor,
-    property: "timingConfig",
-    defaultValue: {duration: 150},
+    property: 'timingConfig',
+    defaultValue: { duration: 150 },
   });
 
   const bgColorTransparent = colorKit.setAlpha(themeColorDefault, 0).hex();
@@ -83,17 +95,23 @@ function useMenuItemAnimation(options: {
     if (isAnimationDisabledValue) {
       return {
         backgroundColor: pressed ? bgColorValue : bgColorTransparent,
-        transform: [{scale: 1}],
+        transform: [{ scale: 1 }],
       };
     }
 
     if (isInsideSubMenu) {
       return {
-        backgroundColor: withTiming(pressed ? bgColorValue : bgColorTransparent, bgTimingConfig),
+        backgroundColor: withTiming(
+          pressed ? bgColorValue : bgColorTransparent,
+          bgTimingConfig,
+        ),
       };
     }
     return {
-      backgroundColor: withTiming(pressed ? bgColorValue : bgColorTransparent, bgTimingConfig),
+      backgroundColor: withTiming(
+        pressed ? bgColorValue : bgColorTransparent,
+        bgTimingConfig,
+      ),
       transform: [
         {
           scale: withTiming(pressed ? scaleValue : 1, scaleTimingConfig),
@@ -124,10 +142,10 @@ function useMenuContentPopoverAnimation(options: {
   isSubMenuOpen: boolean;
   animation?: PopupPopoverContentAnimation;
 }) {
-  const {isSubMenuOpen, animation} = options;
+  const { isSubMenuOpen, animation } = options;
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
-  const {isAnimationDisabled} = getAnimationState(animation);
+  const { isAllAnimationsDisabled } = useAnimationSettings();
+  const { isAnimationDisabled } = getAnimationState(animation);
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
     isAllAnimationsDisabled,
@@ -148,10 +166,10 @@ function useMenuContentPopoverAnimation(options: {
     }
     const scale = isSubMenuOpen ? 0.98 : 1;
     if (isAnimationDisabledValue) {
-      return {transform: [{scale}]};
+      return { transform: [{ scale }] };
     }
     return {
-      transform: [{scale: withSpring(scale)}],
+      transform: [{ scale: withSpring(scale) }],
     };
   });
 

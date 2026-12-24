@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {HeaderRoot} from "./header";
+import { HeaderRoot } from './header';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -14,11 +14,11 @@ export type Header = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {HeaderRoot};
+export { HeaderRoot };
 
-export type {HeaderRootProps, HeaderRootProps as HeaderProps} from "./header";
+export type { HeaderRootProps, HeaderRootProps as HeaderProps } from './header';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {headerVariants} from "@khulnasoft/styles";
+export { headerVariants } from '@khulnasoft/styles';

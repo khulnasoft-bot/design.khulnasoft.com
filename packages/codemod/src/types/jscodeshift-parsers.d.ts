@@ -3,7 +3,7 @@
  * declare them, so they are typed here rather than disabling noImplicitAny.
  */
 declare module 'jscodeshift/parser/babylon' {
-  import type {Parser} from 'jscodeshift';
+  import type { Parser } from 'jscodeshift';
 
   const babylonParse: (options?: Record<string, unknown>) => Parser;
 
@@ -11,7 +11,7 @@ declare module 'jscodeshift/parser/babylon' {
 }
 
 declare module 'jscodeshift/parser/tsOptions' {
-  const tsOptions: {plugins: unknown[]} & Record<string, unknown>;
+  const tsOptions: { plugins: unknown[] } & Record<string, unknown>;
 
   export default tsOptions;
 }

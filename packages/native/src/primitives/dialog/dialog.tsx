@@ -1,8 +1,14 @@
-import {createContext, forwardRef, useContext, useEffect, useId} from "react";
-import {BackHandler, type GestureResponderEvent, Pressable, Text, View} from "react-native";
-import {useControllableState} from "../../helpers/internal/hooks";
-import {Portal as PortalPrimitive} from "../portal";
-import * as Slot from "../slot";
+import { createContext, forwardRef, useContext, useEffect, useId } from 'react';
+import {
+  BackHandler,
+  type GestureResponderEvent,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
+import { useControllableState } from '../../helpers/internal/hooks';
+import { Portal as PortalPrimitive } from '../portal';
+import * as Slot from '../slot';
 import type {
   CloseProps,
   CloseRef,
@@ -20,13 +26,21 @@ import type {
   TitleRef,
   TriggerProps,
   TriggerRef,
-} from "./dialog.types";
+} from './dialog.types';
 
-const DialogContext = createContext<(RootContext & {nativeID: string}) | null>(null);
+const DialogContext = createContext<
+  (RootContext & { nativeID: string }) | null
+>(null);
 
 const Root = forwardRef<RootRef, RootProps>(
   (
-    {asChild, isOpen: isOpenProp, isDefaultOpen, onOpenChange: onOpenChangeProp, ...viewProps},
+    {
+      asChild,
+      isOpen: isOpenProp,
+      isDefaultOpen,
+      onOpenChange: onOpenChangeProp,
+      ...viewProps
+    },
     ref,
   ) => {
     const [isOpen = false, onOpenChange] = useControllableState({
@@ -56,18 +70,20 @@ const Root = forwardRef<RootRef, RootProps>(
 function useRootContext() {
   const context = useContext(DialogContext);
   if (!context) {
-    throw new Error("Dialog compound components cannot be rendered outside the Dialog component");
+    throw new Error(
+      'Dialog compound components cannot be rendered outside the Dialog component',
+    );
   }
   return context;
 }
 
-Root.displayName = "KhulnasoftUINative.Primitive.Dialog.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Dialog.Root';
 
 // --------------------------------------------------
 
 const Trigger = forwardRef<TriggerRef, TriggerProps>(
-  ({asChild, onPress: onPressProp, disabled = false, ...props}, ref) => {
-    const {isOpen, onOpenChange} = useRootContext();
+  ({ asChild, onPress: onPressProp, disabled = false, ...props }, ref) => {
+    const { isOpen, onOpenChange } = useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (disabled) return;
@@ -90,14 +106,14 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
   },
 );
 
-Trigger.displayName = "KhulnasoftUINative.Primitive.Dialog.Trigger";
+Trigger.displayName = 'KhulnasoftUINative.Primitive.Dialog.Trigger';
 
 // --------------------------------------------------
 
 /**
  * @warning when using a custom `<PortalHost />`, you might have to adjust the Content's offset to account for nav elements like headers.
  */
-function Portal({forceMount, hostName, children}: PortalProps) {
+function Portal({ forceMount, hostName, children }: PortalProps) {
   const value = useRootContext();
 
   if (!forceMount) {
@@ -116,8 +132,17 @@ function Portal({forceMount, hostName, children}: PortalProps) {
 // --------------------------------------------------
 
 const Overlay = forwardRef<OverlayRef, OverlayProps>(
-  ({asChild, forceMount, isCloseOnPress = true, onPress: OnPressProp, ...props}, ref) => {
-    const {isOpen, onOpenChange} = useRootContext();
+  (
+    {
+      asChild,
+      forceMount,
+      isCloseOnPress = true,
+      onPress: OnPressProp,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isOpen, onOpenChange } = useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (isCloseOnPress) {
@@ -137,53 +162,58 @@ const Overlay = forwardRef<OverlayRef, OverlayProps>(
   },
 );
 
-Overlay.displayName = "KhulnasoftUINative.Primitive.Dialog.Overlay";
+Overlay.displayName = 'KhulnasoftUINative.Primitive.Dialog.Overlay';
 
 // --------------------------------------------------
 
-const Content = forwardRef<ContentRef, ContentProps>(({asChild, forceMount, ...props}, ref) => {
-  const {isOpen, nativeID, onOpenChange} = useRootContext();
+const Content = forwardRef<ContentRef, ContentProps>(
+  ({ asChild, forceMount, ...props }, ref) => {
+    const { isOpen, nativeID, onOpenChange } = useRootContext();
 
-  useEffect(() => {
-    const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-      onOpenChange(false);
-      return true;
-    });
+    useEffect(() => {
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => {
+          onOpenChange(false);
+          return true;
+        },
+      );
 
-    return () => {
-      backHandler.remove();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+      return () => {
+        backHandler.remove();
+      };
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-  if (!forceMount) {
-    if (!isOpen) {
-      return null;
+    if (!forceMount) {
+      if (!isOpen) {
+        return null;
+      }
     }
-  }
 
-  const Component = asChild ? Slot.View : View;
+    const Component = asChild ? Slot.View : View;
 
-  return (
-    <Component
-      ref={ref}
-      role="dialog"
-      nativeID={nativeID}
-      aria-labelledby={`${nativeID}_label`}
-      aria-describedby={`${nativeID}_desc`}
-      aria-modal={true}
-      {...props}
-    />
-  );
-});
+    return (
+      <Component
+        ref={ref}
+        role="dialog"
+        nativeID={nativeID}
+        aria-labelledby={`${nativeID}_label`}
+        aria-describedby={`${nativeID}_desc`}
+        aria-modal={true}
+        {...props}
+      />
+    );
+  },
+);
 
-Content.displayName = "KhulnasoftUINative.Primitive.Dialog.Content";
+Content.displayName = 'KhulnasoftUINative.Primitive.Dialog.Content';
 
 // --------------------------------------------------
 
 const Close = forwardRef<CloseRef, CloseProps>(
-  ({asChild, onPress: onPressProp, disabled = false, ...props}, ref) => {
-    const {onOpenChange} = useRootContext();
+  ({ asChild, onPress: onPressProp, disabled = false, ...props }, ref) => {
+    const { onOpenChange } = useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (disabled) return;
@@ -205,26 +235,40 @@ const Close = forwardRef<CloseRef, CloseProps>(
   },
 );
 
-Close.displayName = "KhulnasoftUINative.Primitive.Dialog.Close";
+Close.displayName = 'KhulnasoftUINative.Primitive.Dialog.Close';
 
 // --------------------------------------------------
 
 const Title = forwardRef<TitleRef, TitleProps>((props, ref) => {
-  const {nativeID} = useRootContext();
-  return <Text ref={ref} role="heading" nativeID={`${nativeID}_label`} {...props} />;
+  const { nativeID } = useRootContext();
+  return (
+    <Text ref={ref} role="heading" nativeID={`${nativeID}_label`} {...props} />
+  );
 });
 
-Title.displayName = "KhulnasoftUINative.Primitive.Dialog.Title";
+Title.displayName = 'KhulnasoftUINative.Primitive.Dialog.Title';
 
 // --------------------------------------------------
 
-const Description = forwardRef<DescriptionRef, DescriptionProps>((props, ref) => {
-  const {nativeID} = useRootContext();
-  return <Text ref={ref} nativeID={`${nativeID}_desc`} {...props} />;
-});
+const Description = forwardRef<DescriptionRef, DescriptionProps>(
+  (props, ref) => {
+    const { nativeID } = useRootContext();
+    return <Text ref={ref} nativeID={`${nativeID}_desc`} {...props} />;
+  },
+);
 
-Description.displayName = "KhulnasoftUINative.Primitive.Dialog.Description";
+Description.displayName = 'KhulnasoftUINative.Primitive.Dialog.Description';
 
 // --------------------------------------------------
 
-export {Close, Content, Description, Overlay, Portal, Root, Title, Trigger, useRootContext};
+export {
+  Close,
+  Content,
+  Description,
+  Overlay,
+  Portal,
+  Root,
+  Title,
+  Trigger,
+  useRootContext,
+};

@@ -1,17 +1,17 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import type {Decorator} from "@storybook/react";
+import type { Decorator } from '@storybook/react';
 
-import React, {useEffect, useRef} from "react";
-import {scan, setOptions} from "react-scan";
-import {useGlobals} from "storybook/preview-api";
+import React, { useEffect, useRef } from 'react';
+import { scan, setOptions } from 'react-scan';
+import { useGlobals } from 'storybook/preview-api';
 
-import {REACT_SCAN_GLOBAL_TYPE_ID, REACT_SCAN_STORAGE_KEY} from "./constants";
+import { REACT_SCAN_GLOBAL_TYPE_ID, REACT_SCAN_STORAGE_KEY } from './constants';
 
 const canUseStorage = () => {
   try {
-    const k = "__react_scan_sb_test__";
+    const k = '__react_scan_sb_test__';
 
-    localStorage.setItem(k, "1");
+    localStorage.setItem(k, '1');
     localStorage.removeItem(k);
 
     return true;
@@ -26,9 +26,9 @@ const readStoredEnabled = (): boolean | null => {
     const raw = localStorage.getItem(REACT_SCAN_STORAGE_KEY);
 
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as {enabled?: unknown};
+    const parsed = JSON.parse(raw) as { enabled?: unknown };
 
-    return typeof parsed.enabled === "boolean" ? parsed.enabled : null;
+    return typeof parsed.enabled === 'boolean' ? parsed.enabled : null;
   } catch {
     return null;
   }
@@ -40,15 +40,18 @@ const writeStoredEnabled = (enabled: boolean) => {
     const raw = localStorage.getItem(REACT_SCAN_STORAGE_KEY);
     const prev = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
 
-    localStorage.setItem(REACT_SCAN_STORAGE_KEY, JSON.stringify({...prev, enabled}));
+    localStorage.setItem(
+      REACT_SCAN_STORAGE_KEY,
+      JSON.stringify({ ...prev, enabled }),
+    );
   } catch {
     // ignore quota / private mode
   }
 };
 
 const isToolbarMounted = () =>
-  typeof window !== "undefined" &&
-  !!(window as Window & {__REACT_SCAN_TOOLBAR_CONTAINER__?: unknown})
+  typeof window !== 'undefined' &&
+  !!(window as Window & { __REACT_SCAN_TOOLBAR_CONTAINER__?: unknown })
     .__REACT_SCAN_TOOLBAR_CONTAINER__;
 
 const applyEnabledToReactScan = (enabled: boolean) => {
@@ -62,7 +65,7 @@ const applyEnabledToReactScan = (enabled: boolean) => {
       enabled,
     });
   } else {
-    setOptions({enabled});
+    setOptions({ enabled });
   }
 };
 
@@ -77,7 +80,7 @@ const bindStorageToGlobals = (
 
     if (stored === null || stored === getCurrentEnabled()) return;
     updateGlobals({
-      [REACT_SCAN_GLOBAL_TYPE_ID]: stored ? "true" : "false",
+      [REACT_SCAN_GLOBAL_TYPE_ID]: stored ? 'true' : 'false',
     });
   };
 
@@ -85,7 +88,7 @@ const bindStorageToGlobals = (
     if (e.key === REACT_SCAN_STORAGE_KEY || e.key === null) sync();
   };
 
-  window.addEventListener("storage", onStorage);
+  window.addEventListener('storage', onStorage);
 
   let restoreSetItem: (() => void) | null = null;
   let pollId: number | null = null;
@@ -94,7 +97,11 @@ const bindStorageToGlobals = (
     const proto = Storage.prototype;
     const original = proto.setItem;
 
-    proto.setItem = function setItemPatched(this: Storage, key: string, value: string) {
+    proto.setItem = function setItemPatched(
+      this: Storage,
+      key: string,
+      value: string,
+    ) {
       original.call(this, key, value);
       if (key === REACT_SCAN_STORAGE_KEY) sync();
     };
@@ -107,7 +114,7 @@ const bindStorageToGlobals = (
   }
 
   return () => {
-    window.removeEventListener("storage", onStorage);
+    window.removeEventListener('storage', onStorage);
     restoreSetItem?.();
     if (pollId != null) window.clearInterval(pollId);
   };
@@ -116,7 +123,8 @@ const bindStorageToGlobals = (
 export const withReactScan: Decorator = (Story) => {
   const [globals, updateGlobals] = useGlobals();
   const isEnabled =
-    globals[REACT_SCAN_GLOBAL_TYPE_ID] === "true" || globals[REACT_SCAN_GLOBAL_TYPE_ID] === true;
+    globals[REACT_SCAN_GLOBAL_TYPE_ID] === 'true' ||
+    globals[REACT_SCAN_GLOBAL_TYPE_ID] === true;
 
   const isEnabledRef = useRef(isEnabled);
   const syncingFromGlobalsRef = useRef(false);

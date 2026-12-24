@@ -1,16 +1,16 @@
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
   slots: {
-    container: "",
-    text: "field-error__text",
+    container: '',
+    text: 'field-error__text',
   },
   variants: {
     isInsideField: {
       true: {
-        container: "field-error__container--is-inside-field",
-        text: "",
+        container: 'field-error__container--is-inside-field',
+        text: '',
       },
     },
   },

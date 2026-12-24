@@ -1,28 +1,28 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Label} from "../label";
+import { Label } from '../label';
 
-import {ProgressCircle} from "./index";
+import { ProgressCircle } from './index';
 
 const meta: Meta<typeof ProgressCircle> = {
   argTypes: {
     color: {
-      control: "select",
-      options: ["default", "accent", "success", "warning", "danger"],
+      control: 'select',
+      options: ['default', 'accent', 'success', 'warning', 'danger'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
   },
   component: ProgressCircle,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Feedback/ProgressCircle",
+  tags: ['autodocs'],
+  title: 'Components/Feedback/ProgressCircle',
 };
 
 export default meta;
@@ -72,31 +72,56 @@ export const Colors: Story = {
   render: (args) => {
     return (
       <div className="flex items-center gap-6">
-        <ProgressCircle aria-label="Loading" color="default" value={60} {...args}>
+        <ProgressCircle
+          aria-label="Loading"
+          color="default"
+          value={60}
+          {...args}
+        >
           <ProgressCircle.Track>
             <ProgressCircle.TrackCircle />
             <ProgressCircle.FillCircle />
           </ProgressCircle.Track>
         </ProgressCircle>
-        <ProgressCircle aria-label="Loading" color="accent" value={60} {...args}>
+        <ProgressCircle
+          aria-label="Loading"
+          color="accent"
+          value={60}
+          {...args}
+        >
           <ProgressCircle.Track>
             <ProgressCircle.TrackCircle />
             <ProgressCircle.FillCircle />
           </ProgressCircle.Track>
         </ProgressCircle>
-        <ProgressCircle aria-label="Loading" color="success" value={60} {...args}>
+        <ProgressCircle
+          aria-label="Loading"
+          color="success"
+          value={60}
+          {...args}
+        >
           <ProgressCircle.Track>
             <ProgressCircle.TrackCircle />
             <ProgressCircle.FillCircle />
           </ProgressCircle.Track>
         </ProgressCircle>
-        <ProgressCircle aria-label="Loading" color="warning" value={60} {...args}>
+        <ProgressCircle
+          aria-label="Loading"
+          color="warning"
+          value={60}
+          {...args}
+        >
           <ProgressCircle.Track>
             <ProgressCircle.TrackCircle />
             <ProgressCircle.FillCircle />
           </ProgressCircle.Track>
         </ProgressCircle>
-        <ProgressCircle aria-label="Loading" color="danger" value={60} {...args}>
+        <ProgressCircle
+          aria-label="Loading"
+          color="danger"
+          value={60}
+          {...args}
+        >
           <ProgressCircle.Track>
             <ProgressCircle.TrackCircle />
             <ProgressCircle.FillCircle />

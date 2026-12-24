@@ -1,26 +1,26 @@
-import type {SpinnerProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { SpinnerProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Spinner} from "./index";
+import { Spinner } from './index';
 
 export default {
   argTypes: {
     color: {
-      control: "select",
-      options: ["accent", "current", "danger", "success", "warning"],
+      control: 'select',
+      options: ['accent', 'current', 'danger', 'success', 'warning'],
     },
     size: {
-      control: "select",
-      options: ["lg", "md", "sm", "xl"],
+      control: 'select',
+      options: ['lg', 'md', 'sm', 'xl'],
     },
   },
   component: Spinner,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Feedback/Spinner",
+  title: 'Components/Feedback/Spinner',
 } as Meta<typeof Spinner>;
 
 const defaultArgs: SpinnerProps = {};

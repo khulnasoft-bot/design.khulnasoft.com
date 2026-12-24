@@ -14,7 +14,7 @@
 .alert__indicator {
   @apply flex items-center justify-center p-1 select-none;
 
-  [data-slot="alert-default-icon"] {
+  [data-slot='alert-default-icon'] {
     @apply box-content size-4;
   }
 }

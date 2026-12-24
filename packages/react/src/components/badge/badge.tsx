@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {BadgeVariants} from "@khulnasoft/styles";
-import type {ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { BadgeVariants } from '@khulnasoft/styles';
+import type { ReactNode } from 'react';
 
-import {badgeVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {cx} from "tailwind-variants";
+import { badgeVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { cx } from 'tailwind-variants';
 
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Badge Context
@@ -24,21 +24,22 @@ const BadgeContext = createContext<BadgeContext>({});
  * Badge Anchor
  * -----------------------------------------------------------------------------------------------*/
 interface BadgeAnchorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
   children: ReactNode;
 }
 
-const BadgeAnchor = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const BadgeAnchor = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: BadgeAnchorProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof BadgeAnchorProps<E>>) => {
+}: BadgeAnchorProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof BadgeAnchorProps<E>>) => {
   return (
     <dom.span
       {...(props as any)}
-      className={cx("badge-anchor", className)}
+      className={cx('badge-anchor', className)}
       data-slot="badge-anchor"
     >
       {children}
@@ -46,27 +47,27 @@ const BadgeAnchor = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-BadgeAnchor.displayName = "KhulnasoftUI.Badge.Anchor";
+BadgeAnchor.displayName = 'KhulnasoftUI.Badge.Anchor';
 
 /* -------------------------------------------------------------------------------------------------
  * Badge Root
  * -----------------------------------------------------------------------------------------------*/
 interface BadgeRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
   /** Badge color. */
-  color?: BadgeVariants["color"];
+  color?: BadgeVariants['color'];
   /** Badge placement. */
-  placement?: BadgeVariants["placement"];
+  placement?: BadgeVariants['placement'];
   /** Badge size. */
-  size?: BadgeVariants["size"];
+  size?: BadgeVariants['size'];
   /** Badge variant. */
-  variant?: BadgeVariants["variant"];
+  variant?: BadgeVariants['variant'];
 }
 
-const BadgeRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const BadgeRoot = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   color,
@@ -74,21 +75,22 @@ const BadgeRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   size,
   variant,
   ...props
-}: BadgeRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof BadgeRootProps<E>>) => {
+}: BadgeRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof BadgeRootProps<E>>) => {
   const slots = React.useMemo(
-    () => badgeVariants({color, placement, size, variant}),
+    () => badgeVariants({ color, placement, size, variant }),
     [color, placement, size, variant],
   );
 
   const badgeChildren = React.useMemo(() => {
-    if (typeof children === "string" || typeof children === "number") {
+    if (typeof children === 'string' || typeof children === 'number') {
       return <BadgeLabel>{children}</BadgeLabel>;
     }
 
     return children;
   }, [children]);
 
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <BadgeContext value={contextValue}>
@@ -103,24 +105,25 @@ const BadgeRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-BadgeRoot.displayName = "KhulnasoftUI.Badge";
+BadgeRoot.displayName = 'KhulnasoftUI.Badge';
 
 /* -------------------------------------------------------------------------------------------------
  * Badge Label
  * -----------------------------------------------------------------------------------------------*/
 interface BadgeLabelProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const BadgeLabel = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const BadgeLabel = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: BadgeLabelProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof BadgeLabelProps<E>>) => {
-  const {slots} = use(BadgeContext);
+}: BadgeLabelProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof BadgeLabelProps<E>>) => {
+  const { slots } = use(BadgeContext);
 
   return (
     <dom.span
@@ -133,11 +136,11 @@ const BadgeLabel = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-BadgeLabel.displayName = "KhulnasoftUI.Badge.Label";
+BadgeLabel.displayName = 'KhulnasoftUI.Badge.Label';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {BadgeRoot, BadgeLabel, BadgeAnchor};
+export { BadgeRoot, BadgeLabel, BadgeAnchor };
 
-export type {BadgeRootProps, BadgeLabelProps, BadgeAnchorProps};
+export type { BadgeRootProps, BadgeLabelProps, BadgeAnchorProps };

@@ -1,24 +1,26 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {render} from "@khulnasoft/testing/browser";
-import {page, userEvent} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { page, userEvent } from 'vitest/browser';
 
-import {Accordion} from "@/components/accordion";
+import { Accordion } from '@/components/accordion';
 
 // The hover background lives entirely in CSS, and the custom `hover:bg-surface` override under
 // test is a Tailwind utility, so this suite compiles the Tailwind sources instead of the
 // prebuilt stylesheet.
-import "@/styles.css";
+import '@/styles.css';
 
-const TRIGGER_LABEL = "Set up notifications";
+const TRIGGER_LABEL = 'Set up notifications';
 
-const VARIANTS = ["default", "surface"] as const;
+const VARIANTS = ['default', 'surface'] as const;
 
-type RenderOptions = ComponentProps<typeof Accordion> & {triggerClassName?: string};
+type RenderOptions = ComponentProps<typeof Accordion> & {
+  triggerClassName?: string;
+};
 
 // `vitest-browser-react` cannot render a fragment, so the probe shares a plain wrapper with the
 // accordion instead.
-const renderAccordion = ({triggerClassName, ...props}: RenderOptions = {}) =>
+const renderAccordion = ({ triggerClassName, ...props }: RenderOptions = {}) =>
   render(
     <div>
       <Accordion {...props}>
@@ -27,7 +29,9 @@ const renderAccordion = ({triggerClassName, ...props}: RenderOptions = {}) =>
             {/* `transition-none` mirrors the docs customization example, so the background under
                 test is whatever the cascade resolves to rather than an interpolated value. */}
             <Accordion.Trigger
-              className={["transition-none", triggerClassName].filter(Boolean).join(" ")}
+              className={['transition-none', triggerClassName]
+                .filter(Boolean)
+                .join(' ')}
             >
               {TRIGGER_LABEL}
               <Accordion.Indicator />
@@ -44,11 +48,14 @@ const renderAccordion = ({triggerClassName, ...props}: RenderOptions = {}) =>
     </div>,
   );
 
-const backgroundOf = (element: Element) => getComputedStyle(element).backgroundColor;
+const backgroundOf = (element: Element) =>
+  getComputedStyle(element).backgroundColor;
 
-const triggerElement = () => page.getByRole("button", {name: TRIGGER_LABEL}).element();
+const triggerElement = () =>
+  page.getByRole('button', { name: TRIGGER_LABEL }).element();
 
-const surfaceBackground = () => backgroundOf(page.getByTestId("surface-probe").element());
+const surfaceBackground = () =>
+  backgroundOf(page.getByTestId('surface-probe').element());
 
 /**
  * The pointer keeps the position an earlier test left it at, so it can already sit over a freshly
@@ -67,15 +74,18 @@ const restingBackgroundOf = async (element: Element) => {
  * deterministic instead of depending on which frame the browser paints.
  */
 const staleHoverAttribute = (element: Element) => {
-  element.setAttribute("data-hovered", "true");
+  element.setAttribute('data-hovered', 'true');
 
-  onTestFinished(() => element.removeAttribute("data-hovered"));
+  onTestFinished(() => element.removeAttribute('data-hovered'));
 };
 
-describe("Accordion (browser)", () => {
-  describe("trigger hover background", () => {
-    it("supports a custom hover background over the default one", async () => {
-      await renderAccordion({triggerClassName: "hover:bg-surface", variant: "surface"});
+describe('Accordion (browser)', () => {
+  describe('trigger hover background', () => {
+    it('supports a custom hover background over the default one', async () => {
+      await renderAccordion({
+        triggerClassName: 'hover:bg-surface',
+        variant: 'surface',
+      });
 
       const trigger = triggerElement();
 
@@ -85,9 +95,9 @@ describe("Accordion (browser)", () => {
     });
 
     it.each(VARIANTS)(
-      "renders no hover background on a stale data-hovered with variant=%s",
+      'renders no hover background on a stale data-hovered with variant=%s',
       async (variant) => {
-        await renderAccordion({variant});
+        await renderAccordion({ variant });
 
         const trigger = triggerElement();
         const resting = await restingBackgroundOf(trigger);
@@ -99,9 +109,9 @@ describe("Accordion (browser)", () => {
     );
 
     it.each(VARIANTS)(
-      "renders the default hover background while the pointer is over the trigger with variant=%s",
+      'renders the default hover background while the pointer is over the trigger with variant=%s',
       async (variant) => {
-        await renderAccordion({variant});
+        await renderAccordion({ variant });
 
         const trigger = triggerElement();
         const resting = await restingBackgroundOf(trigger);

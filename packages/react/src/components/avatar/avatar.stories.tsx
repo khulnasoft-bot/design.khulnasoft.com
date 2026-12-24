@@ -1,34 +1,34 @@
-import type {AvatarRootProps, AvatarVariants} from "./index";
-import type {Meta} from "@storybook/react";
+import type { AvatarRootProps, AvatarVariants } from './index';
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Separator} from "../separator";
+import { Separator } from '../separator';
 
-import {Avatar} from "./index";
+import { Avatar } from './index';
 
 export default {
   argTypes: {
     color: {
-      control: "select",
-      options: ["accent", "default", "success", "warning", "danger"],
+      control: 'select',
+      options: ['accent', 'default', 'success', 'warning', 'danger'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
   },
   component: Avatar,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Media/Avatar",
+  title: 'Components/Media/Avatar',
 } as Meta<typeof Avatar>;
 
-const defaultArgs: Avatar["RootProps"] = {};
+const defaultArgs: Avatar['RootProps'] = {};
 
-const Template = ({color, size}: Avatar["RootProps"]) => (
+const Template = ({ color, size }: Avatar['RootProps']) => (
   <div className="flex items-start gap-4">
     <div className="flex flex-col gap-4">
       <Avatar color={color} size={size}>
@@ -72,7 +72,10 @@ const Template = ({color, size}: Avatar["RootProps"]) => (
         <Avatar.Fallback delayMs={600}>JG</Avatar.Fallback>
       </Avatar>
       <Avatar color={color} size={size}>
-        <Avatar.Image alt="Paul" src="https://img.khulnasoftui.chat/image/avatar?w=400&h=400&u=8" />
+        <Avatar.Image
+          alt="Paul"
+          src="https://img.khulnasoftui.chat/image/avatar?w=400&h=400&u=8"
+        />
         <Avatar.Fallback delayMs={600}>PG</Avatar.Fallback>
       </Avatar>
     </div>
@@ -123,8 +126,8 @@ const TemplateWithDelay = ({
   size,
 }: {
   delay: number;
-  color: AvatarVariants["color"];
-  size: AvatarVariants["size"];
+  color: AvatarVariants['color'];
+  size: AvatarVariants['size'];
 }) => {
   return (
     <div className="flex flex-col gap-4">
@@ -237,21 +240,25 @@ export const Sizes = {
 };
 
 const VariantsTemplate = (props: AvatarRootProps) => {
-  const colors = ["accent", "default", "success", "warning", "danger"] as const;
+  const colors = ['accent', 'default', 'success', 'warning', 'danger'] as const;
   const variants = [
-    {label: "letter", type: "letter", content: "AG"},
-    {label: "letter soft", type: "letter-soft", content: "AG"},
-    {label: "icon", type: "icon", content: <Icon icon="gravity-ui:person" />},
-    {label: "icon soft", type: "icon-soft", content: <Icon icon="gravity-ui:person" />},
+    { label: 'letter', type: 'letter', content: 'AG' },
+    { label: 'letter soft', type: 'letter-soft', content: 'AG' },
+    { label: 'icon', type: 'icon', content: <Icon icon="gravity-ui:person" /> },
     {
-      label: "img",
-      type: "img",
+      label: 'icon soft',
+      type: 'icon-soft',
+      content: <Icon icon="gravity-ui:person" />,
+    },
+    {
+      label: 'img',
+      type: 'img',
       content: [
-        "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
-        "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
-        "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
-        "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
-        "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+        'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
+        'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg',
+        'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
+        'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
+        'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
       ],
     },
   ] as const;
@@ -262,7 +269,10 @@ const VariantsTemplate = (props: AvatarRootProps) => {
       <div className="flex items-center gap-3">
         <div className="w-24 shrink-0" />
         {colors.map((color) => (
-          <div key={color} className="flex w-20 shrink-0 items-center justify-center">
+          <div
+            key={color}
+            className="flex w-20 shrink-0 items-center justify-center"
+          >
             <span className="text-xs text-muted capitalize">{color}</span>
           </div>
         ))}
@@ -273,21 +283,32 @@ const VariantsTemplate = (props: AvatarRootProps) => {
       {/* Variant rows */}
       {variants.map((variant) => (
         <div key={variant.label} className="flex items-center gap-3">
-          <div className="w-24 shrink-0 text-sm text-muted">{variant.label}</div>
+          <div className="w-24 shrink-0 text-sm text-muted">
+            {variant.label}
+          </div>
           {colors.map((color, colorIndex) => (
-            <div key={color} className="flex w-20 shrink-0 items-center justify-center">
+            <div
+              key={color}
+              className="flex w-20 shrink-0 items-center justify-center"
+            >
               <Avatar
                 {...props}
                 color={color}
-                variant={variant.type.includes("soft") ? "soft" : undefined}
+                variant={variant.type.includes('soft') ? 'soft' : undefined}
               >
-                {variant.type === "img" ? (
+                {variant.type === 'img' ? (
                   <>
                     <Avatar.Image
                       alt={`Avatar ${color}`}
-                      src={Array.isArray(variant.content) ? variant.content[colorIndex] : ""}
+                      src={
+                        Array.isArray(variant.content)
+                          ? variant.content[colorIndex]
+                          : ''
+                      }
                     />
-                    <Avatar.Fallback>{color.charAt(0).toUpperCase()}</Avatar.Fallback>
+                    <Avatar.Fallback>
+                      {color.charAt(0).toUpperCase()}
+                    </Avatar.Fallback>
                   </>
                 ) : (
                   <Avatar.Fallback>{variant.content}</Avatar.Fallback>

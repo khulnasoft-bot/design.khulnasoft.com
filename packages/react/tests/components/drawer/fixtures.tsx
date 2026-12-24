@@ -1,5 +1,5 @@
-import {Button} from "@/components/button";
-import {Drawer} from "@/components/drawer";
+import { Button } from '@/components/button';
+import { Drawer } from '@/components/drawer';
 
 export type DrawerFixtureProps = {
   defaultOpen?: boolean;
@@ -7,11 +7,15 @@ export type DrawerFixtureProps = {
   isDismissable?: boolean;
   isKeyboardDismissDisabled?: boolean;
   onOpenChange?: (open: boolean) => void;
-  placement?: "top" | "bottom" | "left" | "right";
+  placement?: 'top' | 'bottom' | 'left' | 'right';
 };
 
 export const DrawerFixture = (props: DrawerFixtureProps = {}) => (
-  <Drawer defaultOpen={props.defaultOpen} isOpen={props.isOpen} onOpenChange={props.onOpenChange}>
+  <Drawer
+    defaultOpen={props.defaultOpen}
+    isOpen={props.isOpen}
+    onOpenChange={props.onOpenChange}
+  >
     <Button>Open Drawer</Button>
     <Drawer.Backdrop
       isDismissable={props.isDismissable}

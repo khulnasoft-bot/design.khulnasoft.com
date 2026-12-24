@@ -1,18 +1,21 @@
-import fs from "fs";
-import path from "path";
+import fs from 'fs';
+import path from 'path';
 
-import resolve from "@rollup/plugin-node-resolve";
-import typescript from "@rollup/plugin-typescript";
-import {defineConfig} from "rollup";
-import peerDepsExternal from "rollup-plugin-peer-deps-external";
+import resolve from '@rollup/plugin-node-resolve';
+import typescript from '@rollup/plugin-typescript';
+import { defineConfig } from 'rollup';
+import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 
-const packageJson = JSON.parse(fs.readFileSync("./package.json", "utf-8"));
+const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf-8'));
 
 // Get all component directories
-const componentDirs = fs.readdirSync("./src/components").filter((file) => {
-  const fullPath = path.join("./src/components", file);
+const componentDirs = fs.readdirSync('./src/components').filter((file) => {
+  const fullPath = path.join('./src/components', file);
 
-  return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, "index.ts"));
+  return (
+    fs.statSync(fullPath).isDirectory() &&
+    fs.existsSync(path.join(fullPath, 'index.ts'))
+  );
 });
 
 // Create individual entry points for each component
@@ -24,7 +27,7 @@ const componentEntries = componentDirs.reduce((acc, dir) => {
 
 // All entry points
 const input = {
-  index: "src/index.ts",
+  index: 'src/index.ts',
   ...componentEntries,
 };
 
@@ -37,12 +40,12 @@ const external = [
 const plugins = [
   peerDepsExternal(),
   resolve({
-    extensions: [".js", ".ts"],
+    extensions: ['.js', '.ts'],
   }),
   typescript({
     declaration: false,
-    exclude: ["node_modules", "dist"],
-    tsconfig: "./tsconfig.json",
+    exclude: ['node_modules', 'dist'],
+    tsconfig: './tsconfig.json',
   }),
 ];
 
@@ -50,12 +53,12 @@ export default defineConfig({
   external,
   input,
   output: {
-    dir: "dist",
-    exports: "named",
-    format: "es",
+    dir: 'dist',
+    exports: 'named',
+    format: 'es',
     hoistTransitiveImports: false,
     preserveModules: true,
-    preserveModulesRoot: "src",
+    preserveModulesRoot: 'src',
     sourcemap: false,
   },
   plugins,

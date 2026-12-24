@@ -1,31 +1,31 @@
-import type {Meta, StoryObj} from "@storybook/react";
-import type {Selection, SortDescriptor} from "react-aria-components/Table";
+import type { Meta, StoryObj } from '@storybook/react';
+import type { Selection, SortDescriptor } from 'react-aria-components/Table';
 
-import {cn} from "@khulnasoft/styles";
-import {Icon} from "@iconify/react";
-import React from "react";
-import {TableLayout, Virtualizer} from "react-aria-components/Virtualizer";
+import { cn } from '@khulnasoft/styles';
+import { Icon } from '@iconify/react';
+import React from 'react';
+import { TableLayout, Virtualizer } from 'react-aria-components/Virtualizer';
 
-import {Avatar} from "../avatar";
-import {Button} from "../button";
-import {Checkbox} from "../checkbox";
-import {Chip} from "../chip";
-import {EmptyState} from "../empty-state";
-import {Pagination} from "../pagination";
-import {Spinner} from "../spinner";
+import { Avatar } from '../avatar';
+import { Button } from '../button';
+import { Checkbox } from '../checkbox';
+import { Chip } from '../chip';
+import { EmptyState } from '../empty-state';
+import { Pagination } from '../pagination';
+import { Spinner } from '../spinner';
 
-import {Table} from "./index";
+import { Table } from './index';
 
 export default {
   component: Table,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Data Display/Table",
+  title: 'Components/Data Display/Table',
   argTypes: {
     variant: {
-      control: "select",
-      options: ["primary", "secondary"],
+      control: 'select',
+      options: ['primary', 'secondary'],
     },
   },
 } as Meta<typeof Table>;
@@ -40,120 +40,132 @@ interface User {
   name: string;
   image_url: string;
   role: string;
-  status: "Active" | "Inactive" | "On Leave";
+  status: 'Active' | 'Inactive' | 'On Leave';
   email: string;
 }
 
 const users: User[] = [
   {
-    email: "kate@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+    email: 'kate@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
     id: 4586932,
-    name: "Kate Moore",
-    role: "Chief Executive Officer",
-    status: "Active",
+    name: 'Kate Moore',
+    role: 'Chief Executive Officer',
+    status: 'Active',
   },
   {
-    email: "john@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+    email: 'john@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
     id: 5273849,
-    name: "John Smith",
-    role: "Chief Technology Officer",
-    status: "Active",
+    name: 'John Smith',
+    role: 'Chief Technology Officer',
+    status: 'Active',
   },
   {
-    email: "sara@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
+    email: 'sara@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
     id: 7492836,
-    name: "Sara Johnson",
-    role: "Chief Marketing Officer",
-    status: "On Leave",
+    name: 'Sara Johnson',
+    role: 'Chief Marketing Officer',
+    status: 'On Leave',
   },
   {
-    email: "michael@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
+    email: 'michael@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg',
     id: 8293746,
-    name: "Michael Brown",
-    role: "Chief Financial Officer",
-    status: "Active",
+    name: 'Michael Brown',
+    role: 'Chief Financial Officer',
+    status: 'Active',
   },
   {
-    email: "emily@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+    email: 'emily@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
     id: 1234567,
-    name: "Emily Davis",
-    role: "Product Manager",
-    status: "Inactive",
+    name: 'Emily Davis',
+    role: 'Product Manager',
+    status: 'Inactive',
   },
   {
-    email: "davis@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
+    email: 'davis@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg',
     id: 9876543,
-    name: "Davis Wilson",
-    role: "Lead Designer",
-    status: "Active",
+    name: 'Davis Wilson',
+    role: 'Lead Designer',
+    status: 'Active',
   },
   {
-    email: "olivia@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
+    email: 'olivia@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
     id: 3456789,
-    name: "Olivia Martinez",
-    role: "Frontend Engineer",
-    status: "Active",
+    name: 'Olivia Martinez',
+    role: 'Frontend Engineer',
+    status: 'Active',
   },
   {
-    email: "james@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+    email: 'james@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
     id: 4567890,
-    name: "James Taylor",
-    role: "Backend Engineer",
-    status: "Active",
+    name: 'James Taylor',
+    role: 'Backend Engineer',
+    status: 'Active',
   },
   {
-    email: "sophia@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
+    email: 'sophia@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
     id: 5678901,
-    name: "Sophia Anderson",
-    role: "QA Engineer",
-    status: "On Leave",
+    name: 'Sophia Anderson',
+    role: 'QA Engineer',
+    status: 'On Leave',
   },
   {
-    email: "liam@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
+    email: 'liam@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg',
     id: 6789012,
-    name: "Liam Thomas",
-    role: "DevOps Engineer",
-    status: "Active",
+    name: 'Liam Thomas',
+    role: 'DevOps Engineer',
+    status: 'Active',
   },
   {
-    email: "ava@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
+    email: 'ava@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
     id: 7890123,
-    name: "Ava Jackson",
-    role: "Data Analyst",
-    status: "Inactive",
+    name: 'Ava Jackson',
+    role: 'Data Analyst',
+    status: 'Inactive',
   },
   {
-    email: "noah@acme.com",
-    image_url: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
+    email: 'noah@acme.com',
+    image_url:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg',
     id: 8901234,
-    name: "Noah White",
-    role: "Security Engineer",
-    status: "Active",
+    name: 'Noah White',
+    role: 'Security Engineer',
+    status: 'Active',
   },
 ];
 
 const columns = [
-  {id: "name", isRowHeader: true, name: "Name"},
-  {id: "role", name: "Role"},
-  {id: "status", name: "Status"},
-  {id: "email", name: "Email"},
+  { id: 'name', isRowHeader: true, name: 'Name' },
+  { id: 'role', name: 'Role' },
+  { id: 'status', name: 'Status' },
+  { id: 'email', name: 'Email' },
 ];
 
 /* -------------------------------------------------------------------------------------------------
  * Wrapper
  * -----------------------------------------------------------------------------------------------*/
-const Wrapper = ({children}: {children: React.ReactNode}) => (
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
   <div className="w-full max-w-4xl">{children}</div>
 );
 
@@ -175,12 +187,24 @@ function usePagination<T>(items: T[], rowsPerPage = ROWS_PER_PAGE) {
   const start = (page - 1) * rowsPerPage + 1;
   const end = Math.min(page * rowsPerPage, items.length);
 
-  return {end, page, paginatedItems, setPage, start, total: items.length, totalPages};
+  return {
+    end,
+    page,
+    paginatedItems,
+    setPage,
+    start,
+    total: items.length,
+    totalPages,
+  };
 }
 
-function TablePaginationFooter({pagination}: {pagination: ReturnType<typeof usePagination>}) {
-  const {end, page, setPage, start, total, totalPages} = pagination;
-  const pages = Array.from({length: totalPages}, (_, i) => i + 1);
+function TablePaginationFooter({
+  pagination,
+}: {
+  pagination: ReturnType<typeof usePagination>;
+}) {
+  const { end, page, setPage, start, total, totalPages } = pagination;
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
     <Pagination size="sm">
@@ -222,20 +246,24 @@ function TablePaginationFooter({pagination}: {pagination: ReturnType<typeof useP
  * Stories
  * -----------------------------------------------------------------------------------------------*/
 
-const statusColorMap: Record<string, "success" | "danger" | "warning"> = {
-  Active: "success",
-  Inactive: "danger",
-  "On Leave": "warning",
+const statusColorMap: Record<string, 'success' | 'danger' | 'warning'> = {
+  Active: 'success',
+  Inactive: 'danger',
+  'On Leave': 'warning',
 };
 
 /**
  * Shared template for Default and SecondaryVariant stories.
  */
-function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "secondary"}) {
+function DefaultTableTemplate({
+  variant = 'primary',
+}: {
+  variant?: 'primary' | 'secondary';
+}) {
   const [selectedKeys, setSelectedKeys] = React.useState<Selection>(new Set());
   const [sortDescriptor, setSortDescriptor] = React.useState<SortDescriptor>({
-    column: "name",
-    direction: "ascending",
+    column: 'name',
+    direction: 'ascending',
   });
 
   const sortedUsers = React.useMemo(() => {
@@ -245,7 +273,7 @@ function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "sec
       const second = String(b[col]);
       let cmp = first.localeCompare(second);
 
-      if (sortDescriptor.direction === "descending") {
+      if (sortDescriptor.direction === 'descending') {
         cmp *= -1;
       }
 
@@ -278,29 +306,34 @@ function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "sec
                   </Checkbox.Content>
                 </Checkbox>
               </Table.Column>
-              <Table.Column allowsSorting isRowHeader className="after:hidden" id="id">
-                {({sortDirection}) => (
+              <Table.Column
+                allowsSorting
+                isRowHeader
+                className="after:hidden"
+                id="id"
+              >
+                {({ sortDirection }) => (
                   <Table.SortableColumnHeader sortDirection={sortDirection}>
                     Worker ID
                   </Table.SortableColumnHeader>
                 )}
               </Table.Column>
               <Table.Column allowsSorting id="name">
-                {({sortDirection}) => (
+                {({ sortDirection }) => (
                   <Table.SortableColumnHeader sortDirection={sortDirection}>
                     Member
                   </Table.SortableColumnHeader>
                 )}
               </Table.Column>
               <Table.Column allowsSorting id="role">
-                {({sortDirection}) => (
+                {({ sortDirection }) => (
                   <Table.SortableColumnHeader sortDirection={sortDirection}>
                     Role
                   </Table.SortableColumnHeader>
                 )}
               </Table.Column>
               <Table.Column allowsSorting id="status">
-                {({sortDirection}) => (
+                {({ sortDirection }) => (
                   <Table.SortableColumnHeader sortDirection={sortDirection}>
                     Status
                   </Table.SortableColumnHeader>
@@ -326,9 +359,17 @@ function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "sec
                   </Table.Cell>
                   <Table.Cell className="font-medium">
                     <div className="flex items-center gap-2">
-                      #{user.id.toString()}{" "}
-                      <Button isIconOnly aria-label="Copy user ID" size="sm" variant="ghost">
-                        <Icon className="size-4 text-muted" icon="gravity-ui:copy" />
+                      #{user.id.toString()}{' '}
+                      <Button
+                        isIconOnly
+                        aria-label="Copy user ID"
+                        size="sm"
+                        variant="ghost"
+                      >
+                        <Icon
+                          className="size-4 text-muted"
+                          icon="gravity-ui:copy"
+                        />
                       </Button>
                     </div>
                   </Table.Cell>
@@ -338,9 +379,9 @@ function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "sec
                         <Avatar.Image alt="" src={user.image_url} />
                         <Avatar.Fallback>
                           {user.name
-                            .split(" ")
+                            .split(' ')
                             .map((n) => n[0])
-                            .join("")}
+                            .join('')}
                         </Avatar.Fallback>
                       </Avatar>
                       <div className="flex flex-col">
@@ -351,19 +392,38 @@ function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "sec
                   </Table.Cell>
                   <Table.Cell className="min-w-52">{user.role}</Table.Cell>
                   <Table.Cell className="min-w-25">
-                    <Chip color={statusColorMap[user.status]} size="sm" variant="soft">
+                    <Chip
+                      color={statusColorMap[user.status]}
+                      size="sm"
+                      variant="soft"
+                    >
                       {user.status}
                     </Chip>
                   </Table.Cell>
                   <Table.Cell>
                     <div className="flex items-center gap-1">
-                      <Button isIconOnly aria-label="View details" size="sm" variant="tertiary">
+                      <Button
+                        isIconOnly
+                        aria-label="View details"
+                        size="sm"
+                        variant="tertiary"
+                      >
                         <Icon className="size-4" icon="gravity-ui:eye" />
                       </Button>
-                      <Button isIconOnly aria-label="Edit" size="sm" variant="tertiary">
+                      <Button
+                        isIconOnly
+                        aria-label="Edit"
+                        size="sm"
+                        variant="tertiary"
+                      >
                         <Icon className="size-4" icon="gravity-ui:pencil" />
                       </Button>
-                      <Button isIconOnly aria-label="Delete" size="sm" variant="danger-soft">
+                      <Button
+                        isIconOnly
+                        aria-label="Delete"
+                        size="sm"
+                        variant="danger-soft"
+                      >
                         <Icon className="size-4" icon="gravity-ui:trash-bin" />
                       </Button>
                     </div>
@@ -386,9 +446,9 @@ function DefaultTableTemplate({variant = "primary"}: {variant?: "primary" | "sec
  */
 export const Default: Story = {
   args: {
-    variant: "primary",
+    variant: 'primary',
   },
-  render: ({variant}) => <DefaultTableTemplate variant={variant} />,
+  render: ({ variant }) => <DefaultTableTemplate variant={variant} />,
 };
 
 /**
@@ -403,16 +463,20 @@ export const SecondaryVariant: Story = {
  */
 export const EmptyStateDemo: Story = {
   args: {
-    variant: "primary",
+    variant: 'primary',
   },
-  render: ({variant}) => (
+  render: ({ variant }) => (
     <Wrapper>
       <Table className="min-h-[200px] min-w-[600px]" variant={variant}>
         <Table.ScrollContainer>
           <Table.Content aria-label="Empty state" className="h-full">
             <Table.Header>
               {columns.map((col) => (
-                <Table.Column key={col.id} id={col.id} isRowHeader={col.isRowHeader}>
+                <Table.Column
+                  key={col.id}
+                  id={col.id}
+                  isRowHeader={col.isRowHeader}
+                >
                   {col.name}
                 </Table.Column>
               ))}
@@ -447,17 +511,24 @@ export const DynamicCollection: Story = {
       <Wrapper>
         <Table>
           <Table.ScrollContainer>
-            <Table.Content aria-label="Dynamic collection" className="min-w-[600px]">
+            <Table.Content
+              aria-label="Dynamic collection"
+              className="min-w-[600px]"
+            >
               <Table.Header columns={columns}>
                 {(column) => (
-                  <Table.Column isRowHeader={column.isRowHeader}>{column.name}</Table.Column>
+                  <Table.Column isRowHeader={column.isRowHeader}>
+                    {column.name}
+                  </Table.Column>
                 )}
               </Table.Header>
               <Table.Body items={pagination.paginatedItems}>
                 {(user) => (
                   <Table.Row>
                     <Table.Collection items={columns}>
-                      {(column) => <Table.Cell>{user[column.id as keyof User]}</Table.Cell>}
+                      {(column) => (
+                        <Table.Cell>{user[column.id as keyof User]}</Table.Cell>
+                      )}
                     </Table.Collection>
                   </Table.Row>
                 )}
@@ -504,7 +575,9 @@ const DynamicWithSelectionTemplate = () => {
               </Table.Column>
               <Table.Collection items={columns}>
                 {(column) => (
-                  <Table.Column isRowHeader={column.isRowHeader}>{column.name}</Table.Column>
+                  <Table.Column isRowHeader={column.isRowHeader}>
+                    {column.name}
+                  </Table.Column>
                 )}
               </Table.Collection>
             </Table.Header>
@@ -554,7 +627,12 @@ export const ColumnResizing: Story = {
         <Table.ResizableContainer>
           <Table.Content aria-label="Column resizing" className="min-w-[700px]">
             <Table.Header>
-              <Table.Column isRowHeader defaultWidth="1fr" id="name" minWidth={160}>
+              <Table.Column
+                isRowHeader
+                defaultWidth="1fr"
+                id="name"
+                minWidth={160}
+              >
                 Name
                 <Table.ColumnResizer />
               </Table.Column>
@@ -576,7 +654,11 @@ export const ColumnResizing: Story = {
                   <Table.Cell>{user.name}</Table.Cell>
                   <Table.Cell>{user.role}</Table.Cell>
                   <Table.Cell>
-                    <Chip color={statusColorMap[user.status]} size="sm" variant="soft">
+                    <Chip
+                      color={statusColorMap[user.status]}
+                      size="sm"
+                      variant="soft"
+                    >
                       {user.status}
                     </Chip>
                   </Table.Cell>
@@ -598,7 +680,9 @@ export const ColumnResizing: Story = {
 const ITEMS_PER_PAGE = 6;
 
 function useAsyncUsers() {
-  const [items, setItems] = React.useState<User[]>(() => users.slice(0, ITEMS_PER_PAGE));
+  const [items, setItems] = React.useState<User[]>(() =>
+    users.slice(0, ITEMS_PER_PAGE),
+  );
   const [isLoading, setIsLoading] = React.useState(false);
   const isLoadingRef = React.useRef(false);
   const hasMore = items.length < users.length;
@@ -617,15 +701,15 @@ function useAsyncUsers() {
     }, 1500);
   }, [hasMore]);
 
-  return {hasMore, isLoading, items, loadMore};
+  return { hasMore, isLoading, items, loadMore };
 }
 
 export const AsyncLoading: Story = {
   args: {
-    variant: "primary",
+    variant: 'primary',
   },
-  render: ({variant}) => {
-    const {hasMore, isLoading, items, loadMore} = useAsyncUsers();
+  render: ({ variant }) => {
+    const { hasMore, isLoading, items, loadMore } = useAsyncUsers();
 
     return (
       <Wrapper>
@@ -634,7 +718,11 @@ export const AsyncLoading: Story = {
             <Table.Content aria-label="Async loading" className="min-w-[600px]">
               <Table.Header className="sticky top-0 z-10 bg-surface-secondary">
                 {columns.map((col) => (
-                  <Table.Column key={col.id} id={col.id} isRowHeader={col.isRowHeader}>
+                  <Table.Column
+                    key={col.id}
+                    id={col.id}
+                    isRowHeader={col.isRowHeader}
+                  >
                     {col.name}
                   </Table.Column>
                 ))}
@@ -646,7 +734,11 @@ export const AsyncLoading: Story = {
                       <Table.Cell>{user.name}</Table.Cell>
                       <Table.Cell>{user.role}</Table.Cell>
                       <Table.Cell>
-                        <Chip color={statusColorMap[user.status]} size="sm" variant="soft">
+                        <Chip
+                          color={statusColorMap[user.status]}
+                          size="sm"
+                          variant="soft"
+                        >
                           {user.status}
                         </Chip>
                       </Table.Cell>
@@ -655,7 +747,11 @@ export const AsyncLoading: Story = {
                   )}
                 </Table.Collection>
                 {!!hasMore && (
-                  <Table.LoadMore isLoading={isLoading} scrollOffset={0} onLoadMore={loadMore}>
+                  <Table.LoadMore
+                    isLoading={isLoading}
+                    scrollOffset={0}
+                    onLoadMore={loadMore}
+                  >
                     <Table.LoadMoreContent>
                       <Spinner size="md" />
                     </Table.LoadMoreContent>
@@ -673,64 +769,64 @@ export const AsyncLoading: Story = {
 export const Virtualization: Story = {
   render: () => {
     const roles = [
-      "Software Engineer",
-      "Senior Engineer",
-      "Staff Engineer",
-      "Product Manager",
-      "Designer",
-      "Data Analyst",
-      "QA Engineer",
-      "DevOps Engineer",
-      "Marketing Manager",
-      "Sales Representative",
+      'Software Engineer',
+      'Senior Engineer',
+      'Staff Engineer',
+      'Product Manager',
+      'Designer',
+      'Data Analyst',
+      'QA Engineer',
+      'DevOps Engineer',
+      'Marketing Manager',
+      'Sales Representative',
     ];
 
-    const statuses: User["status"][] = ["Active", "Inactive", "On Leave"];
+    const statuses: User['status'][] = ['Active', 'Inactive', 'On Leave'];
 
     const firstNames = [
-      "Emma",
-      "Liam",
-      "Olivia",
-      "Noah",
-      "Ava",
-      "James",
-      "Sophia",
-      "Oliver",
-      "Isabella",
-      "Lucas",
-      "Mia",
-      "Ethan",
-      "Charlotte",
-      "Mason",
-      "Amelia",
-      "Logan",
-      "Harper",
-      "Alexander",
-      "Ella",
-      "Benjamin",
+      'Emma',
+      'Liam',
+      'Olivia',
+      'Noah',
+      'Ava',
+      'James',
+      'Sophia',
+      'Oliver',
+      'Isabella',
+      'Lucas',
+      'Mia',
+      'Ethan',
+      'Charlotte',
+      'Mason',
+      'Amelia',
+      'Logan',
+      'Harper',
+      'Alexander',
+      'Ella',
+      'Benjamin',
     ];
 
     const lastNames = [
-      "Smith",
-      "Johnson",
-      "Williams",
-      "Brown",
-      "Jones",
-      "Garcia",
-      "Miller",
-      "Davis",
-      "Rodriguez",
-      "Martinez",
-      "Anderson",
-      "Taylor",
-      "Thomas",
-      "Jackson",
-      "White",
-      "Harris",
-      "Clark",
-      "Lewis",
-      "Robinson",
-      "Walker",
+      'Smith',
+      'Johnson',
+      'Williams',
+      'Brown',
+      'Jones',
+      'Garcia',
+      'Miller',
+      'Davis',
+      'Rodriguez',
+      'Martinez',
+      'Anderson',
+      'Taylor',
+      'Thomas',
+      'Jackson',
+      'White',
+      'Harris',
+      'Clark',
+      'Lewis',
+      'Robinson',
+      'Walker',
     ];
 
     function generateUsers(n: number): User[] {
@@ -738,7 +834,8 @@ export const Virtualization: Story = {
 
       for (let i = 0; i < n; i++) {
         const firstName = firstNames[i % firstNames.length];
-        const lastName = lastNames[Math.floor(i / firstNames.length) % lastNames.length];
+        const lastName =
+          lastNames[Math.floor(i / firstNames.length) % lastNames.length];
         const name = `${firstName} ${lastName}`;
 
         users.push({
@@ -813,39 +910,65 @@ export const ExpandableRows: Story = {
         children: [
           {
             children: [
-              {children: [], date: "7/10/2025", id: "3", title: "Weekly Report", type: "File"},
-              {children: [], date: "8/20/2025", id: "4", title: "Budget", type: "File"},
+              {
+                children: [],
+                date: '7/10/2025',
+                id: '3',
+                title: 'Weekly Report',
+                type: 'File',
+              },
+              {
+                children: [],
+                date: '8/20/2025',
+                id: '4',
+                title: 'Budget',
+                type: 'File',
+              },
             ],
-            date: "8/2/2025",
-            id: "2",
-            title: "Project",
-            type: "Directory",
+            date: '8/2/2025',
+            id: '2',
+            title: 'Project',
+            type: 'Directory',
           },
         ],
-        date: "10/20/2025",
-        id: "1",
-        title: "Documents",
-        type: "Directory",
+        date: '10/20/2025',
+        id: '1',
+        title: 'Documents',
+        type: 'Directory',
       },
       {
         children: [
-          {children: [], date: "1/23/2026", id: "6", title: "Image 1", type: "File"},
-          {children: [], date: "2/3/2026", id: "7", title: "Image 2", type: "File"},
+          {
+            children: [],
+            date: '1/23/2026',
+            id: '6',
+            title: 'Image 1',
+            type: 'File',
+          },
+          {
+            children: [],
+            date: '2/3/2026',
+            id: '7',
+            title: 'Image 2',
+            type: 'File',
+          },
         ],
-        date: "2/3/2026",
-        id: "5",
-        title: "Photos",
-        type: "Directory",
+        date: '2/3/2026',
+        id: '5',
+        title: 'Photos',
+        type: 'Directory',
       },
     ];
 
-    const [expandedKeys, setExpandedKeys] = React.useState<Selection>(() => new Set(["1"]));
+    const [expandedKeys, setExpandedKeys] = React.useState<Selection>(
+      () => new Set(['1']),
+    );
 
     const renderExpandableRow = (item: Row) => {
       return (
         <Table.Row id={item.id} textValue={item.title}>
           <Table.Cell textValue={item.title}>
-            {({hasChildItems, isDisabled, isExpanded, isTreeColumn}) => (
+            {({ hasChildItems, isDisabled, isExpanded, isTreeColumn }) => (
               <span className="flex items-center gap-1">
                 {hasChildItems && isTreeColumn ? (
                   <Button
@@ -860,8 +983,8 @@ export const ExpandableRows: Story = {
                       aria-hidden
                       icon="gravity-ui:chevron-right"
                       className={cn(
-                        "size-4 text-muted transition-transform duration-150",
-                        isExpanded ? "rotate-90" : "rtl:rotate-180",
+                        'size-4 text-muted transition-transform duration-150',
+                        isExpanded ? 'rotate-90' : 'rtl:rotate-180',
                       )}
                     />
                   </Button>
@@ -872,7 +995,9 @@ export const ExpandableRows: Story = {
           </Table.Cell>
           <Table.Cell>{item.type}</Table.Cell>
           <Table.Cell>{item.date}</Table.Cell>
-          <Table.Collection items={item.children}>{renderExpandableRow}</Table.Collection>
+          <Table.Collection items={item.children}>
+            {renderExpandableRow}
+          </Table.Collection>
         </Table.Row>
       );
     };

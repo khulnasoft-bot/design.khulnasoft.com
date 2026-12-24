@@ -5,8 +5,8 @@ export {
   Virtualizer,
   TableLayout,
   ListLayout,
-} from "react-aria-components";
-export {getLocalizationScript} from "react-aria-components/i18n";
+} from 'react-aria-components';
+export { getLocalizationScript } from 'react-aria-components/i18n';
 export {
   Collection,
   ListBoxLoadMoreItem,
@@ -16,8 +16,8 @@ export {
   Focusable,
   OverlayTriggerStateContext,
   DisclosureStateContext,
-} from "./components";
-export {parseColor} from "./utils";
+} from './components';
+export { parseColor } from './utils';
 export type {
   Key,
   Direction,
@@ -40,4 +40,4 @@ export type {
   ColorChannelRange,
   ColorAxes,
   SortDescriptor,
-} from "./types";
+} from './types';

@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {MenuItemVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {MenuItemRenderProps} from "react-aria-components/Menu";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { MenuItemVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { MenuItemRenderProps } from 'react-aria-components/Menu';
 
-import {menuItemVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {MenuItem as MenuItemPrimitive} from "react-aria-components/Menu";
+import { menuItemVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { MenuItem as MenuItemPrimitive } from 'react-aria-components/Menu';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils";
-import {dom} from "../../utils/dom";
-import {IconChevronRight} from "../icons";
+import { composeSlotClassName, useResolvedClassName } from '../../utils';
+import { dom } from '../../utils/dom';
+import { IconChevronRight } from '../icons';
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Item Context
@@ -31,8 +31,13 @@ interface MenuItemRootProps
   className?: string;
 }
 
-const MenuItemRoot = ({children, className, variant, ...props}: MenuItemRootProps) => {
-  const slots = React.useMemo(() => menuItemVariants({variant}), [variant]);
+const MenuItemRoot = ({
+  children,
+  className,
+  variant,
+  ...props
+}: MenuItemRootProps) => {
+  const slots = React.useMemo(() => menuItemVariants({ variant }), [variant]);
 
   return (
     <MenuItemPrimitive
@@ -41,43 +46,46 @@ const MenuItemRoot = ({children, className, variant, ...props}: MenuItemRootProp
       {...props}
     >
       {(values) => (
-        <MenuItemContext value={{slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <MenuItemContext value={{ slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </MenuItemContext>
       )}
     </MenuItemPrimitive>
   );
 };
 
-MenuItemRoot.displayName = "KhulnasoftUI.MenuItem";
+MenuItemRoot.displayName = 'KhulnasoftUI.MenuItem';
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Item Indicator
  * -----------------------------------------------------------------------------------------------*/
 interface MenuItemIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
-  children?: React.ReactNode | ((props: MenuItemRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: MenuItemRenderProps) => React.ReactNode);
   className?: string;
-  type?: "checkmark" | "dot";
+  type?: 'checkmark' | 'dot';
 }
 
-const MenuItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const MenuItemIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
-  type = "checkmark",
+  type = 'checkmark',
   ...props
 }: MenuItemIndicatorProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof MenuItemIndicatorProps<E>>) => {
-  const {slots, state} = use(MenuItemContext);
+  const { slots, state } = use(MenuItemContext);
   const isSelected = state?.isSelected;
 
   const content =
-    typeof children === "function" ? (
+    typeof children === 'function' ? (
       children(state ?? ({} as MenuItemRenderProps))
     ) : children ? (
       children
-    ) : type === "dot" ? (
+    ) : type === 'dot' ? (
       <svg
         aria-hidden="true"
         data-slot="menu-item-indicator--dot"
@@ -87,7 +95,11 @@ const MenuItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">
         viewBox="0 0 16 16"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path clipRule="evenodd" d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14" fillRule="evenodd" />
+        <path
+          clipRule="evenodd"
+          d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14"
+          fillRule="evenodd"
+        />
       </svg>
     ) : (
       <svg
@@ -121,25 +133,30 @@ const MenuItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
-MenuItemIndicator.displayName = "KhulnasoftUI.MenuItem.Indicator";
+MenuItemIndicator.displayName = 'KhulnasoftUI.MenuItem.Indicator';
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Item Submenu Indicator
  * -----------------------------------------------------------------------------------------------*/
 interface MenuItemSubmenuIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: React.ReactNode;
   className?: string;
 }
 
-const MenuItemSubmenuIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const MenuItemSubmenuIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: MenuItemSubmenuIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof MenuItemSubmenuIndicatorProps<E>>) => {
-  const {slots, state} = use(MenuItemContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof MenuItemSubmenuIndicatorProps<E>
+  >) => {
+  const { slots, state } = use(MenuItemContext);
   const hasSubmenu = state?.hasSubmenu;
 
   if (!hasSubmenu) {
@@ -161,11 +178,15 @@ const MenuItemSubmenuIndicator = <E extends keyof React.JSX.IntrinsicElements = 
   );
 };
 
-MenuItemSubmenuIndicator.displayName = "KhulnasoftUI.MenuItem.SubmenuIndicator";
+MenuItemSubmenuIndicator.displayName = 'KhulnasoftUI.MenuItem.SubmenuIndicator';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {MenuItemRoot, MenuItemIndicator, MenuItemSubmenuIndicator};
+export { MenuItemRoot, MenuItemIndicator, MenuItemSubmenuIndicator };
 
-export type {MenuItemRootProps, MenuItemIndicatorProps, MenuItemSubmenuIndicatorProps};
+export type {
+  MenuItemRootProps,
+  MenuItemIndicatorProps,
+  MenuItemSubmenuIndicatorProps,
+};

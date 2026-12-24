@@ -36,7 +36,7 @@
 }
 
 .toast-region:focus-visible,
-.toast-region[data-focus-visible="true"] {
+.toast-region[data-focus-visible='true'] {
   @apply outline-2 outline-offset-2 outline-focus;
 }
 
@@ -51,7 +51,9 @@
   --toast-y: var(--offset-collapsed, 0px);
   --toast-enter: 0%;
   --toast-scale: var(--scale-collapsed, 1);
-  transform: translateY(calc(var(--dir, 1) * (var(--toast-y) + var(--toast-enter))))
+  transform: translateY(
+      calc(var(--dir, 1) * (var(--toast-y) + var(--toast-enter)))
+    )
     scale(var(--toast-scale));
   height: var(--toast-height, auto);
 
@@ -80,7 +82,7 @@
 }
 
 /* Enter */
-.toast[data-entering="true"] {
+.toast[data-entering='true'] {
   --toast-enter: -100%;
 }
 
@@ -92,7 +94,7 @@
   bottom: 0;
   transform-origin: bottom center;
 
-  &[data-expanded="true"]::after {
+  &[data-expanded='true']::after {
     top: calc(-1 * var(--gap, 12px) - 1px);
     bottom: 0;
   }
@@ -105,14 +107,14 @@
   top: 0;
   transform-origin: top center;
 
-  &[data-expanded="true"]::after {
+  &[data-expanded='true']::after {
     top: 0;
     bottom: calc(-1 * var(--gap, 12px) - 1px);
   }
 }
 
 /* Content fade between collapsed / expanded */
-.toast > :not([data-slot="toast-close"]) {
+.toast > :not([data-slot='toast-close']) {
   /**
    * Transitions
    * CRITICAL: motion-reduce must be AFTER transition for correct override specificity
@@ -122,12 +124,12 @@
 }
 
 /* Collapsed non-front: force height to front toast (Sonner-style unified stack height) */
-.toast:not([data-frontmost="true"]):not([data-expanded="true"]) {
+.toast:not([data-frontmost='true']):not([data-expanded='true']) {
   --toast-y: var(--offset-collapsed, 0px);
   height: var(--front-height, 0px);
   overflow: hidden;
 
-  > :not([data-slot="toast-close"]) {
+  > :not([data-slot='toast-close']) {
     opacity: 0;
   }
 
@@ -138,51 +140,53 @@
 }
 
 /* Expanded */
-.toast[data-expanded="true"] {
+.toast[data-expanded='true'] {
   --toast-y: var(--offset-expanded, 0px);
   --toast-scale: 1;
   height: var(--toast-height, auto);
 }
 
 /* Expanded hit area that covers the gap between toasts */
-.toast[data-expanded="true"]::after {
-  content: "";
+.toast[data-expanded='true']::after {
+  content: '';
   position: absolute;
   z-index: -1;
   inset-inline: 0;
 }
 
 /* Exit */
-.toast[data-exiting="true"] {
+.toast[data-exiting='true'] {
   @apply opacity-0;
 }
 
-.toast[data-exiting="true"][data-frontmost="true"] {
+.toast[data-exiting='true'][data-frontmost='true'] {
   --toast-translate-duration: var(--toast-exit-duration);
   --toast-opacity-duration: 150ms;
   --toast-enter: -100%;
   --toast-scale: 1;
 }
 
-.toast[data-exiting="true"][data-expanded="true"]:not([data-frontmost="true"]) {
+.toast[data-exiting='true'][data-expanded='true']:not([data-frontmost='true']) {
   --toast-translate-duration: 200ms;
   --toast-opacity-duration: 150ms;
   --toast-scale: 0.96;
 }
 
-.toast[data-exiting="true"]:not([data-expanded="true"]):not([data-frontmost="true"]) {
+.toast[data-exiting='true']:not([data-expanded='true']):not(
+    [data-frontmost='true']
+  ) {
   --toast-translate-duration: 200ms;
   --toast-opacity-duration: 150ms;
   --toast-scale: calc(var(--scale-collapsed, 1) * 0.96);
 }
 
 /* Hidden (beyond maxVisibleToasts) */
-.toast[data-hidden="true"] {
+.toast[data-hidden='true'] {
   @apply pointer-events-none grid opacity-0;
 }
 
 .toast:focus-visible,
-.toast[data-focus-visible="true"] {
+.toast[data-focus-visible='true'] {
   @apply outline-2 outline-offset-2 outline-focus;
 }
 
@@ -196,21 +200,21 @@
 .toast__indicator {
   @apply col-start-1 row-start-1 flex shrink-0 items-center justify-center p-1 text-overlay-foreground select-none;
 
-  [data-slot="toast-default-icon"] {
+  [data-slot='toast-default-icon'] {
     @apply box-content size-4;
   }
 
-  [data-slot="spinner"] {
+  [data-slot='spinner'] {
     @apply size-4;
   }
 
-  [data-slot="spinner-icon"] {
+  [data-slot='spinner-icon'] {
     @apply size-4;
   }
 }
 
 /* Settled promise icon (data-swapped skips first paint) */
-.toast__indicator[data-swapped="true"] > :not([data-slot="spinner"]) {
+.toast__indicator[data-swapped='true'] > :not([data-slot='spinner']) {
   /**
    * Transitions
    * CRITICAL: motion-reduce must be AFTER animation/transition for correct override specificity
@@ -242,28 +246,28 @@
   transition: opacity 150ms var(--ease-smooth);
   @apply motion-reduce:transition-none;
 
-  [data-slot="close-button-icon"] {
+  [data-slot='close-button-icon'] {
     @apply size-3.5 sm:size-3;
   }
 
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default;
     }
   }
 }
 
 /* Reveal close button on hover */
-.toast[data-frontmost="true"]:hover .toast__close-button,
-.toast[data-expanded="true"]:hover .toast__close-button,
-.toast[data-frontmost="true"][data-hovered="true"] .toast__close-button,
-.toast[data-expanded="true"][data-hovered="true"] .toast__close-button {
+.toast[data-frontmost='true']:hover .toast__close-button,
+.toast[data-expanded='true']:hover .toast__close-button,
+.toast[data-frontmost='true'][data-hovered='true'] .toast__close-button,
+.toast[data-expanded='true'][data-hovered='true'] .toast__close-button {
   @apply pointer-events-auto opacity-100;
 }
 
 /* Exiting toasts never show the close button */
-.toast[data-exiting="true"] .toast__close-button {
+.toast[data-exiting='true'] .toast__close-button {
   @apply pointer-events-none opacity-0;
 }
 
@@ -362,20 +366,23 @@
   }
 
   .toast-region--bottom:focus-visible,
-  .toast-region--bottom[data-focus-visible="true"],
+  .toast-region--bottom[data-focus-visible='true'],
   .toast-region--bottom-start:focus-visible,
-  .toast-region--bottom-start[data-focus-visible="true"],
+  .toast-region--bottom-start[data-focus-visible='true'],
   .toast-region--bottom-end:focus-visible,
-  .toast-region--bottom-end[data-focus-visible="true"] {
+  .toast-region--bottom-end[data-focus-visible='true'] {
     @apply outline-none;
   }
 
-  .toast-region--bottom:focus-visible .toast[data-frontmost="true"],
-  .toast-region--bottom[data-focus-visible="true"] .toast[data-frontmost="true"],
-  .toast-region--bottom-start:focus-visible .toast[data-frontmost="true"],
-  .toast-region--bottom-start[data-focus-visible="true"] .toast[data-frontmost="true"],
-  .toast-region--bottom-end:focus-visible .toast[data-frontmost="true"],
-  .toast-region--bottom-end[data-focus-visible="true"] .toast[data-frontmost="true"] {
+  .toast-region--bottom:focus-visible .toast[data-frontmost='true'],
+  .toast-region--bottom[data-focus-visible='true']
+    .toast[data-frontmost='true'],
+  .toast-region--bottom-start:focus-visible .toast[data-frontmost='true'],
+  .toast-region--bottom-start[data-focus-visible='true']
+    .toast[data-frontmost='true'],
+  .toast-region--bottom-end:focus-visible .toast[data-frontmost='true'],
+  .toast-region--bottom-end[data-focus-visible='true']
+    .toast[data-frontmost='true'] {
     @apply outline-2 outline-offset-2 outline-focus;
   }
 }

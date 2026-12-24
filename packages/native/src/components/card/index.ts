@@ -1,5 +1,5 @@
-export {default as Card} from "./card";
-export {cardClassNames} from "./card.styles";
+export { default as Card } from './card';
+export { cardClassNames } from './card.styles';
 export type {
   CardBodyProps,
   CardDescriptionProps,
@@ -7,4 +7,4 @@ export type {
   CardHeaderProps,
   CardRootProps,
   CardTitleProps,
-} from "./card.types";
+} from './card.types';

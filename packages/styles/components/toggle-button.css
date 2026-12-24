@@ -36,45 +36,45 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Hover */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       background-color: var(--toggle-button-bg-hover);
     }
   }
 
   /* Active / pressed */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     background-color: var(--toggle-button-bg-pressed);
     transform: scale(0.97);
   }
 
   /* Selected state */
-  &[data-selected="true"] {
+  &[data-selected='true'] {
     background-color: var(--toggle-button-bg-selected);
     color: var(--toggle-button-fg-selected);
 
     @media (hover: hover) {
       &:hover,
-      &[data-hovered="true"] {
+      &[data-hovered='true'] {
         background-color: var(--toggle-button-bg-selected-hover);
       }
     }
 
     &:active,
-    &[data-pressed="true"] {
+    &[data-pressed='true'] {
       background-color: var(--toggle-button-bg-selected-pressed);
     }
   }
@@ -97,7 +97,7 @@
   }
 
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.98);
   }
 }
@@ -110,7 +110,7 @@
   @apply h-11 text-base md:h-10;
 
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.96);
   }
 }

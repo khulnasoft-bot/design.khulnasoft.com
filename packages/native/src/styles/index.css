@@ -1,7 +1,7 @@
-@import "./variables.css";
-@import "./base.css";
-@import "./utilities.css";
-@import "./theme.css";
-@import "./components/index.css";
+@import './variables.css';
+@import './base.css';
+@import './utilities.css';
+@import './theme.css';
+@import './components/index.css';
 
-@source "..";
+@source '..';

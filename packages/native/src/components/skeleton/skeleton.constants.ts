@@ -1,11 +1,11 @@
-import {Easing} from "react-native-reanimated";
+import { Easing } from 'react-native-reanimated';
 
 /**
  * Display name constants for the Skeleton component
  */
 export const DISPLAY_NAME = {
-  SKELETON: "KhulnasoftUINative.Skeleton",
-  LINEAR_GRADIENT: "KhulnasoftUINative.Skeleton.LinearGradient",
+  SKELETON: 'KhulnasoftUINative.Skeleton',
+  LINEAR_GRADIENT: 'KhulnasoftUINative.Skeleton.LinearGradient',
 };
 
 /**

@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   DateInputGroupInput,
@@ -7,9 +7,9 @@ import {
   DateInputGroupRoot,
   DateInputGroupSegment,
   DateInputGroupSuffix,
-} from "../date-input-group";
+} from '../date-input-group';
 
-import {DateFieldRoot} from "./date-field";
+import { DateFieldRoot } from './date-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -38,13 +38,16 @@ export type DateField = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {DateFieldRoot};
+export { DateFieldRoot };
 
-export type {DateFieldRootProps, DateFieldRootProps as DateFieldProps} from "./date-field";
+export type {
+  DateFieldRootProps,
+  DateFieldRootProps as DateFieldProps,
+} from './date-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dateFieldVariants} from "@khulnasoft/styles";
+export { dateFieldVariants } from '@khulnasoft/styles';
 
-export type {DateFieldVariants} from "@khulnasoft/styles";
+export type { DateFieldVariants } from '@khulnasoft/styles';

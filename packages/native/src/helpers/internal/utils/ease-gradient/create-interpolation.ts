@@ -9,35 +9,45 @@
  * for TypeScript compatibility and integration with the animation system.
  */
 
-import {Animated} from "react-native";
+import { Animated } from 'react-native';
 
 type ColorInterpolateFunction = (input: number) => string;
 
-type InterpolationConfig = Parameters<Animated.Value["interpolate"]>[0];
+type InterpolationConfig = Parameters<Animated.Value['interpolate']>[0];
 
 /**
  * Private `Animated.Interpolation` internals. Typed locally because they are
  * not part of the public typings (legacy or Strict TypeScript API).
  */
 type AnimatedInterpolationInternals = {
-  __createInterpolation?: (config: InterpolationConfig) => ColorInterpolateFunction;
-  new (parent: {__getValue: () => number}, config: InterpolationConfig): {__getValue: () => string};
+  __createInterpolation?: (
+    config: InterpolationConfig,
+  ) => ColorInterpolateFunction;
+  new (
+    parent: { __getValue: () => number },
+    config: InterpolationConfig,
+  ): { __getValue: () => string };
 };
 
 const AnimatedInterpolation = (
-  Animated as unknown as {Interpolation: AnimatedInterpolationInternals}
+  Animated as unknown as { Interpolation: AnimatedInterpolationInternals }
 ).Interpolation;
 
-function createInterpolation(config: InterpolationConfig): ColorInterpolateFunction {
+function createInterpolation(
+  config: InterpolationConfig,
+): ColorInterpolateFunction {
   if (AnimatedInterpolation.__createInterpolation) {
     return AnimatedInterpolation.__createInterpolation(config);
   }
 
   return (input) => {
-    const interpolation = new AnimatedInterpolation({__getValue: () => input}, config);
+    const interpolation = new AnimatedInterpolation(
+      { __getValue: () => input },
+      config,
+    );
 
     return interpolation.__getValue();
   };
 }
 
-export {createInterpolation};
+export { createInterpolation };

@@ -1,24 +1,24 @@
-import {Children, forwardRef, useMemo} from "react";
-import Animated from "react-native-reanimated";
-import {useThemeColor} from "../../helpers/external/hooks";
+import { Children, forwardRef, useMemo } from 'react';
+import Animated from 'react-native-reanimated';
+import { useThemeColor } from '../../helpers/external/hooks';
 import {
   ChevronDownIcon,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import * as AccordionPrimitive from "../../primitives/accordion";
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import * as AccordionPrimitive from '../../primitives/accordion';
 import {
   AccordionAnimationProvider,
   useAccordionAnimation,
   useAccordionContentAnimation,
   useAccordionIndicatorAnimation,
   useAccordionRootAnimation,
-} from "./accordion.animation";
-import {DEFAULT_ICON_SIZE, DISPLAY_NAME} from "./accordion.constants";
-import {accordionClassNames, accordionStyleSheet} from "./accordion.styles";
+} from './accordion.animation';
+import { DEFAULT_ICON_SIZE, DISPLAY_NAME } from './accordion.constants';
+import { accordionClassNames, accordionStyleSheet } from './accordion.styles';
 import type {
   AccordionBackgroundProps,
   AccordionContentProps,
@@ -28,19 +28,26 @@ import type {
   AccordionItemRenderProps,
   AccordionRootProps,
   AccordionTriggerProps,
-} from "./accordion.types";
+} from './accordion.types';
 
-const AnimatedRootView = Animated.createAnimatedComponent(AccordionPrimitive.Root);
+const AnimatedRootView = Animated.createAnimatedComponent(
+  AccordionPrimitive.Root,
+);
 
-const AnimatedItemView = Animated.createAnimatedComponent(AccordionPrimitive.Item);
+const AnimatedItemView = Animated.createAnimatedComponent(
+  AccordionPrimitive.Item,
+);
 
-const AnimatedIndicator = Animated.createAnimatedComponent(AccordionPrimitive.Indicator);
+const AnimatedIndicator = Animated.createAnimatedComponent(
+  AccordionPrimitive.Indicator,
+);
 
 // ------------------------------------------------------------------------------
 
-const [AccordionInnerProvider, useAccordionInnerContext] = createContext<AccordionContextValue>({
-  name: "AccordionInnerContext",
-});
+const [AccordionInnerProvider, useAccordionInnerContext] =
+  createContext<AccordionContextValue>({
+    name: 'AccordionInnerContext',
+  });
 
 const useAccordion = AccordionPrimitive.useRootContext;
 const useAccordionItem = AccordionPrimitive.useItemContext;
@@ -54,20 +61,27 @@ const useAccordionItem = AccordionPrimitive.useItemContext;
  * other themes render nothing. Pass `children` to host arbitrary content
  * (gradients, images) with the container's positioning and clipping applied.
  */
-const Background = forwardRef<ViewRef, AccordionBackgroundProps>(({className, ...props}, ref) => {
-  const backgroundClassName = accordionClassNames.background({className});
+const Background = forwardRef<ViewRef, AccordionBackgroundProps>(
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = accordionClassNames.background({ className });
 
-  return (
-    <ThemeBackground ref={ref} className={backgroundClassName} fallbackColor="surface" {...props} />
-  );
-});
+    return (
+      <ThemeBackground
+        ref={ref}
+        className={backgroundClassName}
+        fallbackColor="surface"
+        {...props}
+      />
+    );
+  },
+);
 
 // ------------------------------------------------------------------------------
 
 const Root = forwardRef<ViewRef, AccordionRootProps>((props, ref) => {
   const {
     children,
-    variant = "default",
+    variant = 'default',
     hideSeparator = false,
     className,
     classNames,
@@ -80,17 +94,18 @@ const Root = forwardRef<ViewRef, AccordionRootProps>((props, ref) => {
 
   const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-  const {container, separator} = accordionClassNames.root({variant});
+  const { container, separator } = accordionClassNames.root({ variant });
 
   const containerClassName = container({
     className: [className, classNames?.container],
   });
 
-  const separatorClassName = separator({className: classNames?.separator});
+  const separatorClassName = separator({ className: classNames?.separator });
 
-  const {layoutTransition, isAllAnimationsDisabled} = useAccordionRootAnimation({
-    animation,
-  });
+  const { layoutTransition, isAllAnimationsDisabled } =
+    useAccordionRootAnimation({
+      animation,
+    });
 
   const contextValue: AccordionContextValue = useMemo(
     () => ({
@@ -123,7 +138,7 @@ const Root = forwardRef<ViewRef, AccordionRootProps>((props, ref) => {
   const backgroundElement =
     background !== undefined ? (
       background
-    ) : hasDefaultThemeBackground && variant === "surface" ? (
+    ) : hasDefaultThemeBackground && variant === 'surface' ? (
       <Background />
     ) : null;
 
@@ -170,10 +185,10 @@ const Item = forwardRef<ViewRef, AccordionItemProps>((props, ref) => {
     ...restProps
   } = props;
 
-  const itemClassName = accordionClassNames.item({className});
+  const itemClassName = accordionClassNames.item({ className });
 
-  const {layoutTransition} = useAccordionAnimation();
-  const {value: rootValue} = useAccordion();
+  const { layoutTransition } = useAccordionAnimation();
+  const { value: rootValue } = useAccordion();
 
   const itemValue = value as string;
 
@@ -189,7 +204,8 @@ const Item = forwardRef<ViewRef, AccordionItemProps>((props, ref) => {
     [isExpanded, itemValue],
   );
 
-  const content = typeof children === "function" ? children(renderProps) : children;
+  const content =
+    typeof children === 'function' ? children(renderProps) : children;
 
   return (
     <AnimatedItemView
@@ -208,9 +224,9 @@ const Item = forwardRef<ViewRef, AccordionItemProps>((props, ref) => {
 // ------------------------------------------------------------------------------
 
 const Trigger = forwardRef<ViewRef, AccordionTriggerProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const {variant} = useAccordionInnerContext();
+  const { variant } = useAccordionInnerContext();
 
   const triggerClassName = accordionClassNames.trigger({
     variant,
@@ -219,7 +235,11 @@ const Trigger = forwardRef<ViewRef, AccordionTriggerProps>((props, ref) => {
 
   return (
     <AccordionPrimitive.Header>
-      <AccordionPrimitive.Trigger ref={ref} className={triggerClassName} {...restProps}>
+      <AccordionPrimitive.Trigger
+        ref={ref}
+        className={triggerClassName}
+        {...restProps}
+      >
         {children}
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -239,22 +259,29 @@ const Indicator = forwardRef<ViewRef, AccordionIndicatorProps>((props, ref) => {
     ...restProps
   } = props;
 
-  const {isExpanded} = useAccordionItem();
+  const { isExpanded } = useAccordionItem();
 
-  const themeColorForeground = useThemeColor("foreground");
+  const themeColorForeground = useThemeColor('foreground');
 
-  const indicatorClassName = accordionClassNames.indicator({className});
+  const indicatorClassName = accordionClassNames.indicator({ className });
 
-  const {rContainerStyle} = useAccordionIndicatorAnimation({
+  const { rContainerStyle } = useAccordionIndicatorAnimation({
     animation,
     isExpanded,
   });
 
-  const indicatorStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+  const indicatorStyle = isAnimatedStyleActive
+    ? [rContainerStyle, style]
+    : style;
 
   if (children) {
     return (
-      <AnimatedIndicator ref={ref} className={indicatorClassName} style={style} {...restProps}>
+      <AnimatedIndicator
+        ref={ref}
+        className={indicatorClassName}
+        style={style}
+        {...restProps}
+      >
         {children}
       </AnimatedIndicator>
     );
@@ -278,17 +305,18 @@ const Indicator = forwardRef<ViewRef, AccordionIndicatorProps>((props, ref) => {
 // ------------------------------------------------------------------------------
 
 const Content = forwardRef<ViewRef, AccordionContentProps>((props, ref) => {
-  const {children, className, animation, ...restProps} = props;
+  const { children, className, animation, ...restProps } = props;
 
-  const {variant} = useAccordionInnerContext();
+  const { variant } = useAccordionInnerContext();
 
-  const {isExpanded} = useAccordionItem();
+  const { isExpanded } = useAccordionItem();
 
-  const contentClassName = accordionClassNames.content({variant, className});
+  const contentClassName = accordionClassNames.content({ variant, className });
 
-  const {entering: animatedEntering, exiting: animatedExiting} = useAccordionContentAnimation({
-    animation,
-  });
+  const { entering: animatedEntering, exiting: animatedExiting } =
+    useAccordionContentAnimation({
+      animation,
+    });
 
   if (!isExpanded) {
     return null;
@@ -296,7 +324,11 @@ const Content = forwardRef<ViewRef, AccordionContentProps>((props, ref) => {
 
   return (
     <Animated.View entering={animatedEntering} exiting={animatedExiting}>
-      <AccordionPrimitive.Content ref={ref} className={contentClassName} {...restProps}>
+      <AccordionPrimitive.Content
+        ref={ref}
+        className={contentClassName}
+        {...restProps}
+      >
         {children}
       </AccordionPrimitive.Content>
     </Animated.View>
@@ -361,4 +393,4 @@ const CompoundAccordion = Object.assign(Root, {
 });
 
 export default CompoundAccordion;
-export {useAccordion, useAccordionItem};
+export { useAccordion, useAccordionItem };

@@ -1,10 +1,10 @@
-import {cleanup} from "@khulnasoft/testing/helpers";
+import { cleanup } from '@khulnasoft/testing/helpers';
 
 // Only missing browser APIs are stubbed here. Gesture geometry belongs in browser tests.
 export function setupSheetJsdom() {
   beforeEach(() => {
     vi.stubGlobal(
-      "IntersectionObserver",
+      'IntersectionObserver',
       class {
         observe() {}
         unobserve() {}
@@ -14,16 +14,16 @@ export function setupSheetJsdom() {
         }
       },
     );
-    Object.defineProperty(HTMLElement.prototype, "scrollTo", {
+    Object.defineProperty(HTMLElement.prototype, 'scrollTo', {
       configurable: true,
       value: function (this: HTMLElement) {
-        queueMicrotask(() => this.dispatchEvent(new Event("scrollend")));
+        queueMicrotask(() => this.dispatchEvent(new Event('scrollend')));
       },
     });
   });
   afterEach(() => {
     cleanup();
-    Reflect.deleteProperty(HTMLElement.prototype, "scrollTo");
+    Reflect.deleteProperty(HTMLElement.prototype, 'scrollTo');
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });

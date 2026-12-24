@@ -1,11 +1,16 @@
-import type {Command} from "commander";
+import type { Command } from 'commander';
 
-import {listAction} from "../actions/list-action";
+import { listAction } from '../actions/list-action';
 
 export function registerListCommand(cmd: Command) {
   cmd
-    .command("list")
-    .description("Lists installed KhulnasoftUI packages (@khulnasoft/react, @khulnasoft/styles)")
-    .option("-p, --packagePath [string]", "Specify the path to the package.json file")
+    .command('list')
+    .description(
+      'Lists installed KhulnasoftUI packages (@khulnasoft/react, @khulnasoft/styles)',
+    )
+    .option(
+      '-p, --packagePath [string]',
+      'Specify the path to the package.json file',
+    )
     .action(listAction);
 }

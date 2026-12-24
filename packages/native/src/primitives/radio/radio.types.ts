@@ -3,7 +3,7 @@ import type {
   SlottablePressableProps,
   SlottableViewProps,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Internal context interface extending RootProps with nativeID
@@ -18,7 +18,7 @@ export interface RootContext extends RootProps {
  *
  * @extends SlottablePressableProps Inherits pressable props except 'disabled'
  */
-type RootProps = Omit<SlottablePressableProps, "disabled"> & {
+type RootProps = Omit<SlottablePressableProps, 'disabled'> & {
   /** Whether the radio is currently selected */
   isSelected?: boolean;
   /** Callback fired when the radio selection state changes */
@@ -28,7 +28,7 @@ type RootProps = Omit<SlottablePressableProps, "disabled"> & {
   /** Whether the radio is in an invalid state @default false */
   isInvalid?: boolean;
   /** Variant style for the radio */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
 };
 
 /**
@@ -36,7 +36,7 @@ type RootProps = Omit<SlottablePressableProps, "disabled"> & {
  *
  * @extends SlottableViewProps Inherits view props except 'disabled'
  */
-type IndicatorProps = Omit<SlottableViewProps, "disabled">;
+type IndicatorProps = Omit<SlottableViewProps, 'disabled'>;
 
 /** Reference type for the radio root component */
 type RootRef = PressableRef;
@@ -44,4 +44,4 @@ type RootRef = PressableRef;
 /** Reference type for the radio indicator component */
 type IndicatorRef = ViewRef;
 
-export type {IndicatorProps, IndicatorRef, RootProps, RootRef};
+export type { IndicatorProps, IndicatorRef, RootProps, RootRef };

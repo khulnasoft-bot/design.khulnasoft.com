@@ -1,17 +1,17 @@
-import {useId} from "react";
-import Svg, {Defs, G, LinearGradient, Path, Stop} from "react-native-svg";
-import {DISPLAY_NAME} from "./spinner.constants";
-import type {SpinnerIconProps} from "./spinner.types";
+import { useId } from 'react';
+import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
+import { DISPLAY_NAME } from './spinner.constants';
+import type { SpinnerIconProps } from './spinner.types';
 
 export function SpinnerIcon(props: SpinnerIconProps) {
-  const {width = 24, height = 24, color = "currentColor"} = props;
+  const { width = 24, height = 24, color = 'currentColor' } = props;
 
   /**
    * Gradient ids must be unique per instance: on web, SVG ids are global to
    * the document, so fixed ids make every spinner use the first one's color.
    * React's id characters (`:`, `«`, `»`) are stripped to keep `url(#…)` valid.
    */
-  const gradientId = `khulnasoftui-spinner-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const gradientId = `khulnasoftui-spinner-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const fill0Id = `${gradientId}-fill0`;
   const fill1Id = `${gradientId}-fill1`;
 

@@ -1,11 +1,15 @@
-import type {ScrollViewProps, ViewProps} from "react-native";
-import type {AnimatedProps, WithSpringConfig, WithTimingConfig} from "react-native-reanimated";
+import type { ScrollViewProps, ViewProps } from 'react-native';
+import type {
+  AnimatedProps,
+  WithSpringConfig,
+  WithTimingConfig,
+} from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRootDisableAll,
   AnimationValue,
-} from "../../helpers/internal/types";
-import type * as TabsPrimitivesTypes from "../../primitives/tabs/tabs.types";
+} from '../../helpers/internal/types';
+import type * as TabsPrimitivesTypes from '../../primitives/tabs/tabs.types';
 
 /**
  * Props for the Tabs root component
@@ -23,7 +27,7 @@ export interface TabsProps extends TabsPrimitivesTypes.RootProps {
    * Visual variant of the tabs
    * @default 'primary'
    */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /**
    * Animation configuration for tabs
    * - `"disable-all"`: Disable all animations including children (cascades down to all child components)
@@ -87,7 +91,7 @@ export interface TabsScrollViewProps extends ScrollViewProps {
    * Scroll alignment variant for the selected item
    * @default 'center'
    */
-  scrollAlign?: "start" | "center" | "end" | "none";
+  scrollAlign?: 'start' | 'center' | 'end' | 'none';
 }
 
 /**
@@ -105,7 +109,10 @@ export interface TabsTriggerRenderProps {
 /**
  * Props for the TabsTrigger component
  */
-export interface TabsTriggerProps extends Omit<TabsPrimitivesTypes.TriggerProps, "children"> {
+export interface TabsTriggerProps extends Omit<
+  TabsPrimitivesTypes.TriggerProps,
+  'children'
+> {
   /**
    * The unique value identifying this tab
    */
@@ -122,7 +129,8 @@ export interface TabsTriggerProps extends Omit<TabsPrimitivesTypes.TriggerProps,
   /**
    * Child elements to render inside the trigger, or a render function
    */
-  children?: React.ReactNode | ((props: TabsTriggerRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: TabsTriggerRenderProps) => React.ReactNode);
 }
 
 /**
@@ -146,7 +154,7 @@ type TabsIndicatorSpringAnimationValue = AnimationValue<{
   /**
    * Animation type
    */
-  type: "spring";
+  type: 'spring';
   /**
    * Spring animation configuration
    * @default { stiffness: 1200, damping: 120 }
@@ -161,7 +169,7 @@ type TabsIndicatorTimingAnimationValue = AnimationValue<{
   /**
    * Animation type
    */
-  type: "timing";
+  type: 'timing';
   /**
    * Timing animation configuration
    * @default { duration: 200 }
@@ -350,7 +358,7 @@ export type MeasurementsContextValue = {
   setMeasurements: (key: string, measurements: ItemMeasurements) => void;
   listWidth: number;
   setListWidth: (width: number) => void;
-  variant: "primary" | "secondary";
+  variant: 'primary' | 'secondary';
   isScrollView: boolean;
   setIsScrollView: (isScrollView: boolean) => void;
 };

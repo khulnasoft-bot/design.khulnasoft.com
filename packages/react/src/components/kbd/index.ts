@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {KbdAbbr, KbdContent, KbdRoot} from "./kbd";
+import { KbdAbbr, KbdContent, KbdRoot } from './kbd';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -21,20 +21,25 @@ export type Kbd = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {KbdRoot, KbdAbbr, KbdContent};
+export { KbdRoot, KbdAbbr, KbdContent };
 
-export type {KbdRootProps, KbdAbbrProps, KbdContentProps, KbdRootProps as KbdProps} from "./kbd";
+export type {
+  KbdRootProps,
+  KbdAbbrProps,
+  KbdContentProps,
+  KbdRootProps as KbdProps,
+} from './kbd';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {kbdVariants} from "@khulnasoft/styles";
+export { kbdVariants } from '@khulnasoft/styles';
 
-export type {KbdVariants} from "@khulnasoft/styles";
+export type { KbdVariants } from '@khulnasoft/styles';
 
 /* -------------------------------------------------------------------------------------------------
  * Constants
  * -----------------------------------------------------------------------------------------------*/
-export {kbdKeysMap, kbdKeysLabelMap} from "./kbd.constants";
+export { kbdKeysMap, kbdKeysLabelMap } from './kbd.constants';
 
-export type {KbdKey} from "./kbd.constants";
+export type { KbdKey } from './kbd.constants';

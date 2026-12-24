@@ -6,14 +6,14 @@
 .progress-bar {
   @apply grid w-full gap-1;
   grid-template-areas:
-    "label output"
-    "track track";
+    'label output'
+    'track track';
   grid-template-columns: 1fr auto;
 
   /* Default color token (accent) */
   --progress-bar-fill: var(--accent);
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit text-sm font-medium;
 
     grid-area: label;
@@ -62,7 +62,8 @@
         --progress-bar-sweep-direction: -1;
       }
 
-      animation: progress-bar-indeterminate 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      animation: progress-bar-indeterminate 1.5s cubic-bezier(0.65, 0, 0.35, 1)
+        infinite;
 
       @apply motion-reduce:animate-none;
     }
@@ -70,11 +71,11 @@
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
 
-    [data-slot="label"] {
+    [data-slot='label'] {
       @apply opacity-100;
     }
   }

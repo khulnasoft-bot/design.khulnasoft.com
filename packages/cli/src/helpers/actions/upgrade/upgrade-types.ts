@@ -1,5 +1,5 @@
-import type {RequiredKey, SAFE_ANY} from "@helpers/type";
-import type {Dependencies} from "src/scripts/helpers";
+import type { RequiredKey, SAFE_ANY } from '@helpers/type';
+import type { Dependencies } from 'src/scripts/helpers';
 
 export interface Upgrade {
   isKhulnasoftUIAll: boolean;
@@ -8,10 +8,12 @@ export interface Upgrade {
   all?: boolean;
 }
 
-export type ExtractUpgrade<T extends Upgrade> = T extends {isKhulnasoftUIAll: infer U}
+export type ExtractUpgrade<T extends Upgrade> = T extends {
+  isKhulnasoftUIAll: infer U;
+}
   ? U extends true
-    ? RequiredKey<Upgrade, "allDependencies" | "all">
-    : RequiredKey<Upgrade, "upgradeOptionList">
+    ? RequiredKey<Upgrade, 'allDependencies' | 'all'>
+    : RequiredKey<Upgrade, 'upgradeOptionList'>
   : T;
 
 export type MissingDepSetType = {

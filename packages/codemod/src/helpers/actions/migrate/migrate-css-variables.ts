@@ -1,5 +1,12 @@
-import {KHULNASOFTUI_CSS_VARIABLES_PREFIX, NEXTUI_CSS_VARIABLES_PREFIX} from '../../../constants/prefix';
-import {getStore, updateAffectedFiles, writeFileAndUpdateStore} from '../../store';
+import {
+  KHULNASOFTUI_CSS_VARIABLES_PREFIX,
+  NEXTUI_CSS_VARIABLES_PREFIX,
+} from '../../../constants/prefix';
+import {
+  getStore,
+  updateAffectedFiles,
+  writeFileAndUpdateStore,
+} from '../../store';
 
 export function migrateCssVariables(files: string[]) {
   for (const file of files) {
@@ -9,7 +16,7 @@ export function migrateCssVariables(files: string[]) {
     if (dirtyFlag) {
       const content = rawContent.replaceAll(
         NEXTUI_CSS_VARIABLES_PREFIX,
-        KHULNASOFTUI_CSS_VARIABLES_PREFIX
+        KHULNASOFTUI_CSS_VARIABLES_PREFIX,
       );
 
       writeFileAndUpdateStore(file, 'rawContent', content);

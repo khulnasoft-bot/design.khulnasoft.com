@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import {createContext, use} from "react";
+import { createContext, use } from 'react';
 
 /* -------------------------------------------------------------------------------------------------
  * YearPickerContext
@@ -13,7 +13,7 @@ interface YearPickerContextValue {
   isYearPickerOpen: boolean;
   setIsYearPickerOpen: (open: boolean) => void;
   calendarRef: React.RefObject<HTMLDivElement | null>;
-  calendarGridSlot: "calendar-grid" | "range-calendar-grid";
+  calendarGridSlot: 'calendar-grid' | 'range-calendar-grid';
 }
 
 const YearPickerContext = createContext<YearPickerContextValue | null>(null);
@@ -26,11 +26,13 @@ function useYearPicker(): YearPickerContextValue {
   const context = use(YearPickerContext);
 
   if (!context) {
-    throw new Error("useYearPicker must be used within a <Calendar> or <RangeCalendar> component.");
+    throw new Error(
+      'useYearPicker must be used within a <Calendar> or <RangeCalendar> component.',
+    );
   }
 
   return context;
 }
 
-export {YearPickerContext, useYearPicker};
-export type {YearPickerContextValue};
+export { YearPickerContext, useYearPicker };
+export type { YearPickerContextValue };

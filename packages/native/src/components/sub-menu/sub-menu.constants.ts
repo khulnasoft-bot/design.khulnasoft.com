@@ -2,11 +2,11 @@
  * Display names for the SubMenu components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.SubMenu.Root",
-  BACKGROUND: "KhulnasoftUINative.SubMenu.Background",
-  TRIGGER: "KhulnasoftUINative.SubMenu.Trigger",
-  TRIGGER_INDICATOR: "KhulnasoftUINative.SubMenu.TriggerIndicator",
-  CONTENT: "KhulnasoftUINative.SubMenu.Content",
+  ROOT: 'KhulnasoftUINative.SubMenu.Root',
+  BACKGROUND: 'KhulnasoftUINative.SubMenu.Background',
+  TRIGGER: 'KhulnasoftUINative.SubMenu.Trigger',
+  TRIGGER_INDICATOR: 'KhulnasoftUINative.SubMenu.TriggerIndicator',
+  CONTENT: 'KhulnasoftUINative.SubMenu.Content',
 };
 
 /** Default icon size for the trigger indicator chevron */

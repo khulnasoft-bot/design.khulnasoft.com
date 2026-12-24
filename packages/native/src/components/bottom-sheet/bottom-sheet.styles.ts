@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Content style definition — pads the sheet. The `grabber` top inset clears
@@ -8,21 +8,21 @@ import {combineStyles} from "../../helpers/internal/utils";
  * over the inset on its side (`none`).
  */
 const content = tv({
-  base: "bottom-sheet__content",
+  base: 'bottom-sheet__content',
   variants: {
     topInset: {
-      default: "",
-      grabber: "bottom-sheet__content--top-inset-grabber",
-      none: "bottom-sheet__content--top-inset-none",
+      default: '',
+      grabber: 'bottom-sheet__content--top-inset-grabber',
+      none: 'bottom-sheet__content--top-inset-none',
     },
     bottomInset: {
-      default: "",
-      none: "bottom-sheet__content--bottom-inset-none",
+      default: '',
+      none: 'bottom-sheet__content--bottom-inset-none',
     },
   },
   defaultVariants: {
-    topInset: "default",
-    bottomInset: "default",
+    topInset: 'default',
+    bottomInset: 'default',
   },
 });
 
@@ -31,24 +31,24 @@ const content = tv({
  * pads itself and clears the Android grabber.
  */
 const header = tv({
-  base: "bottom-sheet__header",
+  base: 'bottom-sheet__header',
   variants: {
     isSticky: {
-      true: "bottom-sheet__header--sticky",
+      true: 'bottom-sheet__header--sticky',
     },
     topInset: {
-      default: "",
-      grabber: "bottom-sheet__header--top-inset-grabber",
+      default: '',
+      grabber: 'bottom-sheet__header--top-inset-grabber',
     },
   },
   defaultVariants: {
     isSticky: false,
-    topInset: "default",
+    topInset: 'default',
   },
 });
 
 const body = tv({
-  base: "",
+  base: '',
 });
 
 /**
@@ -56,10 +56,10 @@ const body = tv({
  * pads itself.
  */
 const footer = tv({
-  base: "bottom-sheet__footer",
+  base: 'bottom-sheet__footer',
   variants: {
     isSticky: {
-      true: "bottom-sheet__footer--sticky",
+      true: 'bottom-sheet__footer--sticky',
     },
   },
   defaultVariants: {
@@ -68,11 +68,11 @@ const footer = tv({
 });
 
 const label = tv({
-  base: "bottom-sheet__label",
+  base: 'bottom-sheet__label',
 });
 
 const description = tv({
-  base: "bottom-sheet__description",
+  base: 'bottom-sheet__description',
 });
 
 export const bottomSheetClassNames = combineStyles({

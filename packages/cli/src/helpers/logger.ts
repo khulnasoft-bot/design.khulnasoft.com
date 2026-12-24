@@ -1,25 +1,25 @@
 /* eslint-disable no-console */
 
-import type {SAFE_ANY} from "./type";
+import type { SAFE_ANY } from './type';
 
-import chalk from "chalk";
-import {default as _gradientString} from "gradient-string";
+import chalk from 'chalk';
+import { default as _gradientString } from 'gradient-string';
 
 /**
  * Default gradient colors used for CLI branding
  */
-export const defaultColors = ["#F54180", "#338EF7"] as const;
+export const defaultColors = ['#F54180', '#338EF7'] as const;
 
 /**
  * Pre-configured gradient string function with default colors
  */
 export const gradientString = _gradientString(...defaultColors);
 
-const logPrefix = gradientString("KhulnasoftUI CLI:");
+const logPrefix = gradientString('KhulnasoftUI CLI:');
 
 export type PrefixLogType = Extract<
   keyof typeof Logger,
-  "error" | "gradient" | "info" | "log" | "warn" | "success"
+  'error' | 'gradient' | 'info' | 'log' | 'warn' | 'success'
 >;
 
 type LogArgs = Parameters<typeof console.log>;
@@ -55,8 +55,13 @@ export class Logger {
 
   // Colors are hex strings. `tinycolor.ColorInput[]` relied on an ambient global
   // that this package never imports.
-  static gradient(content: string | number | boolean, options?: {colors?: string[]}) {
-    this.log(_gradientString(...(options?.colors ?? defaultColors))(String(content)));
+  static gradient(
+    content: string | number | boolean,
+    options?: { colors?: string[] },
+  ) {
+    this.log(
+      _gradientString(...(options?.colors ?? defaultColors))(String(content)),
+    );
   }
 
   static prefix(type: PrefixLogType, ...args: SAFE_ANY) {

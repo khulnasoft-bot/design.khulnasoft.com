@@ -1,12 +1,19 @@
-import type {CSSProperties} from "react";
+import type { CSSProperties } from 'react';
 
-import {User, cleanup, render, runAllTimers, screen, setupUser} from "@khulnasoft/testing/helpers";
+import {
+  User,
+  cleanup,
+  render,
+  runAllTimers,
+  screen,
+  setupUser,
+} from '@khulnasoft/testing/helpers';
 
-import {Button} from "@/components/button";
-import {Drawer} from "@/components/drawer";
-import {isDrawerDragTargetOwnedBy} from "@/components/drawer/drawer.utils";
+import { Button } from '@/components/button';
+import { Drawer } from '@/components/drawer';
+import { isDrawerDragTargetOwnedBy } from '@/components/drawer/drawer.utils';
 
-import {DrawerFixture, StackedDrawerFixture} from "./fixtures";
+import { DrawerFixture, StackedDrawerFixture } from './fixtures';
 
 const renderDrawer = (
   props: {
@@ -15,19 +22,19 @@ const renderDrawer = (
     isDismissable?: boolean;
     isKeyboardDismissDisabled?: boolean;
     onOpenChange?: (open: boolean) => void;
-    placement?: "top" | "bottom" | "left" | "right";
+    placement?: 'top' | 'bottom' | 'left' | 'right';
   } = {},
 ) => render(<DrawerFixture {...props} />);
 
-describe("Drawer", () => {
+describe('Drawer', () => {
   let user: ReturnType<typeof setupUser>;
   let testUtilUser: User;
 
   beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
     testUtilUser = new User({
-      interactionType: "mouse",
+      interactionType: 'mouse',
       advanceTimer: vi.advanceTimersByTime,
     });
   });
@@ -38,12 +45,12 @@ describe("Drawer", () => {
     vi.useRealTimers();
   });
 
-  it("exposes compound slots via Dialog tester", async () => {
+  it('exposes compound slots via Dialog tester', async () => {
     renderDrawer();
 
-    const tester = testUtilUser.createTester("Dialog", {
-      root: screen.getByRole("button", {name: "Open Drawer"}),
-      overlayType: "modal",
+    const tester = testUtilUser.createTester('Dialog', {
+      root: screen.getByRole('button', { name: 'Open Drawer' }),
+      overlayType: 'modal',
     });
 
     expect(tester.getDialog()).toBeNull();
@@ -54,15 +61,29 @@ describe("Drawer", () => {
     const dialog = tester.getDialog();
 
     expect(dialog).not.toBeNull();
-    expect(dialog).toHaveAttribute("data-slot", "drawer-dialog");
-    expect(dialog?.className).toEqual(expect.stringContaining("drawer__dialog"));
-    expect(document.querySelector('[data-slot="drawer-backdrop"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="drawer-content"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="drawer-handle"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="drawer-header"]')).not.toBeNull();
+    expect(dialog).toHaveAttribute('data-slot', 'drawer-dialog');
+    expect(dialog?.className).toEqual(
+      expect.stringContaining('drawer__dialog'),
+    );
+    expect(
+      document.querySelector('[data-slot="drawer-backdrop"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="drawer-content"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="drawer-handle"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="drawer-header"]'),
+    ).not.toBeNull();
     expect(document.querySelector('[data-slot="drawer-body"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="drawer-footer"]')).not.toBeNull();
-    expect(screen.getByRole("heading", {name: "Drawer Title"})).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="drawer-footer"]'),
+    ).not.toBeNull();
+    expect(
+      screen.getByRole('heading', { name: 'Drawer Title' }),
+    ).toBeInTheDocument();
 
     await tester.close();
     runAllTimers();
@@ -70,83 +91,92 @@ describe("Drawer", () => {
     expect(tester.getDialog()).toBeNull();
   });
 
-  it("supports Escape dismiss when dismissable", async () => {
+  it('supports Escape dismiss when dismissable', async () => {
     const onOpenChange = vi.fn();
 
-    renderDrawer({defaultOpen: true, onOpenChange});
+    renderDrawer({ defaultOpen: true, onOpenChange });
     runAllTimers();
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it("blocks Escape dismiss when keyboard dismiss is disabled", async () => {
+  it('blocks Escape dismiss when keyboard dismiss is disabled', async () => {
     const onOpenChange = vi.fn();
 
-    renderDrawer({defaultOpen: true, isKeyboardDismissDisabled: true, onOpenChange});
+    renderDrawer({
+      defaultOpen: true,
+      isKeyboardDismissDisabled: true,
+      onOpenChange,
+    });
     runAllTimers();
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(onOpenChange).not.toHaveBeenCalledWith(false);
   });
 
-  it("supports closing via CloseTrigger when outside dismiss is disabled", async () => {
+  it('supports closing via CloseTrigger when outside dismiss is disabled', async () => {
     const onOpenChange = vi.fn();
 
-    renderDrawer({defaultOpen: true, isDismissable: false, onOpenChange});
+    renderDrawer({ defaultOpen: true, isDismissable: false, onOpenChange });
     runAllTimers();
 
-    await user.click(screen.getByRole("button", {name: "Close"}));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
     runAllTimers();
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it("exposes placement content modifier and data-placement", async () => {
-    renderDrawer({defaultOpen: true, placement: "right"});
+  it('exposes placement content modifier and data-placement', async () => {
+    renderDrawer({ defaultOpen: true, placement: 'right' });
     runAllTimers();
 
     const content = document.querySelector('[data-slot="drawer-content"]');
 
-    expect(content).toHaveAttribute("data-placement", "right");
-    expect(content?.className).toEqual(expect.stringContaining("drawer__content--right"));
+    expect(content).toHaveAttribute('data-placement', 'right');
+    expect(content?.className).toEqual(
+      expect.stringContaining('drawer__content--right'),
+    );
   });
 
-  it("supports controlled isOpen", async () => {
+  it('supports controlled isOpen', async () => {
     const onOpenChange = vi.fn();
 
-    const {rerender} = renderDrawer({isOpen: false, onOpenChange});
+    const { rerender } = renderDrawer({ isOpen: false, onOpenChange });
 
     runAllTimers();
 
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
 
     rerender(<DrawerFixture isOpen onOpenChange={onOpenChange} />);
     runAllTimers();
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
     // Controlled: stays open until `isOpen` changes.
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
-  it("supports a Dialog style without dropping touch-action", () => {
-    const renderDialog = (style: CSSProperties | undefined, isDismissable = true) => {
+  it('supports a Dialog style without dropping touch-action', () => {
+    const renderDialog = (
+      style: CSSProperties | undefined,
+      isDismissable = true,
+    ) => {
       cleanup();
 
       render(
@@ -165,32 +195,34 @@ describe("Drawer", () => {
       );
       runAllTimers();
 
-      return screen.getByRole("dialog");
+      return screen.getByRole('dialog');
     };
 
-    const styled = renderDialog({maxHeight: "100%"});
+    const styled = renderDialog({ maxHeight: '100%' });
 
-    expect(styled.style.touchAction).toBe("none");
-    expect(styled.style.maxHeight).toBe("100%");
+    expect(styled.style.touchAction).toBe('none');
+    expect(styled.style.maxHeight).toBe('100%');
 
     const cleared = renderDialog(undefined);
 
-    expect(cleared.style.touchAction).toBe("none");
+    expect(cleared.style.touchAction).toBe('none');
 
-    const fixed = renderDialog({maxHeight: "100%"}, false);
+    const fixed = renderDialog({ maxHeight: '100%' }, false);
 
-    expect(fixed.style.touchAction).toBe("");
-    expect(fixed.style.maxHeight).toBe("100%");
+    expect(fixed.style.touchAction).toBe('');
+    expect(fixed.style.maxHeight).toBe('100%');
   });
 
-  it("supports handle ownership across stacked drawers", () => {
+  it('supports handle ownership across stacked drawers', () => {
     render(<StackedDrawerFixture />);
     runAllTimers();
 
-    const childHandle = screen.getByTestId("child-drawer-handle");
-    const childDialog = childHandle.closest<HTMLElement>('[data-slot="drawer-dialog"]');
+    const childHandle = screen.getByTestId('child-drawer-handle');
+    const childDialog = childHandle.closest<HTMLElement>(
+      '[data-slot="drawer-dialog"]',
+    );
     const parentDialog = screen
-      .getByTestId("parent-drawer-handle")
+      .getByTestId('parent-drawer-handle')
       .closest<HTMLElement>('[data-slot="drawer-dialog"]');
 
     expect(childDialog).not.toBeNull();

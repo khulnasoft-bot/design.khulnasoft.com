@@ -1,6 +1,6 @@
-import type {ReactNode} from "react";
-import {StyleSheet} from "react-native";
-import {GestureHandlerRootView} from "react-native-gesture-handler";
+import type { ReactNode } from 'react';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const styles = StyleSheet.create({
   /**
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
    * Passing any `style` also opts out of GH's default `{ flex: 1 }`.
    */
   root: {
-    alignSelf: "stretch",
+    alignSelf: 'stretch',
   },
 });
 
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
  *
  * @see https://github.com/khulnasoft/design.khulnasoft.com/issues/444
  */
-export function PortalGestureRoot({children}: {children: ReactNode}) {
+export function PortalGestureRoot({ children }: { children: ReactNode }) {
   return (
     <GestureHandlerRootView style={styles.root} pointerEvents="box-none">
       {children}

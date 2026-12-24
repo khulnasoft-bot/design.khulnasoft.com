@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {}
 
@@ -82,7 +82,11 @@ export const IconChevronRight = (props: IconProps) => (
   </svg>
 );
 
-export const ExternalLinkIcon = ({height = 9, width = 9, ...props}: IconProps) => (
+export const ExternalLinkIcon = ({
+  height = 9,
+  width = 9,
+  ...props
+}: IconProps) => (
   <svg
     aria-hidden="true"
     fill="none"

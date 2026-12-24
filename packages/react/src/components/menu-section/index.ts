@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {MenuSectionRoot} from "./menu-section";
+import { MenuSectionRoot } from './menu-section';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -14,13 +14,16 @@ export type MenuSection = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {MenuSectionRoot};
+export { MenuSectionRoot };
 
-export type {MenuSectionRootProps, MenuSectionRootProps as MenuSectionProps} from "./menu-section";
+export type {
+  MenuSectionRootProps,
+  MenuSectionRootProps as MenuSectionProps,
+} from './menu-section';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {menuSectionVariants} from "@khulnasoft/styles";
+export { menuSectionVariants } from '@khulnasoft/styles';
 
-export type {MenuSectionVariants} from "@khulnasoft/styles";
+export type { MenuSectionVariants } from '@khulnasoft/styles';

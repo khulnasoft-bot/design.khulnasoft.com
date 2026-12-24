@@ -24,13 +24,13 @@
   @apply motion-reduce:transition-none;
 
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   &:disabled,
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -47,33 +47,33 @@
   border-radius: min(32px, calc(var(--radius) * 2.5));
 
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply outline-none;
   }
 
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation: khulnasoftui-overlay-enter-95 150ms var(--ease-smooth);
 
-    &[data-placement^="top"] {
+    &[data-placement^='top'] {
       animation-name: khulnasoftui-overlay-enter-95-y;
     }
 
-    &[data-placement^="bottom"] {
+    &[data-placement^='bottom'] {
       animation-name: khulnasoftui-overlay-enter-95-ny;
     }
 
-    &[data-placement^="left"] {
+    &[data-placement^='left'] {
       animation-name: khulnasoftui-overlay-enter-95-x;
     }
 
-    &[data-placement^="right"] {
+    &[data-placement^='right'] {
       animation-name: khulnasoftui-overlay-enter-95-nx;
     }
   }
 
   /* Exit must outrank the placement `animation-name` above. Fill stays `none` so WebKit plays it. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement] {
     animation: khulnasoftui-overlay-exit 100ms var(--ease-smooth);
     /* Stays non-interactive while closing, even if the exit animation is interrupted. */
     @apply pointer-events-none;

@@ -1,4 +1,4 @@
-import type {SelectOption} from "./select.types";
+import type { SelectOption } from './select.types';
 
 /**
  * Formats an array of labels into a human-readable string with "and" before the last item.
@@ -11,8 +11,8 @@ function formatSelectedLabels(labels: string[]): string | undefined {
   if (labels.length === 0) return undefined;
   if (labels.length === 1) return labels[0];
 
-  const allButLast = labels.slice(0, -1).join(", ");
-  const last = labels[labels.length - 1] ?? "";
+  const allButLast = labels.slice(0, -1).join(', ');
+  const last = labels[labels.length - 1] ?? '';
 
   return `${allButLast} and ${last}`;
 }
@@ -21,7 +21,10 @@ function formatSelectedLabels(labels: string[]): string | undefined {
  * Checks whether a specific item value exists in the current selection.
  * Works for both single and multiple selection modes.
  */
-function isItemSelected(value: SelectOption | SelectOption[], itemValue: string): boolean {
+function isItemSelected(
+  value: SelectOption | SelectOption[],
+  itemValue: string,
+): boolean {
   if (Array.isArray(value)) {
     return value.some((v) => v?.value === itemValue);
   }
@@ -29,4 +32,4 @@ function isItemSelected(value: SelectOption | SelectOption[], itemValue: string)
   return value?.value === itemValue;
 }
 
-export {formatSelectedLabels, isItemSelected};
+export { formatSelectedLabels, isItemSelected };

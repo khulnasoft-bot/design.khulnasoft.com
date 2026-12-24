@@ -1,4 +1,4 @@
-import type {Key} from "react-aria-components";
+import type { Key } from 'react-aria-components';
 
 import {
   User,
@@ -8,21 +8,21 @@ import {
   runAllTimers,
   screen,
   setupUser,
-} from "@khulnasoft/testing/helpers";
-import {useFilter} from "react-aria-components/Autocomplete";
+} from '@khulnasoft/testing/helpers';
+import { useFilter } from 'react-aria-components/Autocomplete';
 
-import {Autocomplete} from "@/components/autocomplete";
-import {FieldError} from "@/components/field-error";
-import {Label} from "@/components/label";
-import {ListBox} from "@/components/list-box";
-import {SearchField} from "@/components/search-field";
+import { Autocomplete } from '@/components/autocomplete';
+import { FieldError } from '@/components/field-error';
+import { Label } from '@/components/label';
+import { ListBox } from '@/components/list-box';
+import { SearchField } from '@/components/search-field';
 
-import {AutocompleteMultipleFixture} from "./fixtures";
+import { AutocompleteMultipleFixture } from './fixtures';
 
 const animals = [
-  {id: "cat", name: "Cat"},
-  {id: "dog", name: "Dog"},
-  {id: "panda", name: "Panda"},
+  { id: 'cat', name: 'Cat' },
+  { id: 'dog', name: 'Dog' },
+  { id: 'panda', name: 'Panda' },
 ];
 
 const AutocompleteExample = (props: {
@@ -36,7 +36,7 @@ const AutocompleteExample = (props: {
   onClear?: () => void;
   withClearButton?: boolean;
 }) => {
-  const {contains} = useFilter({sensitivity: "base"});
+  const { contains } = useFilter({ sensitivity: 'base' });
 
   return (
     <Autocomplete
@@ -60,7 +60,12 @@ const AutocompleteExample = (props: {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField autoFocus aria-label="Search animals" name="search" variant="secondary">
+          <SearchField
+            autoFocus
+            aria-label="Search animals"
+            name="search"
+            variant="secondary"
+          >
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search animals..." />
@@ -77,20 +82,22 @@ const AutocompleteExample = (props: {
           </ListBox>
         </Autocomplete.Filter>
       </Autocomplete.Popover>
-      {props.isInvalid ? <FieldError>Please choose an animal</FieldError> : null}
+      {props.isInvalid ? (
+        <FieldError>Please choose an animal</FieldError>
+      ) : null}
     </Autocomplete>
   );
 };
 
-describe("Autocomplete", () => {
+describe('Autocomplete', () => {
   let user: ReturnType<typeof setupUser>;
   let testUtilUser: User;
 
   beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
     testUtilUser = new User({
-      interactionType: "mouse",
+      interactionType: 'mouse',
       advanceTimer: vi.advanceTimersByTime,
     });
   });
@@ -101,36 +108,47 @@ describe("Autocomplete", () => {
     vi.useRealTimers();
   });
 
-  it("exposes data-slots and BEM block", () => {
+  it('exposes data-slots and BEM block', () => {
     render(<AutocompleteExample />);
 
-    const root = screen.getByTestId("autocomplete");
+    const root = screen.getByTestId('autocomplete');
 
-    expect(root).toHaveAttribute("data-slot", "autocomplete");
-    expect(root.className).toEqual(expect.stringContaining("autocomplete"));
-    expect(document.querySelector('[data-slot="autocomplete-trigger"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="autocomplete-value"]')).not.toBeNull();
+    expect(root).toHaveAttribute('data-slot', 'autocomplete');
+    expect(root.className).toEqual(expect.stringContaining('autocomplete'));
+    expect(
+      document.querySelector('[data-slot="autocomplete-trigger"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="autocomplete-value"]'),
+    ).not.toBeNull();
   });
 
-  it("exposes the indicator as the named, focusable trigger button", () => {
+  it('exposes the indicator as the named, focusable trigger button', () => {
     render(<AutocompleteExample />);
 
-    const button = screen.getByRole("button", {name: "Select an animal Favorite Animal"});
+    const button = screen.getByRole('button', {
+      name: 'Select an animal Favorite Animal',
+    });
 
-    expect(button).toHaveAttribute("data-slot", "autocomplete-indicator-button");
-    expect(button).toHaveClass("autocomplete__indicator-button");
-    expect(button).toHaveAttribute("aria-haspopup", "listbox");
-    expect(button).toHaveAttribute("aria-expanded", "false");
-    expect(button.querySelector('[data-slot="autocomplete-default-indicator"]')).not.toBeNull();
+    expect(button).toHaveAttribute(
+      'data-slot',
+      'autocomplete-indicator-button',
+    );
+    expect(button).toHaveClass('autocomplete__indicator-button');
+    expect(button).toHaveAttribute('aria-haspopup', 'listbox');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      button.querySelector('[data-slot="autocomplete-default-indicator"]'),
+    ).not.toBeNull();
   });
 
-  it("supports open, select, and value update via Select tester", async () => {
+  it('supports open, select, and value update via Select tester', async () => {
     const onChange = vi.fn();
 
     render(<AutocompleteExample onChange={onChange} />);
 
-    const tester = testUtilUser.createTester("Select", {
-      root: screen.getByTestId("autocomplete"),
+    const tester = testUtilUser.createTester('Select', {
+      root: screen.getByTestId('autocomplete'),
     });
 
     expect(tester.getListbox()).toBeNull();
@@ -139,19 +157,23 @@ describe("Autocomplete", () => {
     runAllTimers();
 
     expect(tester.getListbox()).not.toBeNull();
-    expect(document.querySelector('[data-slot="autocomplete-popover"]')).not.toBeNull();
-    expect(screen.getByRole("searchbox", {name: "Search animals"})).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="autocomplete-popover"]'),
+    ).not.toBeNull();
+    expect(
+      screen.getByRole('searchbox', { name: 'Search animals' }),
+    ).toBeInTheDocument();
     expect(tester.getOptions()).toHaveLength(3);
 
-    await tester.toggleOptionSelection({option: "Dog"});
+    await tester.toggleOptionSelection({ option: 'Dog' });
     runAllTimers();
 
-    expect(onChange).toHaveBeenCalledWith("dog");
+    expect(onChange).toHaveBeenCalledWith('dog');
     expect(tester.getListbox()).toBeNull();
-    expect(screen.getByTestId("autocomplete")).toHaveTextContent("Dog");
+    expect(screen.getByTestId('autocomplete')).toHaveTextContent('Dog');
   });
 
-  it("exposes ClearButton and calls onClear", async () => {
+  it('exposes ClearButton and calls onClear', async () => {
     const onClear = vi.fn();
     const onChange = vi.fn();
 
@@ -164,21 +186,25 @@ describe("Autocomplete", () => {
       />,
     );
 
-    expect(document.querySelector('[data-slot="autocomplete-clear-button"]')).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="autocomplete-clear-button"]'),
+    ).not.toBeNull();
 
-    await user.click(document.querySelector('[data-slot="autocomplete-clear-button"]')!);
+    await user.click(
+      document.querySelector('[data-slot="autocomplete-clear-button"]')!,
+    );
     runAllTimers();
 
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 
-  it("supports disabled state", async () => {
+  it('supports disabled state', async () => {
     const onChange = vi.fn();
 
     render(<AutocompleteExample isDisabled onChange={onChange} />);
 
-    const tester = testUtilUser.createTester("Select", {
-      root: screen.getByTestId("autocomplete"),
+    const tester = testUtilUser.createTester('Select', {
+      root: screen.getByTestId('autocomplete'),
     });
 
     expect(tester.getTrigger()).toBeDisabled();
@@ -190,62 +216,67 @@ describe("Autocomplete", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("renders FieldError when invalid", () => {
+  it('renders FieldError when invalid', () => {
     render(<AutocompleteExample isInvalid />);
 
-    expect(screen.getByText("Please choose an animal")).toBeInTheDocument();
+    expect(screen.getByText('Please choose an animal')).toBeInTheDocument();
     expect(document.querySelector('[data-slot="field-error"]')).not.toBeNull();
-    expect(screen.getByTestId("autocomplete")).toHaveAttribute("data-invalid", "true");
+    expect(screen.getByTestId('autocomplete')).toHaveAttribute(
+      'data-invalid',
+      'true',
+    );
   });
 
-  describe("indicator", () => {
+  describe('indicator', () => {
     const getIndicator = () =>
       document.querySelector('[data-slot="autocomplete-default-indicator"]');
 
-    it("supports a deferred data-open while the root updates at once", () => {
-      const {rerender} = render(<AutocompleteExample isOpen={false} />);
-      const root = screen.getByTestId("autocomplete");
+    it('supports a deferred data-open while the root updates at once', () => {
+      const { rerender } = render(<AutocompleteExample isOpen={false} />);
+      const root = screen.getByTestId('autocomplete');
 
       rerender(<AutocompleteExample isOpen />);
-      expect(root).toHaveAttribute("data-open", "true");
-      expect(getIndicator()).not.toHaveAttribute("data-open");
+      expect(root).toHaveAttribute('data-open', 'true');
+      expect(getIndicator()).not.toHaveAttribute('data-open');
       act(() => vi.advanceTimersByTime(50));
-      expect(getIndicator()).toHaveAttribute("data-open", "true");
+      expect(getIndicator()).toHaveAttribute('data-open', 'true');
 
       rerender(<AutocompleteExample isOpen={false} />);
-      expect(root).not.toHaveAttribute("data-open");
-      expect(getIndicator()).toHaveAttribute("data-open", "true");
+      expect(root).not.toHaveAttribute('data-open');
+      expect(getIndicator()).toHaveAttribute('data-open', 'true');
       act(() => vi.advanceTimersByTime(50));
-      expect(getIndicator()).not.toHaveAttribute("data-open");
+      expect(getIndicator()).not.toHaveAttribute('data-open');
     });
 
-    it("renders data-open on the first render when defaultOpen", () => {
+    it('renders data-open on the first render when defaultOpen', () => {
       render(<AutocompleteExample defaultOpen />);
 
-      expect(getIndicator()).toHaveAttribute("data-open", "true");
+      expect(getIndicator()).toHaveAttribute('data-open', 'true');
     });
   });
 
-  describe("multiple selection with tags", () => {
-    it("removes the tag on the first press without opening the popover", async () => {
+  describe('multiple selection with tags', () => {
+    it('removes the tag on the first press without opening the popover', async () => {
       const onRemove = vi.fn();
 
       render(<AutocompleteMultipleFixture onRemove={onRemove} />);
 
-      expect(screen.getAllByRole("row")).toHaveLength(3);
+      expect(screen.getAllByRole('row')).toHaveLength(3);
 
-      await user.click(screen.getByRole("button", {name: "Remove tag Dog"}));
+      await user.click(screen.getByRole('button', { name: 'Remove tag Dog' }));
       runAllTimers();
 
       expect(onRemove).toHaveBeenCalledTimes(1);
-      expect(screen.queryByRole("row", {name: "Dog"})).toBeNull();
-      expect(screen.getByRole("row", {name: "Cat"})).toBeInTheDocument();
-      expect(screen.getByRole("row", {name: "Panda"})).toBeInTheDocument();
+      expect(screen.queryByRole('row', { name: 'Dog' })).toBeNull();
+      expect(screen.getByRole('row', { name: 'Cat' })).toBeInTheDocument();
+      expect(screen.getByRole('row', { name: 'Panda' })).toBeInTheDocument();
 
       // A press on a control inside the trigger must not toggle the dropdown, otherwise the
       // next press is swallowed dismissing the popover instead of removing a tag.
-      expect(screen.queryByRole("listbox")).toBeNull();
-      expect(document.querySelector('[data-slot="autocomplete-popover"]')).toBeNull();
+      expect(screen.queryByRole('listbox')).toBeNull();
+      expect(
+        document.querySelector('[data-slot="autocomplete-popover"]'),
+      ).toBeNull();
     });
   });
 });

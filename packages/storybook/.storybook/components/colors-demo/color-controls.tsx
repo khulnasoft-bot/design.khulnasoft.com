@@ -1,24 +1,24 @@
-import {Label} from "@khulnasoft/react";
-import React, {useCallback, useRef} from "react";
-import {tv} from "tailwind-variants";
+import { Label } from '@khulnasoft/react';
+import React, { useCallback, useRef } from 'react';
+import { tv } from 'tailwind-variants';
 
-import {cn} from "../../utils/cn";
+import { cn } from '../../utils/cn';
 
 /* -------------------------------------------------------------------------------------------------
  * Styles
  * -----------------------------------------------------------------------------------------------*/
 
 const sliderTrackStyles = tv({
-  base: "relative h-8 w-full cursor-pointer rounded-full",
+  base: 'relative h-8 w-full cursor-pointer rounded-full',
 });
 
 const sliderThumbStyles = tv({
   base: [
-    "absolute top-1/2 -translate-x-1/2 -translate-y-1/2",
-    "size-6 rounded-full border-[3px] border-white shadow-lg",
-    "cursor-grab active:cursor-grabbing",
-    "outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2",
-    "transition-shadow",
+    'absolute top-1/2 -translate-x-1/2 -translate-y-1/2',
+    'size-6 rounded-full border-[3px] border-white shadow-lg',
+    'cursor-grab active:cursor-grabbing',
+    'outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2',
+    'transition-shadow',
   ],
 });
 
@@ -33,7 +33,7 @@ interface HueSliderProps {
   className?: string;
 }
 
-function HueSlider({chroma, className, onChange, value}: HueSliderProps) {
+function HueSlider({ chroma, className, onChange, value }: HueSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
 
@@ -41,7 +41,10 @@ function HueSlider({chroma, className, onChange, value}: HueSliderProps) {
     (clientX: number) => {
       if (!trackRef.current) return value;
       const rect = trackRef.current.getBoundingClientRect();
-      const percentage = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const percentage = Math.max(
+        0,
+        Math.min(1, (clientX - rect.left) / rect.width),
+      );
 
       return Math.round(percentage * 360);
     },
@@ -61,12 +64,12 @@ function HueSlider({chroma, className, onChange, value}: HueSliderProps) {
 
       const handleMouseUp = () => {
         isDragging.current = false;
-        document.removeEventListener("mousemove", handleMouseMove);
-        document.removeEventListener("mouseup", handleMouseUp);
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
       };
 
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
     },
     [getValueFromPosition, onChange],
   );
@@ -76,18 +79,18 @@ function HueSlider({chroma, className, onChange, value}: HueSliderProps) {
       let newValue = value;
 
       switch (e.key) {
-        case "ArrowLeft":
-        case "ArrowDown":
+        case 'ArrowLeft':
+        case 'ArrowDown':
           newValue = Math.max(0, value - (e.shiftKey ? 10 : 1));
           break;
-        case "ArrowRight":
-        case "ArrowUp":
+        case 'ArrowRight':
+        case 'ArrowUp':
           newValue = Math.min(360, value + (e.shiftKey ? 10 : 1));
           break;
-        case "Home":
+        case 'Home':
           newValue = 0;
           break;
-        case "End":
+        case 'End':
           newValue = 360;
           break;
         default:
@@ -109,7 +112,7 @@ function HueSlider({chroma, className, onChange, value}: HueSliderProps) {
   // Build gradient with the current chroma level for accurate representation
   const gradientStops = [0, 60, 120, 180, 240, 300, 360]
     .map((h) => `oklch(0.7 ${displayChroma} ${h})`)
-    .join(", ");
+    .join(', ');
 
   return (
     <div
@@ -153,7 +156,7 @@ interface ChromaSliderProps {
 // Max chroma for subtle gray tinting - 0.02 keeps colors professional without high contrast
 const MAX_CHROMA = 0.02;
 
-function ChromaSlider({className, hue, onChange, value}: ChromaSliderProps) {
+function ChromaSlider({ className, hue, onChange, value }: ChromaSliderProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
 
@@ -161,7 +164,10 @@ function ChromaSlider({className, hue, onChange, value}: ChromaSliderProps) {
     (clientX: number) => {
       if (!trackRef.current) return value;
       const rect = trackRef.current.getBoundingClientRect();
-      const percentage = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const percentage = Math.max(
+        0,
+        Math.min(1, (clientX - rect.left) / rect.width),
+      );
 
       // Round to 4 decimal places for finer control with smaller max
       return Math.round(percentage * MAX_CHROMA * 10000) / 10000;
@@ -182,12 +188,12 @@ function ChromaSlider({className, hue, onChange, value}: ChromaSliderProps) {
 
       const handleMouseUp = () => {
         isDragging.current = false;
-        document.removeEventListener("mousemove", handleMouseMove);
-        document.removeEventListener("mouseup", handleMouseUp);
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
       };
 
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
     },
     [getValueFromPosition, onChange],
   );
@@ -198,18 +204,18 @@ function ChromaSlider({className, hue, onChange, value}: ChromaSliderProps) {
       const step = e.shiftKey ? 0.002 : 0.0002;
 
       switch (e.key) {
-        case "ArrowLeft":
-        case "ArrowDown":
+        case 'ArrowLeft':
+        case 'ArrowDown':
           newValue = Math.max(0, value - step);
           break;
-        case "ArrowRight":
-        case "ArrowUp":
+        case 'ArrowRight':
+        case 'ArrowUp':
           newValue = Math.min(MAX_CHROMA, value + step);
           break;
-        case "Home":
+        case 'Home':
           newValue = 0;
           break;
-        case "End":
+        case 'End':
           newValue = MAX_CHROMA;
           break;
         default:
@@ -275,7 +281,9 @@ export function ColorControls({
     <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 xl:flex xl:gap-8">
       {/* Base Tone Slider */}
       <div className="flex min-w-0 flex-col items-start gap-3 xl:flex-row xl:items-center">
-        <Label className="text-sm font-medium whitespace-nowrap text-foreground">Base tone</Label>
+        <Label className="text-sm font-medium whitespace-nowrap text-foreground">
+          Base tone
+        </Label>
         <HueSlider
           chroma={grayChroma}
           className="w-full xl:w-[240px]"

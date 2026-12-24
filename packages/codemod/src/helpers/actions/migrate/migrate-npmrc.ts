@@ -1,5 +1,5 @@
-import {KHULNASOFTUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
-import {getStore, writeFileAndUpdateStore} from '../../store';
+import { KHULNASOFTUI_PREFIX, NEXTUI_PREFIX } from '../../../constants/prefix';
+import { getStore, writeFileAndUpdateStore } from '../../store';
 
 export function migrateNpmrc(files: string[]) {
   for (const file of files) {

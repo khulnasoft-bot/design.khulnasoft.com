@@ -1,6 +1,10 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ColorPickerPopover, ColorPickerRoot, ColorPickerTrigger} from "./color-picker";
+import {
+  ColorPickerPopover,
+  ColorPickerRoot,
+  ColorPickerTrigger,
+} from './color-picker';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -21,18 +25,18 @@ export type ColorPicker = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ColorPickerPopover, ColorPickerRoot, ColorPickerTrigger};
+export { ColorPickerPopover, ColorPickerRoot, ColorPickerTrigger };
 
 export type {
   ColorPickerRootProps,
   ColorPickerRootProps as ColorPickerProps,
   ColorPickerTriggerProps,
   ColorPickerPopoverProps,
-} from "./color-picker";
+} from './color-picker';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorPickerVariants} from "@khulnasoft/styles";
+export { colorPickerVariants } from '@khulnasoft/styles';
 
-export type {ColorPickerVariants} from "@khulnasoft/styles";
+export type { ColorPickerVariants } from '@khulnasoft/styles';

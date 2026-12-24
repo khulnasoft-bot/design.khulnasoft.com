@@ -1,6 +1,6 @@
-import {useCallback, useMemo} from "react";
-import {useWindowDimensions, type LayoutChangeEvent} from "react-native";
-import {Gesture} from "react-native-gesture-handler";
+import { useCallback, useMemo } from 'react';
+import { useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { Gesture } from 'react-native-gesture-handler';
 import {
   Easing,
   Extrapolation,
@@ -14,34 +14,34 @@ import {
   withDecay,
   withSpring,
   withTiming,
-} from "react-native-reanimated";
-import {isRNRuntime, scheduleOnRN} from "react-native-worklets";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+} from 'react-native-reanimated';
+import { isRNRuntime, scheduleOnRN } from 'react-native-worklets';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   getAnimationValueMergedConfig,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
-import type {UseToastRootAnimationOptions} from "./toast.types";
+} from '../../helpers/internal/utils';
+import type { UseToastRootAnimationOptions } from './toast.types';
 
 // --------------------------------------------------
 
 export const enteringTop = FadeInUp.springify()
   .withInitialValues({
     opacity: 1,
-    transform: [{translateY: -100}],
+    transform: [{ translateY: -100 }],
   })
   .mass(3);
 
 export const exitingTop = new Keyframe({
   0: {
     opacity: 1,
-    transform: [{translateY: 0}, {scale: 1}],
+    transform: [{ translateY: 0 }, { scale: 1 }],
   },
   100: {
     opacity: 0.5,
-    transform: [{translateY: -100}, {scale: 0.97}],
+    transform: [{ translateY: -100 }, { scale: 0.97 }],
     easing: Easing.bezier(0.4, 0, 1, 1),
   },
 }).duration(150);
@@ -49,18 +49,18 @@ export const exitingTop = new Keyframe({
 export const enteringBottom = FadeInDown.springify()
   .withInitialValues({
     opacity: 1,
-    transform: [{translateY: 100}],
+    transform: [{ translateY: 100 }],
   })
   .mass(3);
 
 export const exitingBottom = new Keyframe({
   0: {
     opacity: 1,
-    transform: [{translateY: 0}, {scale: 1}],
+    transform: [{ translateY: 0 }, { scale: 1 }],
   },
   100: {
     opacity: 0.5,
-    transform: [{translateY: 100}, {scale: 0.97}],
+    transform: [{ translateY: 100 }, { scale: 0.97 }],
     easing: Easing.bezier(0.4, 0, 1, 1),
   },
 }).duration(150);
@@ -83,7 +83,7 @@ const DRAG_SCALE = 0.995;
  * Fade of the covers when a toast moves behind the front toast or back to the
  * front, and when the front toast starts being dragged
  */
-const COVER_TIMING_CONFIG = {duration: 150};
+const COVER_TIMING_CONFIG = { duration: 150 };
 
 // --------------------------------------------------
 
@@ -117,9 +117,10 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
     timers,
   } = options;
 
-  const {height: screenHeight} = useWindowDimensions();
+  const { height: screenHeight } = useWindowDimensions();
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -131,66 +132,66 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
   // Entering animation
   const enteringTopValue = getAnimationValueProperty({
     animationValue: animationConfig?.entering,
-    property: "top",
+    property: 'top',
     defaultValue: enteringTop,
   });
 
   const enteringBottomValue = getAnimationValueProperty({
     animationValue: animationConfig?.entering,
-    property: "bottom",
+    property: 'bottom',
     defaultValue: enteringBottom,
   });
 
   // Exiting animation
   const exitingTopValue = getAnimationValueProperty({
     animationValue: animationConfig?.exiting,
-    property: "top",
+    property: 'top',
     defaultValue: exitingTop,
   });
 
   const exitingBottomValue = getAnimationValueProperty({
     animationValue: animationConfig?.exiting,
-    property: "bottom",
+    property: 'bottom',
     defaultValue: exitingBottom,
   });
 
   // Opacity animation
   const opacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [1, 0] as [number, number],
   });
 
   const opacityTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.opacity,
-    property: "timingConfig",
-    defaultValue: {duration: 300},
+    property: 'timingConfig',
+    defaultValue: { duration: 300 },
   });
 
   // TranslateY animation
   const translateYValue = getAnimationValueProperty({
     animationValue: animationConfig?.translateY,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 10] as [number, number],
   });
 
   const translateYTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.translateY,
-    property: "timingConfig",
-    defaultValue: {duration: 300},
+    property: 'timingConfig',
+    defaultValue: { duration: 300 },
   });
 
   // Scale animation
   const scaleValue = getAnimationValueProperty({
     animationValue: animationConfig?.scale,
-    property: "value",
+    property: 'value',
     defaultValue: [1, 0.97] as [number, number],
   });
 
   const scaleTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.scale,
-    property: "timingConfig",
-    defaultValue: {duration: 300},
+    property: 'timingConfig',
+    defaultValue: { duration: 300 },
   });
 
   // Gesture state shared values
@@ -267,7 +268,9 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
       }
 
       animatedHeight.set(
-        isAnimationDisabledValue ? target : withSpring(target, HEIGHT_SPRING_CONFIG),
+        isAnimationDisabledValue
+          ? target
+          : withSpring(target, HEIGHT_SPRING_CONFIG),
       );
     },
     // No dependency array: on native, Reanimated re-registers the reaction
@@ -284,11 +287,14 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
     (measuredHeight: number, onlyWhenFree: boolean) => {
       if (id === undefined) return;
       heights.modify((value) => {
-        "worklet";
-        if ((onlyWhenFree && !isHeightFree.get()) || value[id] === measuredHeight) {
+        'worklet';
+        if (
+          (onlyWhenFree && !isHeightFree.get()) ||
+          value[id] === measuredHeight
+        ) {
           return value;
         }
-        return {...value, [id]: measuredHeight};
+        return { ...value, [id]: measuredHeight };
       }, false);
     },
     [heights, id, isHeightFree],
@@ -309,7 +315,8 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
    * changes size after mount.
    */
   const onLayout = useCallback(
-    (event: LayoutChangeEvent) => recordHeight(event.nativeEvent.layout.height, true),
+    (event: LayoutChangeEvent) =>
+      recordHeight(event.nativeEvent.layout.height, true),
     [recordHeight],
   );
 
@@ -348,7 +355,7 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
         const maxDragDistance = screenHeight;
         const rubberEffectDistance = 40;
 
-        if (placement === "top") {
+        if (placement === 'top') {
           // Top placement: swipe up (negative Y) to dismiss, drag down (positive Y) with rubber effect
           if (translationY < 0) {
             gestureTranslateY.set(translationY);
@@ -386,9 +393,11 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
 
         // Dismiss when the distance is over 50px or the velocity is over 500
         const shouldDismiss =
-          Math.abs(translationY) > dismissThreshold || Math.abs(velocityY) > velocityThreshold;
+          Math.abs(translationY) > dismissThreshold ||
+          Math.abs(velocityY) > velocityThreshold;
 
-        const isDismissDirection = placement === "top" ? translationY < 0 : translationY > 0;
+        const isDismissDirection =
+          placement === 'top' ? translationY < 0 : translationY > 0;
 
         if (shouldDismiss && isDismissDirection && id) {
           // Continue the motion with the release velocity
@@ -397,7 +406,7 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
               {
                 velocity: velocityY * 1.5,
                 clamp:
-                  placement === "top"
+                  placement === 'top'
                     ? [Number.NEGATIVE_INFINITY, 0]
                     : [0, Number.POSITIVE_INFINITY],
               },
@@ -432,7 +441,7 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
   ]);
 
   const rContainerStyle = useAnimatedStyle(() => {
-    const sign = placement === "top" ? 1 : -1;
+    const sign = placement === 'top' ? 1 : -1;
 
     // Live stack position; falls back to the props outside the provider.
     // The first run happens on the JS thread at mount: read the plain store
@@ -440,25 +449,33 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
     // synchronous call to the UI thread after every stack change.
     const stackValue = isRNRuntime() && getStack ? getStack() : stack?.get();
     const totalValue = stackValue ? stackValue.total : total.get();
-    const currentIndex = (id !== undefined ? stackValue?.positions[id] : undefined) ?? index;
+    const currentIndex =
+      (id !== undefined ? stackValue?.positions[id] : undefined) ?? index;
 
     const inputRange = [totalValue - 1, totalValue - 2];
-    const opacityInputRange = [totalValue - maxVisibleToasts, totalValue - maxVisibleToasts - 1];
+    const opacityInputRange = [
+      totalValue - maxVisibleToasts,
+      totalValue - maxVisibleToasts - 1,
+    ];
 
     const opacity = interpolate(currentIndex, opacityInputRange, opacityValue);
 
-    const pointerEvents = opacity <= 0 ? "none" : "auto";
+    const pointerEvents = opacity <= 0 ? 'none' : 'auto';
 
     // During a drag the gesture drives translateY and scale
     if (isDragging.get()) {
       return {
         pointerEvents,
-        opacity: isAnimationDisabledValue ? opacity : withTiming(opacity, opacityTimingConfig),
+        opacity: isAnimationDisabledValue
+          ? opacity
+          : withTiming(opacity, opacityTimingConfig),
         transform: [
-          {translateY: gestureTranslateY.get()},
+          { translateY: gestureTranslateY.get() },
           {
             // Slight press-in while the toast is held
-            scale: isAnimationDisabledValue ? DRAG_SCALE : withSpring(DRAG_SCALE),
+            scale: isAnimationDisabledValue
+              ? DRAG_SCALE
+              : withSpring(DRAG_SCALE),
           },
         ],
       };
@@ -481,7 +498,7 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
       return {
         pointerEvents,
         opacity,
-        transform: [{translateY}, {scale}],
+        transform: [{ translateY }, { scale }],
       };
     }
 
@@ -489,8 +506,8 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
       pointerEvents,
       opacity: withTiming(opacity, opacityTimingConfig),
       transform: [
-        {translateY: withTiming(translateY, translateYTimingConfig)},
-        {scale: withTiming(scale, scaleTimingConfig)},
+        { translateY: withTiming(translateY, translateYTimingConfig) },
+        { scale: withTiming(scale, scaleTimingConfig) },
       ],
     };
   });
@@ -503,7 +520,7 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
    */
   const rRootStyle = useAnimatedStyle(() => ({
     // `auto` lets the front toast lay out (and be measured) at its natural height
-    height: isHeightFree.get() ? "auto" : animatedHeight.get(),
+    height: isHeightFree.get() ? 'auto' : animatedHeight.get(),
   }));
 
   /**
@@ -535,8 +552,10 @@ export function useToastRootAnimation(options: UseToastRootAnimationOptions) {
   });
 
   // Determine entering and exiting animations based on placement
-  const enteringAnimation = placement === "top" ? enteringTopValue : enteringBottomValue;
-  const exitingAnimation = placement === "top" ? exitingTopValue : exitingBottomValue;
+  const enteringAnimation =
+    placement === 'top' ? enteringTopValue : enteringBottomValue;
+  const exitingAnimation =
+    placement === 'top' ? exitingTopValue : exitingBottomValue;
 
   return {
     rContainerStyle,

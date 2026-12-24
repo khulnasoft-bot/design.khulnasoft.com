@@ -3,12 +3,13 @@ import type {
   SlottableViewProps,
   TextRef,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Alert status type controlling the visual treatment and icon displayed.
  */
-export type AlertStatus = "default" | "accent" | "success" | "warning" | "danger";
+export type AlertStatus =
+  'default' | 'accent' | 'success' | 'warning' | 'danger';
 
 /**
  * Context for the alert root component.

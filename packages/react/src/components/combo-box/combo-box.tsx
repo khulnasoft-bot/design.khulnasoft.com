@@ -1,39 +1,39 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {ComboBoxVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactElement, ReactNode} from "react";
-import type {ButtonProps} from "react-aria-components/Button";
-import type {ComboBoxValueRenderProps} from "react-aria-components/ComboBox";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { ComboBoxVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import type { ButtonProps } from 'react-aria-components/Button';
+import type { ComboBoxValueRenderProps } from 'react-aria-components/ComboBox';
 
-import {comboBoxVariants} from "@khulnasoft/styles";
-import React, {Children, createContext, isValidElement, use} from "react";
-import {useIsHidden} from "react-aria/private/collections/Hidden";
-import {Button} from "react-aria-components/Button";
+import { comboBoxVariants } from '@khulnasoft/styles';
+import React, { Children, createContext, isValidElement, use } from 'react';
+import { useIsHidden } from 'react-aria/private/collections/Hidden';
+import { Button } from 'react-aria-components/Button';
 import {
   ComboBox as ComboBoxPrimitive,
   ComboBoxStateContext,
   ComboBoxValue as ComboBoxValuePrimitive,
   Popover as PopoverPrimitive,
-} from "react-aria-components/ComboBox";
-import {Group as GroupPrimitive} from "react-aria-components/Group";
+} from 'react-aria-components/ComboBox';
+import { Group as GroupPrimitive } from 'react-aria-components/Group';
 
-import {dataAttr} from "../../utils/assertion";
-import {createCollectionSlot} from "../../utils/collection-prop-injection";
-import {useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {FieldSlotsGate} from "../../utils/field-slots-gate";
-import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
-import {IconChevronDown} from "../icons";
-import {SurfaceContext} from "../surface";
+import { dataAttr } from '../../utils/assertion';
+import { createCollectionSlot } from '../../utils/collection-prop-injection';
+import { useResolvedClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { FieldSlotsGate } from '../../utils/field-slots-gate';
+import { usePopoverExitHold } from '../../utils/use-popover-exit-hold';
+import { IconChevronDown } from '../icons';
+import { SurfaceContext } from '../surface';
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Context
  * -----------------------------------------------------------------------------------------------*/
 type ComboBoxContext = {
   slots?: ReturnType<typeof comboBoxVariants>;
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
 };
 
 const ComboBoxContext = createContext<ComboBoxContext>({});
@@ -43,37 +43,53 @@ const ComboBoxContext = createContext<ComboBoxContext>({});
  * -----------------------------------------------------------------------------------------------*/
 type InputGroupInjectedProps = {
   className?: string;
-  render?: DOMRenderProps<"div", undefined>["render"];
+  render?: DOMRenderProps<'div', undefined>['render'];
   siblings?: ReactElement[];
 } & Record<string, unknown>;
 
-const inputGroupSlot = createCollectionSlot<InputGroupInjectedProps>("combo-box.inputGroup");
+const inputGroupSlot = createCollectionSlot<InputGroupInjectedProps>(
+  'combo-box.inputGroup',
+);
 
 const EMPTY_SIBLINGS: ReactElement[] = [];
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Root
  * -----------------------------------------------------------------------------------------------*/
-interface ComboBoxRootProps<T extends object, M extends "single" | "multiple" = "single">
-  extends ComponentPropsWithRef<typeof ComboBoxPrimitive<T, M>>, ComboBoxVariants {
+interface ComboBoxRootProps<
+  T extends object,
+  M extends 'single' | 'multiple' = 'single',
+>
+  extends
+    ComponentPropsWithRef<typeof ComboBoxPrimitive<T, M>>,
+    ComboBoxVariants {
   items?: Iterable<T>;
   /**
    * The variant of the combo box.
    * @default "primary"
    */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
 }
 
-const ComboBoxRoot = <T extends object = object, M extends "single" | "multiple" = "single">({
+const ComboBoxRoot = <
+  T extends object = object,
+  M extends 'single' | 'multiple' = 'single',
+>({
   children,
   className,
   fullWidth,
-  menuTrigger = "focus",
+  menuTrigger = 'focus',
   variant,
   ...props
 }: ComboBoxRootProps<T, M>) => {
-  const slots = React.useMemo(() => comboBoxVariants({fullWidth}), [fullWidth]);
-  const contextValue = React.useMemo(() => ({slots, variant}), [slots, variant]);
+  const slots = React.useMemo(
+    () => comboBoxVariants({ fullWidth }),
+    [fullWidth],
+  );
+  const contextValue = React.useMemo(
+    () => ({ slots, variant }),
+    [slots, variant],
+  );
 
   return (
     <FieldSlotsGate>
@@ -91,26 +107,30 @@ const ComboBoxRoot = <T extends object = object, M extends "single" | "multiple"
   );
 };
 
-ComboBoxRoot.displayName = "khulnasoft.comboBox";
+ComboBoxRoot.displayName = 'khulnasoft.comboBox';
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox InputGroup
  * -----------------------------------------------------------------------------------------------*/
 interface ComboBoxInputGroupProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ComboBoxInputGroup = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ComboBoxInputGroup = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   render,
   ...containerProps
 }: ComboBoxInputGroupProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ComboBoxInputGroupProps<E>>) => {
-  const childArray = Children.toArray(children).filter(isValidElement) as ReactElement[];
+  const childArray = Children.toArray(children).filter(
+    isValidElement,
+  ) as ReactElement[];
   // Trigger is last (Input + Trigger); inject only into it so Input stays out of the slot props.
   const trigger = childArray.at(-1);
   const siblings = childArray.slice(0, -1);
@@ -133,7 +153,7 @@ const ComboBoxInputGroup = <E extends keyof React.JSX.IntrinsicElements = "div">
   );
 };
 
-ComboBoxInputGroup.displayName = "khulnasoft.comboBox.InputGroup";
+ComboBoxInputGroup.displayName = 'khulnasoft.comboBox.InputGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Value
@@ -147,7 +167,7 @@ const ComboBoxValue = <T extends object = object>({
   className,
   ...props
 }: ComboBoxValueProps<T>) => {
-  const {slots} = use(ComboBoxContext);
+  const { slots } = use(ComboBoxContext);
 
   return (
     <ComboBoxValuePrimitive
@@ -160,7 +180,7 @@ const ComboBoxValue = <T extends object = object>({
   );
 };
 
-ComboBoxValue.displayName = "khulnasoft.comboBox.Value";
+ComboBoxValue.displayName = 'khulnasoft.comboBox.Value';
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Trigger
@@ -170,13 +190,20 @@ interface ComboBoxTriggerProps extends ButtonProps {
   children?: ReactNode;
 }
 
-const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) => {
-  const {slots} = use(ComboBoxContext);
+const ComboBoxTrigger = ({
+  children,
+  className,
+  ...props
+}: ComboBoxTriggerProps) => {
+  const { slots } = use(ComboBoxContext);
   const state = use(ComboBoxStateContext);
   const isHidden = useIsHidden();
   const [inputGroupProps, restProps] = inputGroupSlot.useSlot(props);
   const triggerClassName = useResolvedClassName(className, slots?.trigger());
-  const inputGroupClassName = useResolvedClassName(inputGroupProps?.className, slots?.inputGroup());
+  const inputGroupClassName = useResolvedClassName(
+    inputGroupProps?.className,
+    slots?.inputGroup(),
+  );
 
   if (!inputGroupProps) {
     return (
@@ -186,7 +213,9 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
         data-slot="combo-box-trigger"
         {...restProps}
       >
-        {children ?? <IconChevronDown data-slot="combo-box-trigger-default-icon" />}
+        {children ?? (
+          <IconChevronDown data-slot="combo-box-trigger-default-icon" />
+        )}
       </Button>
     );
   }
@@ -195,7 +224,11 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
     return null;
   }
 
-  const {render: containerRender, siblings = EMPTY_SIBLINGS, ...containerRest} = inputGroupProps;
+  const {
+    render: containerRender,
+    siblings = EMPTY_SIBLINGS,
+    ...containerRest
+  } = inputGroupProps;
 
   return (
     <GroupPrimitive
@@ -208,13 +241,17 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
           className: groupClassName,
           ref: groupRef,
           ...groupRest
-        } = renderProps as typeof renderProps & {ref?: React.Ref<HTMLDivElement>};
+        } = renderProps as typeof renderProps & {
+          ref?: React.Ref<HTMLDivElement>;
+        };
 
         return (
           <dom.div
             className={groupClassName}
             data-slot="combo-box-input-group"
-            render={containerRender as DOMRenderProps<"div", undefined>["render"]}
+            render={
+              containerRender as DOMRenderProps<'div', undefined>['render']
+            }
             {...(groupRest as React.HTMLAttributes<HTMLDivElement>)}
             ref={groupRef}
           >
@@ -225,7 +262,9 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
               data-slot="combo-box-trigger"
               {...restProps}
             >
-              {children ?? <IconChevronDown data-slot="combo-box-trigger-default-icon" />}
+              {children ?? (
+                <IconChevronDown data-slot="combo-box-trigger-default-icon" />
+              )}
             </Button>
           </dom.div>
         );
@@ -234,14 +273,14 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
   );
 };
 
-ComboBoxTrigger.displayName = "khulnasoft.comboBox.Trigger";
+ComboBoxTrigger.displayName = 'khulnasoft.comboBox.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Popover
  * -----------------------------------------------------------------------------------------------*/
 interface ComboBoxPopoverProps extends Omit<
   ComponentPropsWithRef<typeof PopoverPrimitive>,
-  "children"
+  'children'
 > {
   children: React.ReactNode;
 }
@@ -252,17 +291,20 @@ const ComboBoxPopover = ({
   defaultOpen,
   isExiting: isExitingProp,
   isOpen,
-  placement = "bottom",
+  placement = 'bottom',
   ref,
   ...props
 }: ComboBoxPopoverProps) => {
-  const {slots} = use(ComboBoxContext);
-  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
+  const { slots } = use(ComboBoxContext);
+  const { isExiting, ref: overlayRef } = usePopoverExitHold(
+    { ...props, defaultOpen, isOpen },
+    { ref },
+  );
 
   return (
     <SurfaceContext
       value={{
-        variant: "default" as SurfaceVariants["variant"],
+        variant: 'default' as SurfaceVariants['variant'],
       }}
     >
       <PopoverPrimitive
@@ -281,7 +323,7 @@ const ComboBoxPopover = ({
   );
 };
 
-ComboBoxPopover.displayName = "khulnasoft.comboBox.Popover";
+ComboBoxPopover.displayName = 'khulnasoft.comboBox.Popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

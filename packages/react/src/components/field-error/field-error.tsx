@@ -1,21 +1,27 @@
-"use client";
+'use client';
 
-import type {FieldErrorVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { FieldErrorVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {fieldErrorVariants} from "@khulnasoft/styles";
-import {useMemo} from "react";
-import {FieldError as FieldErrorPrimitive} from "react-aria-components/FieldError";
+import { fieldErrorVariants } from '@khulnasoft/styles';
+import { useMemo } from 'react';
+import { FieldError as FieldErrorPrimitive } from 'react-aria-components/FieldError';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * Field Error Root
  * -----------------------------------------------------------------------------------------------*/
 interface FieldErrorRootProps
-  extends ComponentPropsWithRef<typeof FieldErrorPrimitive>, FieldErrorVariants {}
+  extends
+    ComponentPropsWithRef<typeof FieldErrorPrimitive>,
+    FieldErrorVariants {}
 
-const FieldErrorRoot = ({children, className, ...rest}: FieldErrorRootProps) => {
+const FieldErrorRoot = ({
+  children,
+  className,
+  ...rest
+}: FieldErrorRootProps) => {
   const styles = useMemo(() => fieldErrorVariants(), []);
   const resolvedClassName = useResolvedClassName(className, styles);
 
@@ -31,11 +37,11 @@ const FieldErrorRoot = ({children, className, ...rest}: FieldErrorRootProps) => 
   );
 };
 
-FieldErrorRoot.displayName = "KhulnasoftUI.FieldError";
+FieldErrorRoot.displayName = 'KhulnasoftUI.FieldError';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {FieldErrorRoot};
+export { FieldErrorRoot };
 
-export type {FieldErrorRootProps};
+export type { FieldErrorRootProps };

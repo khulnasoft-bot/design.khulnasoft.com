@@ -1,17 +1,20 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {LinkVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { LinkVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {linkVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Link as LinkPrimitive} from "react-aria-components/Link";
+import { linkVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Link as LinkPrimitive } from 'react-aria-components/Link';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {ExternalLinkIcon} from "../icons";
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { ExternalLinkIcon } from '../icons';
 
 /* ------------------------------------------------------------------------------------------------
  * Link Context
@@ -25,11 +28,12 @@ const LinkContext = createContext<LinkContext>({});
 /* ------------------------------------------------------------------------------------------------
  * Link Root
  * --------------------------------------------------------------------------------------------- */
-interface LinkRootProps extends ComponentPropsWithRef<typeof LinkPrimitive>, LinkVariants {}
+interface LinkRootProps
+  extends ComponentPropsWithRef<typeof LinkPrimitive>, LinkVariants {}
 
-const LinkRoot = ({children, className, ...props}: LinkRootProps) => {
+const LinkRoot = ({ children, className, ...props }: LinkRootProps) => {
   const slots = React.useMemo(() => linkVariants(), []);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <LinkContext value={contextValue}>
@@ -44,24 +48,25 @@ const LinkRoot = ({children, className, ...props}: LinkRootProps) => {
   );
 };
 
-LinkRoot.displayName = "KhulnasoftUI.Link";
+LinkRoot.displayName = 'KhulnasoftUI.Link';
 
 /* ------------------------------------------------------------------------------------------------
  * Link Icon
  * --------------------------------------------------------------------------------------------- */
 interface LinkIconProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const LinkIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const LinkIcon = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...rest
-}: LinkIconProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof LinkIconProps<E>>) => {
-  const {slots} = use(LinkContext);
+}: LinkIconProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof LinkIconProps<E>>) => {
+  const { slots } = use(LinkContext);
 
   return (
     <dom.span
@@ -75,11 +80,11 @@ const LinkIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-LinkIcon.displayName = "KhulnasoftUI.Link.Icon";
+LinkIcon.displayName = 'KhulnasoftUI.Link.Icon';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {LinkRoot, LinkIcon};
+export { LinkRoot, LinkIcon };
 
-export type {LinkRootProps, LinkIconProps};
+export type { LinkRootProps, LinkIconProps };

@@ -1,36 +1,36 @@
-import type {VariantProps} from "tailwind-variants";
+import type { VariantProps } from 'tailwind-variants';
 
-import {tv} from "tailwind-variants";
+import { tv } from 'tailwind-variants';
 
 export const autocompleteVariants = tv({
   defaultVariants: {
     fullWidth: false,
-    variant: "primary",
+    variant: 'primary',
   },
   slots: {
-    base: "autocomplete",
-    clearButton: "autocomplete__clear-button",
-    filter: "autocomplete__filter",
-    indicator: "autocomplete__indicator",
-    indicatorButton: "autocomplete__indicator-button",
-    popover: "autocomplete__popover",
-    trigger: "autocomplete__trigger",
-    value: "autocomplete__value",
+    base: 'autocomplete',
+    clearButton: 'autocomplete__clear-button',
+    filter: 'autocomplete__filter',
+    indicator: 'autocomplete__indicator',
+    indicatorButton: 'autocomplete__indicator-button',
+    popover: 'autocomplete__popover',
+    trigger: 'autocomplete__trigger',
+    value: 'autocomplete__value',
   },
   variants: {
     fullWidth: {
       false: {},
       true: {
-        base: "autocomplete--full-width",
-        trigger: "autocomplete__trigger--full-width",
+        base: 'autocomplete--full-width',
+        trigger: 'autocomplete__trigger--full-width',
       },
     },
     variant: {
       primary: {
-        base: "autocomplete--primary",
+        base: 'autocomplete--primary',
       },
       secondary: {
-        base: "autocomplete--secondary",
+        base: 'autocomplete--secondary',
       },
     },
   },

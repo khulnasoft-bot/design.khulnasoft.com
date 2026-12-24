@@ -1,12 +1,18 @@
-import type {DateValue} from "@internationalized/date";
+import type { DateValue } from '@internationalized/date';
 
-import {cleanup, render, runAllTimers, screen, setupUser} from "@khulnasoft/testing/helpers";
-import {CalendarDate} from "@internationalized/date";
+import {
+  cleanup,
+  render,
+  runAllTimers,
+  screen,
+  setupUser,
+} from '@khulnasoft/testing/helpers';
+import { CalendarDate } from '@internationalized/date';
 
-import {DateField} from "@/components/date-field";
-import {DateRangePicker} from "@/components/date-range-picker";
-import {Label} from "@/components/label";
-import {RangeCalendar} from "@/components/range-calendar";
+import { DateField } from '@/components/date-field';
+import { DateRangePicker } from '@/components/date-range-picker';
+import { Label } from '@/components/label';
+import { RangeCalendar } from '@/components/range-calendar';
 
 type DateRange = {
   start: DateValue;
@@ -54,7 +60,9 @@ const renderDateRangePicker = (
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -66,12 +74,12 @@ const renderDateRangePicker = (
   );
 };
 
-describe("DateRangePicker", () => {
+describe('DateRangePicker', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
   });
 
   afterEach(() => {
@@ -80,36 +88,46 @@ describe("DateRangePicker", () => {
     vi.useRealTimers();
   });
 
-  it("exposes data-slots and BEM block", () => {
+  it('exposes data-slots and BEM block', () => {
     renderDateRangePicker();
 
-    const root = screen.getByTestId("date-range-picker");
+    const root = screen.getByTestId('date-range-picker');
 
-    expect(root).toHaveAttribute("data-slot", "date-range-picker");
-    expect(root.className).toEqual(expect.stringContaining("date-range-picker"));
-    expect(document.querySelector('[data-slot="date-range-picker-trigger"]')).not.toBeNull();
+    expect(root).toHaveAttribute('data-slot', 'date-range-picker');
+    expect(root.className).toEqual(
+      expect.stringContaining('date-range-picker'),
+    );
+    expect(
+      document.querySelector('[data-slot="date-range-picker-trigger"]'),
+    ).not.toBeNull();
     expect(
       document.querySelector('[data-slot="date-range-picker-range-separator"]'),
     ).not.toBeNull();
   });
 
-  it("supports opening and closing the range calendar popover", async () => {
+  it('supports opening and closing the range calendar popover', async () => {
     renderDateRangePicker();
 
-    await user.click(screen.getByRole("button", {name: /Open calendar/}));
+    await user.click(screen.getByRole('button', { name: /Open calendar/ }));
     runAllTimers();
 
-    expect(document.querySelector('[data-slot="date-range-picker-popover"]')).not.toBeNull();
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("button", {name: "Previous"})).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="date-range-picker-popover"]'),
+    ).not.toBeNull();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Previous' }),
+    ).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
-    expect(document.querySelector('[data-slot="date-range-picker-popover"]')).toBeNull();
+    expect(
+      document.querySelector('[data-slot="date-range-picker-popover"]'),
+    ).toBeNull();
   });
 
-  it("calls onChange when a date range is selected", async () => {
+  it('calls onChange when a date range is selected', async () => {
     const onChange = vi.fn();
 
     renderDateRangePicker({
@@ -120,14 +138,16 @@ describe("DateRangePicker", () => {
       onChange,
     });
 
-    await user.click(screen.getByRole("button", {name: /Open calendar/}));
+    await user.click(screen.getByRole('button', { name: /Open calendar/ }));
     runAllTimers();
 
-    const startCell = screen.getByRole("button", {
-      name: (accessibleName) => accessibleName.includes("10") && accessibleName.includes("August"),
+    const startCell = screen.getByRole('button', {
+      name: (accessibleName) =>
+        accessibleName.includes('10') && accessibleName.includes('August'),
     });
-    const endCell = screen.getByRole("button", {
-      name: (accessibleName) => accessibleName.includes("12") && accessibleName.includes("August"),
+    const endCell = screen.getByRole('button', {
+      name: (accessibleName) =>
+        accessibleName.includes('12') && accessibleName.includes('August'),
     });
 
     await user.click(startCell);
@@ -138,7 +158,7 @@ describe("DateRangePicker", () => {
     expect(onChange).toHaveBeenCalled();
     const value = onChange.mock.calls.at(-1)?.[0] as DateRange;
 
-    expect(value.start.toString()).toBe("2026-08-10");
-    expect(value.end.toString()).toBe("2026-08-12");
+    expect(value.start.toString()).toBe('2026-08-10');
+    expect(value.end.toString()).toBe('2026-08-12');
   });
 });

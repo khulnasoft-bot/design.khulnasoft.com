@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ColorSliderOutput,
   ColorSliderRoot,
   ColorSliderThumb,
   ColorSliderTrack,
-} from "./color-slider";
+} from './color-slider';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -28,7 +28,12 @@ export type ColorSlider = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ColorSliderRoot, ColorSliderOutput, ColorSliderTrack, ColorSliderThumb};
+export {
+  ColorSliderRoot,
+  ColorSliderOutput,
+  ColorSliderTrack,
+  ColorSliderThumb,
+};
 
 export type {
   ColorSliderRootProps,
@@ -43,11 +48,11 @@ export type {
   HSLHSBSharedChannel,
   AlphaChannel,
   ColorSliderChannelProps,
-} from "./color-slider";
+} from './color-slider';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorSliderVariants} from "@khulnasoft/styles";
+export { colorSliderVariants } from '@khulnasoft/styles';
 
-export type {ColorSliderVariants} from "@khulnasoft/styles";
+export type { ColorSliderVariants } from '@khulnasoft/styles';

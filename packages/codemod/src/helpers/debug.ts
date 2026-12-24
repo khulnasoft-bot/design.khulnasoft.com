@@ -1,3 +1,3 @@
 export const DEBUG = {
-  enabled: false
+  enabled: false,
 };

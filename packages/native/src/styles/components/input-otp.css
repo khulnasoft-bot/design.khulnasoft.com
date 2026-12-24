@@ -83,6 +83,10 @@
     height: calc(var(--spacing) * 0.5);
     width: calc(var(--spacing) * 2);
     border-radius: 9999px;
-    background-color: color-mix(in oklab, var(--color-separator) 50%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--color-separator) 50%,
+      transparent
+    );
   }
 }

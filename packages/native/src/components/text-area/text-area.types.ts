@@ -1,4 +1,4 @@
-import type {InputProps, InputRef} from "../input/input.types";
+import type { InputProps, InputRef } from '../input/input.types';
 
 /**
  * Props for the TextArea component

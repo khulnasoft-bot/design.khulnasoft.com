@@ -1,38 +1,41 @@
-"use client";
+'use client';
 
-import type {ColorSliderVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {ColorSliderRenderProps, ColorSpace} from "react-aria-components/ColorSlider";
+import type { ColorSliderVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type {
+  ColorSliderRenderProps,
+  ColorSpace,
+} from 'react-aria-components/ColorSlider';
 
-import {colorSliderVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { colorSliderVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   ColorSlider as ColorSliderPrimitive,
   ColorThumb as ColorThumbPrimitive,
   SliderOutput as SliderOutputPrimitive,
   SliderTrack as SliderTrackPrimitive,
-} from "react-aria-components/ColorSlider";
+} from 'react-aria-components/ColorSlider';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Channel Types
  * -----------------------------------------------------------------------------------------------*/
 
 /** Channels available in HSL color space */
-type HSLChannel = "hue" | "saturation" | "lightness" | "alpha";
+type HSLChannel = 'hue' | 'saturation' | 'lightness' | 'alpha';
 
 /** Channels available in HSB color space */
-type HSBChannel = "hue" | "saturation" | "brightness" | "alpha";
+type HSBChannel = 'hue' | 'saturation' | 'brightness' | 'alpha';
 
 /** Channels available in RGB color space */
-type RGBChannel = "red" | "green" | "blue" | "alpha";
+type RGBChannel = 'red' | 'green' | 'blue' | 'alpha';
 
 /** Channels shared between HSL and HSB (but NOT RGB) */
-type HSLHSBSharedChannel = "hue" | "saturation";
+type HSLHSBSharedChannel = 'hue' | 'saturation';
 
 /** Alpha channel works across ALL color spaces */
-type AlphaChannel = "alpha";
+type AlphaChannel = 'alpha';
 
 /**
  * Discriminated union type for valid channel/colorSpace combinations.
@@ -40,11 +43,11 @@ type AlphaChannel = "alpha";
  * `channel="red"` with `colorSpace="hsl"` or `channel="saturation"` with `colorSpace="rgb"`.
  */
 type ColorSliderChannelProps =
-  | {channel: HSLChannel; colorSpace?: "hsl"}
-  | {channel: HSBChannel; colorSpace?: "hsb"}
-  | {channel: RGBChannel; colorSpace?: "rgb"}
-  | {channel: HSLHSBSharedChannel; colorSpace?: "hsl" | "hsb"}
-  | {channel: AlphaChannel; colorSpace?: ColorSpace};
+  | { channel: HSLChannel; colorSpace?: 'hsl' }
+  | { channel: HSBChannel; colorSpace?: 'hsb' }
+  | { channel: RGBChannel; colorSpace?: 'rgb' }
+  | { channel: HSLHSBSharedChannel; colorSpace?: 'hsl' | 'hsb' }
+  | { channel: AlphaChannel; colorSpace?: ColorSpace };
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Validation Utilities
@@ -52,22 +55,25 @@ type ColorSliderChannelProps =
 
 /** Maps channels to their required color space (for channels that are color-space specific) */
 const CHANNEL_TO_REQUIRED_COLORSPACE: Partial<Record<string, ColorSpace>> = {
-  red: "rgb",
-  green: "rgb",
-  blue: "rgb",
-  lightness: "hsl",
-  brightness: "hsb",
+  red: 'rgb',
+  green: 'rgb',
+  blue: 'rgb',
+  lightness: 'hsl',
+  brightness: 'hsb',
 };
 
 /** Channels that only work with HSL or HSB (not RGB) */
-const HSL_HSB_ONLY_CHANNELS = new Set(["hue", "saturation"]);
+const HSL_HSB_ONLY_CHANNELS = new Set(['hue', 'saturation']);
 
 /**
  * `getValidColorSpace` runs in the render body, so an unguarded warning would fire on
  * every render of a misconfigured slider in production builds.
  */
 function warnInDev(message: string) {
-  if (typeof process !== "undefined" && process.env?.["NODE_ENV"] !== "production") {
+  if (
+    typeof process !== 'undefined' &&
+    process.env?.['NODE_ENV'] !== 'production'
+  ) {
     // eslint-disable-next-line no-console
     console.warn(message);
   }
@@ -77,7 +83,10 @@ function warnInDev(message: string) {
  * Validates and returns a valid colorSpace for the given channel.
  * If an invalid combination is detected, logs a warning and returns the correct colorSpace.
  */
-function getValidColorSpace(channel: string, colorSpace?: ColorSpace): ColorSpace | undefined {
+function getValidColorSpace(
+  channel: string,
+  colorSpace?: ColorSpace,
+): ColorSpace | undefined {
   // Check if channel requires a specific color space (e.g., "red" requires "rgb")
   const requiredSpace = CHANNEL_TO_REQUIRED_COLORSPACE[channel];
 
@@ -91,13 +100,13 @@ function getValidColorSpace(channel: string, colorSpace?: ColorSpace): ColorSpac
   }
 
   // Check if channel is HSL/HSB only (hue, saturation) but RGB was specified
-  if (HSL_HSB_ONLY_CHANNELS.has(channel) && colorSpace === "rgb") {
+  if (HSL_HSB_ONLY_CHANNELS.has(channel) && colorSpace === 'rgb') {
     warnInDev(
       `[KhulnasoftUI ColorSlider] Invalid combination: channel="${channel}" is not available in RGB color space. ` +
         `Use colorSpace="hsl" or colorSpace="hsb" instead. Auto-correcting to "hsl".`,
     );
 
-    return "hsl";
+    return 'hsl';
   }
 
   return colorSpace;
@@ -119,7 +128,10 @@ const ColorSliderContext = createContext<ColorSliderContext>({});
  * -----------------------------------------------------------------------------------------------*/
 interface ColorSliderRootBaseProps
   extends
-    Omit<ComponentPropsWithRef<typeof ColorSliderPrimitive>, "channel" | "colorSpace">,
+    Omit<
+      ComponentPropsWithRef<typeof ColorSliderPrimitive>,
+      'channel' | 'colorSpace'
+    >,
     ColorSliderVariants {}
 
 type ColorSliderRootProps = ColorSliderRootBaseProps & ColorSliderChannelProps;
@@ -129,7 +141,7 @@ const ColorSliderRoot = ({
   children,
   className,
   colorSpace,
-  orientation = "horizontal",
+  orientation = 'horizontal',
   ...props
 }: ColorSliderRootProps) => {
   const slots = React.useMemo(() => colorSliderVariants({}), []);
@@ -147,23 +159,29 @@ const ColorSliderRoot = ({
       className={useResolvedClassName(className, slots.base())}
     >
       {(values) => (
-        <ColorSliderContext value={{channel, slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <ColorSliderContext value={{ channel, slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </ColorSliderContext>
       )}
     </ColorSliderPrimitive>
   );
 };
 
-ColorSliderRoot.displayName = "KhulnasoftUI.ColorSlider";
+ColorSliderRoot.displayName = 'KhulnasoftUI.ColorSlider';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Output
  * -----------------------------------------------------------------------------------------------*/
-interface ColorSliderOutputProps extends ComponentPropsWithRef<typeof SliderOutputPrimitive> {}
+interface ColorSliderOutputProps extends ComponentPropsWithRef<
+  typeof SliderOutputPrimitive
+> {}
 
-const ColorSliderOutput = ({children, className, ...props}: ColorSliderOutputProps) => {
-  const {slots} = use(ColorSliderContext);
+const ColorSliderOutput = ({
+  children,
+  className,
+  ...props
+}: ColorSliderOutputProps) => {
+  const { slots } = use(ColorSliderContext);
 
   return (
     <SliderOutputPrimitive
@@ -171,27 +189,34 @@ const ColorSliderOutput = ({children, className, ...props}: ColorSliderOutputPro
       data-slot="color-slider-output"
       {...props}
     >
-      {children ? children : ({state}) => state.getThumbValueLabel(0)}
+      {children ? children : ({ state }) => state.getThumbValueLabel(0)}
     </SliderOutputPrimitive>
   );
 };
 
-ColorSliderOutput.displayName = "KhulnasoftUI.ColorSlider.Output";
+ColorSliderOutput.displayName = 'KhulnasoftUI.ColorSlider.Output';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Track
  * -----------------------------------------------------------------------------------------------*/
-interface ColorSliderTrackProps extends ComponentPropsWithRef<typeof SliderTrackPrimitive> {}
+interface ColorSliderTrackProps extends ComponentPropsWithRef<
+  typeof SliderTrackPrimitive
+> {}
 
-const ColorSliderTrack = ({children, className, style, ...props}: ColorSliderTrackProps) => {
-  const {channel, slots, state} = use(ColorSliderContext);
+const ColorSliderTrack = ({
+  children,
+  className,
+  style,
+  ...props
+}: ColorSliderTrackProps) => {
+  const { channel, slots, state } = use(ColorSliderContext);
   // Calculate start and end colors for the gradient edge caps
   const displayColor = state?.state?.getDisplayColor();
 
   const edgeColors = React.useMemo(() => {
     // Access color through state.state.value (ColorSliderState.value)
     if (!displayColor || !channel) {
-      return {end: "transparent", start: "transparent"};
+      return { end: 'transparent', start: 'transparent' };
     }
 
     const range = displayColor.getChannelRange(
@@ -209,8 +234,8 @@ const ColorSliderTrack = ({children, className, style, ...props}: ColorSliderTra
     );
 
     return {
-      end: endColor.toString("css"),
-      start: startColor.toString("css"),
+      end: endColor.toString('css'),
+      start: startColor.toString('css'),
     };
   }, [channel, displayColor]);
 
@@ -218,13 +243,15 @@ const ColorSliderTrack = ({children, className, style, ...props}: ColorSliderTra
     <SliderTrackPrimitive
       className={useResolvedClassName(className, slots?.track())}
       data-slot="color-slider-track"
-      style={({defaultStyle, ...rest}) => ({
+      style={({ defaultStyle, ...rest }) => ({
         // Add transparency checkerboard pattern for alpha channel
         background: `${defaultStyle.background}, repeating-conic-gradient(#efefef 0% 25%, #f7f7f7 0% 50%) 50% / 16px 16px`,
         // Pass edge colors as CSS custom properties for ::before and ::after
-        "--track-end-color": edgeColors.end,
-        "--track-start-color": edgeColors.start,
-        ...(typeof style === "function" ? style({defaultStyle, ...rest}) : style),
+        '--track-end-color': edgeColors.end,
+        '--track-start-color': edgeColors.start,
+        ...(typeof style === 'function'
+          ? style({ defaultStyle, ...rest })
+          : style),
       })}
       {...props}
     >
@@ -233,24 +260,33 @@ const ColorSliderTrack = ({children, className, style, ...props}: ColorSliderTra
   );
 };
 
-ColorSliderTrack.displayName = "KhulnasoftUI.ColorSlider.Track";
+ColorSliderTrack.displayName = 'KhulnasoftUI.ColorSlider.Track';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Thumb
  * -----------------------------------------------------------------------------------------------*/
-interface ColorSliderThumbProps extends ComponentPropsWithRef<typeof ColorThumbPrimitive> {}
+interface ColorSliderThumbProps extends ComponentPropsWithRef<
+  typeof ColorThumbPrimitive
+> {}
 
-const ColorSliderThumb = ({children, className, style, ...props}: ColorSliderThumbProps) => {
-  const {slots} = use(ColorSliderContext);
+const ColorSliderThumb = ({
+  children,
+  className,
+  style,
+  ...props
+}: ColorSliderThumbProps) => {
+  const { slots } = use(ColorSliderContext);
 
   return (
     <ColorThumbPrimitive
       className={useResolvedClassName(className, slots?.thumb())}
       data-slot="color-slider-thumb"
-      style={({defaultStyle, isDisabled, ...rest}) => ({
+      style={({ defaultStyle, isDisabled, ...rest }) => ({
         ...defaultStyle,
         backgroundColor: isDisabled ? undefined : defaultStyle.backgroundColor,
-        ...(typeof style === "function" ? style({defaultStyle, isDisabled, ...rest}) : style),
+        ...(typeof style === 'function'
+          ? style({ defaultStyle, isDisabled, ...rest })
+          : style),
       })}
       {...props}
     >
@@ -259,12 +295,17 @@ const ColorSliderThumb = ({children, className, style, ...props}: ColorSliderThu
   );
 };
 
-ColorSliderThumb.displayName = "KhulnasoftUI.ColorSlider.Thumb";
+ColorSliderThumb.displayName = 'KhulnasoftUI.ColorSlider.Thumb';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ColorSliderRoot, ColorSliderOutput, ColorSliderTrack, ColorSliderThumb};
+export {
+  ColorSliderRoot,
+  ColorSliderOutput,
+  ColorSliderTrack,
+  ColorSliderThumb,
+};
 
 export type {
   ColorSliderRootProps,

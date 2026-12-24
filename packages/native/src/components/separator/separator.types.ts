@@ -1,16 +1,16 @@
-import type {ViewProps} from "react-native";
+import type { ViewProps } from 'react-native';
 
 /**
  * Orientation of the separator
  * @default 'horizontal'
  */
-export type SeparatorOrientation = "horizontal" | "vertical";
+export type SeparatorOrientation = 'horizontal' | 'vertical';
 
 /**
  * Variant style of the separator
  * @default 'thin'
  */
-export type SeparatorVariant = "thin" | "thick";
+export type SeparatorVariant = 'thin' | 'thick';
 
 /**
  * Props for the Separator component

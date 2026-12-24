@@ -1,29 +1,32 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {DatePickerVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {DateValue} from "react-aria-components/Calendar";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { DatePickerVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { DateValue } from 'react-aria-components/Calendar';
 
-import {datePickerVariants} from "@khulnasoft/styles";
-import React, {createContext, use, useEffect, useRef} from "react";
-import {mergeRefs} from "react-aria/mergeRefs";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
+import { datePickerVariants } from '@khulnasoft/styles';
+import React, { createContext, use, useEffect, useRef } from 'react';
+import { mergeRefs } from 'react-aria/mergeRefs';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
 import {
   DatePicker as DatePickerPrimitive,
   Popover as PopoverPrimitive,
-} from "react-aria-components/DatePicker";
-import {DialogContext} from "react-aria-components/Dialog";
-import {PopoverContext} from "react-aria-components/Popover";
-import {useSlottedContext} from "react-aria-components/slots";
+} from 'react-aria-components/DatePicker';
+import { DialogContext } from 'react-aria-components/Dialog';
+import { PopoverContext } from 'react-aria-components/Popover';
+import { useSlottedContext } from 'react-aria-components/slots';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
-import {IconCalendar} from "../icons";
-import {SurfaceContext} from "../surface";
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { usePopoverExitHold } from '../../utils/use-popover-exit-hold';
+import { IconCalendar } from '../icons';
+import { SurfaceContext } from '../surface';
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Context
@@ -34,14 +37,16 @@ type DatePickerContext = {
 };
 
 const DatePickerContext = createContext<DatePickerContext>({
-  triggerRef: {current: null},
+  triggerRef: { current: null },
 });
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Root
  * -----------------------------------------------------------------------------------------------*/
 interface DatePickerRootProps<T extends DateValue>
-  extends ComponentPropsWithRef<typeof DatePickerPrimitive<T>>, DatePickerVariants {}
+  extends
+    ComponentPropsWithRef<typeof DatePickerPrimitive<T>>,
+    DatePickerVariants {}
 
 const DatePickerRoot = <T extends DateValue>({
   children,
@@ -63,10 +68,10 @@ const DatePickerRoot = <T extends DateValue>({
       }
     };
 
-    window.addEventListener("keydown", handleGlobalKeyDown, true);
+    window.addEventListener('keydown', handleGlobalKeyDown, true);
 
     return () => {
-      window.removeEventListener("keydown", handleGlobalKeyDown, true);
+      window.removeEventListener('keydown', handleGlobalKeyDown, true);
     };
   }, [isOpen]);
 
@@ -83,7 +88,10 @@ const DatePickerRoot = <T extends DateValue>({
     onOpenChange?.(nextIsOpen);
   };
 
-  const contextValue = React.useMemo(() => ({slots, triggerRef}), [slots, triggerRef]);
+  const contextValue = React.useMemo(
+    () => ({ slots, triggerRef }),
+    [slots, triggerRef],
+  );
 
   return (
     <DatePickerContext value={contextValue}>
@@ -100,15 +108,22 @@ const DatePickerRoot = <T extends DateValue>({
   );
 };
 
-DatePickerRoot.displayName = "KhulnasoftUI.DatePicker";
+DatePickerRoot.displayName = 'KhulnasoftUI.DatePicker';
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Trigger
  * -----------------------------------------------------------------------------------------------*/
-interface DatePickerTriggerProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {}
+interface DatePickerTriggerProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {}
 
-const DatePickerTrigger = ({children, className, ref, ...props}: DatePickerTriggerProps) => {
-  const {slots, triggerRef} = use(DatePickerContext);
+const DatePickerTrigger = ({
+  children,
+  className,
+  ref,
+  ...props
+}: DatePickerTriggerProps) => {
+  const { slots, triggerRef } = use(DatePickerContext);
 
   const contextRefCallback = React.useCallback(
     (node: HTMLButtonElement | null) => {
@@ -133,25 +148,30 @@ const DatePickerTrigger = ({children, className, ref, ...props}: DatePickerTrigg
   );
 };
 
-DatePickerTrigger.displayName = "KhulnasoftUI.DatePicker.Trigger";
+DatePickerTrigger.displayName = 'KhulnasoftUI.DatePicker.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Trigger Indicator
  * -----------------------------------------------------------------------------------------------*/
 interface DatePickerTriggerIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: React.ReactNode;
   className?: string;
 }
 
-const DatePickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const DatePickerTriggerIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: DatePickerTriggerIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof DatePickerTriggerIndicatorProps<E>>) => {
-  const {slots} = use(DatePickerContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof DatePickerTriggerIndicatorProps<E>
+  >) => {
+  const { slots } = use(DatePickerContext);
 
   return (
     <dom.span
@@ -165,14 +185,15 @@ const DatePickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-DatePickerTriggerIndicator.displayName = "KhulnasoftUI.DatePicker.TriggerIndicator";
+DatePickerTriggerIndicator.displayName =
+  'KhulnasoftUI.DatePicker.TriggerIndicator';
 
 /* -------------------------------------------------------------------------------------------------
  * DatePicker Popover
  * -----------------------------------------------------------------------------------------------*/
 interface DatePickerPopoverProps extends Omit<
   ComponentPropsWithRef<typeof PopoverPrimitive>,
-  "children"
+  'children'
 > {
   children: React.ReactNode;
 }
@@ -183,21 +204,24 @@ const DatePickerPopover = ({
   defaultOpen,
   isExiting: isExitingProp,
   isOpen,
-  placement = "bottom",
+  placement = 'bottom',
   ref,
   render,
   ...props
 }: DatePickerPopoverProps) => {
-  const {slots} = use(DatePickerContext);
+  const { slots } = use(DatePickerContext);
   const dialogProps = useSlottedContext(DialogContext);
   const popoverContext = useSlottedContext(PopoverContext, props.slot);
   const resolvedRender = render ?? popoverContext?.render;
-  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
+  const { isExiting, ref: overlayRef } = usePopoverExitHold(
+    { ...props, defaultOpen, isOpen },
+    { ref },
+  );
 
   return (
     <SurfaceContext
       value={{
-        variant: "default" as SurfaceVariants["variant"],
+        variant: 'default' as SurfaceVariants['variant'],
       }}
     >
       <PopoverPrimitive
@@ -212,17 +236,23 @@ const DatePickerPopover = ({
         render={(domProps, values) => {
           // Name RAC's automatic dialog without inserting a layout-changing wrapper.
           const popoverProps =
-            domProps.role === "dialog"
+            domProps.role === 'dialog'
               ? {
                   ...domProps,
                   id: domProps.id ?? dialogProps?.id,
-                  "aria-labelledby":
-                    domProps["aria-labelledby"] ??
-                    (domProps["aria-label"] ? undefined : dialogProps?.["aria-labelledby"]),
+                  'aria-labelledby':
+                    domProps['aria-labelledby'] ??
+                    (domProps['aria-label']
+                      ? undefined
+                      : dialogProps?.['aria-labelledby']),
                 }
               : domProps;
 
-          return resolvedRender ? resolvedRender(popoverProps, values) : <div {...popoverProps} />;
+          return resolvedRender ? (
+            resolvedRender(popoverProps, values)
+          ) : (
+            <div {...popoverProps} />
+          );
         }}
       >
         {children}
@@ -231,12 +261,17 @@ const DatePickerPopover = ({
   );
 };
 
-DatePickerPopover.displayName = "KhulnasoftUI.DatePicker.Popover";
+DatePickerPopover.displayName = 'KhulnasoftUI.DatePicker.Popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {DatePickerRoot, DatePickerTrigger, DatePickerTriggerIndicator, DatePickerPopover};
+export {
+  DatePickerRoot,
+  DatePickerTrigger,
+  DatePickerTriggerIndicator,
+  DatePickerPopover,
+};
 
 export type {
   DatePickerRootProps,

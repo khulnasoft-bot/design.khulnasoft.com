@@ -1,10 +1,10 @@
-import {useEffect} from "react";
-import type {DevInfoConfig} from "../../../providers/khulnasoft-ui-native/types";
+import { useEffect } from 'react';
+import type { DevInfoConfig } from '../../../providers/khulnasoft-ui-native/types';
 
 const LOG_COLOR = {
-  BLUE: "\x1b[34m",
-  YELLOW: "\x1b[33m",
-  RESET: "\x1b[0m",
+  BLUE: '\x1b[34m',
+  YELLOW: '\x1b[33m',
+  RESET: '\x1b[0m',
 };
 
 /**
@@ -18,7 +18,7 @@ const LOG_COLOR = {
  * @param {DevInfoConfig} [devInfo] - Developer information configuration
  */
 export function useDevInfo(devInfo?: DevInfoConfig): void {
-  const {stylingPrinciples = true} = devInfo || {};
+  const { stylingPrinciples = true } = devInfo || {};
 
   useEffect(() => {
     if (__DEV__ && stylingPrinciples) {

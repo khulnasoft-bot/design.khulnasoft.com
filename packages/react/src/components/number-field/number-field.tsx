@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import type {NumberFieldVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { NumberFieldVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {numberFieldVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
-import {Group as GroupPrimitive} from "react-aria-components/Group";
-import {Input as InputPrimitive} from "react-aria-components/Input";
-import {NumberField as NumberFieldPrimitive} from "react-aria-components/NumberField";
+import { numberFieldVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
+import { Group as GroupPrimitive } from 'react-aria-components/Group';
+import { Input as InputPrimitive } from 'react-aria-components/Input';
+import { NumberField as NumberFieldPrimitive } from 'react-aria-components/NumberField';
 
-import {useResolvedClassName} from "../../utils/compose";
-import {IconMinus, IconPlus} from "../icons";
+import { useResolvedClassName } from '../../utils/compose';
+import { IconMinus, IconPlus } from '../icons';
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Context
@@ -26,7 +26,9 @@ const NumberFieldContext = createContext<NumberFieldContext>({});
  * NumberField Root
  * -----------------------------------------------------------------------------------------------*/
 interface NumberFieldRootProps
-  extends ComponentPropsWithRef<typeof NumberFieldPrimitive>, NumberFieldVariants {}
+  extends
+    ComponentPropsWithRef<typeof NumberFieldPrimitive>,
+    NumberFieldVariants {}
 
 const NumberFieldRoot = ({
   children,
@@ -36,10 +38,10 @@ const NumberFieldRoot = ({
   ...props
 }: NumberFieldRootProps) => {
   const slots = React.useMemo(
-    () => numberFieldVariants({fullWidth, variant}),
+    () => numberFieldVariants({ fullWidth, variant }),
     [fullWidth, variant],
   );
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <NumberFieldContext value={contextValue}>
@@ -54,15 +56,21 @@ const NumberFieldRoot = ({
   );
 };
 
-NumberFieldRoot.displayName = "KhulnasoftUI.NumberField";
+NumberFieldRoot.displayName = 'KhulnasoftUI.NumberField';
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Group
  * -----------------------------------------------------------------------------------------------*/
-interface NumberFieldGroupProps extends ComponentPropsWithRef<typeof GroupPrimitive> {}
+interface NumberFieldGroupProps extends ComponentPropsWithRef<
+  typeof GroupPrimitive
+> {}
 
-const NumberFieldGroup = ({children, className, ...props}: NumberFieldGroupProps) => {
-  const {slots} = use(NumberFieldContext);
+const NumberFieldGroup = ({
+  children,
+  className,
+  ...props
+}: NumberFieldGroupProps) => {
+  const { slots } = use(NumberFieldContext);
 
   return (
     <GroupPrimitive
@@ -75,15 +83,17 @@ const NumberFieldGroup = ({children, className, ...props}: NumberFieldGroupProps
   );
 };
 
-NumberFieldGroup.displayName = "KhulnasoftUI.NumberField.Group";
+NumberFieldGroup.displayName = 'KhulnasoftUI.NumberField.Group';
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Input
  * -----------------------------------------------------------------------------------------------*/
-interface NumberFieldInputProps extends ComponentPropsWithRef<typeof InputPrimitive> {}
+interface NumberFieldInputProps extends ComponentPropsWithRef<
+  typeof InputPrimitive
+> {}
 
-const NumberFieldInput = ({className, ...props}: NumberFieldInputProps) => {
-  const {slots} = use(NumberFieldContext);
+const NumberFieldInput = ({ className, ...props }: NumberFieldInputProps) => {
+  const { slots } = use(NumberFieldContext);
 
   return (
     <InputPrimitive
@@ -94,19 +104,21 @@ const NumberFieldInput = ({className, ...props}: NumberFieldInputProps) => {
   );
 };
 
-NumberFieldInput.displayName = "KhulnasoftUI.NumberField.Input";
+NumberFieldInput.displayName = 'KhulnasoftUI.NumberField.Input';
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Increment Button
  * -----------------------------------------------------------------------------------------------*/
-interface NumberFieldIncrementButtonProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {}
+interface NumberFieldIncrementButtonProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {}
 
 const NumberFieldIncrementButton = ({
   children,
   className,
   ...props
 }: NumberFieldIncrementButtonProps) => {
-  const {slots} = use(NumberFieldContext);
+  const { slots } = use(NumberFieldContext);
 
   return (
     <ButtonPrimitive
@@ -124,19 +136,22 @@ const NumberFieldIncrementButton = ({
   );
 };
 
-NumberFieldIncrementButton.displayName = "KhulnasoftUI.NumberField.IncrementButton";
+NumberFieldIncrementButton.displayName =
+  'KhulnasoftUI.NumberField.IncrementButton';
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Decrement Button
  * -----------------------------------------------------------------------------------------------*/
-interface NumberFieldDecrementButtonProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {}
+interface NumberFieldDecrementButtonProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {}
 
 const NumberFieldDecrementButton = ({
   children,
   className,
   ...props
 }: NumberFieldDecrementButtonProps) => {
-  const {slots} = use(NumberFieldContext);
+  const { slots } = use(NumberFieldContext);
 
   return (
     <ButtonPrimitive
@@ -154,7 +169,8 @@ const NumberFieldDecrementButton = ({
   );
 };
 
-NumberFieldDecrementButton.displayName = "KhulnasoftUI.NumberField.DecrementButton";
+NumberFieldDecrementButton.displayName =
+  'KhulnasoftUI.NumberField.DecrementButton';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

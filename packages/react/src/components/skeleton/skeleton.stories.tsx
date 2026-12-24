@@ -1,22 +1,22 @@
-import type {SkeletonProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { SkeletonProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Skeleton} from "./index";
+import { Skeleton } from './index';
 
 export default {
   argTypes: {
     animationType: {
-      control: "select",
-      options: ["shimmer", "pulse", "none"],
+      control: 'select',
+      options: ['shimmer', 'pulse', 'none'],
     },
   },
   component: Skeleton,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Feedback/Skeleton",
+  title: 'Components/Feedback/Skeleton',
 } as Meta<typeof Skeleton>;
 
 const defaultArgs: SkeletonProps = {};
@@ -61,7 +61,7 @@ export const Grid = {
 export const SingleShimmer = {
   args: {
     ...defaultArgs,
-    animationType: "none",
+    animationType: 'none',
   },
   render: SingleShimmerTemplate,
 };

@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   DateInputGroupInput,
@@ -7,7 +7,7 @@ import {
   DateInputGroupRoot,
   DateInputGroupSegment,
   DateInputGroupSuffix,
-} from "./date-input-group";
+} from './date-input-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -51,11 +51,11 @@ export type {
   DateInputGroupSegmentProps,
   DateInputGroupPrefixProps,
   DateInputGroupSuffixProps,
-} from "./date-input-group";
+} from './date-input-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dateInputGroupVariants} from "@khulnasoft/styles";
+export { dateInputGroupVariants } from '@khulnasoft/styles';
 
-export type {DateInputGroupVariants} from "@khulnasoft/styles";
+export type { DateInputGroupVariants } from '@khulnasoft/styles';

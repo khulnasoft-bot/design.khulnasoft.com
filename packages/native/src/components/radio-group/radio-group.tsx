@@ -1,32 +1,44 @@
-import {forwardRef, useCallback, useMemo} from "react";
+import { forwardRef, useCallback, useMemo } from 'react';
 
-import {AnimationSettingsProvider, FormFieldProvider} from "../../helpers/internal/contexts";
-import {childrenToString} from "../../helpers/internal/utils";
-import * as RadioGroupPrimitives from "../../primitives/radio-group";
-import Label from "../label/label";
-import Radio from "../radio/radio";
-import {useRadioGroupRootAnimation} from "./radio-group.animation";
-import {DISPLAY_NAME} from "./radio-group.constants";
-import {RadioGroupItemProvider} from "./radio-group.context";
-import {radioGroupClassNames} from "./radio-group.styles";
+import {
+  AnimationSettingsProvider,
+  FormFieldProvider,
+} from '../../helpers/internal/contexts';
+import { childrenToString } from '../../helpers/internal/utils';
+import * as RadioGroupPrimitives from '../../primitives/radio-group';
+import Label from '../label/label';
+import Radio from '../radio/radio';
+import { useRadioGroupRootAnimation } from './radio-group.animation';
+import { DISPLAY_NAME } from './radio-group.constants';
+import { RadioGroupItemProvider } from './radio-group.context';
+import { radioGroupClassNames } from './radio-group.styles';
 import type {
   RadioGroupItemProps,
   RadioGroupItemRenderProps,
   RadioGroupProps,
-} from "./radio-group.types";
+} from './radio-group.types';
 
 const useRadioGroup = RadioGroupPrimitives.useRadioGroupContext;
 
 // --------------------------------------------------
 
-const RadioGroupRoot = forwardRef<RadioGroupPrimitives.RootRef, RadioGroupProps>((props, ref) => {
-  const {className, isDisabled = false, isInvalid = false, animation, ...restProps} = props;
+const RadioGroupRoot = forwardRef<
+  RadioGroupPrimitives.RootRef,
+  RadioGroupProps
+>((props, ref) => {
+  const {
+    className,
+    isDisabled = false,
+    isInvalid = false,
+    animation,
+    ...restProps
+  } = props;
 
   const rootClassName = radioGroupClassNames.root({
     className,
   });
 
-  const {isAllAnimationsDisabled} = useRadioGroupRootAnimation({
+  const { isAllAnimationsDisabled } = useRadioGroupRootAnimation({
     animation,
   });
 
@@ -64,91 +76,108 @@ const RadioGroupRoot = forwardRef<RadioGroupPrimitives.RootRef, RadioGroupProps>
 
 // --------------------------------------------------
 
-const RadioGroupItem = forwardRef<RadioGroupPrimitives.ItemRef, RadioGroupItemProps>(
-  (props, ref) => {
-    const {children, value, isDisabled, isInvalid, variant, className, ...restProps} = props;
+const RadioGroupItem = forwardRef<
+  RadioGroupPrimitives.ItemRef,
+  RadioGroupItemProps
+>((props, ref) => {
+  const {
+    children,
+    value,
+    isDisabled,
+    isInvalid,
+    variant,
+    className,
+    ...restProps
+  } = props;
 
-    const stringifiedChildren =
-      typeof children === "function" ? null : childrenToString(children as React.ReactNode);
+  const stringifiedChildren =
+    typeof children === 'function'
+      ? null
+      : childrenToString(children as React.ReactNode);
 
-    const {
-      value: groupValue,
-      onValueChange: groupOnValueChange,
-      isInvalid: groupIsInvalid,
-      isDisabled: groupIsDisabled,
-      variant: groupVariant,
-    } = useRadioGroup();
+  const {
+    value: groupValue,
+    onValueChange: groupOnValueChange,
+    isInvalid: groupIsInvalid,
+    isDisabled: groupIsDisabled,
+    variant: groupVariant,
+  } = useRadioGroup();
 
-    const isSelected = groupValue === value;
-    const isDisabledValue = isDisabled ?? groupIsDisabled ?? false;
-    const isInvalidValue = isInvalid ?? groupIsInvalid ?? false;
+  const isSelected = groupValue === value;
+  const isDisabledValue = isDisabled ?? groupIsDisabled ?? false;
+  const isInvalidValue = isInvalid ?? groupIsInvalid ?? false;
 
-    /** Selects this item in the group (radio behavior: always selects, never deselects) */
-    const handleSelectedChange = useCallback(() => {
-      groupOnValueChange(value);
-    }, [groupOnValueChange, value]);
+  /** Selects this item in the group (radio behavior: always selects, never deselects) */
+  const handleSelectedChange = useCallback(() => {
+    groupOnValueChange(value);
+  }, [groupOnValueChange, value]);
 
-    const finalVariant = variant ?? groupVariant ?? "primary";
+  const finalVariant = variant ?? groupVariant ?? 'primary';
 
-    const itemClassName = radioGroupClassNames.item({
-      className,
-    });
+  const itemClassName = radioGroupClassNames.item({
+    className,
+  });
 
-    const renderProps: RadioGroupItemRenderProps = {
+  const renderProps: RadioGroupItemRenderProps = {
+    isSelected,
+    isDisabled: isDisabledValue,
+    isInvalid: isInvalidValue,
+  };
+
+  const content = stringifiedChildren ? (
+    <>
+      <Label>{stringifiedChildren}</Label>
+      <Radio />
+    </>
+  ) : typeof children === 'function' ? (
+    children(renderProps)
+  ) : (
+    children
+  );
+
+  const contextValue = useMemo(
+    () => ({
       isSelected,
       isDisabled: isDisabledValue,
       isInvalid: isInvalidValue,
-    };
+      variant: finalVariant,
+      onSelectedChange: handleSelectedChange,
+    }),
+    [
+      isSelected,
+      isDisabledValue,
+      isInvalidValue,
+      finalVariant,
+      handleSelectedChange,
+    ],
+  );
 
-    const content = stringifiedChildren ? (
-      <>
-        <Label>{stringifiedChildren}</Label>
-        <Radio />
-      </>
-    ) : typeof children === "function" ? (
-      children(renderProps)
-    ) : (
-      children
-    );
+  const formFieldContextValue = useMemo(
+    () => ({
+      isDisabled: isDisabledValue,
+      isInvalid: isInvalidValue,
+      isRequired: false,
+      hasFieldPadding: false,
+    }),
+    [isDisabledValue, isInvalidValue],
+  );
 
-    const contextValue = useMemo(
-      () => ({
-        isSelected,
-        isDisabled: isDisabledValue,
-        isInvalid: isInvalidValue,
-        variant: finalVariant,
-        onSelectedChange: handleSelectedChange,
-      }),
-      [isSelected, isDisabledValue, isInvalidValue, finalVariant, handleSelectedChange],
-    );
-
-    const formFieldContextValue = useMemo(
-      () => ({
-        isDisabled: isDisabledValue,
-        isInvalid: isInvalidValue,
-        isRequired: false,
-        hasFieldPadding: false,
-      }),
-      [isDisabledValue, isInvalidValue],
-    );
-
-    return (
-      <FormFieldProvider value={formFieldContextValue}>
-        <RadioGroupItemProvider value={contextValue}>
-          <RadioGroupPrimitives.Item
-            ref={ref}
-            value={value}
-            className={itemClassName}
-            isDisabled={isDisabledValue}
-            {...restProps}
-          >
-            {content}
-          </RadioGroupPrimitives.Item>
-        </RadioGroupItemProvider>
-      </FormFieldProvider>
-    );
-  },
-);
+  return (
+    <FormFieldProvider value={formFieldContextValue}>
+      <RadioGroupItemProvider value={contextValue}>
+        <RadioGroupPrimitives.Item
+          ref={ref}
+          value={value}
+          className={itemClassName}
+          isDisabled={isDisabledValue}
+          {...restProps}
+        >
+          {content}
+        </RadioGroupPrimitives.Item>
+      </RadioGroupItemProvider>
+    </FormFieldProvider>
+  );
+});
 
 RadioGroupRoot.displayName = DISPLAY_NAME.RADIO_GROUP_ROOT;
 RadioGroupItem.displayName = DISPLAY_NAME.RADIO_GROUP_ITEM;
@@ -178,4 +207,4 @@ const CompoundRadioGroup = Object.assign(RadioGroupRoot, {
 });
 
 export default CompoundRadioGroup;
-export {useRadioGroup};
+export { useRadioGroup };

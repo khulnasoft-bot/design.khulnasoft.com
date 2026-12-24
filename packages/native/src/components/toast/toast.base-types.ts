@@ -1,15 +1,22 @@
-import type {EntryOrExitLayoutType, WithTimingConfig} from "react-native-reanimated";
-import type {AnimationRoot, AnimationValue} from "../../helpers/internal/types";
+import type {
+  EntryOrExitLayoutType,
+  WithTimingConfig,
+} from 'react-native-reanimated';
+import type {
+  AnimationRoot,
+  AnimationValue,
+} from '../../helpers/internal/types';
 
 /**
  * Toast variant types
  */
-export type ToastVariant = "default" | "accent" | "success" | "warning" | "danger";
+export type ToastVariant =
+  'default' | 'accent' | 'success' | 'warning' | 'danger';
 
 /**
  * Toast placement types
  */
-export type ToastPlacement = "top" | "bottom";
+export type ToastPlacement = 'top' | 'bottom';
 
 /**
  * Animation configuration for toast root component

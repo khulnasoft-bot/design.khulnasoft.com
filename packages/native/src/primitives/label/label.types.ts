@@ -1,17 +1,20 @@
-import type {ViewStyle} from "react-native";
+import type { ViewStyle } from 'react-native';
 import type {
   PressableRef,
   SlottablePressableProps,
   SlottableTextProps,
   TextRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Props for the label root component.
  *
  * @extends SlottablePressableProps Inherits pressable props except 'children', 'hitSlop', and 'style'
  */
-type RootProps = Omit<SlottablePressableProps, "children" | "hitSlop" | "disabled" | "style"> & {
+type RootProps = Omit<
+  SlottablePressableProps,
+  'children' | 'hitSlop' | 'disabled' | 'style'
+> & {
   /** The content to be rendered inside the label */
   children: React.ReactNode;
   /** Whether the label is disabled */
@@ -33,4 +36,4 @@ type TextProps = SlottableTextProps & {
 /** Reference type for the label root component */
 type RootRef = PressableRef;
 
-export type {RootProps, RootRef, TextProps, TextRef};
+export type { RootProps, RootRef, TextProps, TextRef };

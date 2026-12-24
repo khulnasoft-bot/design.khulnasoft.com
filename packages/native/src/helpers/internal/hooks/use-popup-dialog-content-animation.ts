@@ -1,7 +1,7 @@
-import {useEffect, useMemo} from "react";
-import {Keyboard, useWindowDimensions} from "react-native";
-import {Gesture} from "react-native-gesture-handler";
-import type {SharedValue} from "react-native-reanimated";
+import { useEffect, useMemo } from 'react';
+import { Keyboard, useWindowDimensions } from 'react-native';
+import { Gesture } from 'react-native-gesture-handler';
+import type { SharedValue } from 'react-native-reanimated';
 import {
   Easing,
   Extrapolation,
@@ -12,11 +12,14 @@ import {
   useSharedValue,
   withSpring,
   type EntryOrExitLayoutType,
-} from "react-native-reanimated";
-import {scheduleOnRN} from "react-native-worklets";
-import {useAnimationSettings} from "../contexts/animation-settings-context";
-import type {PopupDialogContentAnimation} from "../types/animation";
-import {getAnimationState, getIsAnimationDisabledValue} from "../utils/animation";
+} from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
+import { useAnimationSettings } from '../contexts/animation-settings-context';
+import type { PopupDialogContentAnimation } from '../types/animation';
+import {
+  getAnimationState,
+  getIsAnimationDisabledValue,
+} from '../utils/animation';
 
 export interface UsePopupDialogContentAnimationProps {
   /**
@@ -62,11 +65,11 @@ const DISMISS_PROGRESS_THRESHOLD = 1.1;
  */
 const DEFAULT_ENTERING_ANIMATION: EntryOrExitLayoutType = new Keyframe({
   0: {
-    transform: [{scale: 0.96}],
+    transform: [{ scale: 0.96 }],
     opacity: 0,
   },
   100: {
-    transform: [{scale: 1}],
+    transform: [{ scale: 1 }],
     opacity: 1,
     easing: Easing.out(Easing.ease),
   },
@@ -78,11 +81,11 @@ const DEFAULT_ENTERING_ANIMATION: EntryOrExitLayoutType = new Keyframe({
  */
 const DEFAULT_EXITING_ANIMATION: EntryOrExitLayoutType = new Keyframe({
   0: {
-    transform: [{scale: 1}],
+    transform: [{ scale: 1 }],
     opacity: 1,
   },
   100: {
-    transform: [{scale: 0.96}],
+    transform: [{ scale: 0.96 }],
     opacity: 0,
     easing: Easing.in(Easing.ease),
   },
@@ -97,11 +100,11 @@ export const usePopupDialogContentAnimation = ({
   animation,
   isSwipeable = true,
 }: UsePopupDialogContentAnimationProps) => {
-  const {height: screenHeight} = useWindowDimensions();
+  const { height: screenHeight } = useWindowDimensions();
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -135,7 +138,12 @@ export const usePopupDialogContentAnimation = ({
     const maxDragDistance = screenHeight - contentY.get();
 
     if (progress.get() >= 1) {
-      return interpolate(progress.get(), [1, 2], [0, maxDragDistance], Extrapolation.CLAMP);
+      return interpolate(
+        progress.get(),
+        [1, 2],
+        [0, maxDragDistance],
+        Extrapolation.CLAMP,
+      );
     }
 
     const absoluteGestureTranslationY = Math.abs(gestureTranslationY.get());
@@ -168,7 +176,8 @@ export const usePopupDialogContentAnimation = ({
             const progressValue = 1 + event.translationY / maxDragDistance;
             progress.set(Math.max(1, Math.min(progressValue, 2)));
           } else if (event.translationY < 0) {
-            const progressValue = 1 - Math.abs(event.translationY) / contentY.get();
+            const progressValue =
+              1 - Math.abs(event.translationY) / contentY.get();
             progress.set(Math.max(0, Math.min(progressValue, 1)));
           }
         })
@@ -241,7 +250,10 @@ export const usePopupDialogContentAnimation = ({
      * directly because the release point can sit on either side of 1, which
      * a single ascending `interpolate` input range cannot express.
      */
-    if (isGestureReleaseAnimationRunning.get() && releaseProgress <= DISMISS_PROGRESS_THRESHOLD) {
+    if (
+      isGestureReleaseAnimationRunning.get() &&
+      releaseProgress <= DISMISS_PROGRESS_THRESHOLD
+    ) {
       const releaseDistance = releaseProgress - 1;
       const remaining =
         releaseDistance === 0
@@ -251,20 +263,30 @@ export const usePopupDialogContentAnimation = ({
       return {
         opacity: 1,
         transform: [
-          {translateY: contentTranslateYAnchor.get() * remaining},
-          {scale: 1 + (contentScaleAnchor.get() - 1) * remaining},
+          { translateY: contentTranslateYAnchor.get() * remaining },
+          { scale: 1 + (contentScaleAnchor.get() - 1) * remaining },
         ],
       };
     }
 
     if (isGestureReleaseAnimationRunning.get()) {
       return {
-        opacity: interpolate(progress.get(), [1, progressAnchor.get(), 1.5, 1.75], [1, 1, 1, 0]),
+        opacity: interpolate(
+          progress.get(),
+          [1, progressAnchor.get(), 1.5, 1.75],
+          [1, 1, 1, 0],
+        ),
         transform: [
           {
             translateY: interpolate(
               progress.get(),
-              [progressAnchor.get(), 1, progressAnchor.get(), progressAnchor.get() + 0.1, 2],
+              [
+                progressAnchor.get(),
+                1,
+                progressAnchor.get(),
+                progressAnchor.get() + 0.1,
+                2,
+              ],
               [
                 contentTranslateYAnchor.get(),
                 0,

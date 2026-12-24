@@ -31,8 +31,9 @@
  * -------------------------------------------------------------------------- */
 
 /* Day grid – default visible */
-.calendar:has(.calendar-year-picker__year-grid) > [data-slot="calendar-grid"],
-.range-calendar:has(.calendar-year-picker__year-grid) > [data-slot="range-calendar-grid"] {
+.calendar:has(.calendar-year-picker__year-grid) > [data-slot='calendar-grid'],
+.range-calendar:has(.calendar-year-picker__year-grid)
+  > [data-slot='range-calendar-grid'] {
   will-change: opacity;
   transition:
     opacity 150ms var(--ease-out),
@@ -41,9 +42,10 @@
 }
 
 /* Day grid – hidden when year picker is open (fade + blur out) */
-.calendar:has(.calendar-year-picker__year-grid[data-open="true"]) > [data-slot="calendar-grid"],
-.range-calendar:has(.calendar-year-picker__year-grid[data-open="true"])
-  > [data-slot="range-calendar-grid"] {
+.calendar:has(.calendar-year-picker__year-grid[data-open='true'])
+  > [data-slot='calendar-grid'],
+.range-calendar:has(.calendar-year-picker__year-grid[data-open='true'])
+  > [data-slot='range-calendar-grid'] {
   @apply pointer-events-none opacity-0;
   visibility: hidden;
   transition:
@@ -82,11 +84,13 @@
 }
 
 /* Rotate chevron when open */
-.calendar-year-picker__trigger[data-open="true"] .calendar-year-picker__trigger-indicator {
+.calendar-year-picker__trigger[data-open='true']
+  .calendar-year-picker__trigger-indicator {
   transform: rotate(90deg);
 }
 
-.calendar-year-picker__trigger[data-open="true"] .calendar-year-picker__trigger-heading {
+.calendar-year-picker__trigger[data-open='true']
+  .calendar-year-picker__trigger-heading {
   @apply text-accent-soft-foreground;
 }
 
@@ -104,7 +108,7 @@
   will-change: opacity;
 }
 
-.calendar-year-picker__year-grid[data-open="true"] {
+.calendar-year-picker__year-grid[data-open='true'] {
   @apply pointer-events-auto opacity-100;
 
   /* When opening: slight delay so the day grid starts fading out first */
@@ -135,18 +139,18 @@
 
   /* Hover state (when not selected) – only on devices that support hover */
   @media (hover: hover) and (pointer: fine) {
-    &:is(:hover, [data-hovered="true"]):not([data-selected="true"]) {
+    &:is(:hover, [data-hovered='true']):not([data-selected='true']) {
       @apply bg-default text-default-foreground;
     }
   }
 
   /* Selected state (current year) – same as .tag[data-selected] */
-  &[data-selected="true"],
-  &[aria-selected="true"] {
+  &[data-selected='true'],
+  &[aria-selected='true'] {
     @apply bg-accent text-accent-foreground;
 
     @media (hover: hover) and (pointer: fine) {
-      &:is(:hover, [data-hovered="true"]) {
+      &:is(:hover, [data-hovered='true']) {
         @apply bg-accent-hover;
       }
     }

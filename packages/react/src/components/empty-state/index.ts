@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {EmptyStateRoot} from "./empty-state";
+import { EmptyStateRoot } from './empty-state';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type EmptyState = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {EmptyStateRoot};
+export { EmptyStateRoot };
 
-export type {EmptyStateRootProps, EmptyStateRootProps as EmptyStateProps} from "./empty-state";
+export type {
+  EmptyStateRootProps,
+  EmptyStateRootProps as EmptyStateProps,
+} from './empty-state';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {emptyStateVariants} from "@khulnasoft/styles";
+export { emptyStateVariants } from '@khulnasoft/styles';
 
-export type {EmptyStateVariants} from "@khulnasoft/styles";
+export type { EmptyStateVariants } from '@khulnasoft/styles';

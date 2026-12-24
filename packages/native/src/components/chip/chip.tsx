@@ -1,20 +1,25 @@
-import {forwardRef, useMemo} from "react";
-import {Pressable, type StyleProp, type ViewStyle} from "react-native";
+import { forwardRef, useMemo } from 'react';
+import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
 import {
   KhulnasoftText,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {PressableRef, ViewRef} from "../../helpers/internal/types";
-import {childrenToString, createContext} from "../../helpers/internal/utils";
-import {useChipRootAnimation} from "./chip.animation";
-import {DISPLAY_NAME} from "./chip.constants";
-import {chipClassNames, chipStyleSheet} from "./chip.styles";
-import type {ChipBackgroundProps, ChipContextValue, ChipLabelProps, ChipProps} from "./chip.types";
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { PressableRef, ViewRef } from '../../helpers/internal/types';
+import { childrenToString, createContext } from '../../helpers/internal/utils';
+import { useChipRootAnimation } from './chip.animation';
+import { DISPLAY_NAME } from './chip.constants';
+import { chipClassNames, chipStyleSheet } from './chip.styles';
+import type {
+  ChipBackgroundProps,
+  ChipContextValue,
+  ChipLabelProps,
+  ChipProps,
+} from './chip.types';
 
 const [ChipProvider, useChip] = createContext<ChipContextValue>({
-  name: "ChipContext",
+  name: 'ChipContext',
 });
 
 // --------------------------------------------------
@@ -27,22 +32,29 @@ const [ChipProvider, useChip] = createContext<ChipContextValue>({
  * host arbitrary content (gradients, images) with the container's
  * positioning and clipping applied.
  */
-const ChipBackground = forwardRef<ViewRef, ChipBackgroundProps>(({className, ...props}, ref) => {
-  const backgroundClassName = chipClassNames.background({className});
+const ChipBackground = forwardRef<ViewRef, ChipBackgroundProps>(
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = chipClassNames.background({ className });
 
-  return (
-    <ThemeBackground ref={ref} className={backgroundClassName} fallbackColor="default" {...props} />
-  );
-});
+    return (
+      <ThemeBackground
+        ref={ref}
+        className={backgroundClassName}
+        fallbackColor="default"
+        {...props}
+      />
+    );
+  },
+);
 
 // --------------------------------------------------
 
 const Chip = forwardRef<PressableRef, ChipProps>((props, ref) => {
   const {
     children,
-    variant = "primary",
-    size = "md",
-    color = "accent",
+    variant = 'primary',
+    size = 'md',
+    color = 'accent',
     className,
     style,
     animation,
@@ -61,7 +73,7 @@ const Chip = forwardRef<PressableRef, ChipProps>((props, ref) => {
     className,
   });
 
-  const {isAllAnimationsDisabled} = useChipRootAnimation({
+  const { isAllAnimationsDisabled } = useChipRootAnimation({
     animation,
   });
 
@@ -87,8 +99,8 @@ const Chip = forwardRef<PressableRef, ChipProps>((props, ref) => {
    * with the default color).
    */
   const hasDefaultColorSurface =
-    variant === "secondary" ||
-    ((variant === "primary" || variant === "soft") && color === "default");
+    variant === 'secondary' ||
+    ((variant === 'primary' || variant === 'soft') && color === 'default');
 
   /**
    * Background layer rendered behind the chip surface.
@@ -114,7 +126,11 @@ const Chip = forwardRef<PressableRef, ChipProps>((props, ref) => {
           {...restProps}
         >
           {backgroundElement}
-          {stringifiedChildren ? <ChipLabel>{stringifiedChildren}</ChipLabel> : children}
+          {stringifiedChildren ? (
+            <ChipLabel>{stringifiedChildren}</ChipLabel>
+          ) : (
+            children
+          )}
         </Pressable>
       </ChipProvider>
     </AnimationSettingsProvider>
@@ -124,9 +140,9 @@ const Chip = forwardRef<PressableRef, ChipProps>((props, ref) => {
 // --------------------------------------------------
 
 const ChipLabel = forwardRef<ViewRef, ChipLabelProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const {size, variant, color} = useChip();
+  const { size, variant, color } = useChip();
 
   const labelClassName = chipClassNames.label({
     size,
@@ -173,5 +189,5 @@ const CompoundChip = Object.assign(Chip, {
   Background: ChipBackground,
 });
 
-export {useChip};
+export { useChip };
 export default CompoundChip;

@@ -1,16 +1,19 @@
-"use client";
+'use client';
 
-import type {InputGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { InputGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {inputGroupVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Group as GroupPrimitive} from "react-aria-components/Group";
-import {Input as InputPrimitive} from "react-aria-components/Input";
-import {TextArea as TextAreaPrimitive} from "react-aria-components/TextArea";
+import { inputGroupVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Group as GroupPrimitive } from 'react-aria-components/Group';
+import { Input as InputPrimitive } from 'react-aria-components/Input';
+import { TextArea as TextAreaPrimitive } from 'react-aria-components/TextArea';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {TextFieldContext} from "../textfield";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { TextFieldContext } from '../textfield';
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Context
@@ -40,13 +43,13 @@ const InputGroupRoot = ({
   const groupRef = React.useRef<HTMLDivElement>(null);
 
   const slots = React.useMemo(
-    () => inputGroupVariants({fullWidth, variant: resolvedVariant}),
+    () => inputGroupVariants({ fullWidth, variant: resolvedVariant }),
     [fullWidth, resolvedVariant],
   );
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
-    const input = groupRef.current?.querySelector("input");
+    const input = groupRef.current?.querySelector('input');
 
     if (input && target !== input && !input.contains(target)) {
       input.focus();
@@ -55,7 +58,7 @@ const InputGroupRoot = ({
     onClick?.(e);
   };
 
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <InputGroupContext value={contextValue}>
@@ -72,15 +75,17 @@ const InputGroupRoot = ({
   );
 };
 
-InputGroupRoot.displayName = "KhulnasoftUI.InputGroup";
+InputGroupRoot.displayName = 'KhulnasoftUI.InputGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Input
  * -----------------------------------------------------------------------------------------------*/
-interface InputGroupInputProps extends ComponentPropsWithRef<typeof InputPrimitive> {}
+interface InputGroupInputProps extends ComponentPropsWithRef<
+  typeof InputPrimitive
+> {}
 
-const InputGroupInput = ({className, ...props}: InputGroupInputProps) => {
-  const {slots} = use(InputGroupContext);
+const InputGroupInput = ({ className, ...props }: InputGroupInputProps) => {
+  const { slots } = use(InputGroupContext);
 
   return (
     <InputPrimitive
@@ -91,15 +96,19 @@ const InputGroupInput = ({className, ...props}: InputGroupInputProps) => {
   );
 };
 
-InputGroupInput.displayName = "KhulnasoftUI.InputGroup.Input";
+InputGroupInput.displayName = 'KhulnasoftUI.InputGroup.Input';
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Prefix
  * -----------------------------------------------------------------------------------------------*/
-interface InputGroupPrefixProps extends ComponentPropsWithRef<"div"> {}
+interface InputGroupPrefixProps extends ComponentPropsWithRef<'div'> {}
 
-const InputGroupPrefix = ({children, className, ...props}: InputGroupPrefixProps) => {
-  const {slots} = use(InputGroupContext);
+const InputGroupPrefix = ({
+  children,
+  className,
+  ...props
+}: InputGroupPrefixProps) => {
+  const { slots } = use(InputGroupContext);
 
   return (
     <div
@@ -112,15 +121,20 @@ const InputGroupPrefix = ({children, className, ...props}: InputGroupPrefixProps
   );
 };
 
-InputGroupPrefix.displayName = "KhulnasoftUI.InputGroup.Prefix";
+InputGroupPrefix.displayName = 'KhulnasoftUI.InputGroup.Prefix';
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup TextArea
  * -----------------------------------------------------------------------------------------------*/
-interface InputGroupTextAreaProps extends ComponentPropsWithRef<typeof TextAreaPrimitive> {}
+interface InputGroupTextAreaProps extends ComponentPropsWithRef<
+  typeof TextAreaPrimitive
+> {}
 
-const InputGroupTextArea = ({className, ...props}: InputGroupTextAreaProps) => {
-  const {slots} = use(InputGroupContext);
+const InputGroupTextArea = ({
+  className,
+  ...props
+}: InputGroupTextAreaProps) => {
+  const { slots } = use(InputGroupContext);
 
   return (
     <TextAreaPrimitive
@@ -131,15 +145,19 @@ const InputGroupTextArea = ({className, ...props}: InputGroupTextAreaProps) => {
   );
 };
 
-InputGroupTextArea.displayName = "KhulnasoftUI.InputGroup.TextArea";
+InputGroupTextArea.displayName = 'KhulnasoftUI.InputGroup.TextArea';
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Suffix
  * -----------------------------------------------------------------------------------------------*/
-interface InputGroupSuffixProps extends ComponentPropsWithRef<"div"> {}
+interface InputGroupSuffixProps extends ComponentPropsWithRef<'div'> {}
 
-const InputGroupSuffix = ({children, className, ...props}: InputGroupSuffixProps) => {
-  const {slots} = use(InputGroupContext);
+const InputGroupSuffix = ({
+  children,
+  className,
+  ...props
+}: InputGroupSuffixProps) => {
+  const { slots } = use(InputGroupContext);
 
   return (
     <div
@@ -152,12 +170,18 @@ const InputGroupSuffix = ({children, className, ...props}: InputGroupSuffixProps
   );
 };
 
-InputGroupSuffix.displayName = "KhulnasoftUI.InputGroup.Suffix";
+InputGroupSuffix.displayName = 'KhulnasoftUI.InputGroup.Suffix';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {InputGroupRoot, InputGroupInput, InputGroupTextArea, InputGroupPrefix, InputGroupSuffix};
+export {
+  InputGroupRoot,
+  InputGroupInput,
+  InputGroupTextArea,
+  InputGroupPrefix,
+  InputGroupSuffix,
+};
 
 export type {
   InputGroupRootProps,

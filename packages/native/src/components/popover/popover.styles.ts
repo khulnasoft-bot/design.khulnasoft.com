@@ -1,9 +1,9 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const portal = tv({
-  base: "popover__portal",
+  base: 'popover__portal',
 });
 
 /**
@@ -26,7 +26,7 @@ const portal = tv({
  * set `isAnimatedStyleActive={false}` on `Popover.Overlay`.
  */
 const overlay = tv({
-  base: "popover__overlay",
+  base: 'popover__overlay',
 });
 
 /**
@@ -56,7 +56,7 @@ const overlay = tv({
  * set `isAnimatedStyleActive={false}` on `Popover.Content`.
  */
 const content = tv({
-  base: "popover__content",
+  base: 'popover__content',
 });
 
 /**
@@ -71,23 +71,23 @@ const content = tv({
  * custom content (gradients, images).
  */
 const contentBackground = tv({
-  base: "popover__content-background",
+  base: 'popover__content-background',
 });
 
 const close = tv({
-  base: "",
+  base: '',
 });
 
 const label = tv({
-  base: "popover__label",
+  base: 'popover__label',
 });
 
 const description = tv({
-  base: "popover__description",
+  base: 'popover__description',
 });
 
 const arrow = tv({
-  base: "popover__arrow",
+  base: 'popover__arrow',
 });
 
 export const popoverClassNames = combineStyles({
@@ -103,16 +103,16 @@ export const popoverClassNames = combineStyles({
 
 export const popoverStyleSheet = StyleSheet.create({
   contentWrapper: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     right: 0,
     bottom: 0,
     left: 0,
     // Pivot custom scale/rotate Keyframes at the top edge, where the wrapper's
     // centre was before it filled the portal.
-    transformOrigin: "top",
+    transformOrigin: 'top',
   },
   contentContainer: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

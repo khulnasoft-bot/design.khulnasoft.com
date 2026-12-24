@@ -1,10 +1,10 @@
-import {forwardRef} from "react";
-import {View} from "react-native";
-import {KhulnasoftText} from "../../helpers/internal/components";
-import type {TextRef, ViewRef} from "../../helpers/internal/types";
-import {Surface} from "../surface";
-import {DISPLAY_NAME} from "./card.constants";
-import {cardClassNames} from "./card.styles";
+import { forwardRef } from 'react';
+import { View } from 'react-native';
+import { KhulnasoftText } from '../../helpers/internal/components';
+import type { TextRef, ViewRef } from '../../helpers/internal/types';
+import { Surface } from '../surface';
+import { DISPLAY_NAME } from './card.constants';
+import { cardClassNames } from './card.styles';
 import type {
   CardBodyProps,
   CardDescriptionProps,
@@ -12,17 +12,22 @@ import type {
   CardHeaderProps,
   CardRootProps,
   CardTitleProps,
-} from "./card.types";
+} from './card.types';
 
 // --------------------------------------------------
 
 const CardRoot = forwardRef<ViewRef, CardRootProps>((props, ref) => {
-  const {children, variant = "default", className, ...restProps} = props;
+  const { children, variant = 'default', className, ...restProps } = props;
 
-  const rootClassName = cardClassNames.root({className});
+  const rootClassName = cardClassNames.root({ className });
 
   return (
-    <Surface ref={ref} variant={variant} className={rootClassName} {...restProps}>
+    <Surface
+      ref={ref}
+      variant={variant}
+      className={rootClassName}
+      {...restProps}
+    >
       {children}
     </Surface>
   );
@@ -31,9 +36,9 @@ const CardRoot = forwardRef<ViewRef, CardRootProps>((props, ref) => {
 // --------------------------------------------------
 
 const CardHeader = forwardRef<ViewRef, CardHeaderProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const headerClassName = cardClassNames.header({className});
+  const headerClassName = cardClassNames.header({ className });
 
   return (
     <View ref={ref} className={headerClassName} {...restProps}>
@@ -45,9 +50,9 @@ const CardHeader = forwardRef<ViewRef, CardHeaderProps>((props, ref) => {
 // --------------------------------------------------
 
 const CardBody = forwardRef<ViewRef, CardBodyProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const bodyClassName = cardClassNames.body({className});
+  const bodyClassName = cardClassNames.body({ className });
 
   return (
     <View ref={ref} className={bodyClassName} {...restProps}>
@@ -59,9 +64,9 @@ const CardBody = forwardRef<ViewRef, CardBodyProps>((props, ref) => {
 // --------------------------------------------------
 
 const CardFooter = forwardRef<ViewRef, CardFooterProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const footerClassName = cardClassNames.footer({className});
+  const footerClassName = cardClassNames.footer({ className });
 
   return (
     <View ref={ref} className={footerClassName} {...restProps}>
@@ -73,9 +78,9 @@ const CardFooter = forwardRef<ViewRef, CardFooterProps>((props, ref) => {
 // --------------------------------------------------
 
 const CardTitle = forwardRef<TextRef, CardTitleProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const titleClassName = cardClassNames.label({className});
+  const titleClassName = cardClassNames.label({ className });
 
   return (
     <KhulnasoftText ref={ref} className={titleClassName} {...restProps}>
@@ -86,19 +91,21 @@ const CardTitle = forwardRef<TextRef, CardTitleProps>((props, ref) => {
 
 // --------------------------------------------------
 
-const CardDescription = forwardRef<TextRef, CardDescriptionProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+const CardDescription = forwardRef<TextRef, CardDescriptionProps>(
+  (props, ref) => {
+    const { children, className, ...restProps } = props;
 
-  const descriptionClassName = cardClassNames.description({
-    className,
-  });
+    const descriptionClassName = cardClassNames.description({
+      className,
+    });
 
-  return (
-    <KhulnasoftText ref={ref} className={descriptionClassName} {...restProps}>
-      {children}
-    </KhulnasoftText>
-  );
-});
+    return (
+      <KhulnasoftText ref={ref} className={descriptionClassName} {...restProps}>
+        {children}
+      </KhulnasoftText>
+    );
+  },
+);
 
 // --------------------------------------------------
 

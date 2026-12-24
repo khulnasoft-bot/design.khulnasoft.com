@@ -1,17 +1,29 @@
-"use client";
+'use client';
 
-import type {ComponentType, ForwardedRef, ReactElement, ReactNode} from "react";
+import type {
+  ComponentType,
+  ForwardedRef,
+  ReactElement,
+  ReactNode,
+} from 'react';
 
-import React, {Children, createContext, forwardRef, isValidElement, useContext} from "react";
+import React, {
+  Children,
+  createContext,
+  forwardRef,
+  isValidElement,
+  useContext,
+} from 'react';
 
-import {Logger} from "./logger";
+import { Logger } from './logger';
 
-const logger = new Logger({prefix: "KhulnasoftUI"});
+const logger = new Logger({ prefix: 'KhulnasoftUI' });
 
 /** Dev-only registry for duplicate slot name warnings. */
 let registry: Set<string> | undefined;
 
-const __DEV__ = typeof process !== "undefined" && process.env?.["NODE_ENV"] !== "production";
+const __DEV__ =
+  typeof process !== 'undefined' && process.env?.['NODE_ENV'] !== 'production';
 
 /**
  * Create a CollectionBuilder-safe slot for optional chrome around a RAC collection
@@ -45,34 +57,44 @@ export const createCollectionSlot = <T extends object>(name: string) => {
         return child;
       }
 
-      return React.cloneElement(child as ReactElement<Record<string, unknown>>, {
-        [key]: value,
-      });
+      return React.cloneElement(
+        child as ReactElement<Record<string, unknown>>,
+        {
+          [key]: value,
+        },
+      );
     });
   };
 
-  const consume = <P extends object>(props: P): [injected: T | undefined, rest: P] => {
-    const {[key]: injected, ...rest} = props as P & Record<string, T | undefined>;
+  const consume = <P extends object>(
+    props: P,
+  ): [injected: T | undefined, rest: P] => {
+    const { [key]: injected, ...rest } = props as P &
+      Record<string, T | undefined>;
 
     return [injected, rest as P];
   };
 
-  const useSlot = <P extends object>(props: P): [injected: T | undefined, rest: P] => {
+  const useSlot = <P extends object>(
+    props: P,
+  ): [injected: T | undefined, rest: P] => {
     const [fromProps, rest] = consume(props);
     const fromContext = useContext(SlotContext);
 
     return [fromProps ?? fromContext, rest];
   };
 
-  const Injector = ({children, ...value}: {children?: ReactNode} & T) => {
+  const Injector = ({ children, ...value }: { children?: ReactNode } & T) => {
     return (
-      <SlotContext.Provider value={value as T}>{inject(children, value as T)}</SlotContext.Provider>
+      <SlotContext.Provider value={value as T}>
+        {inject(children, value as T)}
+      </SlotContext.Provider>
     );
   };
 
   Injector.displayName = `KhulnasoftUI.CollectionSlot(${name})`;
 
-  type WithSlotProps<P> = P & {children?: ReactNode};
+  type WithSlotProps<P> = P & { children?: ReactNode };
 
   const withSlot = <P extends object>(
     Primitive: ComponentType<WithSlotProps<P>>,
@@ -85,7 +107,7 @@ export const createCollectionSlot = <T extends object>(name: string) => {
     const Wrapped = forwardRef<unknown, WithSlotProps<P>>(
       function CollectionSlotTarget(props, forwardedRef) {
         const [injected, rest] = useSlot(props);
-        const {children, ...restProps} = rest;
+        const { children, ...restProps } = rest;
 
         if (!injected) {
           return (
@@ -97,7 +119,11 @@ export const createCollectionSlot = <T extends object>(name: string) => {
 
         if (defaultRender) {
           // Forward ref into chrome factory; `.current` is not read here.
-          return defaultRender({...(restProps as P), children}, injected, forwardedRef);
+          return defaultRender(
+            { ...(restProps as P), children },
+            injected,
+            forwardedRef,
+          );
         }
 
         const {
@@ -112,7 +138,11 @@ export const createCollectionSlot = <T extends object>(name: string) => {
         return (
           <Primitive {...(restProps as P)} ref={forwardedRef as never}>
             {customRender ? (
-              customRender({children, className: containerClassName, ...containerRest})
+              customRender({
+                children,
+                className: containerClassName,
+                ...containerRest,
+              })
             ) : (
               <div
                 className={containerClassName}
@@ -143,4 +173,6 @@ export const createCollectionSlot = <T extends object>(name: string) => {
   } as const;
 };
 
-export type CollectionSlot<T extends object> = ReturnType<typeof createCollectionSlot<T>>;
+export type CollectionSlot<T extends object> = ReturnType<
+  typeof createCollectionSlot<T>
+>;

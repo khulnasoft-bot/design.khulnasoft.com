@@ -2,9 +2,24 @@
   "name": "khulnasoft-native",
   "version": "1.0.0",
   "description": "Beautiful, fast and modern React Native UI library",
-  "main": "./lib/module/index.js",
-  "types": "./lib/typescript/src/index.d.ts",
-  "source": "./src/index.tsx",
+  "keywords": [
+    "react-native",
+    "ios",
+    "android",
+    "khulnasoft ui",
+    "khulnasoft ui native"
+  ],
+  "homepage": "https://github.com/khulnasoft/design.khulnasoft.com#readme",
+  "bugs": {
+    "url": "https://github.com/khulnasoft/design.khulnasoft.com/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khulnasoft/design.khulnasoft.com.git",
+    "directory": "packages/native"
+  },
+  "license": "Apache-2.0",
+  "author": "KhulnaSoft <support@khulnasoft.com>",
   "exports": {
     ".": {
       "source": "./src/index.tsx",
@@ -15,6 +30,9 @@
     "./styles/vibrant": "./lib/module/styles/theme-vibrant.css",
     "./package.json": "./package.json"
   },
+  "main": "./lib/module/index.js",
+  "source": "./src/index.tsx",
+  "types": "./lib/typescript/src/index.d.ts",
   "files": [
     "src",
     "lib",
@@ -38,32 +56,19 @@
     "build": "bob build",
     "clean": "rm -rf lib",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "test": "jest --passWithNoTests",
-    "typecheck": "tsc --noEmit",
     "prepack": "node scripts/update-exports.js prepack",
-    "postpack": "node scripts/update-exports.js postpack"
+    "postpack": "node scripts/update-exports.js postpack",
+    "test": "jest --passWithNoTests",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [
-    "react-native",
-    "ios",
-    "android",
-    "khulnasoft ui",
-    "khulnasoft ui native"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/khulnasoft/design.khulnasoft.com.git",
-    "directory": "packages/native"
-  },
-  "author": "KhulnaSoft <support@khulnasoft.com>",
-  "license": "Apache-2.0",
-  "bugs": {
-    "url": "https://github.com/khulnasoft/design.khulnasoft.com/issues"
-  },
-  "homepage": "https://github.com/khulnasoft/design.khulnasoft.com#readme",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
+  "jest": {
+    "modulePathIgnorePatterns": [
+      "<rootDir>/lib/"
+    ],
+    "preset": "@react-native/jest-preset",
+    "transformIgnorePatterns": [
+      "node_modules/(?!.*(react-native|@react-native|@lodev09|uniwind))"
+    ]
   },
   "devDependencies": {
     "@khulnasoft/standard": "workspace:*",
@@ -114,14 +119,9 @@
       "optional": true
     }
   },
-  "jest": {
-    "preset": "@react-native/jest-preset",
-    "modulePathIgnorePatterns": [
-      "<rootDir>/lib/"
-    ],
-    "transformIgnorePatterns": [
-      "node_modules/(?!.*(react-native|@react-native|@lodev09|uniwind))"
-    ]
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "react-native-builder-bob": {
     "source": "src",

@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import {useCallback, useEffect, useRef, useState} from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface UseOverlayStateProps {
   /**
@@ -55,11 +55,14 @@ export interface UseOverlayStateReturn {
  * </Modal>
  * ```
  */
-export const useOverlayState = (props: UseOverlayStateProps = {}): UseOverlayStateReturn => {
-  const {defaultOpen = false, isOpen: controlledIsOpen, onOpenChange} = props;
+export const useOverlayState = (
+  props: UseOverlayStateProps = {},
+): UseOverlayStateReturn => {
+  const { defaultOpen = false, isOpen: controlledIsOpen, onOpenChange } = props;
 
   // Internal state for uncontrolled mode
-  const [uncontrolledIsOpen, setUncontrolledIsOpen] = useState<boolean>(defaultOpen);
+  const [uncontrolledIsOpen, setUncontrolledIsOpen] =
+    useState<boolean>(defaultOpen);
 
   // Determine if controlled
   const isControlled = controlledIsOpen !== undefined;

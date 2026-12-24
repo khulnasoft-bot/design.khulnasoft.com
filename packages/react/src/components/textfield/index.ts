@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {TextFieldRoot} from "./textfield";
+import { TextFieldRoot } from './textfield';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,18 +17,21 @@ export type TextField = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TextFieldRoot};
+export { TextFieldRoot };
 
-export type {TextFieldRootProps, TextFieldRootProps as TextFieldProps} from "./textfield";
+export type {
+  TextFieldRootProps,
+  TextFieldRootProps as TextFieldProps,
+} from './textfield';
 
 /* -------------------------------------------------------------------------------------------------
  * Context
  * -----------------------------------------------------------------------------------------------*/
-export {TextFieldContext} from "./textfield";
+export { TextFieldContext } from './textfield';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {textFieldVariants} from "@khulnasoft/styles";
+export { textFieldVariants } from '@khulnasoft/styles';
 
-export type {TextFieldVariants} from "@khulnasoft/styles";
+export type { TextFieldVariants } from '@khulnasoft/styles';

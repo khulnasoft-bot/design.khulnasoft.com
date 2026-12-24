@@ -1,6 +1,6 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from 'react';
 
-import {Children, isValidElement} from "react";
+import { Children, isValidElement } from 'react';
 
 export const pickChildren = <T = ReactNode>(
   children: T | undefined,

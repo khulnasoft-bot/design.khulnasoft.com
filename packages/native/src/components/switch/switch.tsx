@@ -1,20 +1,23 @@
-import {forwardRef, useCallback, useMemo} from "react";
-import type {GestureResponderEvent} from "react-native";
-import {View, type ViewStyle} from "react-native";
-import Animated from "react-native-reanimated";
-import {ThemeBackground, useHasDefaultThemeBackground} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import * as SwitchPrimitives from "../../primitives/switch";
-import * as SwitchPrimitivesTypes from "../../primitives/switch/switch.types";
+import { forwardRef, useCallback, useMemo } from 'react';
+import type { GestureResponderEvent } from 'react-native';
+import { View, type ViewStyle } from 'react-native';
+import Animated from 'react-native-reanimated';
+import {
+  ThemeBackground,
+  useHasDefaultThemeBackground,
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import * as SwitchPrimitives from '../../primitives/switch';
+import * as SwitchPrimitivesTypes from '../../primitives/switch/switch.types';
 import {
   SwitchAnimationProvider,
   useSwitchRootAnimation,
   useSwitchThumbAnimation,
-} from "./switch.animation";
-import {DISPLAY_NAME} from "./switch.constants";
-import {switchClassNames, switchStyleSheet} from "./switch.styles";
+} from './switch.animation';
+import { DISPLAY_NAME } from './switch.constants';
+import { switchClassNames, switchStyleSheet } from './switch.styles';
 import type {
   SwitchBackgroundProps,
   SwitchContentProps,
@@ -22,14 +25,18 @@ import type {
   SwitchProps,
   SwitchRenderProps,
   SwitchThumbProps,
-} from "./switch.types";
+} from './switch.types';
 
-const AnimatedSwitchRoot = Animated.createAnimatedComponent(SwitchPrimitives.Root);
+const AnimatedSwitchRoot = Animated.createAnimatedComponent(
+  SwitchPrimitives.Root,
+);
 
-const AnimatedSwitchThumb = Animated.createAnimatedComponent(SwitchPrimitives.Thumb);
+const AnimatedSwitchThumb = Animated.createAnimatedComponent(
+  SwitchPrimitives.Thumb,
+);
 
 const [SwitchProvider, useSwitch] = createContext<SwitchContextValue>({
-  name: "SwitchContext",
+  name: 'SwitchContext',
 });
 
 // --------------------------------------------------
@@ -43,8 +50,8 @@ const [SwitchProvider, useSwitch] = createContext<SwitchContextValue>({
  * positioning and clipping applied.
  */
 const SwitchBackground = forwardRef<ViewRef, SwitchBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const backgroundClassName = switchClassNames.background({className});
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = switchClassNames.background({ className });
 
     return (
       <ThemeBackground
@@ -59,140 +66,158 @@ const SwitchBackground = forwardRef<ViewRef, SwitchBackgroundProps>(
 
 // --------------------------------------------------
 
-const Switch = forwardRef<SwitchPrimitivesTypes.RootRef, SwitchProps>((props, ref) => {
-  const {
-    children,
-    isDisabled,
-    isSelected,
-    onSelectedChange,
-    className,
-    style,
-    animation,
-    isAnimatedStyleActive = true,
-    onPressIn,
-    onPressOut,
-    background,
-    ...restProps
-  } = props;
+const Switch = forwardRef<SwitchPrimitivesTypes.RootRef, SwitchProps>(
+  (props, ref) => {
+    const {
+      children,
+      isDisabled,
+      isSelected,
+      onSelectedChange,
+      className,
+      style,
+      animation,
+      isAnimatedStyleActive = true,
+      onPressIn,
+      onPressOut,
+      background,
+      ...restProps
+    } = props;
 
-  const hasDefaultThemeBackground = useHasDefaultThemeBackground();
+    const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-  const rootClassName = switchClassNames.root({
-    isDisabled,
-    className,
-  });
+    const rootClassName = switchClassNames.root({
+      isDisabled,
+      className,
+    });
 
-  const {rContainerStyle, isSwitchPressed, contentContainerWidth, isAllAnimationsDisabled} =
-    useSwitchRootAnimation({
+    const {
+      rContainerStyle,
+      isSwitchPressed,
+      contentContainerWidth,
+      isAllAnimationsDisabled,
+    } = useSwitchRootAnimation({
       animation,
       isSelected,
     });
 
-  const rootStyle = isAnimatedStyleActive
-    ? [switchStyleSheet.borderCurve, rContainerStyle, style]
-    : [switchStyleSheet.borderCurve, style];
+    const rootStyle = isAnimatedStyleActive
+      ? [switchStyleSheet.borderCurve, rContainerStyle, style]
+      : [switchStyleSheet.borderCurve, style];
 
-  const contextValue = useMemo(
-    () => ({
+    const contextValue = useMemo(
+      () => ({
+        isSelected,
+        isDisabled,
+      }),
+      [isSelected, isDisabled],
+    );
+
+    const animationContextValue = useMemo(
+      () => ({
+        isSwitchPressed,
+        contentContainerWidth,
+      }),
+      [isSwitchPressed, contentContainerWidth],
+    );
+
+    const animationSettingsContextValue = useMemo(
+      () => ({
+        isAllAnimationsDisabled,
+      }),
+      [isAllAnimationsDisabled],
+    );
+
+    const handlePressIn = useCallback(
+      (event: GestureResponderEvent) => {
+        isSwitchPressed.set(true);
+        onPressIn?.(event);
+      },
+      [isSwitchPressed, onPressIn],
+    );
+
+    const handlePressOut = useCallback(
+      (event: GestureResponderEvent) => {
+        isSwitchPressed.set(false);
+        onPressOut?.(event);
+      },
+      [isSwitchPressed, onPressOut],
+    );
+
+    const renderProps: SwitchRenderProps = {
       isSelected,
-      isDisabled,
-    }),
-    [isSelected, isDisabled],
-  );
+      isDisabled: isDisabled ?? false,
+    };
 
-  const animationContextValue = useMemo(
-    () => ({
-      isSwitchPressed,
-      contentContainerWidth,
-    }),
-    [isSwitchPressed, contentContainerWidth],
-  );
+    const content =
+      typeof children === 'function'
+        ? children(renderProps)
+        : (children ?? <SwitchThumb />);
 
-  const animationSettingsContextValue = useMemo(
-    () => ({
-      isAllAnimationsDisabled,
-    }),
-    [isAllAnimationsDisabled],
-  );
+    /**
+     * Background layer rendered behind the switch content.
+     * - `undefined`: theme-aware default while unselected (selection paints
+     *   its own accent color) when the active theme registers default
+     *   background content
+     * - custom node: replaces the default layer
+     * - `null`: removes the layer
+     */
+    const backgroundElement =
+      background !== undefined ? (
+        background
+      ) : hasDefaultThemeBackground && !isSelected ? (
+        <SwitchBackground />
+      ) : null;
 
-  const handlePressIn = useCallback(
-    (event: GestureResponderEvent) => {
-      isSwitchPressed.set(true);
-      onPressIn?.(event);
-    },
-    [isSwitchPressed, onPressIn],
-  );
-
-  const handlePressOut = useCallback(
-    (event: GestureResponderEvent) => {
-      isSwitchPressed.set(false);
-      onPressOut?.(event);
-    },
-    [isSwitchPressed, onPressOut],
-  );
-
-  const renderProps: SwitchRenderProps = {
-    isSelected,
-    isDisabled: isDisabled ?? false,
-  };
-
-  const content =
-    typeof children === "function" ? children(renderProps) : (children ?? <SwitchThumb />);
-
-  /**
-   * Background layer rendered behind the switch content.
-   * - `undefined`: theme-aware default while unselected (selection paints
-   *   its own accent color) when the active theme registers default
-   *   background content
-   * - custom node: replaces the default layer
-   * - `null`: removes the layer
-   */
-  const backgroundElement =
-    background !== undefined ? (
-      background
-    ) : hasDefaultThemeBackground && !isSelected ? (
-      <SwitchBackground />
-    ) : null;
-
-  return (
-    <SwitchProvider value={contextValue}>
-      <AnimationSettingsProvider value={animationSettingsContextValue}>
-        <SwitchAnimationProvider value={animationContextValue}>
-          <AnimatedSwitchRoot
-            ref={ref}
-            className={rootClassName}
-            style={rootStyle}
-            isSelected={isSelected}
-            onSelectedChange={onSelectedChange}
-            isDisabled={isDisabled}
-            onPressIn={handlePressIn}
-            onPressOut={handlePressOut}
-            onLayout={(e) => {
-              contentContainerWidth.set(e.nativeEvent.layout.width);
-            }}
-            {...restProps}
-          >
-            {backgroundElement}
-            {content}
-          </AnimatedSwitchRoot>
-        </SwitchAnimationProvider>
-      </AnimationSettingsProvider>
-    </SwitchProvider>
-  );
-});
+    return (
+      <SwitchProvider value={contextValue}>
+        <AnimationSettingsProvider value={animationSettingsContextValue}>
+          <SwitchAnimationProvider value={animationContextValue}>
+            <AnimatedSwitchRoot
+              ref={ref}
+              className={rootClassName}
+              style={rootStyle}
+              isSelected={isSelected}
+              onSelectedChange={onSelectedChange}
+              isDisabled={isDisabled}
+              onPressIn={handlePressIn}
+              onPressOut={handlePressOut}
+              onLayout={(e) => {
+                contentContainerWidth.set(e.nativeEvent.layout.width);
+              }}
+              {...restProps}
+            >
+              {backgroundElement}
+              {content}
+            </AnimatedSwitchRoot>
+          </SwitchAnimationProvider>
+        </AnimationSettingsProvider>
+      </SwitchProvider>
+    );
+  },
+);
 
 // --------------------------------------------------
 
-const SwitchThumb = forwardRef<SwitchPrimitivesTypes.ThumbRef, SwitchThumbProps>((props, ref) => {
-  const {children, className, style, animation, isAnimatedStyleActive = true, ...restProps} = props;
+const SwitchThumb = forwardRef<
+  SwitchPrimitivesTypes.ThumbRef,
+  SwitchThumbProps
+>((props, ref) => {
+  const {
+    children,
+    className,
+    style,
+    animation,
+    isAnimatedStyleActive = true,
+    ...restProps
+  } = props;
 
-  const {isSelected, isDisabled} = useSwitch();
+  const { isSelected, isDisabled } = useSwitch();
 
   const thumbClassName = switchClassNames.thumb({
     className,
   });
 
-  const {rContainerStyle} = useSwitchThumbAnimation({
+  const { rContainerStyle } = useSwitchThumbAnimation({
     animation,
     style: style as ViewStyle | undefined,
     className: thumbClassName,
@@ -208,10 +233,16 @@ const SwitchThumb = forwardRef<SwitchPrimitivesTypes.ThumbRef, SwitchThumbProps>
     isDisabled: isDisabled ?? false,
   };
 
-  const content = typeof children === "function" ? children(renderProps) : children;
+  const content =
+    typeof children === 'function' ? children(renderProps) : children;
 
   return (
-    <AnimatedSwitchThumb ref={ref} className={thumbClassName} style={thumbStyle} {...restProps}>
+    <AnimatedSwitchThumb
+      ref={ref}
+      className={thumbClassName}
+      style={thumbStyle}
+      {...restProps}
+    >
       {content}
     </AnimatedSwitchThumb>
   );
@@ -219,35 +250,39 @@ const SwitchThumb = forwardRef<SwitchPrimitivesTypes.ThumbRef, SwitchThumbProps>
 
 // --------------------------------------------------
 
-const SwitchStartContent = forwardRef<ViewRef, SwitchContentProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+const SwitchStartContent = forwardRef<ViewRef, SwitchContentProps>(
+  (props, ref) => {
+    const { children, className, ...restProps } = props;
 
-  const startContentClassName = switchClassNames.startContent({
-    className,
-  });
+    const startContentClassName = switchClassNames.startContent({
+      className,
+    });
 
-  return (
-    <View ref={ref} className={startContentClassName} {...restProps}>
-      {children}
-    </View>
-  );
-});
+    return (
+      <View ref={ref} className={startContentClassName} {...restProps}>
+        {children}
+      </View>
+    );
+  },
+);
 
 // --------------------------------------------------
 
-const SwitchEndContent = forwardRef<ViewRef, SwitchContentProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+const SwitchEndContent = forwardRef<ViewRef, SwitchContentProps>(
+  (props, ref) => {
+    const { children, className, ...restProps } = props;
 
-  const endContentClassName = switchClassNames.endContent({
-    className,
-  });
+    const endContentClassName = switchClassNames.endContent({
+      className,
+    });
 
-  return (
-    <View ref={ref} className={endContentClassName} {...restProps}>
-      {children}
-    </View>
-  );
-});
+    return (
+      <View ref={ref} className={endContentClassName} {...restProps}>
+        {children}
+      </View>
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -300,5 +335,5 @@ const CompoundSwitch = Object.assign(Switch, {
   Background: SwitchBackground,
 });
 
-export {useSwitch};
+export { useSwitch };
 export default CompoundSwitch;

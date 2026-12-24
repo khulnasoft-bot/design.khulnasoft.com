@@ -1,11 +1,15 @@
-import type {FC} from "react";
-import {StyleSheet} from "react-native";
-import type {SharedValue} from "react-native-reanimated";
-import Animated, {interpolate, useAnimatedProps, useDerivedValue} from "react-native-reanimated";
-import {useUniwind} from "uniwind";
-import ExpoBlur from "../../../optional/expo-blur";
-import {useAnimationSettings} from "../contexts/animation-settings-context";
-import type {PopupOverlayBlurViewProps} from "../types/overlay";
+import type { FC } from 'react';
+import { StyleSheet } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
+import Animated, {
+  interpolate,
+  useAnimatedProps,
+  useDerivedValue,
+} from 'react-native-reanimated';
+import { useUniwind } from 'uniwind';
+import ExpoBlur from '../../../optional/expo-blur';
+import { useAnimationSettings } from '../contexts/animation-settings-context';
+import type { PopupOverlayBlurViewProps } from '../types/overlay';
 
 const AnimatedExpoBlurView = ExpoBlur
   ? Animated.createAnimatedComponent(ExpoBlur.BlurView)
@@ -18,10 +22,10 @@ const MAX_INTENSITY_LIGHT = 50;
 const MAX_INTENSITY_DARK = 75;
 
 /** Default blur tint in light color scheme (darkens the content behind) */
-const TINT_LIGHT = "systemUltraThinMaterialDark";
+const TINT_LIGHT = 'systemUltraThinMaterialDark';
 
 /** Default blur tint in dark color scheme */
-const TINT_DARK = "dark";
+const TINT_DARK = 'dark';
 
 export interface PopupOverlayBlurProps {
   /**
@@ -60,14 +64,15 @@ export const PopupOverlayBlurView: FC<PopupOverlayBlurProps> = ({
   isGestureReleaseAnimationRunning,
   blurViewProps,
 }) => {
-  const {theme} = useUniwind();
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { theme } = useUniwind();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const isDark = theme.endsWith("dark");
+  const isDark = theme.endsWith('dark');
 
-  const {intensity, tint, style, ...restBlurViewProps} = blurViewProps ?? {};
+  const { intensity, tint, style, ...restBlurViewProps } = blurViewProps ?? {};
 
-  const maxIntensity = intensity ?? (isDark ? MAX_INTENSITY_DARK : MAX_INTENSITY_LIGHT);
+  const maxIntensity =
+    intensity ?? (isDark ? MAX_INTENSITY_DARK : MAX_INTENSITY_LIGHT);
 
   const blurIntensity = useDerivedValue(() => {
     if (progress === undefined) {
@@ -78,7 +83,10 @@ export const PopupOverlayBlurView: FC<PopupOverlayBlurProps> = ({
       return progress.get() > 0 ? maxIntensity : 0;
     }
 
-    if ((isDragging?.get() || isGestureReleaseAnimationRunning?.get()) && progress.get() <= 1) {
+    if (
+      (isDragging?.get() || isGestureReleaseAnimationRunning?.get()) &&
+      progress.get() <= 1
+    ) {
       return maxIntensity;
     }
 

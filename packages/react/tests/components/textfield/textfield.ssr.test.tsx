@@ -1,13 +1,13 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Description} from "@/components/description";
-import {Input} from "@/components/input";
-import {Label} from "@/components/label";
-import {TextField} from "@/components/textfield";
+import { Description } from '@/components/description';
+import { Input } from '@/components/input';
+import { Label } from '@/components/label';
+import { TextField } from '@/components/textfield';
 
-describe("TextField SSR", () => {
-  it("renders without hydration mismatch with Label, Input, and Description", async () => {
-    const {html} = await ssrSmoke(
+describe('TextField SSR', () => {
+  it('renders without hydration mismatch with Label, Input, and Description', async () => {
+    const { html } = await ssrSmoke(
       <TextField defaultValue="Ada" name="name">
         <Label>Your name</Label>
         <Input placeholder="John" />

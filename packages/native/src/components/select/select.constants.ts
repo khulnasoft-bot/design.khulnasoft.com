@@ -2,22 +2,22 @@
  * Display names for the Select components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.Select.Root",
-  TRIGGER: "KhulnasoftUINative.Select.Trigger",
-  TRIGGER_BACKGROUND: "KhulnasoftUINative.Select.TriggerBackground",
-  VALUE: "KhulnasoftUINative.Select.Value",
-  PORTAL: "KhulnasoftUINative.Select.Portal",
-  OVERLAY: "KhulnasoftUINative.Select.Overlay",
-  CONTENT: "KhulnasoftUINative.Select.Content",
-  CONTENT_BACKGROUND: "KhulnasoftUINative.Select.ContentBackground",
-  ITEM: "KhulnasoftUINative.Select.Item",
-  ITEM_LABEL: "KhulnasoftUINative.Select.ItemLabel",
-  ITEM_DESCRIPTION: "KhulnasoftUINative.Select.ItemDescription",
-  ITEM_INDICATOR: "KhulnasoftUINative.Select.ItemIndicator",
-  LIST_LABEL: "KhulnasoftUINative.Select.ListLabel",
-  CLOSE: "KhulnasoftUINative.Select.Close",
-  TRIGGER_INDICATOR: "KhulnasoftUINative.Select.TriggerIndicator",
-  CHEVRON_DOWN_ICON: "KhulnasoftUINative.Select.ChevronDownIcon",
+  ROOT: 'KhulnasoftUINative.Select.Root',
+  TRIGGER: 'KhulnasoftUINative.Select.Trigger',
+  TRIGGER_BACKGROUND: 'KhulnasoftUINative.Select.TriggerBackground',
+  VALUE: 'KhulnasoftUINative.Select.Value',
+  PORTAL: 'KhulnasoftUINative.Select.Portal',
+  OVERLAY: 'KhulnasoftUINative.Select.Overlay',
+  CONTENT: 'KhulnasoftUINative.Select.Content',
+  CONTENT_BACKGROUND: 'KhulnasoftUINative.Select.ContentBackground',
+  ITEM: 'KhulnasoftUINative.Select.Item',
+  ITEM_LABEL: 'KhulnasoftUINative.Select.ItemLabel',
+  ITEM_DESCRIPTION: 'KhulnasoftUINative.Select.ItemDescription',
+  ITEM_INDICATOR: 'KhulnasoftUINative.Select.ItemIndicator',
+  LIST_LABEL: 'KhulnasoftUINative.Select.ListLabel',
+  CLOSE: 'KhulnasoftUINative.Select.Close',
+  TRIGGER_INDICATOR: 'KhulnasoftUINative.Select.TriggerIndicator',
+  CHEVRON_DOWN_ICON: 'KhulnasoftUINative.Select.ChevronDownIcon',
 } as const;
 
 /**

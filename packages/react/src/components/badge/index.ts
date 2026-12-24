@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {BadgeAnchor, BadgeLabel, BadgeRoot} from "./badge";
+import { BadgeAnchor, BadgeLabel, BadgeRoot } from './badge';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -21,18 +21,18 @@ export type Badge = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {BadgeRoot, BadgeLabel, BadgeAnchor};
+export { BadgeRoot, BadgeLabel, BadgeAnchor };
 
 export type {
   BadgeRootProps,
   BadgeRootProps as BadgeProps,
   BadgeLabelProps,
   BadgeAnchorProps,
-} from "./badge";
+} from './badge';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {badgeVariants} from "@khulnasoft/styles";
+export { badgeVariants } from '@khulnasoft/styles';
 
-export type {BadgeVariants} from "@khulnasoft/styles";
+export type { BadgeVariants } from '@khulnasoft/styles';

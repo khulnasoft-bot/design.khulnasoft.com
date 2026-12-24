@@ -1,21 +1,24 @@
-import type {UpgradeOption} from "./actions/upgrade/upgrade-types";
+import type { UpgradeOption } from './actions/upgrade/upgrade-types';
 
-import chalk from "chalk";
+import chalk from 'chalk';
 
-import {VERSION_MODE_REGEX} from "./constants";
-import {colorMatchRegex} from "./output-info";
-import {fillAnsiLength} from "./utils";
+import { VERSION_MODE_REGEX } from './constants';
+import { colorMatchRegex } from './output-info';
+import { fillAnsiLength } from './utils';
 
-const DEFAULT_SPACE = "".padEnd(7);
+const DEFAULT_SPACE = ''.padEnd(7);
 
 /**
  * Get upgrade version
  * @param upgradeOptionList
  * @param peer Use for peerDependencies change the latest to fulfillment
  */
-export function getUpgradeVersion(upgradeOptionList: UpgradeOption[], peer = false) {
+export function getUpgradeVersion(
+  upgradeOptionList: UpgradeOption[],
+  peer = false,
+) {
   if (!upgradeOptionList.length) {
-    return "";
+    return '';
   }
 
   const output: string[] = [];
@@ -27,21 +30,23 @@ export function getUpgradeVersion(upgradeOptionList: UpgradeOption[], peer = fal
   };
 
   for (const upgradeOption of upgradeOptionList) {
-    for (const key of Object.keys(optionMaxLenMap) as (keyof typeof optionMaxLenMap)[]) {
+    for (const key of Object.keys(
+      optionMaxLenMap,
+    ) as (keyof typeof optionMaxLenMap)[]) {
       const value = upgradeOption[key];
 
       if (!value) {
         continue;
       }
 
-      if (key === "version") {
+      if (key === 'version') {
         // Remove the duplicate character '^'
-        upgradeOption[key] = value.replace(VERSION_MODE_REGEX, "");
+        upgradeOption[key] = value.replace(VERSION_MODE_REGEX, '');
       }
 
       const compareLength =
-        key === "version"
-          ? upgradeOption[key].replace(colorMatchRegex, "").length
+        key === 'version'
+          ? upgradeOption[key].replace(colorMatchRegex, '').length
           : upgradeOption[key].length;
 
       optionMaxLenMap[key] = Math.max(optionMaxLenMap[key], compareLength);
@@ -57,10 +62,14 @@ export function getUpgradeVersion(upgradeOptionList: UpgradeOption[], peer = fal
 
       output.push(
         `  ${chalk.white(
-          `${`${upgradeOption.package}@${upgradeOption.versionMode || ""}${
+          `${`${upgradeOption.package}@${upgradeOption.versionMode || ''}${
             upgradeOption.latestVersion
-          }`.padEnd(optionMaxLenMap.package + DEFAULT_SPACE.length + DEFAULT_SPACE.length)}`,
-        )}${DEFAULT_SPACE}${chalk.greenBright("latest").padStart(optionMaxLenMap.version)}${DEFAULT_SPACE}`,
+          }`.padEnd(
+            optionMaxLenMap.package +
+              DEFAULT_SPACE.length +
+              DEFAULT_SPACE.length,
+          )}`,
+        )}${DEFAULT_SPACE}${chalk.greenBright('latest').padStart(optionMaxLenMap.version)}${DEFAULT_SPACE}`,
       );
       continue;
     }
@@ -69,12 +78,12 @@ export function getUpgradeVersion(upgradeOptionList: UpgradeOption[], peer = fal
         `${upgradeOption.package.padEnd(
           optionMaxLenMap.package + DEFAULT_SPACE.length,
         )}${DEFAULT_SPACE}${fillAnsiLength(
-          `${upgradeOption.versionMode || ""}${upgradeOption.version}`,
+          `${upgradeOption.versionMode || ''}${upgradeOption.version}`,
           optionMaxLenMap.version,
-        )}  ->  ${upgradeOption.versionMode || ""}${upgradeOption.latestVersion}`,
+        )}  ->  ${upgradeOption.versionMode || ''}${upgradeOption.latestVersion}`,
       )}${DEFAULT_SPACE}`,
     );
   }
 
-  return output.join("\n");
+  return output.join('\n');
 }

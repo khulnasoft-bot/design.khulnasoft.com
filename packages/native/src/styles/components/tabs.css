@@ -105,7 +105,11 @@
   .tabs__separator {
     width: 1px;
     height: 60%;
-    background-color: color-mix(in oklab, var(--color-separator) 30%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--color-separator) 30%,
+      transparent
+    );
     align-self: center;
   }
 }

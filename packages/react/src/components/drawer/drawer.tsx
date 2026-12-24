@@ -1,38 +1,46 @@
-"use client";
+'use client';
 
-import type {UseOverlayStateProps, UseOverlayStateReturn} from "../../hooks/use-overlay-state";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {DrawerVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {ButtonProps as ButtonPrimitiveProps} from "react-aria-components/Button";
-import type {DialogProps as DialogPrimitiveProps} from "react-aria-components/Dialog";
+import type {
+  UseOverlayStateProps,
+  UseOverlayStateReturn,
+} from '../../hooks/use-overlay-state';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { DrawerVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ButtonProps as ButtonPrimitiveProps } from 'react-aria-components/Button';
+import type { DialogProps as DialogPrimitiveProps } from 'react-aria-components/Dialog';
 
-import {drawerVariants} from "@khulnasoft/styles";
-import React, {createContext, use, useCallback, useMemo, useRef} from "react";
-import {mergeProps} from "react-aria/mergeProps";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
+import { drawerVariants } from '@khulnasoft/styles';
+import React, { createContext, use, useCallback, useMemo, useRef } from 'react';
+import { mergeProps } from 'react-aria/mergeProps';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
 import {
   Dialog as DialogPrimitive,
   DialogTrigger as DrawerTriggerPrimitive,
   Heading as HeadingPrimitive,
   OverlayTriggerStateContext,
-} from "react-aria-components/Dialog";
+} from 'react-aria-components/Dialog';
 import {
   ModalOverlay as ModalOverlayPrimitive,
   Modal as ModalPrimitive,
-} from "react-aria-components/Modal";
+} from 'react-aria-components/Modal';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {CloseButton} from "../close-button";
-import {SurfaceContext} from "../surface";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { CloseButton } from '../close-button';
+import { SurfaceContext } from '../surface';
 
-import {isDrawerDragTargetOwnedBy} from "./drawer.utils";
+import { isDrawerDragTargetOwnedBy } from './drawer.utils';
 
-const DEFAULT_SURFACE_CONTEXT = {variant: "default" as SurfaceVariants["variant"]};
+const DEFAULT_SURFACE_CONTEXT = {
+  variant: 'default' as SurfaceVariants['variant'],
+};
 
-type DrawerPlacement = "top" | "bottom" | "left" | "right";
+type DrawerPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Drag Hook
@@ -44,7 +52,10 @@ const DRAG_THRESHOLD = 8; // px before drag activates
 const DISMISS_FRACTION = 0.3; // dismiss if dragged > 30% of dimension
 const VELOCITY_THRESHOLD = 0.5; // px/ms — dismiss on fast flick
 
-function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: boolean) {
+function useDrawerDrag(
+  placement: DrawerPlacement | undefined,
+  isDismissable: boolean,
+) {
   const overlayState = use(OverlayTriggerStateContext);
   const dialogRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -55,7 +66,7 @@ function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: bo
   const lastTime = useRef(0);
   const lastPos = useRef(0);
 
-  const isVertical = placement === "top" || placement === "bottom";
+  const isVertical = placement === 'top' || placement === 'bottom';
 
   const getPos = useCallback(
     (e: React.PointerEvent) => (isVertical ? e.clientY : e.clientX),
@@ -66,13 +77,13 @@ function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: bo
     (delta: number) => {
       // Only allow drag in the dismiss direction
       switch (placement) {
-        case "bottom":
+        case 'bottom':
           return Math.max(0, delta);
-        case "top":
+        case 'top':
           return Math.min(0, delta);
-        case "right":
+        case 'right':
           return Math.max(0, delta);
-        case "left":
+        case 'left':
           return Math.min(0, delta);
         default:
           return delta;
@@ -123,7 +134,7 @@ function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: bo
       if (!isActive.current) {
         if (Math.abs(rawDelta) < DRAG_THRESHOLD) return;
         isActive.current = true;
-        dialogRef.current.style.transition = "none";
+        dialogRef.current.style.transition = 'none';
         dialogRef.current.setPointerCapture(e.pointerId);
       }
 
@@ -139,7 +150,7 @@ function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: bo
         lastPos.current = pos;
       }
 
-      const axis = isVertical ? "Y" : "X";
+      const axis = isVertical ? 'Y' : 'X';
 
       dialogRef.current.style.transform = `translate${axis}(${delta}px)`;
     },
@@ -147,14 +158,14 @@ function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: bo
   );
 
   const snapBack = useCallback((el: HTMLDivElement) => {
-    el.style.transition = "transform 300ms cubic-bezier(0.32, 0.72, 0, 1)";
-    el.style.transform = "";
+    el.style.transition = 'transform 300ms cubic-bezier(0.32, 0.72, 0, 1)';
+    el.style.transform = '';
 
     const cleanup = () => {
-      el.style.transition = "";
+      el.style.transition = '';
     };
 
-    el.addEventListener("transitionend", cleanup, {once: true});
+    el.addEventListener('transitionend', cleanup, { once: true });
   }, []);
 
   const onPointerUp = useCallback(
@@ -183,14 +194,15 @@ function useDrawerDrag(placement: DrawerPlacement | undefined, isDismissable: bo
       const absVelocity = Math.abs(velocity.current);
 
       const shouldDismiss =
-        absOffset > dimension * DISMISS_FRACTION || absVelocity > VELOCITY_THRESHOLD;
+        absOffset > dimension * DISMISS_FRACTION ||
+        absVelocity > VELOCITY_THRESHOLD;
 
       if (shouldDismiss && overlayState) {
         // Keep the inline transform — it compounds with the content exit animation
         // so the drawer continues sliding from the dragged position.
         // Drop the inline `transition: none` set while dragging, otherwise the exit
         // `translate` transition never runs and the drawer disappears without sliding out.
-        el.style.transition = "";
+        el.style.transition = '';
         overlayState.close();
       } else {
         // Snap back with a spring-like ease
@@ -272,39 +284,54 @@ const DrawerContext = createContext<DrawerContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Drawer Root
  * -----------------------------------------------------------------------------------------------*/
-interface DrawerRootProps extends ComponentPropsWithRef<typeof DrawerTriggerPrimitive> {
+interface DrawerRootProps extends ComponentPropsWithRef<
+  typeof DrawerTriggerPrimitive
+> {
   state?: UseOverlayStateReturn;
 }
 
-const DrawerRoot = ({children, state, ...props}: DrawerRootProps) => {
+const DrawerRoot = ({ children, state, ...props }: DrawerRootProps) => {
   const drawerContext = useMemo<DrawerContext>(
-    () => ({slots: drawerVariants(), placement: undefined, isDismissable: true}),
+    () => ({
+      slots: drawerVariants(),
+      placement: undefined,
+      isDismissable: true,
+    }),
     [],
   );
 
   const controlledProps = useMemo<UseOverlayStateProps>(
-    () => (state ? {isOpen: state.isOpen, onOpenChange: state.setOpen} : {}),
+    () => (state ? { isOpen: state.isOpen, onOpenChange: state.setOpen } : {}),
     [state],
   );
 
   return (
     <DrawerContext value={drawerContext}>
-      <DrawerTriggerPrimitive data-slot="drawer-root" {...mergeProps(props, controlledProps)}>
+      <DrawerTriggerPrimitive
+        data-slot="drawer-root"
+        {...mergeProps(props, controlledProps)}
+      >
         {children}
       </DrawerTriggerPrimitive>
     </DrawerContext>
   );
 };
 
-DrawerRoot.displayName = "KhulnasoftUI.Drawer";
+DrawerRoot.displayName = 'KhulnasoftUI.Drawer';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Trigger
  * -----------------------------------------------------------------------------------------------*/
-interface DrawerTriggerProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {}
+interface DrawerTriggerProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {}
 
-const DrawerTrigger = ({children, className, ...props}: DrawerTriggerProps) => {
-  const {slots} = use(DrawerContext);
+const DrawerTrigger = ({
+  children,
+  className,
+  ...props
+}: DrawerTriggerProps) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <ButtonPrimitive
@@ -317,13 +344,15 @@ const DrawerTrigger = ({children, className, ...props}: DrawerTriggerProps) => {
   );
 };
 
-DrawerTrigger.displayName = "KhulnasoftUI.Drawer.Trigger";
+DrawerTrigger.displayName = 'KhulnasoftUI.Drawer.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Backdrop
  * -----------------------------------------------------------------------------------------------*/
-interface DrawerBackdropProps extends ComponentPropsWithRef<typeof ModalOverlayPrimitive> {
-  variant?: DrawerVariants["variant"];
+interface DrawerBackdropProps extends ComponentPropsWithRef<
+  typeof ModalOverlayPrimitive
+> {
+  variant?: DrawerVariants['variant'];
   /**
    * Whether to close the drawer when the user interacts outside it.
    * @default true
@@ -338,12 +367,12 @@ const DrawerBackdrop = ({
   variant,
   ...props
 }: DrawerBackdropProps) => {
-  const {slots: contextSlots} = use(DrawerContext);
+  const { slots: contextSlots } = use(DrawerContext);
 
-  const updatedSlots = useMemo(() => drawerVariants({variant}), [variant]);
+  const updatedSlots = useMemo(() => drawerVariants({ variant }), [variant]);
 
   const updatedDrawerContext = useMemo<DrawerContext>(
-    () => ({slots: {...contextSlots, ...updatedSlots}, isDismissable}),
+    () => ({ slots: { ...contextSlots, ...updatedSlots }, isDismissable }),
     [contextSlots, updatedSlots, isDismissable],
   );
 
@@ -356,21 +385,21 @@ const DrawerBackdrop = ({
     >
       {(renderProps) => (
         <DrawerContext value={updatedDrawerContext}>
-          {typeof children === "function" ? children(renderProps) : children}
+          {typeof children === 'function' ? children(renderProps) : children}
         </DrawerContext>
       )}
     </ModalOverlayPrimitive>
   );
 };
 
-DrawerBackdrop.displayName = "KhulnasoftUI.Drawer.Backdrop";
+DrawerBackdrop.displayName = 'KhulnasoftUI.Drawer.Backdrop';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Content
  * -----------------------------------------------------------------------------------------------*/
 interface DrawerContentProps extends Omit<
   ComponentPropsWithRef<typeof ModalPrimitive>,
-  Exclude<keyof DrawerBackdropProps, "children" | "className">
+  Exclude<keyof DrawerBackdropProps, 'children' | 'className'>
 > {
   placement?: DrawerPlacement;
 }
@@ -378,15 +407,22 @@ interface DrawerContentProps extends Omit<
 const DrawerContent = ({
   children,
   className,
-  placement = "bottom",
+  placement = 'bottom',
   ...props
 }: DrawerContentProps) => {
-  const {isDismissable, slots: contextSlots} = use(DrawerContext);
+  const { isDismissable, slots: contextSlots } = use(DrawerContext);
 
-  const updatedSlots = useMemo(() => drawerVariants({placement}), [placement]);
+  const updatedSlots = useMemo(
+    () => drawerVariants({ placement }),
+    [placement],
+  );
 
   const updatedDrawerContext = useMemo<DrawerContext>(
-    () => ({placement, isDismissable, slots: {...contextSlots, ...updatedSlots}}),
+    () => ({
+      placement,
+      isDismissable,
+      slots: { ...contextSlots, ...updatedSlots },
+    }),
     [contextSlots, placement, isDismissable, updatedSlots],
   );
 
@@ -399,23 +435,28 @@ const DrawerContent = ({
     >
       {(renderProps) => (
         <DrawerContext value={updatedDrawerContext}>
-          {typeof children === "function" ? children(renderProps) : children}
+          {typeof children === 'function' ? children(renderProps) : children}
         </DrawerContext>
       )}
     </ModalPrimitive>
   );
 };
 
-DrawerContent.displayName = "KhulnasoftUI.Drawer.Content";
+DrawerContent.displayName = 'KhulnasoftUI.Drawer.Content';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Dialog
  * -----------------------------------------------------------------------------------------------*/
 interface DrawerDialogProps extends DialogPrimitiveProps {}
 
-const DrawerDialog = ({children, className, style, ...props}: DrawerDialogProps) => {
-  const {isDismissable = true, placement, slots} = use(DrawerContext);
-  const {dialogRef, dragHandlers} = useDrawerDrag(placement, isDismissable);
+const DrawerDialog = ({
+  children,
+  className,
+  style,
+  ...props
+}: DrawerDialogProps) => {
+  const { isDismissable = true, placement, slots } = use(DrawerContext);
+  const { dialogRef, dragHandlers } = useDrawerDrag(placement, isDismissable);
 
   return (
     <SurfaceContext value={DEFAULT_SURFACE_CONTEXT}>
@@ -426,7 +467,7 @@ const DrawerDialog = ({children, className, style, ...props}: DrawerDialogProps)
         data-slot="drawer-dialog"
         {...dragHandlers}
         {...props}
-        style={isDismissable ? {touchAction: "none", ...style} : style}
+        style={isDismissable ? { touchAction: 'none', ...style } : style}
       >
         {children}
       </DialogPrimitive>
@@ -434,24 +475,25 @@ const DrawerDialog = ({children, className, style, ...props}: DrawerDialogProps)
   );
 };
 
-DrawerDialog.displayName = "KhulnasoftUI.Drawer.Dialog";
+DrawerDialog.displayName = 'KhulnasoftUI.Drawer.Dialog';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Header
  * -----------------------------------------------------------------------------------------------*/
 interface DrawerHeaderProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DrawerHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DrawerHeader = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: DrawerHeaderProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof DrawerHeaderProps<E>>) => {
-  const {slots} = use(DrawerContext);
+}: DrawerHeaderProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof DrawerHeaderProps<E>>) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <dom.div
@@ -464,30 +506,31 @@ const DrawerHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerHeader.displayName = "KhulnasoftUI.Drawer.Header";
+DrawerHeader.displayName = 'KhulnasoftUI.Drawer.Header';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Body
  * -----------------------------------------------------------------------------------------------*/
 interface DrawerBodyProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DrawerBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DrawerBody = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: DrawerBodyProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof DrawerBodyProps<E>>) => {
-  const {slots} = use(DrawerContext);
+}: DrawerBodyProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof DrawerBodyProps<E>>) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <dom.div
       className={composeSlotClassName(slots?.body, className)}
       data-slot="drawer-body"
-      style={{touchAction: "pan-y"}}
+      style={{ touchAction: 'pan-y' }}
       {...(props as any)}
     >
       {children}
@@ -495,24 +538,25 @@ const DrawerBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerBody.displayName = "KhulnasoftUI.Drawer.Body";
+DrawerBody.displayName = 'KhulnasoftUI.Drawer.Body';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Footer
  * -----------------------------------------------------------------------------------------------*/
 interface DrawerFooterProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DrawerFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DrawerFooter = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: DrawerFooterProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof DrawerFooterProps<E>>) => {
-  const {slots} = use(DrawerContext);
+}: DrawerFooterProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof DrawerFooterProps<E>>) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <dom.div
@@ -525,15 +569,21 @@ const DrawerFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerFooter.displayName = "KhulnasoftUI.Drawer.Footer";
+DrawerFooter.displayName = 'KhulnasoftUI.Drawer.Footer';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Heading
  * -----------------------------------------------------------------------------------------------*/
-interface DrawerHeadingProps extends ComponentPropsWithRef<typeof HeadingPrimitive> {}
+interface DrawerHeadingProps extends ComponentPropsWithRef<
+  typeof HeadingPrimitive
+> {}
 
-const DrawerHeading = ({children, className, ...props}: DrawerHeadingProps) => {
-  const {slots} = use(DrawerContext);
+const DrawerHeading = ({
+  children,
+  className,
+  ...props
+}: DrawerHeadingProps) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <HeadingPrimitive
@@ -547,23 +597,24 @@ const DrawerHeading = ({children, className, ...props}: DrawerHeadingProps) => {
   );
 };
 
-DrawerHeading.displayName = "KhulnasoftUI.Drawer.Heading";
+DrawerHeading.displayName = 'KhulnasoftUI.Drawer.Heading';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Handle
  * -----------------------------------------------------------------------------------------------*/
 interface DrawerHandleProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const DrawerHandle = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const DrawerHandle = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
-}: DrawerHandleProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof DrawerHandleProps<E>>) => {
-  const {slots} = use(DrawerContext);
+}: DrawerHandleProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof DrawerHandleProps<E>>) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <dom.div
@@ -577,7 +628,7 @@ const DrawerHandle = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DrawerHandle.displayName = "KhulnasoftUI.Drawer.Handle";
+DrawerHandle.displayName = 'KhulnasoftUI.Drawer.Handle';
 
 /* -------------------------------------------------------------------------------------------------
  * Drawer Close Trigger
@@ -587,8 +638,11 @@ interface DrawerCloseTriggerProps extends ButtonPrimitiveProps {
   children?: ReactNode;
 }
 
-const DrawerCloseTrigger = ({className, ...rest}: DrawerCloseTriggerProps) => {
-  const {slots} = use(DrawerContext);
+const DrawerCloseTrigger = ({
+  className,
+  ...rest
+}: DrawerCloseTriggerProps) => {
+  const { slots } = use(DrawerContext);
 
   return (
     <CloseButton
@@ -600,7 +654,7 @@ const DrawerCloseTrigger = ({className, ...rest}: DrawerCloseTriggerProps) => {
   );
 };
 
-DrawerCloseTrigger.displayName = "KhulnasoftUI.Drawer.CloseTrigger";
+DrawerCloseTrigger.displayName = 'KhulnasoftUI.Drawer.CloseTrigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

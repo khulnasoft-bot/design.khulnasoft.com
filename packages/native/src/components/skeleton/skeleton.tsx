@@ -1,28 +1,37 @@
-import React, {useCallback, useMemo, useState, type PropsWithChildren} from "react";
-import {StyleSheet, useWindowDimensions, type LayoutChangeEvent} from "react-native";
-import Animated, {useSharedValue} from "react-native-reanimated";
+import React, {
+  useCallback,
+  useMemo,
+  useState,
+  type PropsWithChildren,
+} from 'react';
+import {
+  StyleSheet,
+  useWindowDimensions,
+  type LayoutChangeEvent,
+} from 'react-native';
+import Animated, { useSharedValue } from 'react-native-reanimated';
 
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
 
-import LinearGradientComponent from "./linear-gradient";
+import LinearGradientComponent from './linear-gradient';
 import {
   SkeletonAnimationProvider,
   useSkeletonAnimation,
   useSkeletonPulseAnimation,
   useSkeletonRootAnimation,
   useSkeletonShimmerAnimation,
-} from "./skeleton.animation";
-import {DISPLAY_NAME} from "./skeleton.constants";
-import {skeletonClassNames, skeletonStyleSheet} from "./skeleton.styles";
-import type {SkeletonProps} from "./skeleton.types";
+} from './skeleton.animation';
+import { DISPLAY_NAME } from './skeleton.constants';
+import { skeletonClassNames, skeletonStyleSheet } from './skeleton.styles';
+import type { SkeletonProps } from './skeleton.types';
 
 // --------------------------------------------------
 
 const ShimmerAnimation: React.FC<{
-  animation: SkeletonProps["animation"];
+  animation: SkeletonProps['animation'];
   isAnimatedStyleActive?: boolean;
-}> = ({animation, isAnimatedStyleActive = true}) => {
-  const {rContainerStyle, gradientColors} = useSkeletonShimmerAnimation({
+}> = ({ animation, isAnimatedStyleActive = true }) => {
+  const { rContainerStyle, gradientColors } = useSkeletonShimmerAnimation({
     animation,
   });
 
@@ -41,17 +50,17 @@ const ShimmerAnimation: React.FC<{
 
 const PulseAnimation: React.FC<
   PropsWithChildren<{
-    animation: SkeletonProps["animation"];
+    animation: SkeletonProps['animation'];
     isAnimatedStyleActive?: boolean;
   }>
-> = ({children, animation, isAnimatedStyleActive = true}) => {
-  const {variant} = useSkeletonAnimation();
+> = ({ children, animation, isAnimatedStyleActive = true }) => {
+  const { variant } = useSkeletonAnimation();
 
-  const {rContainerStyle} = useSkeletonPulseAnimation({
+  const { rContainerStyle } = useSkeletonPulseAnimation({
     animation,
   });
 
-  if (variant === "pulse") {
+  if (variant === 'pulse') {
     const pulseStyle = isAnimatedStyleActive ? rContainerStyle : undefined;
     return <Animated.View style={pulseStyle}>{children}</Animated.View>;
   }
@@ -65,7 +74,7 @@ const Skeleton: React.FC<SkeletonProps> = (props) => {
   const {
     children,
     isLoading = true,
-    variant = "shimmer",
+    variant = 'shimmer',
     animation,
     isAnimatedStyleActive = true,
     className,
@@ -78,21 +87,22 @@ const Skeleton: React.FC<SkeletonProps> = (props) => {
 
   const progress = useSharedValue(0);
 
-  const {width: screenWidth} = useWindowDimensions();
+  const { width: screenWidth } = useWindowDimensions();
 
-  const {isAllAnimationsDisabled, entering, exiting} = useSkeletonRootAnimation({
-    animation,
-    isLoading,
-    variant,
-    progress,
-  });
+  const { isAllAnimationsDisabled, entering, exiting } =
+    useSkeletonRootAnimation({
+      animation,
+      isLoading,
+      variant,
+      progress,
+    });
 
-  const rootClassName = skeletonClassNames.root({className});
+  const rootClassName = skeletonClassNames.root({ className });
 
   const handleLayout = useCallback(
     (event: LayoutChangeEvent) => {
       if (componentWidth === 0) {
-        const {width, x} = event.nativeEvent.layout;
+        const { width, x } = event.nativeEvent.layout;
         setComponentWidth(width);
         setOffset(x);
       }
@@ -130,7 +140,10 @@ const Skeleton: React.FC<SkeletonProps> = (props) => {
   return (
     <AnimationSettingsProvider value={animationSettingsContextValue}>
       <SkeletonAnimationProvider value={animationContextValue}>
-        <PulseAnimation animation={animation} isAnimatedStyleActive={isAnimatedStyleActive}>
+        <PulseAnimation
+          animation={animation}
+          isAnimatedStyleActive={isAnimatedStyleActive}
+        >
           <Animated.View
             key="skeleton"
             entering={entering}
@@ -140,7 +153,7 @@ const Skeleton: React.FC<SkeletonProps> = (props) => {
             className={rootClassName}
             {...restProps}
           >
-            {variant === "shimmer" && componentWidth > 0 && (
+            {variant === 'shimmer' && componentWidth > 0 && (
               <ShimmerAnimation
                 animation={animation}
                 isAnimatedStyleActive={isAnimatedStyleActive}

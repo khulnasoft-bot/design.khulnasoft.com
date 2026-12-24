@@ -1,8 +1,15 @@
-import {forwardRef, useCallback, useEffect, useMemo, useRef, useState} from "react";
-import {View} from "react-native";
-import {useControllableState} from "../../helpers/internal/hooks";
-import {createContext} from "../../helpers/internal/utils";
-import * as Slot from "../slot";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { View } from 'react-native';
+import { useControllableState } from '../../helpers/internal/hooks';
+import { createContext } from '../../helpers/internal/utils';
+import * as Slot from '../slot';
 import type {
   FillProps,
   FillRef,
@@ -18,7 +25,7 @@ import type {
   ThumbRef,
   TrackProps,
   TrackRef,
-} from "./slider.types";
+} from './slider.types';
 import {
   clamp,
   denormalizeValue,
@@ -26,15 +33,16 @@ import {
   normalizeValue,
   snapToStep,
   valueToPercent,
-} from "./slider.utils";
+} from './slider.utils';
 
 // ---------------------------------------------------------------------------
 // Slider context – provides all value logic to sub-components
 // ---------------------------------------------------------------------------
 
 const [SliderProvider, useSlider] = createContext<SliderContextValue>({
-  name: "SliderPrimitiveContext",
-  errorMessage: "Slider compound components cannot be rendered outside the Slider.Root component",
+  name: 'SliderPrimitiveContext',
+  errorMessage:
+    'Slider compound components cannot be rendered outside the Slider.Root component',
 });
 
 // --------------------------------------------------
@@ -54,15 +62,17 @@ const Root = forwardRef<RootRef, RootProps>(
       maxValue = 100,
       step = 1,
       formatOptions,
-      orientation = "horizontal",
+      orientation = 'horizontal',
       isDisabled = false,
-      "aria-label": ariaLabel,
+      'aria-label': ariaLabel,
       ...restProps
     },
     ref,
   ) => {
     /** Track whether the consumer originally passed an array value */
-    const wasArray = useRef(Array.isArray(valueProp) || Array.isArray(defaultValue));
+    const wasArray = useRef(
+      Array.isArray(valueProp) || Array.isArray(defaultValue),
+    );
 
     /** Track layout width (horizontal) or height (vertical) in pixels */
     const [trackSize, setTrackSize] = useState(0);
@@ -70,14 +80,19 @@ const Root = forwardRef<RootRef, RootProps>(
     /** Measured thumb dimension (main-axis) in pixels, set via onLayout at the component level */
     const [thumbSize, setThumbSize] = useState(0);
 
-    const [internalValue, setInternalValue] = useControllableState<SliderValue>({
-      prop: valueProp,
-      defaultProp: defaultValue ?? minValue,
-      onChange,
-    });
+    const [internalValue, setInternalValue] = useControllableState<SliderValue>(
+      {
+        prop: valueProp,
+        defaultProp: defaultValue ?? minValue,
+        onChange,
+      },
+    );
 
     const values = useMemo(
-      () => normalizeValue(internalValue ?? minValue).map((v) => clamp(v, minValue, maxValue)),
+      () =>
+        normalizeValue(internalValue ?? minValue).map((v) =>
+          clamp(v, minValue, maxValue),
+        ),
       [internalValue, minValue, maxValue],
     );
 
@@ -146,7 +161,9 @@ const Root = forwardRef<RootRef, RootProps>(
      */
     const getThumbMaxValue = useCallback(
       (index: number): number => {
-        return index === values.length - 1 ? maxValue : (values[index + 1] ?? maxValue);
+        return index === values.length - 1
+          ? maxValue
+          : (values[index + 1] ?? maxValue);
       },
       [values, maxValue],
     );
@@ -164,7 +181,10 @@ const Root = forwardRef<RootRef, RootProps>(
           if (index > 0 && newValue < (newValues[index - 1] ?? minValue)) {
             newValues[index] = newValues[index - 1] ?? minValue;
           }
-          if (index < newValues.length - 1 && newValue > (newValues[index + 1] ?? maxValue)) {
+          if (
+            index < newValues.length - 1 &&
+            newValue > (newValues[index + 1] ?? maxValue)
+          ) {
             newValues[index] = newValues[index + 1] ?? maxValue;
           }
         }
@@ -185,9 +205,12 @@ const Root = forwardRef<RootRef, RootProps>(
       [draggingIndex],
     );
 
-    const setThumbDragging = useCallback((index: number, dragging: boolean): void => {
-      setDraggingIndex(dragging ? index : null);
-    }, []);
+    const setThumbDragging = useCallback(
+      (index: number, dragging: boolean): void => {
+        setDraggingIndex(dragging ? index : null);
+      },
+      [],
+    );
 
     /**
      * Snap the closest thumb to a raw target value.
@@ -218,7 +241,15 @@ const Root = forwardRef<RootRef, RootProps>(
         setInternalValue(newSliderValue);
         onChangeEnd?.(newSliderValue);
       },
-      [isDisabled, values, minValue, maxValue, step, setInternalValue, onChangeEnd],
+      [
+        isDisabled,
+        values,
+        minValue,
+        maxValue,
+        step,
+        setInternalValue,
+        onChangeEnd,
+      ],
     );
 
     // -----------------------------------------------------------------
@@ -276,7 +307,7 @@ const Root = forwardRef<RootRef, RootProps>(
           ref={ref}
           aria-label={ariaLabel}
           aria-disabled={isDisabled}
-          accessibilityState={{disabled: isDisabled}}
+          accessibilityState={{ disabled: isDisabled }}
           {...restProps}
         >
           {children}
@@ -286,29 +317,36 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.Slider.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Slider.Root';
 
 // --------------------------------------------------
 // Track – resolves render-function children via context
 // --------------------------------------------------
 
 const Track = forwardRef<TrackRef, TrackProps>(
-  ({asChild, children, onLayout, ...restProps}, ref) => {
-    const {values, orientation, isDisabled, getThumbValueLabel, setTrackSize} = useSlider();
+  ({ asChild, children, onLayout, ...restProps }, ref) => {
+    const {
+      values,
+      orientation,
+      isDisabled,
+      getThumbValueLabel,
+      setTrackSize,
+    } = useSlider();
 
     const state = useMemo<SliderState>(
-      () => ({values, getThumbValueLabel}),
+      () => ({ values, getThumbValueLabel }),
       [values, getThumbValueLabel],
     );
 
-    const renderProps: SliderRenderProps = {state, orientation, isDisabled};
+    const renderProps: SliderRenderProps = { state, orientation, isDisabled };
 
-    const resolvedChildren = typeof children === "function" ? children(renderProps) : children;
+    const resolvedChildren =
+      typeof children === 'function' ? children(renderProps) : children;
 
     const handleLayout = useCallback(
-      (event: import("react-native").LayoutChangeEvent) => {
-        const {width, height} = event.nativeEvent.layout;
-        setTrackSize(orientation === "horizontal" ? width : height);
+      (event: import('react-native').LayoutChangeEvent) => {
+        const { width, height } = event.nativeEvent.layout;
+        setTrackSize(orientation === 'horizontal' ? width : height);
         onLayout?.(event);
       },
       [orientation, setTrackSize, onLayout],
@@ -324,91 +362,102 @@ const Track = forwardRef<TrackRef, TrackProps>(
   },
 );
 
-Track.displayName = "KhulnasoftUINative.Primitive.Slider.Track";
+Track.displayName = 'KhulnasoftUINative.Primitive.Slider.Track';
 
 // --------------------------------------------------
 // Fill – unstyled placeholder
 // --------------------------------------------------
 
-const Fill = forwardRef<FillRef, FillProps>(({asChild, ...props}, ref) => {
+const Fill = forwardRef<FillRef, FillProps>(({ asChild, ...props }, ref) => {
   const Component = asChild ? Slot.View : View;
 
   return <Component ref={ref} {...props} />;
 });
 
-Fill.displayName = "KhulnasoftUINative.Primitive.Slider.Fill";
+Fill.displayName = 'KhulnasoftUINative.Primitive.Slider.Fill';
 
 // --------------------------------------------------
 // Thumb – accessibility-enabled view for each slider thumb
 // --------------------------------------------------
 
-const Thumb = forwardRef<ThumbRef, ThumbProps>(({asChild, index = 0, onLayout, ...props}, ref) => {
-  const {orientation, isDisabled, getThumbPercent, getThumbValueLabel, setThumbSize} = useSlider();
+const Thumb = forwardRef<ThumbRef, ThumbProps>(
+  ({ asChild, index = 0, onLayout, ...props }, ref) => {
+    const {
+      orientation,
+      isDisabled,
+      getThumbPercent,
+      getThumbValueLabel,
+      setThumbSize,
+    } = useSlider();
 
-  const Component = asChild ? Slot.View : View;
+    const Component = asChild ? Slot.View : View;
 
-  /**
-   * RN's native bridge converts `accessibilityValue.min/max/now` to integers
-   * (`long long`), so passing fractional slider values (e.g. 0.75) crashes.
-   * We normalise to a 0–100 percentage scale and let `text` carry the
-   * human-readable label.
-   */
-  const percentNow = Math.round(getThumbPercent(index) * 100);
+    /**
+     * RN's native bridge converts `accessibilityValue.min/max/now` to integers
+     * (`long long`), so passing fractional slider values (e.g. 0.75) crashes.
+     * We normalise to a 0–100 percentage scale and let `text` carry the
+     * human-readable label.
+     */
+    const percentNow = Math.round(getThumbPercent(index) * 100);
 
-  const handleLayout = useCallback(
-    (event: import("react-native").LayoutChangeEvent) => {
-      const {width, height} = event.nativeEvent.layout;
-      setThumbSize(orientation === "horizontal" ? width : height);
-      onLayout?.(event);
-    },
-    [orientation, setThumbSize, onLayout],
-  );
+    const handleLayout = useCallback(
+      (event: import('react-native').LayoutChangeEvent) => {
+        const { width, height } = event.nativeEvent.layout;
+        setThumbSize(orientation === 'horizontal' ? width : height);
+        onLayout?.(event);
+      },
+      [orientation, setThumbSize, onLayout],
+    );
 
-  return (
-    <Component
-      ref={ref}
-      role="slider"
-      aria-disabled={isDisabled}
-      accessibilityValue={{
-        min: 0,
-        max: 100,
-        now: percentNow,
-        text: getThumbValueLabel(index),
-      }}
-      accessibilityState={{disabled: isDisabled}}
-      onLayout={handleLayout}
-      {...props}
-    />
-  );
-});
+    return (
+      <Component
+        ref={ref}
+        role="slider"
+        aria-disabled={isDisabled}
+        accessibilityValue={{
+          min: 0,
+          max: 100,
+          now: percentNow,
+          text: getThumbValueLabel(index),
+        }}
+        accessibilityState={{ disabled: isDisabled }}
+        onLayout={handleLayout}
+        {...props}
+      />
+    );
+  },
+);
 
-Thumb.displayName = "KhulnasoftUINative.Primitive.Slider.Thumb";
+Thumb.displayName = 'KhulnasoftUINative.Primitive.Slider.Thumb';
 
 // --------------------------------------------------
 // Output – resolves render-function children via context
 // --------------------------------------------------
 
-const Output = forwardRef<OutputRef, OutputProps>(({asChild, children, ...restProps}, ref) => {
-  const {values, orientation, isDisabled, getThumbValueLabel} = useSlider();
+const Output = forwardRef<OutputRef, OutputProps>(
+  ({ asChild, children, ...restProps }, ref) => {
+    const { values, orientation, isDisabled, getThumbValueLabel } = useSlider();
 
-  const state = useMemo<SliderState>(
-    () => ({values, getThumbValueLabel}),
-    [values, getThumbValueLabel],
-  );
+    const state = useMemo<SliderState>(
+      () => ({ values, getThumbValueLabel }),
+      [values, getThumbValueLabel],
+    );
 
-  const renderProps: SliderRenderProps = {state, orientation, isDisabled};
+    const renderProps: SliderRenderProps = { state, orientation, isDisabled };
 
-  const resolvedChildren = typeof children === "function" ? children(renderProps) : children;
+    const resolvedChildren =
+      typeof children === 'function' ? children(renderProps) : children;
 
-  const Component = asChild ? Slot.View : View;
+    const Component = asChild ? Slot.View : View;
 
-  return (
-    <Component ref={ref} {...restProps}>
-      {resolvedChildren}
-    </Component>
-  );
-});
+    return (
+      <Component ref={ref} {...restProps}>
+        {resolvedChildren}
+      </Component>
+    );
+  },
+);
 
-Output.displayName = "KhulnasoftUINative.Primitive.Slider.Output";
+Output.displayName = 'KhulnasoftUINative.Primitive.Slider.Output';
 
-export {Fill, Output, Root, Thumb, Track, useSlider};
+export { Fill, Output, Root, Thumb, Track, useSlider };

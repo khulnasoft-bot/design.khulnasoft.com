@@ -1,25 +1,25 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "list-group__root",
+  base: 'list-group__root',
 });
 
 const item = tv({
-  base: "list-group__item",
+  base: 'list-group__item',
 });
 
 const itemContent = tv({
-  base: "list-group__item-content",
+  base: 'list-group__item-content',
 });
 
 const itemTitle = tv({
-  base: "list-group__item-title",
+  base: 'list-group__item-title',
 });
 
 const itemDescription = tv({
-  base: "list-group__item-description",
+  base: 'list-group__item-description',
 });
 
 /**
@@ -29,7 +29,7 @@ const itemDescription = tv({
  * default icon — custom `ItemSuffix` children are left untouched.
  */
 const itemSuffixIcon = tv({
-  base: "rtl:-scale-x-100",
+  base: 'rtl:-scale-x-100',
 });
 
 const listGroupClassNames = combineStyles({
@@ -43,9 +43,9 @@ const listGroupClassNames = combineStyles({
 
 export const styleSheet = StyleSheet.create({
   root: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });
 
-export {listGroupClassNames};
+export { listGroupClassNames };
 export default listGroupClassNames;

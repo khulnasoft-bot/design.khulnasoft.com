@@ -1,38 +1,38 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /** Root item layout style */
 const root = tv({
-  base: "radio__root",
+  base: 'radio__root',
 });
 
 /** Indicator container style (the radio circle) */
 const indicator = tv({
-  base: "radio__indicator",
+  base: 'radio__indicator',
   variants: {
     variant: {
-      primary: "radio__indicator--variant-primary",
-      secondary: "radio__indicator--variant-secondary",
+      primary: 'radio__indicator--variant-primary',
+      secondary: 'radio__indicator--variant-secondary',
     },
     isSelected: {
-      true: "radio__indicator--is-selected",
-      false: "",
+      true: 'radio__indicator--is-selected',
+      false: '',
     },
     isInvalid: {
-      true: "radio__indicator--is-invalid",
-      false: "",
+      true: 'radio__indicator--is-invalid',
+      false: '',
     },
   },
   compoundVariants: [
     {
       isInvalid: true,
       isSelected: true,
-      className: "radio__indicator--is-invalid--is-selected",
+      className: 'radio__indicator--is-invalid--is-selected',
     },
   ],
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
     isSelected: false,
     isInvalid: false,
   },
@@ -45,7 +45,7 @@ const indicator = tv({
  * layer).
  */
 const indicatorBackground = tv({
-  base: "radio__indicator-background",
+  base: 'radio__indicator-background',
 });
 
 /**
@@ -68,11 +68,11 @@ const indicatorBackground = tv({
  * set `isAnimatedStyleActive={false}` on `Radio.IndicatorThumb`.
  */
 const indicatorThumb = tv({
-  base: "radio__indicator-thumb",
+  base: 'radio__indicator-thumb',
   variants: {
     isSelected: {
-      true: "radio__indicator-thumb--is-selected",
-      false: "radio__indicator-thumb--is-selected-false",
+      true: 'radio__indicator-thumb--is-selected',
+      false: 'radio__indicator-thumb--is-selected-false',
     },
   },
 });
@@ -86,6 +86,6 @@ export const radioClassNames = combineStyles({
 
 export const radioStyleSheet = StyleSheet.create({
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

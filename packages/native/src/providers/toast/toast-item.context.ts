@@ -1,7 +1,7 @@
-import {createContext, useContext} from "react";
-import type {SharedValue} from "react-native-reanimated";
-import type {ToastStackState} from "./toast-store";
-import type {ToastTimerControls} from "./types";
+import { createContext, useContext } from 'react';
+import type { SharedValue } from 'react-native-reanimated';
+import type { ToastStackState } from './toast-store';
+import type { ToastTimerControls } from './types';
 
 /**
  * Per-item state the toast provider hands to the toast it renders.
@@ -51,4 +51,4 @@ export function useToastItem(): ToastItemContextValue {
   return useContext(ToastItemContext);
 }
 
-export {ToastItemContext};
+export { ToastItemContext };

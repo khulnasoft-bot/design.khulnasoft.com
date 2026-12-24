@@ -1,23 +1,23 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
-import {cx} from "tailwind-variants";
+import { Icon } from '@iconify/react';
+import React from 'react';
+import { cx } from 'tailwind-variants';
 
-import {CheckboxGroup} from "../checkbox-group";
-import {Description} from "../description";
-import {FieldError} from "../field-error";
-import {Label} from "../label";
+import { CheckboxGroup } from '../checkbox-group';
+import { Description } from '../description';
+import { FieldError } from '../field-error';
+import { Label } from '../label';
 
-import {Checkbox} from "./index";
+import { Checkbox } from './index';
 
 export default {
   argTypes: {},
   component: Checkbox,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Forms/Checkbox",
+  title: 'Components/Forms/Checkbox',
 } as Meta<typeof Checkbox>;
 
 type Story = StoryObj<typeof Checkbox>;
@@ -87,7 +87,7 @@ export const WithCustomIndicator: Story = {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({isSelected}) =>
+              {({ isSelected }) =>
                 isSelected ? (
                   <svg viewBox="0 0 24 24">
                     <path
@@ -106,7 +106,7 @@ export const WithCustomIndicator: Story = {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({isSelected}) =>
+              {({ isSelected }) =>
                 isSelected ? (
                   <svg fill="none" viewBox="0 0 24 24">
                     <path
@@ -135,9 +135,13 @@ export const WithCustomIndicator: Story = {
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator>
-              {({isIndeterminate}) =>
+              {({ isIndeterminate }) =>
                 isIndeterminate ? (
-                  <svg stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
+                  <svg
+                    stroke="currentColor"
+                    strokeWidth={3}
+                    viewBox="0 0 24 24"
+                  >
                     <line x1="21" x2="3" y1="12" y2="12" />
                   </svg>
                 ) : null
@@ -199,7 +203,11 @@ export const Controlled: Story = {
 
     return (
       <div className="flex flex-col gap-3 px-4">
-        <Checkbox id="notifications" isSelected={isSelected} onChange={setIsSelected}>
+        <Checkbox
+          id="notifications"
+          isSelected={isSelected}
+          onChange={setIsSelected}
+        >
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
@@ -208,7 +216,10 @@ export const Controlled: Story = {
           </Checkbox.Content>
         </Checkbox>
         <p className="mt-2 text-sm text-muted">
-          Status: <span className="font-medium">{isSelected ? "Enabled" : "Disabled"}</span>
+          Status:{' '}
+          <span className="font-medium">
+            {isSelected ? 'Enabled' : 'Disabled'}
+          </span>
         </p>
       </div>
     );
@@ -218,16 +229,18 @@ export const Controlled: Story = {
 export const RenderProps: Story = {
   render: () => (
     <Checkbox id="terms">
-      {({isSelected}) => (
+      {({ isSelected }) => (
         <>
           <Checkbox.Content>
             <Checkbox.Control>
               <Checkbox.Indicator />
             </Checkbox.Control>
-            {isSelected ? "Terms accepted" : "Accept terms"}
+            {isSelected ? 'Terms accepted' : 'Accept terms'}
           </Checkbox.Content>
           <Description>
-            {isSelected ? "Thank you for accepting" : "Please read and accept the terms"}
+            {isSelected
+              ? 'Thank you for accepting'
+              : 'Please read and accept the terms'}
           </Description>
         </>
       )}
@@ -254,7 +267,9 @@ export const Validation: Story = {
     <Checkbox
       isRequired
       name="newsletter"
-      validate={(isSelected) => (isSelected ? true : "Please subscribe to continue")}
+      validate={(isSelected) =>
+        isSelected ? true : 'Please subscribe to continue'
+      }
     >
       <Checkbox.Content>
         <Checkbox.Control>
@@ -325,22 +340,22 @@ export const FeaturesAndAddOnsExample: Story = {
   render: () => {
     const addOns = [
       {
-        title: "Email Notifications",
-        value: "email",
-        description: "Receive updates via email",
-        icon: "gravity-ui:envelope",
+        title: 'Email Notifications',
+        value: 'email',
+        description: 'Receive updates via email',
+        icon: 'gravity-ui:envelope',
       },
       {
-        title: "SMS Alerts",
-        value: "sms",
-        description: "Get instant SMS notifications",
-        icon: "gravity-ui:comment",
+        title: 'SMS Alerts',
+        value: 'sms',
+        description: 'Get instant SMS notifications',
+        icon: 'gravity-ui:comment',
       },
       {
-        title: "Push Notifications",
-        value: "push",
-        description: "Browser and mobile push alerts",
-        icon: "gravity-ui:bell",
+        title: 'Push Notifications',
+        value: 'push',
+        description: 'Browser and mobile push alerts',
+        icon: 'gravity-ui:bell',
       },
     ];
 
@@ -352,11 +367,15 @@ export const FeaturesAndAddOnsExample: Story = {
             <Description>Choose how you want to receive updates</Description>
             <div className="flex flex-col gap-2">
               {addOns.map((addon) => (
-                <Checkbox key={addon.value} id={addon.value} value={addon.value}>
+                <Checkbox
+                  key={addon.value}
+                  id={addon.value}
+                  value={addon.value}
+                >
                   <Checkbox.Content
                     className={cx(
-                      "group relative flex w-full flex-row items-start justify-start gap-4 rounded-3xl bg-surface-tertiary px-5 py-4 transition-all",
-                      "data-[selected=true]:bg-accent/10",
+                      'group relative flex w-full flex-row items-start justify-start gap-4 rounded-3xl bg-surface-tertiary px-5 py-4 transition-all',
+                      'data-[selected=true]:bg-accent/10',
                     )}
                   >
                     <Checkbox.Control className="absolute end-4 top-3 size-5 rounded-full before:rounded-full">

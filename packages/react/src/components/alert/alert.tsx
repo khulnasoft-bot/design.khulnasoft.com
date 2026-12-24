@@ -1,55 +1,65 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {AlertVariants} from "@khulnasoft/styles";
-import type {ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { AlertVariants } from '@khulnasoft/styles';
+import type { ReactNode } from 'react';
 
-import {alertVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { alertVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {DangerIcon, InfoIcon, SuccessIcon, WarningIcon} from "../icons";
-import {SurfaceContext} from "../surface";
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { DangerIcon, InfoIcon, SuccessIcon, WarningIcon } from '../icons';
+import { SurfaceContext } from '../surface';
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Context
  * --------------------------------------------------------------------------------------------- */
 type AlertContext = {
   slots?: ReturnType<typeof alertVariants>;
-  status?: "default" | "accent" | "success" | "warning" | "danger";
+  status?: 'default' | 'accent' | 'success' | 'warning' | 'danger';
 };
 
 const AlertContext = createContext<AlertContext>({});
 
-const DEFAULT_SURFACE_CONTEXT = {variant: "default" as SurfaceVariants["variant"]};
+const DEFAULT_SURFACE_CONTEXT = {
+  variant: 'default' as SurfaceVariants['variant'],
+};
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Root
  * --------------------------------------------------------------------------------------------- */
 interface AlertRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
   /** Alert status. */
-  status?: AlertVariants["status"];
+  status?: AlertVariants['status'];
 }
 
-const AlertRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const AlertRoot = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   status,
   ...rest
-}: AlertRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof AlertRootProps<E>>) => {
-  const slots = React.useMemo(() => alertVariants({status}), [status]);
-  const contextValue = React.useMemo(() => ({slots, status}), [slots, status]);
+}: AlertRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof AlertRootProps<E>>) => {
+  const slots = React.useMemo(() => alertVariants({ status }), [status]);
+  const contextValue = React.useMemo(
+    () => ({ slots, status }),
+    [slots, status],
+  );
 
   return (
     <AlertContext value={contextValue}>
       <SurfaceContext value={DEFAULT_SURFACE_CONTEXT}>
-        <dom.div className={slots?.base({className})} data-slot="alert-root" {...(rest as any)}>
+        <dom.div
+          className={slots?.base({ className })}
+          data-slot="alert-root"
+          {...(rest as any)}
+        >
           {children}
         </dom.div>
       </SurfaceContext>
@@ -57,35 +67,36 @@ const AlertRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertRoot.displayName = "KhulnasoftUI.Alert";
+AlertRoot.displayName = 'KhulnasoftUI.Alert';
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Indicator
  * --------------------------------------------------------------------------------------------- */
 interface AlertIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AlertIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const AlertIndicator = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...rest
-}: AlertIndicatorProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof AlertIndicatorProps<E>>) => {
-  const {slots, status} = use(AlertContext);
+}: AlertIndicatorProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof AlertIndicatorProps<E>>) => {
+  const { slots, status } = use(AlertContext);
 
   // Map status to default icons
   const getDefaultIcon = () => {
     switch (status) {
-      case "accent":
+      case 'accent':
         return <InfoIcon data-slot="alert-default-icon" />;
-      case "success":
+      case 'success':
         return <SuccessIcon data-slot="alert-default-icon" />;
-      case "warning":
+      case 'warning':
         return <WarningIcon data-slot="alert-default-icon" />;
-      case "danger":
+      case 'danger':
         return <DangerIcon data-slot="alert-default-icon" />;
       default:
         return <InfoIcon data-slot="alert-default-icon" />;
@@ -103,24 +114,25 @@ const AlertIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertIndicator.displayName = "KhulnasoftUI.Alert.Indicator";
+AlertIndicator.displayName = 'KhulnasoftUI.Alert.Indicator';
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Content
  * --------------------------------------------------------------------------------------------- */
 interface AlertContentProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AlertContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const AlertContent = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...rest
-}: AlertContentProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof AlertContentProps<E>>) => {
-  const {slots} = use(AlertContext);
+}: AlertContentProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof AlertContentProps<E>>) => {
+  const { slots } = use(AlertContext);
 
   return (
     <dom.div
@@ -133,25 +145,25 @@ const AlertContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertContent.displayName = "KhulnasoftUI.Alert.Content";
+AlertContent.displayName = 'KhulnasoftUI.Alert.Content';
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Title
  * --------------------------------------------------------------------------------------------- */
-interface AlertTitleProps<E extends keyof React.JSX.IntrinsicElements = "p"> extends DOMRenderProps<
-  E,
-  undefined
-> {
+interface AlertTitleProps<
+  E extends keyof React.JSX.IntrinsicElements = 'p',
+> extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AlertTitle = <E extends keyof React.JSX.IntrinsicElements = "p">({
+const AlertTitle = <E extends keyof React.JSX.IntrinsicElements = 'p'>({
   children,
   className,
   ...rest
-}: AlertTitleProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof AlertTitleProps<E>>) => {
-  const {slots} = use(AlertContext);
+}: AlertTitleProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof AlertTitleProps<E>>) => {
+  const { slots } = use(AlertContext);
 
   return (
     <dom.p
@@ -164,25 +176,27 @@ const AlertTitle = <E extends keyof React.JSX.IntrinsicElements = "p">({
   );
 };
 
-AlertTitle.displayName = "KhulnasoftUI.Alert.Title";
+AlertTitle.displayName = 'KhulnasoftUI.Alert.Title';
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Description
  * --------------------------------------------------------------------------------------------- */
 interface AlertDescriptionProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AlertDescription = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const AlertDescription = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...rest
 }: AlertDescriptionProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof AlertDescriptionProps<E>>) => {
-  const {slots} = use(AlertContext);
+  const { slots } = use(AlertContext);
 
   return (
     <dom.span
@@ -195,12 +209,18 @@ const AlertDescription = <E extends keyof React.JSX.IntrinsicElements = "span">(
   );
 };
 
-AlertDescription.displayName = "KhulnasoftUI.Alert.Description";
+AlertDescription.displayName = 'KhulnasoftUI.Alert.Description';
 
 /* ------------------------------------------------------------------------------------------------
  * Exports
  * --------------------------------------------------------------------------------------------- */
-export {AlertRoot, AlertIndicator, AlertContent, AlertTitle, AlertDescription};
+export {
+  AlertRoot,
+  AlertIndicator,
+  AlertContent,
+  AlertTitle,
+  AlertDescription,
+};
 
 export type {
   AlertRootProps,

@@ -1,10 +1,10 @@
-import type {ReactNode} from "react";
-import type {Key} from "react-aria-components";
+import type { ReactNode } from 'react';
+import type { Key } from 'react-aria-components';
 
-import {FieldError} from "@/components/field-error";
-import {Label} from "@/components/label";
-import {ListBox} from "@/components/list-box";
-import {Select} from "@/components/select";
+import { FieldError } from '@/components/field-error';
+import { Label } from '@/components/label';
+import { ListBox } from '@/components/list-box';
+import { Select } from '@/components/select';
 
 export type SelectFixtureProps = {
   defaultOpen?: boolean;

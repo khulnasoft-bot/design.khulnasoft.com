@@ -1,64 +1,64 @@
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Link} from "@/components/link";
+import { Link } from '@/components/link';
 
-describe("Link", () => {
+describe('Link', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
     user = setupUser();
   });
 
-  it("renders with role, accessible name, and href", () => {
+  it('renders with role, accessible name, and href', () => {
     render(<Link href="https://khulnasoft.com">KhulnasoftUI</Link>);
 
-    const link = screen.getByRole("link", {name: "KhulnasoftUI"});
+    const link = screen.getByRole('link', { name: 'KhulnasoftUI' });
 
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("href", "https://khulnasoft.com");
+    expect(link).toHaveAttribute('href', 'https://khulnasoft.com');
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     render(<Link href="#docs">Docs</Link>);
-    const link = screen.getByRole("link", {name: "Docs"});
+    const link = screen.getByRole('link', { name: 'Docs' });
 
-    expect(link.className).toEqual(expect.stringContaining("link"));
-    expect(link).toHaveAttribute("data-slot", "link");
+    expect(link.className).toEqual(expect.stringContaining('link'));
+    expect(link).toHaveAttribute('data-slot', 'link');
   });
 
-  it("supports data attribute passthrough", () => {
+  it('supports data attribute passthrough', () => {
     render(
       <Link data-foo="bar" data-testid="docs" href="#docs">
         Docs
       </Link>,
     );
-    const link = screen.getByTestId("docs");
+    const link = screen.getByTestId('docs');
 
-    expect(link).toHaveAttribute("data-slot", "link");
-    expect(link).toHaveAttribute("data-foo", "bar");
+    expect(link).toHaveAttribute('data-slot', 'link');
+    expect(link).toHaveAttribute('data-foo', 'bar');
   });
 
-  it("supports hover state", async () => {
+  it('supports hover state', async () => {
     render(<Link href="#docs">Docs</Link>);
-    const link = screen.getByRole("link", {name: "Docs"});
+    const link = screen.getByRole('link', { name: 'Docs' });
 
     await user.hover(link);
-    expect(link).toHaveAttribute("data-hovered", "true");
+    expect(link).toHaveAttribute('data-hovered', 'true');
 
     await user.unhover(link);
-    expect(link).not.toHaveAttribute("data-hovered");
+    expect(link).not.toHaveAttribute('data-hovered');
   });
 
-  it("supports focus-visible via keyboard", async () => {
+  it('supports focus-visible via keyboard', async () => {
     render(<Link href="#docs">Docs</Link>);
-    const link = screen.getByRole("link", {name: "Docs"});
+    const link = screen.getByRole('link', { name: 'Docs' });
 
     await user.tab();
     expect(link).toHaveFocus();
-    expect(link).toHaveAttribute("data-focus-visible", "true");
+    expect(link).toHaveAttribute('data-focus-visible', 'true');
   });
 
-  it("calls onPress on click", async () => {
+  it('calls onPress on click', async () => {
     const onPress = vi.fn();
 
     render(
@@ -67,11 +67,11 @@ describe("Link", () => {
       </Link>,
     );
 
-    await user.click(screen.getByRole("link", {name: "Docs"}));
+    await user.click(screen.getByRole('link', { name: 'Docs' }));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it("supports disabled state and blocks press", async () => {
+  it('supports disabled state and blocks press', async () => {
     const onPress = vi.fn();
 
     render(
@@ -79,29 +79,29 @@ describe("Link", () => {
         Docs
       </Link>,
     );
-    const link = screen.getByRole("link", {name: "Docs"});
+    const link = screen.getByRole('link', { name: 'Docs' });
 
-    expect(link).toHaveAttribute("aria-disabled", "true");
-    expect(link).toHaveAttribute("data-disabled", "true");
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).toHaveAttribute('data-disabled', 'true');
 
     await user.click(link);
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it("exposes no hover state when disabled", async () => {
+  it('exposes no hover state when disabled', async () => {
     render(
       <Link isDisabled href="#docs">
         Docs
       </Link>,
     );
-    const link = screen.getByRole("link", {name: "Docs"});
+    const link = screen.getByRole('link', { name: 'Docs' });
 
     await user.hover(link);
-    expect(link).not.toHaveAttribute("data-hovered");
+    expect(link).not.toHaveAttribute('data-hovered');
   });
 
-  describe("Link.Icon", () => {
-    it("exposes data-slot when composed", () => {
+  describe('Link.Icon', () => {
+    it('exposes data-slot when composed', () => {
       render(
         <Link href="https://khulnasoft.com">
           KhulnasoftUI
@@ -112,11 +112,13 @@ describe("Link", () => {
       const icon = document.querySelector('[data-slot="link-icon"]');
 
       expect(icon).not.toBeNull();
-      expect(icon).toHaveAttribute("data-default-icon", "true");
-      expect(icon?.querySelector('[data-slot="link-default-icon"]')).not.toBeNull();
+      expect(icon).toHaveAttribute('data-default-icon', 'true');
+      expect(
+        icon?.querySelector('[data-slot="link-default-icon"]'),
+      ).not.toBeNull();
     });
 
-    it("supports custom icon children without default icon marker", () => {
+    it('supports custom icon children without default icon marker', () => {
       render(
         <Link href="https://khulnasoft.com">
           KhulnasoftUI
@@ -128,8 +130,8 @@ describe("Link", () => {
 
       const icon = document.querySelector('[data-slot="link-icon"]');
 
-      expect(icon).not.toHaveAttribute("data-default-icon");
-      expect(screen.getByTestId("custom-icon")).toBeInTheDocument();
+      expect(icon).not.toHaveAttribute('data-default-icon');
+      expect(screen.getByTestId('custom-icon')).toBeInTheDocument();
       expect(icon?.querySelector('[data-slot="link-default-icon"]')).toBeNull();
     });
   });

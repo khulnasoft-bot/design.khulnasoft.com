@@ -1,16 +1,16 @@
-import {forwardRef} from "react";
-import {View} from "react-native";
-import {cn} from "../../helpers/external/utils";
+import { forwardRef } from 'react';
+import { View } from 'react-native';
+import { cn } from '../../helpers/external/utils';
 import {
   KhulnasoftTextInput,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {useFormField} from "../../helpers/internal/contexts";
-import type {TextInputComponent, ViewRef} from "../../helpers/internal/types";
-import {DISPLAY_NAME} from "./input.constants";
-import {inputClassNames, inputStyleSheet} from "./input.styles";
-import type {InputBackgroundProps, InputProps, InputRef} from "./input.types";
+} from '../../helpers/internal/components';
+import { useFormField } from '../../helpers/internal/contexts';
+import type { TextInputComponent, ViewRef } from '../../helpers/internal/types';
+import { DISPLAY_NAME } from './input.constants';
+import { inputClassNames, inputStyleSheet } from './input.styles';
+import type { InputBackgroundProps, InputProps, InputRef } from './input.types';
 
 // --------------------------------------------------
 
@@ -22,8 +22,8 @@ import type {InputBackgroundProps, InputProps, InputRef} from "./input.types";
  * with the container's positioning and clipping applied.
  */
 const InputBackground = forwardRef<ViewRef, InputBackgroundProps>(
-  ({className, fallbackColor = "field", ...props}, ref) => {
-    const backgroundClassName = inputClassNames.background({className});
+  ({ className, fallbackColor = 'field', ...props }, ref) => {
+    const backgroundClassName = inputClassNames.background({ className });
 
     return (
       <ThemeBackground
@@ -38,7 +38,10 @@ const InputBackground = forwardRef<ViewRef, InputBackgroundProps>(
 
 // --------------------------------------------------
 
-const InputRoot: TextInputComponent<InputProps> = forwardRef<InputRef, InputProps>((props, ref) => {
+const InputRoot: TextInputComponent<InputProps> = forwardRef<
+  InputRef,
+  InputProps
+>((props, ref) => {
   const {
     isInvalid: localIsInvalid,
     isDisabled: localIsDisabled,
@@ -54,12 +57,17 @@ const InputRoot: TextInputComponent<InputProps> = forwardRef<InputRef, InputProp
   const formField = useFormField();
   const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-  const isInvalid = localIsInvalid !== undefined ? localIsInvalid : (formField?.isInvalid ?? false);
+  const isInvalid =
+    localIsInvalid !== undefined
+      ? localIsInvalid
+      : (formField?.isInvalid ?? false);
 
   const isDisabled =
-    localIsDisabled !== undefined ? localIsDisabled : (formField?.isDisabled ?? false);
+    localIsDisabled !== undefined
+      ? localIsDisabled
+      : (formField?.isDisabled ?? false);
 
-  const finalVariant = variant ?? "primary";
+  const finalVariant = variant ?? 'primary';
 
   /**
    * Background layer rendered behind the text input.
@@ -73,7 +81,9 @@ const InputRoot: TextInputComponent<InputProps> = forwardRef<InputRef, InputProp
     background !== undefined ? (
       background
     ) : hasDefaultThemeBackground ? (
-      <InputBackground fallbackColor={finalVariant === "secondary" ? "default" : "field"} />
+      <InputBackground
+        fallbackColor={finalVariant === 'secondary' ? 'default' : 'field'}
+      />
     ) : null;
 
   const hasBackgroundLayer = backgroundElement != null;
@@ -92,7 +102,9 @@ const InputRoot: TextInputComponent<InputProps> = forwardRef<InputRef, InputProp
      * (e.g. SearchField's `flex-1`) would be dropped on themes that render
      * no background.
      */
-    className: hasBackgroundLayer ? className : cn(containerClassName, className),
+    className: hasBackgroundLayer
+      ? className
+      : cn(containerClassName, className),
   });
 
   const placeholderColorClassName = inputClassNames.placeholderTextColor({

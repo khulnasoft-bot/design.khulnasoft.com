@@ -6,19 +6,36 @@ import {
   useImperativeHandle,
   useMemo,
   useRef,
-} from "react";
-import {Platform, View, type GestureResponderEvent} from "react-native";
-import {GestureHandlerRootView} from "react-native-gesture-handler";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {KhulnasoftText, useHasDefaultThemeBackground} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import TrueSheetReanimatedPackage from "../../optional/true-sheet-reanimated";
-import {CloseButton} from "../close-button";
-import {useBottomSheetAnimation, useBottomSheetRootAnimation} from "./bottom-sheet.animation";
-import {DEFAULT_DETENTS, DISPLAY_NAME, MISSING_PACKAGE_ERROR} from "./bottom-sheet.constants";
-import {bottomSheetClassNames, bottomSheetStyleSheet} from "./bottom-sheet.styles";
+} from 'react';
+import { Platform, View, type GestureResponderEvent } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useThemeColor } from '../../helpers/external/hooks';
+import {
+  KhulnasoftText,
+  useHasDefaultThemeBackground,
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import TrueSheetReanimatedPackage from '../../optional/true-sheet-reanimated';
+import { CloseButton } from '../close-button';
+import {
+  useBottomSheetAnimation,
+  useBottomSheetRootAnimation,
+} from './bottom-sheet.animation';
+import {
+  DEFAULT_DETENTS,
+  DISPLAY_NAME,
+  MISSING_PACKAGE_ERROR,
+} from './bottom-sheet.constants';
+import {
+  bottomSheetClassNames,
+  bottomSheetStyleSheet,
+} from './bottom-sheet.styles';
 import type {
   BottomSheetBodyProps,
   BottomSheetCloseProps,
@@ -30,17 +47,19 @@ import type {
   BottomSheetProps,
   BottomSheetRef,
   BottomSheetTitleProps,
-} from "./bottom-sheet.types";
-import {getStickyPart, isStickyPart} from "./bottom-sheet.utils";
+} from './bottom-sheet.types';
+import { getStickyPart, isStickyPart } from './bottom-sheet.utils';
 
 const ReanimatedTrueSheet = TrueSheetReanimatedPackage?.ReanimatedTrueSheet;
-const ReanimatedTrueSheetProvider = TrueSheetReanimatedPackage?.ReanimatedTrueSheetProvider;
+const ReanimatedTrueSheetProvider =
+  TrueSheetReanimatedPackage?.ReanimatedTrueSheetProvider;
 
-const [BottomSheetProvider, useBottomSheetContext] = createContext<BottomSheetContextValue>({
-  name: "BottomSheetContext",
-  errorMessage:
-    "BottomSheet.Content, Header, Body, Footer, Close, Title, and Description cannot be rendered outside BottomSheet",
-});
+const [BottomSheetProvider, useBottomSheetContext] =
+  createContext<BottomSheetContextValue>({
+    name: 'BottomSheetContext',
+    errorMessage:
+      'BottomSheet.Content, Header, Body, Footer, Close, Title, and Description cannot be rendered outside BottomSheet',
+  });
 
 // --------------------------------------------------
 
@@ -65,9 +84,9 @@ const BottomSheetRoot = forwardRef<BottomSheetRef, BottomSheetProps>(
     const name = nameProp ?? nativeID;
 
     const hasDefaultThemeBackground = useHasDefaultThemeBackground();
-    const themeColorOverlay = useThemeColor("overlay");
+    const themeColorOverlay = useThemeColor('overlay');
 
-    const {isAllAnimationsDisabled} = useBottomSheetRootAnimation({
+    const { isAllAnimationsDisabled } = useBottomSheetRootAnimation({
       animation,
     });
 
@@ -91,7 +110,7 @@ const BottomSheetRoot = forwardRef<BottomSheetRef, BottomSheetProps>(
     const stickyHeader = getStickyPart(children, DISPLAY_NAME.HEADER);
     const stickyFooter = getStickyPart(children, DISPLAY_NAME.FOOTER);
 
-    const hasGrabberInset = Platform.OS === "android" && grabber;
+    const hasGrabberInset = Platform.OS === 'android' && grabber;
 
     const sheetRef = useRef<BottomSheetRef>(null);
     useImperativeHandle(ref, () => sheetRef.current as BottomSheetRef, []);
@@ -115,7 +134,7 @@ const BottomSheetRoot = forwardRef<BottomSheetRef, BottomSheetProps>(
     );
 
     const animationSettingsContextValue = useMemo(
-      () => ({isAllAnimationsDisabled}),
+      () => ({ isAllAnimationsDisabled }),
       [isAllAnimationsDisabled],
     );
 
@@ -136,7 +155,9 @@ const BottomSheetRoot = forwardRef<BottomSheetRef, BottomSheetProps>(
               backgroundBlur={backgroundBlur}
               header={
                 stickyHeader ? (
-                  <GestureHandlerRootView style={bottomSheetStyleSheet.gestureRoot}>
+                  <GestureHandlerRootView
+                    style={bottomSheetStyleSheet.gestureRoot}
+                  >
                     {stickyHeader}
                   </GestureHandlerRootView>
                 ) : (
@@ -145,7 +166,9 @@ const BottomSheetRoot = forwardRef<BottomSheetRef, BottomSheetProps>(
               }
               footer={
                 stickyFooter ? (
-                  <GestureHandlerRootView style={bottomSheetStyleSheet.gestureRoot}>
+                  <GestureHandlerRootView
+                    style={bottomSheetStyleSheet.gestureRoot}
+                  >
                     {stickyFooter}
                   </GestureHandlerRootView>
                 ) : (
@@ -167,12 +190,17 @@ const BottomSheetRoot = forwardRef<BottomSheetRef, BottomSheetProps>(
 // --------------------------------------------------
 
 const BottomSheetContent = forwardRef<ViewRef, BottomSheetContentProps>(
-  ({children, className, ...props}, ref) => {
-    const {nativeID, hasGrabberInset, hasStickyHeader, hasStickyFooter} = useBottomSheetContext();
+  ({ children, className, ...props }, ref) => {
+    const { nativeID, hasGrabberInset, hasStickyHeader, hasStickyFooter } =
+      useBottomSheetContext();
 
     const contentClassName = bottomSheetClassNames.content({
-      topInset: hasStickyHeader ? "none" : hasGrabberInset ? "grabber" : "default",
-      bottomInset: hasStickyFooter ? "none" : "default",
+      topInset: hasStickyHeader
+        ? 'none'
+        : hasGrabberInset
+          ? 'grabber'
+          : 'default',
+      bottomInset: hasStickyFooter ? 'none' : 'default',
       className,
     });
 
@@ -198,12 +226,12 @@ const BottomSheetContent = forwardRef<ViewRef, BottomSheetContentProps>(
 // --------------------------------------------------
 
 const BottomSheetHeader = forwardRef<ViewRef, BottomSheetHeaderProps>(
-  ({isSticky = false, className, ...props}, ref) => {
-    const {hasGrabberInset} = useBottomSheetContext();
+  ({ isSticky = false, className, ...props }, ref) => {
+    const { hasGrabberInset } = useBottomSheetContext();
 
     const headerClassName = bottomSheetClassNames.header({
       isSticky,
-      topInset: isSticky && hasGrabberInset ? "grabber" : "default",
+      topInset: isSticky && hasGrabberInset ? 'grabber' : 'default',
       className,
     });
 
@@ -213,16 +241,18 @@ const BottomSheetHeader = forwardRef<ViewRef, BottomSheetHeaderProps>(
 
 // --------------------------------------------------
 
-const BottomSheetBody = forwardRef<ViewRef, BottomSheetBodyProps>(({className, ...props}, ref) => {
-  const bodyClassName = bottomSheetClassNames.body({className});
+const BottomSheetBody = forwardRef<ViewRef, BottomSheetBodyProps>(
+  ({ className, ...props }, ref) => {
+    const bodyClassName = bottomSheetClassNames.body({ className });
 
-  return <View ref={ref} className={bodyClassName} {...props} />;
-});
+    return <View ref={ref} className={bodyClassName} {...props} />;
+  },
+);
 
 // --------------------------------------------------
 
 const BottomSheetFooter = forwardRef<ViewRef, BottomSheetFooterProps>(
-  ({isSticky = false, className, ...props}, ref) => {
+  ({ isSticky = false, className, ...props }, ref) => {
     const footerClassName = bottomSheetClassNames.footer({
       isSticky,
       className,
@@ -235,12 +265,12 @@ const BottomSheetFooter = forwardRef<ViewRef, BottomSheetFooterProps>(
 // --------------------------------------------------
 
 const BottomSheetClose = forwardRef<PressableRef, BottomSheetCloseProps>(
-  ({onPress: onPressProp, ...props}, ref) => {
-    const {dismiss} = useBottomSheetContext();
+  ({ onPress: onPressProp, ...props }, ref) => {
+    const { dismiss } = useBottomSheetContext();
 
     const onPress = (event: GestureResponderEvent) => {
       dismiss();
-      if (typeof onPressProp === "function") {
+      if (typeof onPressProp === 'function') {
         onPressProp(event);
       }
     };
@@ -252,8 +282,8 @@ const BottomSheetClose = forwardRef<PressableRef, BottomSheetCloseProps>(
 // --------------------------------------------------
 
 const BottomSheetTitle = forwardRef<TextRef, BottomSheetTitleProps>(
-  ({className, ...props}, ref) => {
-    const {nativeID} = useBottomSheetContext();
+  ({ className, ...props }, ref) => {
+    const { nativeID } = useBottomSheetContext();
 
     return (
       <KhulnasoftText
@@ -261,7 +291,7 @@ const BottomSheetTitle = forwardRef<TextRef, BottomSheetTitleProps>(
         role="heading"
         accessibilityRole="header"
         nativeID={`${nativeID}_label`}
-        className={bottomSheetClassNames.label({className})}
+        className={bottomSheetClassNames.label({ className })}
         {...props}
       />
     );
@@ -271,15 +301,15 @@ const BottomSheetTitle = forwardRef<TextRef, BottomSheetTitleProps>(
 // --------------------------------------------------
 
 const BottomSheetDescription = forwardRef<TextRef, BottomSheetDescriptionProps>(
-  ({className, ...props}, ref) => {
-    const {nativeID} = useBottomSheetContext();
+  ({ className, ...props }, ref) => {
+    const { nativeID } = useBottomSheetContext();
 
     return (
       <KhulnasoftText
         ref={ref}
         accessibilityRole="text"
         nativeID={`${nativeID}_desc`}
-        className={bottomSheetClassNames.description({className})}
+        className={bottomSheetClassNames.description({ className })}
         {...props}
       />
     );
@@ -344,5 +374,5 @@ const BottomSheet = Object.assign(BottomSheetRoot, {
   Description: BottomSheetDescription,
 });
 
-export {useBottomSheetAnimation};
+export { useBottomSheetAnimation };
 export default BottomSheet;

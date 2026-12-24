@@ -1,2 +1,2 @@
-export {default as KhulnasoftUINativeProvider} from "./provider";
-export * from "./types";
+export { default as KhulnasoftUINativeProvider } from './provider';
+export * from './types';

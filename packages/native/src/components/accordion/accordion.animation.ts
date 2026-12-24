@@ -1,7 +1,12 @@
-import {useEffect} from "react";
-import {interpolate, useAnimatedStyle, useSharedValue, withSpring} from "react-native-reanimated";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+import { useEffect } from 'react';
+import {
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   createContext,
   getAnimationState,
@@ -9,26 +14,26 @@ import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
+} from '../../helpers/internal/utils';
 import {
   ACCORDION_LAYOUT_TRANSITION,
   DEFAULT_CONTENT_ENTERING,
   DEFAULT_CONTENT_EXITING,
   INDICATOR_SPRING_CONFIG,
-} from "./accordion.constants";
+} from './accordion.constants';
 import type {
   AccordionAnimationContextValue,
   AccordionContentAnimation,
   AccordionIndicatorAnimation,
   AccordionRootAnimation,
-} from "./accordion.types";
+} from './accordion.types';
 
 const [AccordionAnimationProvider, useAccordionAnimation] =
   createContext<AccordionAnimationContextValue>({
-    name: "AccordionAnimationContext",
+    name: 'AccordionAnimationContext',
   });
 
-export {AccordionAnimationProvider, useAccordionAnimation};
+export { AccordionAnimationProvider, useAccordionAnimation };
 
 // --------------------------------------------------
 
@@ -39,11 +44,12 @@ export {AccordionAnimationProvider, useAccordionAnimation};
 export function useAccordionRootAnimation(options: {
   animation: AccordionRootAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -53,12 +59,14 @@ export function useAccordionRootAnimation(options: {
   // Layout transition animation
   const layoutTransitionValue = getAnimationValueProperty({
     animationValue: animationConfig?.layout,
-    property: "value",
+    property: 'value',
     defaultValue: ACCORDION_LAYOUT_TRANSITION,
   });
 
   return {
-    layoutTransition: isAnimationDisabledValue ? undefined : layoutTransitionValue,
+    layoutTransition: isAnimationDisabledValue
+      ? undefined
+      : layoutTransitionValue,
     isAllAnimationsDisabled,
   };
 }
@@ -73,12 +81,12 @@ export function useAccordionIndicatorAnimation(options: {
   animation: AccordionIndicatorAnimation | undefined;
   isExpanded: boolean;
 }) {
-  const {animation, isExpanded} = options;
+  const { animation, isExpanded } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -88,13 +96,13 @@ export function useAccordionIndicatorAnimation(options: {
   // Rotation animation values
   const rotationValue = getAnimationValueProperty({
     animationValue: animationConfig?.rotation,
-    property: "value",
+    property: 'value',
     defaultValue: [0, -180] as [number, number],
   });
 
   const rotationSpringConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.rotation,
-    property: "springConfig",
+    property: 'springConfig',
     defaultValue: INDICATOR_SPRING_CONFIG,
   });
 
@@ -112,7 +120,12 @@ export function useAccordionIndicatorAnimation(options: {
     return {
       transform: [
         {
-          rotate: interpolate(rotation.get(), [0, 1], [rotationValue[0], rotationValue[1]]) + "deg",
+          rotate:
+            interpolate(
+              rotation.get(),
+              [0, 1],
+              [rotationValue[0], rotationValue[1]],
+            ) + 'deg',
         },
       ],
     };
@@ -132,12 +145,12 @@ export function useAccordionIndicatorAnimation(options: {
 export function useAccordionContentAnimation(options: {
   animation: AccordionContentAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -147,14 +160,14 @@ export function useAccordionContentAnimation(options: {
   // Entering animation
   const enteringValue = getAnimationValueProperty({
     animationValue: animationConfig?.entering,
-    property: "value",
+    property: 'value',
     defaultValue: DEFAULT_CONTENT_ENTERING,
   });
 
   // Exiting animation
   const exitingValue = getAnimationValueProperty({
     animationValue: animationConfig?.exiting,
-    property: "value",
+    property: 'value',
     defaultValue: DEFAULT_CONTENT_EXITING,
   });
 

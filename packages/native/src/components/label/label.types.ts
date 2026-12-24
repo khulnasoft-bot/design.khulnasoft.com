@@ -1,12 +1,12 @@
-import type {TextStyle} from "react-native";
+import type { TextStyle } from 'react-native';
 import type {
   AnimationRootDisableAll,
   ElementSlots,
   PressableRef,
   TextRef,
-} from "../../helpers/internal/types";
-import type * as LabelPrimitivesTypes from "../../primitives/label/label.types";
-import type {LabelSlots} from "./label.styles";
+} from '../../helpers/internal/types';
+import type * as LabelPrimitivesTypes from '../../primitives/label/label.types';
+import type { LabelSlots } from './label.styles';
 
 /**
  * Props for the main Label component

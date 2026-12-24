@@ -1,19 +1,22 @@
-"use client";
+'use client';
 
-import type {LinkProps} from "../link";
-import type {BreadcrumbsVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { LinkProps } from '../link';
+import type { BreadcrumbsVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {breadcrumbsVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { breadcrumbsVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   Breadcrumb as BreadcrumbPrimitive,
   Breadcrumbs as BreadcrumbsPrimitive,
-} from "react-aria-components/Breadcrumbs";
+} from 'react-aria-components/Breadcrumbs';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {IconChevronRight} from "../icons";
-import {Link} from "../link";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { IconChevronRight } from '../icons';
+import { Link } from '../link';
 
 /* -------------------------------------------------------------------------------------------------
  * Breadcrumbs Context
@@ -29,15 +32,22 @@ const BreadcrumbsContext = createContext<BreadcrumbsContext>({});
  * Breadcrumbs Root
  * -----------------------------------------------------------------------------------------------*/
 interface BreadcrumbsRootProps
-  extends ComponentPropsWithRef<typeof BreadcrumbsPrimitive>, BreadcrumbsVariants {
+  extends
+    ComponentPropsWithRef<typeof BreadcrumbsPrimitive>,
+    BreadcrumbsVariants {
   separator?: React.ReactNode;
 }
 
-const BreadcrumbsRoot = ({children, className, separator, ...props}: BreadcrumbsRootProps) => {
+const BreadcrumbsRoot = ({
+  children,
+  className,
+  separator,
+  ...props
+}: BreadcrumbsRootProps) => {
   const slots = React.useMemo(() => breadcrumbsVariants({}), []);
 
   return (
-    <BreadcrumbsContext.Provider value={{slots, separator}}>
+    <BreadcrumbsContext.Provider value={{ slots, separator }}>
       <BreadcrumbsPrimitive
         data-slot="breadcrumbs"
         {...props}
@@ -49,33 +59,40 @@ const BreadcrumbsRoot = ({children, className, separator, ...props}: Breadcrumbs
   );
 };
 
-BreadcrumbsRoot.displayName = "KhulnasoftUI.Breadcrumbs";
+BreadcrumbsRoot.displayName = 'KhulnasoftUI.Breadcrumbs';
 
 /* -------------------------------------------------------------------------------------------------
  * Breadcrumbs Item
  * -----------------------------------------------------------------------------------------------*/
-interface BreadcrumbsItemProps extends ComponentPropsWithRef<typeof BreadcrumbPrimitive> {}
+interface BreadcrumbsItemProps extends ComponentPropsWithRef<
+  typeof BreadcrumbPrimitive
+> {}
 
 const BreadcrumbsItem = ({
   children,
   className,
   ...props
-}: BreadcrumbsItemProps & Omit<LinkProps, "className">) => {
-  const {separator, slots} = use(BreadcrumbsContext);
+}: BreadcrumbsItemProps & Omit<LinkProps, 'className'>) => {
+  const { separator, slots } = use(BreadcrumbsContext);
 
   const renderSeparator = () => {
     if (!separator)
-      return <IconChevronRight className={slots?.separator()} data-slot="breadcrumbs-separator" />;
+      return (
+        <IconChevronRight
+          className={slots?.separator()}
+          data-slot="breadcrumbs-separator"
+        />
+      );
 
     if (React.isValidElement(separator)) {
       return React.cloneElement(
         separator as React.ReactElement<{
           className?: string;
-          "data-slot": "breadcrumbs-separator";
+          'data-slot': 'breadcrumbs-separator';
         }>,
         {
           className: slots?.separator(),
-          "data-slot": "breadcrumbs-separator",
+          'data-slot': 'breadcrumbs-separator',
         },
       );
     }
@@ -89,8 +106,8 @@ const BreadcrumbsItem = ({
       data-slot="breadcrumbs-item"
       {...props}
     >
-      {({isCurrent}) => {
-        if (typeof children === "function") {
+      {({ isCurrent }) => {
+        if (typeof children === 'function') {
           return children({} as any);
         }
 
@@ -107,11 +124,11 @@ const BreadcrumbsItem = ({
   );
 };
 
-BreadcrumbsItem.displayName = "KhulnasoftUI.Breadcrumbs.Item";
+BreadcrumbsItem.displayName = 'KhulnasoftUI.Breadcrumbs.Item';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {BreadcrumbsRoot, BreadcrumbsItem};
+export { BreadcrumbsRoot, BreadcrumbsItem };
 
-export type {BreadcrumbsRootProps, BreadcrumbsItemProps};
+export type { BreadcrumbsRootProps, BreadcrumbsItemProps };

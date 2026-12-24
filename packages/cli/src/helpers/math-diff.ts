@@ -1,4 +1,4 @@
-import {Logger} from "./logger";
+import { Logger } from './logger';
 
 function matchTextScore(text: string, pattern: string) {
   let score = 0;
@@ -21,7 +21,7 @@ function matchTextScore(text: string, pattern: string) {
 
 export function findMostMatchText(list: string[], pattern: string) {
   let maxScore = 0;
-  let result = "";
+  let result = '';
 
   for (const text of list) {
     const score = matchTextScore(text, pattern);
@@ -32,7 +32,7 @@ export function findMostMatchText(list: string[], pattern: string) {
     }
   }
 
-  return result !== "" ? result : null;
+  return result !== '' ? result : null;
 }
 
 export function printMostMatchText(list: string[], pattern: string) {

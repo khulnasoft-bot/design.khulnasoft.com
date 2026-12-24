@@ -21,10 +21,7 @@ export function assertDefined<T>(
   assert(value !== null && value !== undefined, message);
 }
 
-export function assertNever(
-  value: never,
-  message = 'Unexpected value',
-): never {
+export function assertNever(value: never, message = 'Unexpected value'): never {
   throw new AssertionError(`${message}: ${String(value)}`);
 }
 

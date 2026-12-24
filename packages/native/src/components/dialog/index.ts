@@ -1,5 +1,5 @@
-export {default as Dialog, useDialog, useDialogAnimation} from "./dialog";
-export {dialogClassNames} from "./dialog.styles";
+export { default as Dialog, useDialog, useDialogAnimation } from './dialog';
+export { dialogClassNames } from './dialog.styles';
 export type {
   DialogCloseProps,
   DialogContentBackgroundProps,
@@ -10,4 +10,4 @@ export type {
   DialogRootProps,
   DialogTitleProps,
   DialogTriggerProps,
-} from "./dialog.types";
+} from './dialog.types';

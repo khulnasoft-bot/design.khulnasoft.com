@@ -1,5 +1,5 @@
-import type {LayoutRectangle} from "react-native";
-import type {LayoutPosition} from "../../helpers/internal/hooks";
+import type { LayoutRectangle } from 'react-native';
+import type { LayoutPosition } from '../../helpers/internal/hooks';
 import type {
   ForceMountable,
   PositionedContentProps,
@@ -7,7 +7,7 @@ import type {
   SlottablePressableProps,
   SlottableViewProps,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Content sizing strategy
@@ -16,7 +16,7 @@ import type {
  * - 'full': 100% width
  * - number: Fixed width in pixels
  */
-type ContentSizing = "trigger" | "content-fit" | "full" | number;
+type ContentSizing = 'trigger' | 'content-fit' | 'full' | number;
 
 /**
  * Internal context interface for managing popover state and positioning
@@ -64,7 +64,7 @@ interface IRootContext {
    * - 'bottom-sheet': Bottom sheet modal presentation
    * @default 'popover'
    */
-  presentation: "popover" | "bottom-sheet";
+  presentation: 'popover' | 'bottom-sheet';
 }
 
 /**
@@ -77,7 +77,7 @@ type RootProps = SlottableViewProps & {
    * - 'bottom-sheet': Bottom sheet modal presentation
    * @default 'popover'
    */
-  presentation?: "popover" | "bottom-sheet";
+  presentation?: 'popover' | 'bottom-sheet';
   /**
    * The controlled open state of the popover
    */
@@ -125,7 +125,7 @@ type OverlayProps = ForceMountable &
 /**
  * Props for the Popover Trigger component
  */
-type TriggerProps = Omit<SlottablePressableProps, "disabled"> & {
+type TriggerProps = Omit<SlottablePressableProps, 'disabled'> & {
   isDisabled?: boolean;
 };
 

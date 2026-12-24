@@ -1,22 +1,22 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Kbd} from "./index";
+import { Kbd } from './index';
 
 const meta: Meta<typeof Kbd> = {
-  title: "Components/Typography/Kbd",
+  title: 'Components/Typography/Kbd',
   component: Kbd,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
   argTypes: {
     variant: {
-      control: "select",
-      options: ["default", "light"],
+      control: 'select',
+      options: ['default', 'light'],
     },
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
 };
 
 export default meta;
@@ -239,29 +239,29 @@ export const InlineUsage: Story = {
   render: () => (
     <div className="space-y-2">
       <p className="text-sm">
-        Press{" "}
+        Press{' '}
         <Kbd>
           <Kbd.Content>Esc</Kbd.Content>
-        </Kbd>{" "}
+        </Kbd>{' '}
         to close the dialog.
       </p>
       <p className="text-sm">
-        Use{" "}
+        Use{' '}
         <Kbd>
           <Kbd.Abbr keyValue="command" />
           <Kbd.Content>K</Kbd.Content>
-        </Kbd>{" "}
+        </Kbd>{' '}
         to open the command palette.
       </p>
       <p className="text-sm">
-        Navigate with{" "}
+        Navigate with{' '}
         <Kbd>
           <Kbd.Abbr keyValue="up" />
-        </Kbd>{" "}
-        and{" "}
+        </Kbd>{' '}
+        and{' '}
         <Kbd>
           <Kbd.Abbr keyValue="down" />
-        </Kbd>{" "}
+        </Kbd>{' '}
         arrow keys.
       </p>
     </div>

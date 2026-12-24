@@ -1,11 +1,11 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Label} from "@/components/label";
-import {Switch} from "@/components/switch";
+import { Label } from '@/components/label';
+import { Switch } from '@/components/switch';
 
-describe("Switch SSR", () => {
-  it("renders without hydration mismatch when defaultSelected", async () => {
-    const {html} = await ssrSmoke(
+describe('Switch SSR', () => {
+  it('renders without hydration mismatch when defaultSelected', async () => {
+    const { html } = await ssrSmoke(
       <Switch defaultSelected>
         <Switch.Content>
           <Switch.Control>

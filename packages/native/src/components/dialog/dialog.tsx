@@ -1,28 +1,38 @@
-import {forwardRef, useLayoutEffect, useMemo, useRef} from "react";
-import {StyleSheet, type GestureResponderEvent} from "react-native";
-import {GestureDetector} from "react-native-gesture-handler";
-import Animated from "react-native-reanimated";
+import { forwardRef, useLayoutEffect, useMemo, useRef } from 'react';
+import { StyleSheet, type GestureResponderEvent } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
+import Animated from 'react-native-reanimated';
 import {
   FullWindowOverlay,
   KhulnasoftText,
   PopupOverlayBlurView,
   PortalGestureRoot,
   ThemeBackground,
-} from "../../helpers/internal/components";
-import {AnimationSettingsProvider, useAnimationSettings} from "../../helpers/internal/contexts";
+} from '../../helpers/internal/components';
+import {
+  AnimationSettingsProvider,
+  useAnimationSettings,
+} from '../../helpers/internal/contexts';
 import {
   usePopupDialogContentAnimation,
   usePopupOverlayAnimation,
   usePopupOverlayVariant,
   usePopupRootAnimation,
-} from "../../helpers/internal/hooks";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import * as DialogPrimitives from "../../primitives/dialog";
-import * as DialogPrimitivesTypes from "../../primitives/dialog/dialog.types";
-import {CloseButton} from "../close-button";
-import {DialogAnimationProvider, useDialogAnimation} from "./dialog.animation";
-import {DISPLAY_NAME} from "./dialog.constants";
-import {dialogClassNames, dialogStyleSheet} from "./dialog.styles";
+} from '../../helpers/internal/hooks';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import * as DialogPrimitives from '../../primitives/dialog';
+import * as DialogPrimitivesTypes from '../../primitives/dialog/dialog.types';
+import { CloseButton } from '../close-button';
+import {
+  DialogAnimationProvider,
+  useDialogAnimation,
+} from './dialog.animation';
+import { DISPLAY_NAME } from './dialog.constants';
+import { dialogClassNames, dialogStyleSheet } from './dialog.styles';
 import type {
   DialogCloseProps,
   DialogContentBackgroundProps,
@@ -33,20 +43,29 @@ import type {
   DialogRootProps,
   DialogTitleProps,
   DialogTriggerProps,
-} from "./dialog.types";
+} from './dialog.types';
 
-const AnimatedOverlay = Animated.createAnimatedComponent(DialogPrimitives.Overlay);
+const AnimatedOverlay = Animated.createAnimatedComponent(
+  DialogPrimitives.Overlay,
+);
 
 const useDialog = DialogPrimitives.useRootContext;
 
 // --------------------------------------------------
 
 const DialogRoot = forwardRef<DialogPrimitivesTypes.RootRef, DialogRootProps>(
-  ({children, isOpen, isDefaultOpen, onOpenChange, animation, ...props}, ref) => {
-    const {progress, isDragging, isGestureReleaseAnimationRunning, isAllAnimationsDisabled} =
-      usePopupRootAnimation({
-        animation,
-      });
+  (
+    { children, isOpen, isDefaultOpen, onOpenChange, animation, ...props },
+    ref,
+  ) => {
+    const {
+      progress,
+      isDragging,
+      isGestureReleaseAnimationRunning,
+      isAllAnimationsDisabled,
+    } = usePopupRootAnimation({
+      animation,
+    });
 
     const animationContextValue = useMemo(
       () => ({
@@ -84,11 +103,12 @@ const DialogRoot = forwardRef<DialogPrimitivesTypes.RootRef, DialogRootProps>(
 
 // --------------------------------------------------
 
-const DialogTrigger = forwardRef<DialogPrimitivesTypes.TriggerRef, DialogTriggerProps>(
-  (props, ref) => {
-    return <DialogPrimitives.Trigger ref={ref} {...props} />;
-  },
-);
+const DialogTrigger = forwardRef<
+  DialogPrimitivesTypes.TriggerRef,
+  DialogTriggerProps
+>((props, ref) => {
+  return <DialogPrimitives.Trigger ref={ref} {...props} />;
+});
 
 // --------------------------------------------------
 
@@ -103,7 +123,7 @@ const DialogPortal = ({
   const animationSettingsContext = useAnimationSettings();
   const animationContext = useDialogAnimation();
 
-  const portalClassName = dialogClassNames.portal({className});
+  const portalClassName = dialogClassNames.portal({ className });
 
   return (
     <DialogPrimitives.Portal {...props}>
@@ -111,9 +131,15 @@ const DialogPortal = ({
         <DialogAnimationProvider value={animationContext}>
           <FullWindowOverlay
             disableFullWindowOverlay={disableFullWindowOverlay}
-            unstable_accessibilityContainerViewIsModal={unstable_accessibilityContainerViewIsModal}
+            unstable_accessibilityContainerViewIsModal={
+              unstable_accessibilityContainerViewIsModal
+            }
           >
-            <Animated.View className={portalClassName} style={style} pointerEvents="box-none">
+            <Animated.View
+              className={portalClassName}
+              style={style}
+              pointerEvents="box-none"
+            >
               {children}
             </Animated.View>
           </FullWindowOverlay>
@@ -125,20 +151,35 @@ const DialogPortal = ({
 
 // --------------------------------------------------
 
-const DialogOverlay = forwardRef<DialogPrimitivesTypes.OverlayRef, DialogOverlayProps>(
-  ({className, style, animation, isAnimatedStyleActive, variant, blurViewProps, ...props}, ref) => {
-    const {isOpen} = useDialog();
+const DialogOverlay = forwardRef<
+  DialogPrimitivesTypes.OverlayRef,
+  DialogOverlayProps
+>(
+  (
+    {
+      className,
+      style,
+      animation,
+      isAnimatedStyleActive,
+      variant,
+      blurViewProps,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isOpen } = useDialog();
 
-    const {progress, isDragging, isGestureReleaseAnimationRunning} = useDialogAnimation();
+    const { progress, isDragging, isGestureReleaseAnimationRunning } =
+      useDialogAnimation();
 
-    const {resolvedVariant, isBlurVariant} = usePopupOverlayVariant(variant);
+    const { resolvedVariant, isBlurVariant } = usePopupOverlayVariant(variant);
 
     const overlayClassName = dialogClassNames.overlay({
       variant: resolvedVariant,
       className,
     });
 
-    const {rContainerStyle, entering, exiting} = usePopupOverlayAnimation({
+    const { rContainerStyle, entering, exiting } = usePopupOverlayAnimation({
       progress,
       isDragging,
       isGestureReleaseAnimationRunning,
@@ -152,10 +193,16 @@ const DialogOverlay = forwardRef<DialogPrimitivesTypes.OverlayRef, DialogOverlay
     // The blur variant animates blur intensity instead of the overlay opacity
     const isAnimatedStyleResolved = isAnimatedStyleActive ?? !isBlurVariant;
 
-    const overlayStyle = isAnimatedStyleResolved ? [rContainerStyle, style] : style;
+    const overlayStyle = isAnimatedStyleResolved
+      ? [rContainerStyle, style]
+      : style;
 
     return (
-      <Animated.View entering={entering} exiting={exiting} style={StyleSheet.absoluteFill}>
+      <Animated.View
+        entering={entering}
+        exiting={exiting}
+        style={StyleSheet.absoluteFill}
+      >
         {/* Rendered behind the pressable overlay so presses still hit the overlay */}
         {isBlurVariant ? (
           <PopupOverlayBlurView
@@ -165,7 +212,12 @@ const DialogOverlay = forwardRef<DialogPrimitivesTypes.OverlayRef, DialogOverlay
             blurViewProps={blurViewProps}
           />
         ) : null}
-        <AnimatedOverlay ref={ref} className={overlayClassName} style={overlayStyle} {...props} />
+        <AnimatedOverlay
+          ref={ref}
+          className={overlayClassName}
+          style={overlayStyle}
+          {...props}
+        />
       </Animated.View>
     );
   },
@@ -180,44 +232,74 @@ const DialogOverlay = forwardRef<DialogPrimitivesTypes.OverlayRef, DialogOverlay
  * nothing. Pass `children` to host arbitrary content (gradients, images)
  * with the container's positioning and clipping applied.
  */
-const DialogContentBackground = forwardRef<ViewRef, DialogContentBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const contentBackgroundClassName = dialogClassNames.contentBackground({
-      className,
-    });
+const DialogContentBackground = forwardRef<
+  ViewRef,
+  DialogContentBackgroundProps
+>(({ className, ...props }, ref) => {
+  const contentBackgroundClassName = dialogClassNames.contentBackground({
+    className,
+  });
 
-    return <ThemeBackground ref={ref} className={contentBackgroundClassName} {...props} />;
-  },
-);
+  return (
+    <ThemeBackground
+      ref={ref}
+      className={contentBackgroundClassName}
+      {...props}
+    />
+  );
+});
 
 // --------------------------------------------------
 
-const DialogContent = forwardRef<DialogPrimitivesTypes.ContentRef, DialogContentProps>(
-  ({className, style, children, background, animation, isSwipeable = true, ...props}, ref) => {
-    const {isOpen, onOpenChange} = useDialog();
+const DialogContent = forwardRef<
+  DialogPrimitivesTypes.ContentRef,
+  DialogContentProps
+>(
+  (
+    {
+      className,
+      style,
+      children,
+      background,
+      animation,
+      isSwipeable = true,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isOpen, onOpenChange } = useDialog();
 
-    const {progress, isDragging, isGestureReleaseAnimationRunning} = useDialogAnimation();
+    const { progress, isDragging, isGestureReleaseAnimationRunning } =
+      useDialogAnimation();
 
-    const contentClassName = dialogClassNames.content({className});
+    const contentClassName = dialogClassNames.content({ className });
 
     const dragContainerRef = useRef<ViewRef>(null);
 
-    const {contentY, contentHeight, panGesture, rDragContainerStyle, entering, exiting} =
-      usePopupDialogContentAnimation({
-        progress,
-        isDragging,
-        isGestureReleaseAnimationRunning,
-        isOpen,
-        onOpenChange,
-        animation,
-        isSwipeable,
-      });
+    const {
+      contentY,
+      contentHeight,
+      panGesture,
+      rDragContainerStyle,
+      entering,
+      exiting,
+    } = usePopupDialogContentAnimation({
+      progress,
+      isDragging,
+      isGestureReleaseAnimationRunning,
+      isOpen,
+      onOpenChange,
+      animation,
+      isSwipeable,
+    });
 
     useLayoutEffect(() => {
-      dragContainerRef.current?.measure((_x, _y, _width, height, _pageX, pageY) => {
-        contentY.set(pageY);
-        contentHeight.set(height);
-      });
+      dragContainerRef.current?.measure(
+        (_x, _y, _width, height, _pageX, pageY) => {
+          contentY.set(pageY);
+          contentHeight.set(height);
+        },
+      );
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -225,7 +307,8 @@ const DialogContent = forwardRef<DialogPrimitivesTypes.ContentRef, DialogContent
      * Background layer rendered behind the dialog content. `undefined`
      * falls back to the theme-aware default; `null` removes the layer.
      */
-    const backgroundElement = background === undefined ? <DialogContentBackground /> : background;
+    const backgroundElement =
+      background === undefined ? <DialogContentBackground /> : background;
 
     return (
       <PortalGestureRoot>
@@ -258,12 +341,12 @@ const DialogContent = forwardRef<DialogPrimitivesTypes.ContentRef, DialogContent
 // --------------------------------------------------
 
 const DialogClose = forwardRef<PressableRef, DialogCloseProps>((props, ref) => {
-  const {onPress: onPressProp, ...restProps} = props;
-  const {onOpenChange} = useDialog();
+  const { onPress: onPressProp, ...restProps } = props;
+  const { onOpenChange } = useDialog();
 
   const onPress = (ev: GestureResponderEvent) => {
     onOpenChange(false);
-    if (typeof onPressProp === "function") {
+    if (typeof onPressProp === 'function') {
       onPressProp(ev);
     }
   };
@@ -274,9 +357,9 @@ const DialogClose = forwardRef<PressableRef, DialogCloseProps>((props, ref) => {
 // --------------------------------------------------
 
 const DialogTitle = forwardRef<TextRef, DialogTitleProps>(
-  ({className, children, ...props}, ref) => {
-    const {nativeID} = useDialog();
-    const titleClassName = dialogClassNames.label({className});
+  ({ className, children, ...props }, ref) => {
+    const { nativeID } = useDialog();
+    const titleClassName = dialogClassNames.label({ className });
 
     return (
       <KhulnasoftText
@@ -296,8 +379,8 @@ const DialogTitle = forwardRef<TextRef, DialogTitleProps>(
 // --------------------------------------------------
 
 const DialogDescription = forwardRef<TextRef, DialogDescriptionProps>(
-  ({className, children, ...props}, ref) => {
-    const {nativeID} = useDialog();
+  ({ className, children, ...props }, ref) => {
+    const { nativeID } = useDialog();
 
     const descriptionClassName = dialogClassNames.description({
       className,
@@ -383,5 +466,5 @@ const Dialog = Object.assign(DialogRoot, {
   Description: DialogDescription,
 });
 
-export {useDialog, useDialogAnimation};
+export { useDialog, useDialogAnimation };
 export default Dialog;

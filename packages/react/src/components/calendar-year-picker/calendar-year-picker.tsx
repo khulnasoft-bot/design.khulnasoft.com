@@ -1,22 +1,31 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {CalendarYearPickerVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {CalendarHeadingProps, CalendarYearPickerProps} from "react-aria/useCalendar";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { CalendarYearPickerVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type {
+  CalendarHeadingProps,
+  CalendarYearPickerProps,
+} from 'react-aria/useCalendar';
 
-import {calendarYearPickerVariants} from "@khulnasoft/styles";
-import React from "react";
-import {useCalendarHeading, useCalendarYearPicker} from "react-aria/useCalendar";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
+import { calendarYearPickerVariants } from '@khulnasoft/styles';
+import React from 'react';
+import {
+  useCalendarHeading,
+  useCalendarYearPicker,
+} from 'react-aria/useCalendar';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
 
-import {getYearRange} from "../../utils/calendar";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {IconChevronRight} from "../icons";
+import { getYearRange } from '../../utils/calendar';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { IconChevronRight } from '../icons';
 
-import {useCalendarOrRangeState} from "./use-calendar-state";
-import {useYearPicker} from "./year-picker-context";
+import { useCalendarOrRangeState } from './use-calendar-state';
+import { useYearPicker } from './year-picker-context';
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerTrigger
@@ -26,9 +35,11 @@ import {useYearPicker} from "./year-picker-context";
  * -----------------------------------------------------------------------------------------------*/
 interface CalendarYearPickerTriggerProps
   extends
-    Omit<ComponentPropsWithRef<typeof ButtonPrimitive>, "children">,
+    Omit<ComponentPropsWithRef<typeof ButtonPrimitive>, 'children'>,
     CalendarYearPickerVariants {
-  children: React.ReactNode | ((values: CalendarYearPickerTriggerRenderProps) => React.ReactNode);
+  children:
+    | React.ReactNode
+    | ((values: CalendarYearPickerTriggerRenderProps) => React.ReactNode);
 }
 
 interface CalendarYearPickerTriggerRenderProps {
@@ -38,21 +49,23 @@ interface CalendarYearPickerTriggerRenderProps {
 }
 
 interface CalendarYearPickerTriggerHeadingProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 >
   extends
     DOMRenderProps<E, undefined>,
     CalendarYearPickerVariants,
-    Pick<CalendarHeadingProps, "offset" | "format"> {
-  children?: ReactNode | ((values: CalendarYearPickerTriggerRenderProps) => ReactNode);
+    Pick<CalendarHeadingProps, 'offset' | 'format'> {
+  children?:
+    ReactNode | ((values: CalendarYearPickerTriggerRenderProps) => ReactNode);
   className?: string;
 }
 
 interface CalendarYearPickerTriggerIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 >
   extends DOMRenderProps<E, undefined>, CalendarYearPickerVariants {
-  children?: ReactNode | ((values: CalendarYearPickerTriggerRenderProps) => ReactNode);
+  children?:
+    ReactNode | ((values: CalendarYearPickerTriggerRenderProps) => ReactNode);
   className?: string;
 }
 
@@ -68,7 +81,7 @@ function useCalendarYearPickerTriggerContext(): CalendarYearPickerTriggerContext
 
   if (!context) {
     throw new Error(
-      "CalendarYearPicker trigger components must be used within <CalendarYearPicker.Trigger>.",
+      'CalendarYearPicker trigger components must be used within <CalendarYearPicker.Trigger>.',
     );
   }
 
@@ -82,7 +95,7 @@ const CalendarYearPickerTrigger = ({
   onPress,
   ...props
 }: CalendarYearPickerTriggerProps) => {
-  const {isYearPickerOpen, setIsYearPickerOpen} = useYearPicker();
+  const { isYearPickerOpen, setIsYearPickerOpen } = useYearPicker();
   const state = useCalendarOrRangeState();
   const monthYear = useCalendarHeading({}, state);
 
@@ -93,7 +106,7 @@ const CalendarYearPickerTrigger = ({
   }, [isYearPickerOpen, setIsYearPickerOpen]);
 
   const handleKeyDown = (
-    e: Parameters<NonNullable<CalendarYearPickerTriggerProps["onKeyDown"]>>[0],
+    e: Parameters<NonNullable<CalendarYearPickerTriggerProps['onKeyDown']>>[0],
   ) => {
     onKeyDown?.(e);
 
@@ -101,7 +114,7 @@ const CalendarYearPickerTrigger = ({
       return;
     }
 
-    if (e.key === "Escape" && isYearPickerOpen) {
+    if (e.key === 'Escape' && isYearPickerOpen) {
       e.preventDefault();
       setIsYearPickerOpen(false);
     }
@@ -140,28 +153,34 @@ const CalendarYearPickerTrigger = ({
         }}
         {...props}
       >
-        {typeof children === "function" ? children(values) : children}
+        {typeof children === 'function' ? children(values) : children}
       </ButtonPrimitive>
     </CalendarYearPickerTriggerContext>
   );
 };
 
-CalendarYearPickerTrigger.displayName = "KhulnasoftUI.CalendarYearPicker.Trigger";
+CalendarYearPickerTrigger.displayName =
+  'KhulnasoftUI.CalendarYearPicker.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerTriggerHeading
  * -----------------------------------------------------------------------------------------------*/
-const CalendarYearPickerTriggerHeading = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const CalendarYearPickerTriggerHeading = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   format,
   offset,
   ...props
 }: CalendarYearPickerTriggerHeadingProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof CalendarYearPickerTriggerHeadingProps<E>>) => {
-  const {monthYear, slots, ...values} = useCalendarYearPickerTriggerContext();
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof CalendarYearPickerTriggerHeadingProps<E>
+  >) => {
+  const { monthYear, slots, ...values } = useCalendarYearPickerTriggerContext();
   const state = useCalendarOrRangeState();
-  const heading = useCalendarHeading({format, offset}, state);
+  const heading = useCalendarHeading({ format, offset }, state);
 
   return (
     <dom.span
@@ -169,23 +188,31 @@ const CalendarYearPickerTriggerHeading = <E extends keyof React.JSX.IntrinsicEle
       data-slot="calendar-year-picker-trigger-heading"
       {...(props as any)}
     >
-      {typeof children === "function" ? children({monthYear, ...values}) : children || heading}
+      {typeof children === 'function'
+        ? children({ monthYear, ...values })
+        : children || heading}
     </dom.span>
   );
 };
 
-CalendarYearPickerTriggerHeading.displayName = "KhulnasoftUI.CalendarYearPicker.TriggerHeading";
+CalendarYearPickerTriggerHeading.displayName =
+  'KhulnasoftUI.CalendarYearPicker.TriggerHeading';
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerTriggerIndicator
  * -----------------------------------------------------------------------------------------------*/
-const CalendarYearPickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const CalendarYearPickerTriggerIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: CalendarYearPickerTriggerIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof CalendarYearPickerTriggerIndicatorProps<E>>) => {
-  const {monthYear, slots, ...values} = useCalendarYearPickerTriggerContext();
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof CalendarYearPickerTriggerIndicatorProps<E>
+  >) => {
+  const { monthYear, slots, ...values } = useCalendarYearPickerTriggerContext();
 
   return (
     <dom.span
@@ -194,14 +221,15 @@ const CalendarYearPickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicE
       data-slot="calendar-year-picker-trigger-indicator"
       {...(props as any)}
     >
-      {typeof children === "function"
-        ? children({monthYear, ...values})
+      {typeof children === 'function'
+        ? children({ monthYear, ...values })
         : children || <IconChevronRight height="1em" width="1em" />}
     </dom.span>
   );
 };
 
-CalendarYearPickerTriggerIndicator.displayName = "KhulnasoftUI.CalendarYearPicker.TriggerIndicator";
+CalendarYearPickerTriggerIndicator.displayName =
+  'KhulnasoftUI.CalendarYearPicker.TriggerIndicator';
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerGrid
@@ -210,11 +238,13 @@ CalendarYearPickerTriggerIndicator.displayName = "KhulnasoftUI.CalendarYearPicke
  * visible when data-open="true".  tabIndex is toggled so only the active view
  * receives keyboard focus.
  * -----------------------------------------------------------------------------------------------*/
-interface CalendarYearPickerGridProps<E extends keyof React.JSX.IntrinsicElements = "div">
+interface CalendarYearPickerGridProps<
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>
   extends
     DOMRenderProps<E, undefined>,
     CalendarYearPickerVariants,
-    Pick<CalendarYearPickerProps, "format" | "visibleYears"> {
+    Pick<CalendarYearPickerProps, 'format' | 'visibleYears'> {
   children?: ReactNode;
   className?: string;
 }
@@ -234,10 +264,12 @@ interface CalendarYearPickerGridBodyProps {
 
 interface CalendarYearPickerCellProps
   extends
-    Omit<ComponentPropsWithRef<typeof ButtonPrimitive>, "children">,
+    Omit<ComponentPropsWithRef<typeof ButtonPrimitive>, 'children'>,
     CalendarYearPickerVariants {
   year: number;
-  children?: React.ReactNode | ((values: CalendarYearPickerCellRenderProps) => React.ReactNode);
+  children?:
+    | React.ReactNode
+    | ((values: CalendarYearPickerCellRenderProps) => React.ReactNode);
 }
 
 interface CalendarYearPickerGridContextValue {
@@ -259,13 +291,17 @@ function useCalendarYearPickerGridContext(): CalendarYearPickerGridContextValue 
   const context = React.use(CalendarYearPickerGridContext);
 
   if (!context) {
-    throw new Error("CalendarYearPicker components must be used within <CalendarYearPicker.Grid>.");
+    throw new Error(
+      'CalendarYearPicker components must be used within <CalendarYearPicker.Grid>.',
+    );
   }
 
   return context;
 }
 
-const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const CalendarYearPickerGrid = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   format,
@@ -273,8 +309,16 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
   visibleYears: visibleYearsProp,
   ...props
 }: CalendarYearPickerGridProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof CalendarYearPickerGridProps<E>>) => {
-  const {calendarGridSlot, calendarRef, isYearPickerOpen, setIsYearPickerOpen} = useYearPicker();
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof CalendarYearPickerGridProps<E>
+  >) => {
+  const {
+    calendarGridSlot,
+    calendarRef,
+    isYearPickerOpen,
+    setIsYearPickerOpen,
+  } = useYearPicker();
   const state = useCalendarOrRangeState();
   const gridRef = React.useRef<HTMLDivElement>(null);
 
@@ -293,33 +337,39 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
   }, [state.maxValue, state.minValue, visibleYearsProp]);
 
   const {
-    "aria-label": yearGridAriaLabel,
+    'aria-label': yearGridAriaLabel,
     items,
     onChange,
     value: focusedItemId,
-  } = useCalendarYearPicker({format, visibleYears}, state);
+  } = useCalendarYearPicker({ format, visibleYears }, state);
 
   // useCalendarYearPicker returns a new `items` array every render — derive a stable
   // key so effects don't re-run and steal focus back to the selected year.
-  const itemsKey = items.map((item) => `${item.id}:${item.date.year}`).join("|");
+  const itemsKey = items
+    .map((item) => `${item.id}:${item.date.year}`)
+    .join('|');
 
   // `item.formatted` depends on locale, time zone and the `format` prop, none of which
   // `itemsKey` encodes — so anything serving `formatted` needs its own key, or it keeps
   // rendering year labels in the previous format. Kept separate from `itemsKey` so a
   // locale change cannot perturb the focus effects below.
-  const labelsKey = items.map((item) => item.formatted).join("|");
+  const labelsKey = items.map((item) => item.formatted).join('|');
 
   // Keyed on `itemsKey` rather than `items` because `items` is a fresh array every
   // render; `itemsKey` captures the same content with a stable identity. Without this
   // the effects below re-run on every render and steal focus back to the selected year.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const years = React.useMemo(() => items.map((item) => item.date.year), [itemsKey]);
+  const years = React.useMemo(
+    () => items.map((item) => item.date.year),
+    [itemsKey],
+  );
   const itemByYear = React.useMemo(
     () => new Map(items.map((item) => [item.date.year, item])),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [itemsKey, labelsKey],
   );
-  const focusedYear = items[focusedItemId as number]?.date.year ?? state.focusedDate.year;
+  const focusedYear =
+    items[focusedItemId as number]?.date.year ?? state.focusedDate.year;
 
   const getFormattedYear = React.useCallback(
     (year: number) => itemByYear.get(year)?.formatted ?? String(year),
@@ -355,7 +405,9 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
 
     if (!yearGrid) return;
 
-    const yearCell = yearGrid.querySelector<HTMLElement>(`[data-year='${year}']`);
+    const yearCell = yearGrid.querySelector<HTMLElement>(
+      `[data-year='${year}']`,
+    );
 
     if (yearCell) {
       yearCell.focus();
@@ -375,7 +427,9 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
 
     if (firstYear == null) return;
 
-    const nextActiveYear = years.includes(focusedYear) ? focusedYear : firstYear;
+    const nextActiveYear = years.includes(focusedYear)
+      ? focusedYear
+      : firstYear;
 
     const rafId = requestAnimationFrame(() => {
       setActiveYear(nextActiveYear);
@@ -408,7 +462,7 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
       return;
     }
 
-    if (e.key === "Escape" && isYearPickerOpen) {
+    if (e.key === 'Escape' && isYearPickerOpen) {
       e.preventDefault();
       setIsYearPickerOpen(false);
 
@@ -428,22 +482,22 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
     let nextIndex = currentIndex;
 
     switch (e.key) {
-      case "ArrowRight":
+      case 'ArrowRight':
         nextIndex = Math.min(currentIndex + 1, years.length - 1);
         break;
-      case "ArrowLeft":
+      case 'ArrowLeft':
         nextIndex = Math.max(currentIndex - 1, 0);
         break;
-      case "ArrowDown":
+      case 'ArrowDown':
         nextIndex = Math.min(currentIndex + 3, years.length - 1);
         break;
-      case "ArrowUp":
+      case 'ArrowUp':
         nextIndex = Math.max(currentIndex - 3, 0);
         break;
-      case "Home":
+      case 'Home':
         nextIndex = 0;
         break;
-      case "End":
+      case 'End':
         nextIndex = years.length - 1;
         break;
       default:
@@ -510,14 +564,22 @@ const CalendarYearPickerGrid = <E extends keyof React.JSX.IntrinsicElements = "d
   );
 };
 
-CalendarYearPickerGrid.displayName = "KhulnasoftUI.CalendarYearPicker.Grid";
+CalendarYearPickerGrid.displayName = 'KhulnasoftUI.CalendarYearPicker.Grid';
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerGridBody
  * -----------------------------------------------------------------------------------------------*/
-const CalendarYearPickerGridBody = ({children}: CalendarYearPickerGridBodyProps) => {
-  const {currentYear, focusedYear, getFormattedYear, isYearPickerOpen, selectYear, years} =
-    useCalendarYearPickerGridContext();
+const CalendarYearPickerGridBody = ({
+  children,
+}: CalendarYearPickerGridBodyProps) => {
+  const {
+    currentYear,
+    focusedYear,
+    getFormattedYear,
+    isYearPickerOpen,
+    selectYear,
+    years,
+  } = useCalendarYearPickerGridContext();
 
   return (
     <>
@@ -535,7 +597,7 @@ const CalendarYearPickerGridBody = ({children}: CalendarYearPickerGridBodyProps)
 
         return (
           <React.Fragment key={year}>
-            {typeof children === "function" ? (
+            {typeof children === 'function' ? (
               children(values)
             ) : (
               <CalendarYearPickerCell year={year} />
@@ -547,7 +609,8 @@ const CalendarYearPickerGridBody = ({children}: CalendarYearPickerGridBodyProps)
   );
 };
 
-CalendarYearPickerGridBody.displayName = "KhulnasoftUI.CalendarYearPicker.GridBody";
+CalendarYearPickerGridBody.displayName =
+  'KhulnasoftUI.CalendarYearPicker.GridBody';
 
 /* -------------------------------------------------------------------------------------------------
  * CalendarYearPickerCell
@@ -591,7 +654,9 @@ const CalendarYearPickerCell = ({
       data-selected={isSelected || undefined}
       data-slot="calendar-year-picker-year-cell"
       data-year={year}
-      excludeFromTabOrder={excludeFromTabOrder ?? !(isYearPickerOpen && isActive)}
+      excludeFromTabOrder={
+        excludeFromTabOrder ?? !(isYearPickerOpen && isActive)
+      }
       slot={null}
       onFocus={(event) => {
         onFocus?.(event);
@@ -603,12 +668,14 @@ const CalendarYearPickerCell = ({
       }}
       {...props}
     >
-      {typeof children === "function" ? children(values) : children || formattedYear}
+      {typeof children === 'function'
+        ? children(values)
+        : children || formattedYear}
     </ButtonPrimitive>
   );
 };
 
-CalendarYearPickerCell.displayName = "KhulnasoftUI.CalendarYearPicker.Cell";
+CalendarYearPickerCell.displayName = 'KhulnasoftUI.CalendarYearPicker.Cell';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

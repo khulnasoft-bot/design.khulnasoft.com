@@ -68,7 +68,7 @@
 .range-calendar__header {
   @apply flex items-center justify-between px-0.5 pb-4;
 
-  &:has(.calendar-year-picker__trigger[data-open="true"]) {
+  &:has(.calendar-year-picker__trigger[data-open='true']) {
     .range-calendar__nav-button {
       @apply pointer-events-none opacity-0;
     }
@@ -100,26 +100,26 @@
   /* Hover state – only on devices that support hover (avoids false triggers on touch) */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default text-accent-soft-foreground;
     }
   }
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.95);
   }
 
   /* Focus state */
   &:focus-visible,
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -142,7 +142,7 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   @apply w-full;
 
-  &[aria-readonly="true"] {
+  &[aria-readonly='true'] {
     .range-calendar__cell {
       @apply pointer-events-none;
     }
@@ -216,7 +216,7 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply z-2;
 
     .range-calendar__cell-button {
@@ -225,14 +225,14 @@
   }
 
   /* Today indicator */
-  &[data-today="true"] {
+  &[data-today='true'] {
     .range-calendar__cell-button {
       @apply bg-accent-soft text-accent-soft-foreground;
     }
 
     @media (hover: hover) {
-      &:hover:not([data-selected="true"]),
-      &[data-hovered="true"]:not([data-selected="true"]) {
+      &:hover:not([data-selected='true']),
+      &[data-hovered='true']:not([data-selected='true']) {
         .range-calendar__cell-button {
           @apply bg-accent-soft-hover;
         }
@@ -241,28 +241,28 @@
   }
 
   /* Range selected track (middle segment) */
-  &[data-selected="true"]:not([data-outside-month="true"]) {
+  &[data-selected='true']:not([data-outside-month='true']) {
     @apply rounded-none bg-accent-soft;
   }
 
   /* Round row boundaries so the range track looks continuous across weeks */
-  &[data-selected="true"]:is(td:first-child > *, [aria-disabled] + td > *) {
+  &[data-selected='true']:is(td:first-child > *, [aria-disabled] + td > *) {
     @apply rounded-ss-lg rounded-es-lg;
-    &[data-selection-start="true"] {
+    &[data-selection-start='true'] {
       @apply rounded-ss-3xl rounded-es-3xl;
     }
   }
 
-  &[data-selected="true"]:is(td:last-child > *, td:has(+ [aria-disabled]) > *) {
+  &[data-selected='true']:is(td:last-child > *, td:has(+ [aria-disabled]) > *) {
     @apply rounded-se-lg rounded-ee-lg;
-    &[data-selection-end="true"] {
+    &[data-selection-end='true'] {
       @apply rounded-se-3xl rounded-ee-3xl;
     }
   }
 
   /* Range caps (start/end) */
-  &[data-selection-start="true"]:not([data-outside-month="true"]),
-  &[data-selection-end="true"]:not([data-outside-month="true"]) {
+  &[data-selection-start='true']:not([data-outside-month='true']),
+  &[data-selection-end='true']:not([data-outside-month='true']) {
     @apply z-2;
 
     .range-calendar__cell-button {
@@ -274,23 +274,23 @@
     @apply rounded-full;
   } */
 
-  &[data-selection-start="true"]:not([data-outside-month="true"]) {
+  &[data-selection-start='true']:not([data-outside-month='true']) {
     @apply rounded-ss-3xl rounded-es-3xl;
   }
 
-  &[data-selection-end="true"]:not([data-outside-month="true"]) {
+  &[data-selection-end='true']:not([data-outside-month='true']) {
     @apply rounded-se-3xl rounded-ee-3xl;
   }
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     .range-calendar__cell-button {
       scale: 0.9;
     }
 
-    &[data-selection-start="true"],
-    &[data-selection-end="true"] {
+    &[data-selection-start='true'],
+    &[data-selection-end='true'] {
       .range-calendar__cell-button {
         @apply bg-accent-hover;
       }
@@ -299,8 +299,8 @@
 
   /* Hover state for non-selected days */
   @media (hover: hover) {
-    &:hover:not([data-selected="true"]),
-    &[data-hovered="true"]:not([data-selected="true"]) {
+    &:hover:not([data-selected='true']),
+    &[data-hovered='true']:not([data-selected='true']) {
       .range-calendar__cell-button {
         @apply bg-default;
       }
@@ -308,25 +308,25 @@
   }
 
   /* Outside month (previous/next month days) */
-  &[data-outside-month="true"] {
+  &[data-outside-month='true'] {
     @apply text-muted opacity-50;
   }
 
-  &[data-selected="true"][data-outside-month="true"]:not(
-      [data-selection-start="true"],
-      [data-selection-end="true"]
+  &[data-selected='true'][data-outside-month='true']:not(
+      [data-selection-start='true'],
+      [data-selection-end='true']
     ) {
     @apply bg-default/20;
   }
 
   /* Unavailable dates */
-  &[data-unavailable="true"] {
+  &[data-unavailable='true'] {
     @apply status-disabled;
   }
 
   /* Disabled state */
-  &:disabled:not([data-outside-month="true"]),
-  &[data-disabled="true"]:not([data-outside-month="true"]) {
+  &:disabled:not([data-outside-month='true']),
+  &[data-disabled='true']:not([data-outside-month='true']) {
     @apply status-disabled;
 
     text-decoration: line-through;
@@ -335,27 +335,27 @@
 
 /* Outside-month cell followed by selected cell across adjacent table cells */
 .range-calendar__grid-body
-  td:has(> .range-calendar__cell[data-outside-month="true"])
+  td:has(> .range-calendar__cell[data-outside-month='true'])
   + td
-  > .range-calendar__cell[data-selected="true"] {
+  > .range-calendar__cell[data-selected='true'] {
   @apply rounded-ss-lg rounded-es-lg;
 
-  &[data-outside-month="true"],
-  &[data-selection-start="true"] {
+  &[data-outside-month='true'],
+  &[data-selection-start='true'] {
     @apply rounded-ss-3xl rounded-es-3xl;
   }
 }
 
 /* Selected cell followed by outside-month cell across adjacent table cells */
 .range-calendar__grid-body
-  td:has(> .range-calendar__cell[data-selected="true"]):has(
-    + td > .range-calendar__cell[data-outside-month="true"]
+  td:has(> .range-calendar__cell[data-selected='true']):has(
+    + td > .range-calendar__cell[data-outside-month='true']
   )
-  > .range-calendar__cell[data-selected="true"] {
+  > .range-calendar__cell[data-selected='true'] {
   @apply rounded-se-lg rounded-ee-lg;
 
-  &[data-outside-month="true"],
-  &[data-selection-end="true"] {
+  &[data-outside-month='true'],
+  &[data-selection-end='true'] {
     @apply rounded-se-3xl rounded-ee-3xl;
   }
 }
@@ -365,7 +365,7 @@
   @apply absolute bottom-1 left-1/2 size-[3px] -translate-x-1/2 rounded-xs bg-muted;
 
   /* Indicator color changes when cell is selected */
-  [data-selected="true"] > & {
+  [data-selected='true'] > & {
     @apply bg-accent-foreground;
   }
 }

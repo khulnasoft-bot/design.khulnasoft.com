@@ -1,12 +1,12 @@
-import {forwardRef} from "react";
-import Animated from "react-native-reanimated";
-import {KhulnasoftText} from "../../helpers/internal/components";
-import {useFormField} from "../../helpers/internal/contexts";
-import type {TextRef} from "../../helpers/internal/types";
-import {useDescriptionAnimation} from "./description.animation";
-import {DISPLAY_NAME} from "./description.constants";
-import {descriptionClassNames} from "./description.styles";
-import type {DescriptionProps} from "./description.types";
+import { forwardRef } from 'react';
+import Animated from 'react-native-reanimated';
+import { KhulnasoftText } from '../../helpers/internal/components';
+import { useFormField } from '../../helpers/internal/contexts';
+import type { TextRef } from '../../helpers/internal/types';
+import { useDescriptionAnimation } from './description.animation';
+import { DISPLAY_NAME } from './description.constants';
+import { descriptionClassNames } from './description.styles';
+import type { DescriptionProps } from './description.types';
 
 const AnimatedText = Animated.createAnimatedComponent(KhulnasoftText);
 
@@ -26,10 +26,15 @@ const Description = forwardRef<TextRef, DescriptionProps>((props, ref) => {
 
   const formField = useFormField();
 
-  const isInvalid = localIsInvalid !== undefined ? localIsInvalid : (formField?.isInvalid ?? false);
+  const isInvalid =
+    localIsInvalid !== undefined
+      ? localIsInvalid
+      : (formField?.isInvalid ?? false);
 
   const isDisabled =
-    localIsDisabled !== undefined ? localIsDisabled : (formField?.isDisabled ?? false);
+    localIsDisabled !== undefined
+      ? localIsDisabled
+      : (formField?.isDisabled ?? false);
 
   const isInsideField = formField?.hasFieldPadding ?? false;
 
@@ -40,7 +45,7 @@ const Description = forwardRef<TextRef, DescriptionProps>((props, ref) => {
     className,
   });
 
-  const {entering, exiting} = useDescriptionAnimation({
+  const { entering, exiting } = useDescriptionAnimation({
     animation,
     hideOnInvalid,
   });

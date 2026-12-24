@@ -1,4 +1,4 @@
-import {useCallback, useMemo} from "react";
+import { useCallback, useMemo } from 'react';
 
 const EMPTY_ITEM_IDS: string[] = [];
 
@@ -25,7 +25,8 @@ export function useDisclosureGroupNavigation({
 }: UseDisclosureGroupNavigationProps): UseDisclosureGroupNavigationReturn {
   const currentIndex = useMemo(() => {
     const expandedItems = itemIds.filter((id) => expandedKeys.has(id));
-    const currentItem = expandedItems.length > 0 ? expandedItems[0] : itemIds[0];
+    const currentItem =
+      expandedItems.length > 0 ? expandedItems[0] : itemIds[0];
 
     if (!currentItem) return -1;
 
@@ -47,7 +48,13 @@ export function useDisclosureGroupNavigation({
     } else {
       onExpandedChange(new Set([prevItem]));
     }
-  }, [currentIndex, itemIds, expandedKeys, onExpandedChange, allowsMultipleExpanded]);
+  }, [
+    currentIndex,
+    itemIds,
+    expandedKeys,
+    onExpandedChange,
+    allowsMultipleExpanded,
+  ]);
 
   const handleNext = useCallback(() => {
     if (currentIndex >= itemIds.length - 1) return;
@@ -64,7 +71,13 @@ export function useDisclosureGroupNavigation({
     } else {
       onExpandedChange(new Set([nextItem]));
     }
-  }, [currentIndex, itemIds, expandedKeys, onExpandedChange, allowsMultipleExpanded]);
+  }, [
+    currentIndex,
+    itemIds,
+    expandedKeys,
+    onExpandedChange,
+    allowsMultipleExpanded,
+  ]);
 
   const isPrevDisabled = currentIndex <= 0;
   const isNextDisabled = currentIndex >= itemIds.length - 1;

@@ -1,32 +1,32 @@
-import type {ComponentRef, ComponentType, RefAttributes} from "react";
-import type {View, ViewProps} from "react-native";
+import type { ComponentRef, ComponentType, RefAttributes } from 'react';
+import type { View, ViewProps } from 'react-native';
 
 /**
  * Mirrors expo-blur's `BlurTint` union. Kept in sync manually because
  * expo-blur is an optional peer dependency and cannot be imported statically.
  */
 export type ExpoBlurTint =
-  | "light"
-  | "dark"
-  | "default"
-  | "extraLight"
-  | "regular"
-  | "prominent"
-  | "systemUltraThinMaterial"
-  | "systemThinMaterial"
-  | "systemMaterial"
-  | "systemThickMaterial"
-  | "systemChromeMaterial"
-  | "systemUltraThinMaterialLight"
-  | "systemThinMaterialLight"
-  | "systemMaterialLight"
-  | "systemThickMaterialLight"
-  | "systemChromeMaterialLight"
-  | "systemUltraThinMaterialDark"
-  | "systemThinMaterialDark"
-  | "systemMaterialDark"
-  | "systemThickMaterialDark"
-  | "systemChromeMaterialDark";
+  | 'light'
+  | 'dark'
+  | 'default'
+  | 'extraLight'
+  | 'regular'
+  | 'prominent'
+  | 'systemUltraThinMaterial'
+  | 'systemThinMaterial'
+  | 'systemMaterial'
+  | 'systemThickMaterial'
+  | 'systemChromeMaterial'
+  | 'systemUltraThinMaterialLight'
+  | 'systemThinMaterialLight'
+  | 'systemMaterialLight'
+  | 'systemThickMaterialLight'
+  | 'systemChromeMaterialLight'
+  | 'systemUltraThinMaterialDark'
+  | 'systemThinMaterialDark'
+  | 'systemMaterialDark'
+  | 'systemThickMaterialDark'
+  | 'systemChromeMaterialDark';
 
 export type ExpoBlurBlurViewProps = ViewProps & {
   intensity?: number;
@@ -35,13 +35,15 @@ export type ExpoBlurBlurViewProps = ViewProps & {
 };
 
 export type ExpoBlurModule = {
-  BlurView: ComponentType<ExpoBlurBlurViewProps & RefAttributes<ComponentRef<typeof View>>>;
+  BlurView: ComponentType<
+    ExpoBlurBlurViewProps & RefAttributes<ComponentRef<typeof View>>
+  >;
 };
 
 let ExpoBlurPackage: ExpoBlurModule | undefined;
 
 try {
-  ExpoBlurPackage = require("expo-blur");
+  ExpoBlurPackage = require('expo-blur');
 } catch (_error) {
   /* expo-blur is an optional peer dependency */
 }

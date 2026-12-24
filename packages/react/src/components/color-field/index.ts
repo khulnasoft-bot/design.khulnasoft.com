@@ -1,13 +1,13 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ColorInputGroupInput,
   ColorInputGroupPrefix,
   ColorInputGroupRoot,
   ColorInputGroupSuffix,
-} from "../color-input-group";
+} from '../color-input-group';
 
-import {ColorFieldRoot} from "./color-field";
+import { ColorFieldRoot } from './color-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -32,17 +32,17 @@ export type ColorField = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ColorFieldRoot};
+export { ColorFieldRoot };
 
 export type {
   ColorFieldRootProps,
   ColorFieldRootProps as ColorFieldProps,
   ColorValue,
-} from "./color-field";
+} from './color-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorFieldVariants} from "@khulnasoft/styles";
+export { colorFieldVariants } from '@khulnasoft/styles';
 
-export type {ColorFieldVariants} from "@khulnasoft/styles";
+export type { ColorFieldVariants } from '@khulnasoft/styles';

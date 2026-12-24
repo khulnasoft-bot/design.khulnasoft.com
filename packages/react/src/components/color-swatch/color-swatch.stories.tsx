@@ -1,33 +1,33 @@
-import type {ColorSwatchProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { ColorSwatchProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {ColorSwatch} from "./index";
+import { ColorSwatch } from './index';
 
 export default {
   argTypes: {
     shape: {
-      control: "select",
-      options: ["circle", "square"],
+      control: 'select',
+      options: ['circle', 'square'],
     },
     size: {
-      control: "select",
-      options: ["xs", "sm", "md", "lg", "xl"],
+      control: 'select',
+      options: ['xs', 'sm', 'md', 'lg', 'xl'],
     },
     color: {
-      control: "color",
+      control: 'color',
     },
   },
   component: ColorSwatch,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Colors/ColorSwatch",
+  title: 'Components/Colors/ColorSwatch',
 } as Meta<typeof ColorSwatch>;
 
 const defaultArgs: ColorSwatchProps = {
-  color: "#0485F7",
+  color: '#0485F7',
 };
 
 const Template = (props: ColorSwatchProps) => (
@@ -75,16 +75,36 @@ const TransparencyTemplate = (_props: ColorSwatchProps) => (
 
 const WithColorNameTemplate = (_props: ColorSwatchProps) => (
   <div className="flex items-center gap-3">
-    <ColorSwatch aria-label="Primary color" color="#0485F7" colorName="Primary blue" />
-    <ColorSwatch aria-label="Danger color" color="#EF4444" colorName="Danger red" />
-    <ColorSwatch aria-label="Warning color" color="#F59E0B" colorName="Warning amber" />
-    <ColorSwatch aria-label="Success color" color="#10B981" colorName="Success green" />
-    <ColorSwatch aria-label="Accent color" color="#D946EF" colorName="Accent fuchsia" />
+    <ColorSwatch
+      aria-label="Primary color"
+      color="#0485F7"
+      colorName="Primary blue"
+    />
+    <ColorSwatch
+      aria-label="Danger color"
+      color="#EF4444"
+      colorName="Danger red"
+    />
+    <ColorSwatch
+      aria-label="Warning color"
+      color="#F59E0B"
+      colorName="Warning amber"
+    />
+    <ColorSwatch
+      aria-label="Success color"
+      color="#10B981"
+      colorName="Success green"
+    />
+    <ColorSwatch
+      aria-label="Accent color"
+      color="#D946EF"
+      colorName="Accent fuchsia"
+    />
   </div>
 );
 
 const StyleRenderPropsTemplate = (_props: ColorSwatchProps) => {
-  const colors = ["#0485F7", "#EF4444", "#F59E0B", "#10B981", "#D946EF"];
+  const colors = ['#0485F7', '#EF4444', '#F59E0B', '#10B981', '#D946EF'];
 
   return (
     <div className="flex flex-col gap-6">
@@ -97,8 +117,8 @@ const StyleRenderPropsTemplate = (_props: ColorSwatchProps) => {
               key={color}
               color={color}
               size="lg"
-              style={({color: c}) => ({
-                boxShadow: `0 0 0 3px ${c.toString("css")}40`,
+              style={({ color: c }) => ({
+                boxShadow: `0 0 0 3px ${c.toString('css')}40`,
               })}
             />
           ))}
@@ -114,8 +134,8 @@ const StyleRenderPropsTemplate = (_props: ColorSwatchProps) => {
               key={color}
               color={color}
               size="lg"
-              style={({color: c}) => ({
-                boxShadow: `0 4px 14px ${c.toString("css")}80`,
+              style={({ color: c }) => ({
+                boxShadow: `0 4px 14px ${c.toString('css')}80`,
               })}
             />
           ))}
@@ -131,8 +151,8 @@ const StyleRenderPropsTemplate = (_props: ColorSwatchProps) => {
               key={color}
               color={color}
               size="lg"
-              style={({color: c}) => ({
-                boxShadow: `inset 0 0 0 2px ${c.toString("css")}, inset 0 0 0 4px white`,
+              style={({ color: c }) => ({
+                boxShadow: `inset 0 0 0 2px ${c.toString('css')}, inset 0 0 0 4px white`,
               })}
             />
           ))}
@@ -143,21 +163,28 @@ const StyleRenderPropsTemplate = (_props: ColorSwatchProps) => {
 };
 
 const AllVariantsTemplate = (_props: ColorSwatchProps) => {
-  const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
-  const shapes = ["circle", "square"] as const;
-  const colors = ["#0485F7", "#EF4444", "#F59E0B", "#10B981", "#D946EF"];
+  const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+  const shapes = ['circle', 'square'] as const;
+  const colors = ['#0485F7', '#EF4444', '#F59E0B', '#10B981', '#D946EF'];
 
   return (
     <div className="flex flex-col gap-6">
       {shapes.map((shape) => (
         <div key={shape} className="flex flex-col gap-3">
-          <h3 className="text-sm font-semibold text-muted capitalize">{shape}</h3>
+          <h3 className="text-sm font-semibold text-muted capitalize">
+            {shape}
+          </h3>
           <div className="flex flex-col gap-3">
             {sizes.map((size) => (
               <div key={size} className="flex items-center gap-3">
                 <div className="w-12 text-sm text-muted">{size}</div>
                 {colors.map((color) => (
-                  <ColorSwatch key={color} color={color} shape={shape} size={size} />
+                  <ColorSwatch
+                    key={color}
+                    color={color}
+                    shape={shape}
+                    size={size}
+                  />
                 ))}
               </div>
             ))}

@@ -1,80 +1,103 @@
-import {render} from "@khulnasoft/testing/browser";
-import {createRef} from "react";
-import {PopoverContext} from "react-aria-components/Popover";
-import {page} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { createRef } from 'react';
+import { PopoverContext } from 'react-aria-components/Popover';
+import { page } from 'vitest/browser';
 
-import {Button} from "@/components/button";
-import {Dropdown} from "@/components/dropdown";
-import {Popover} from "@/components/popover";
+import { Button } from '@/components/button';
+import { Dropdown } from '@/components/dropdown';
+import { Popover } from '@/components/popover';
 
-import {stretchAnimation} from "../../helpers/overlay-motion";
+import { stretchAnimation } from '../../helpers/overlay-motion';
 
-import "@/styles.css";
+import '@/styles.css';
 
-describe("Popover (browser)", () => {
+describe('Popover (browser)', () => {
   it.each([
     [undefined, undefined],
     [0.65, 0.65],
     [0.65, 0.4],
   ])(
-    "supports reopening retained content with opacity %s → %s",
+    'supports reopening retained content with opacity %s → %s',
     async (initialOpacity, reopenedOpacity) => {
-      const fixture = (isOpen: boolean, isExiting = false, opacity = initialOpacity) => (
+      const fixture = (
+        isOpen: boolean,
+        isExiting = false,
+        opacity = initialOpacity,
+      ) => (
         <Popover isOpen={isOpen}>
           <Button>Open popover</Button>
-          <Popover.Content isExiting={isExiting} style={{opacity}}>
-            <Popover.Dialog aria-label="Retained popover">Content</Popover.Dialog>
+          <Popover.Content isExiting={isExiting} style={{ opacity }}>
+            <Popover.Dialog aria-label="Retained popover">
+              Content
+            </Popover.Dialog>
           </Popover.Content>
         </Popover>
       );
       const view = await render(fixture(true));
-      const content = document.querySelector<HTMLElement>(".popover")!;
+      const content = document.querySelector<HTMLElement>('.popover')!;
 
       await expect.poll(() => content.getAnimations().length).toBe(0);
       await view.rerender(fixture(false, true));
       await expect.poll(() => content.getAnimations().length).toBe(0);
       await view.rerender(fixture(true, false, reopenedOpacity));
 
-      expect(document.querySelector(".popover")).toBe(content);
-      await expect.poll(() => getComputedStyle(content).opacity).toBe(String(reopenedOpacity ?? 1));
+      expect(document.querySelector('.popover')).toBe(content);
+      await expect
+        .poll(() => getComputedStyle(content).opacity)
+        .toBe(String(reopenedOpacity ?? 1));
       expect(content.style.opacity).toBe(
-        reopenedOpacity === undefined ? "" : String(reopenedOpacity),
+        reopenedOpacity === undefined ? '' : String(reopenedOpacity),
       );
-      await expect.element(page.getByRole("dialog", {name: "Retained popover"})).toBeVisible();
+      await expect
+        .element(page.getByRole('dialog', { name: 'Retained popover' }))
+        .toBeVisible();
     },
   );
 
-  it.each(["prop", "context", "override"] as const)(
-    "supports the %s animation preference when closing",
+  it.each(['prop', 'context', 'override'] as const)(
+    'supports the %s animation preference when closing',
     async (source) => {
       stretchAnimation('.popover[data-exiting="true"]');
       const triggerRef = createRef<HTMLButtonElement>();
       const fixture = (isOpen: boolean) => (
         <Popover isOpen={isOpen}>
           <Button ref={triggerRef}>Open popover</Button>
-          <PopoverContext value={{slots: {motion: {shouldSkipAnimation: true}}}}>
+          <PopoverContext
+            value={{ slots: { motion: { shouldSkipAnimation: true } } }}
+          >
             <Popover.Content
-              slot={source === "prop" ? null : "motion"}
+              slot={source === 'prop' ? null : 'motion'}
               triggerRef={triggerRef}
               shouldSkipAnimation={
-                source === "prop" ? true : source === "override" ? false : undefined
+                source === 'prop'
+                  ? true
+                  : source === 'override'
+                    ? false
+                    : undefined
               }
             >
-              <Popover.Dialog aria-label="Animation preference">Content</Popover.Dialog>
+              <Popover.Dialog aria-label="Animation preference">
+                Content
+              </Popover.Dialog>
             </Popover.Content>
           </PopoverContext>
         </Popover>
       );
       const view = await render(fixture(true));
-      const dialog = page.getByRole("dialog", {name: "Animation preference"});
+      const dialog = page.getByRole('dialog', { name: 'Animation preference' });
 
       await expect.element(dialog).toBeInTheDocument();
-      await expect.poll(() => document.querySelector(".popover")?.getAnimations().length).toBe(0);
+      await expect
+        .poll(() => document.querySelector('.popover')?.getAnimations().length)
+        .toBe(0);
       await view.rerender(fixture(false));
 
-      if (source === "override") {
+      if (source === 'override') {
         expect(dialog.element()).toBeInTheDocument();
-        expect(document.querySelector(".popover")).toHaveAttribute("data-exiting", "true");
+        expect(document.querySelector('.popover')).toHaveAttribute(
+          'data-exiting',
+          'true',
+        );
       } else {
         // Synchronous assertion: waiting for disappearance would also pass after an unwanted exit.
         expect(document.querySelector('[role="dialog"]')).toBeNull();
@@ -82,7 +105,7 @@ describe("Popover (browser)", () => {
     },
   );
 
-  it("supports skipping a dropdown close animation", async () => {
+  it('supports skipping a dropdown close animation', async () => {
     stretchAnimation('.dropdown__popover[data-exiting="true"]');
     const fixture = (isOpen: boolean) => (
       <Dropdown isOpen={isOpen}>
@@ -96,7 +119,9 @@ describe("Popover (browser)", () => {
     );
     const view = await render(fixture(true));
 
-    await expect.element(page.getByRole("menu", {name: "Actions"})).toBeInTheDocument();
+    await expect
+      .element(page.getByRole('menu', { name: 'Actions' }))
+      .toBeInTheDocument();
     await view.rerender(fixture(false));
     expect(document.querySelector('[role="menu"]')).toBeNull();
   });

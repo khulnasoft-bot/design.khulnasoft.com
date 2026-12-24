@@ -1,5 +1,5 @@
-export {default as Button, useButton} from "./button";
-export {buttonClassNames} from "./button.styles";
+export { default as Button, useButton } from './button';
+export { buttonClassNames } from './button.styles';
 export type {
   ButtonBackgroundProps,
   ButtonContextValue,
@@ -7,4 +7,4 @@ export type {
   ButtonRootProps,
   ButtonSize,
   ButtonVariant,
-} from "./button.types";
+} from './button.types';

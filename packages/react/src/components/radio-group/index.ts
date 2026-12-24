@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {RadioGroupRoot} from "./radio-group";
+import { RadioGroupRoot } from './radio-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type RadioGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {RadioGroupRoot};
+export { RadioGroupRoot };
 
-export type {RadioGroupRootProps, RadioGroupRootProps as RadioGroupProps} from "./radio-group";
+export type {
+  RadioGroupRootProps,
+  RadioGroupRootProps as RadioGroupProps,
+} from './radio-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {radioGroupVariants} from "@khulnasoft/styles";
+export { radioGroupVariants } from '@khulnasoft/styles';
 
-export type {RadioGroupVariants} from "@khulnasoft/styles";
+export type { RadioGroupVariants } from '@khulnasoft/styles';

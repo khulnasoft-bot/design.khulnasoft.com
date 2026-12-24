@@ -1,6 +1,10 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {MenuItemIndicator, MenuItemRoot, MenuItemSubmenuIndicator} from "./menu-item";
+import {
+  MenuItemIndicator,
+  MenuItemRoot,
+  MenuItemSubmenuIndicator,
+} from './menu-item';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -21,17 +25,17 @@ export type MenuItem = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {MenuItemRoot, MenuItemIndicator, MenuItemSubmenuIndicator};
+export { MenuItemRoot, MenuItemIndicator, MenuItemSubmenuIndicator };
 
 export type {
   MenuItemRootProps,
   MenuItemRootProps as MenuItemProps,
   MenuItemIndicatorProps,
   MenuItemSubmenuIndicatorProps,
-} from "./menu-item";
+} from './menu-item';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {menuItemVariants} from "@khulnasoft/styles";
-export type {MenuItemVariants} from "@khulnasoft/styles";
+export { menuItemVariants } from '@khulnasoft/styles';
+export type { MenuItemVariants } from '@khulnasoft/styles';

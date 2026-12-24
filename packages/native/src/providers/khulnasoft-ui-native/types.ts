@@ -1,8 +1,8 @@
-import type {ReactNode} from "react";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import type {TextComponentContextValue} from "../text-component/types";
-import type {TextInputComponentContextValue} from "../text-input-component/types";
-import type {ToastProviderProps} from "../toast/types";
+import type { ReactNode } from 'react';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import type { TextComponentContextValue } from '../text-component/types';
+import type { TextInputComponentContextValue } from '../text-input-component/types';
+import type { ToastProviderProps } from '../toast/types';
 
 /**
  * Developer information messages configuration
@@ -54,7 +54,7 @@ export interface KhulnasoftUINativeConfig
    * Set to `false` or `'disabled'` to disable the toast provider entirely.
    * Provide a `ToastProviderProps` object for custom configuration.
    */
-  toast?: boolean | "disabled" | ToastProviderProps;
+  toast?: boolean | 'disabled' | ToastProviderProps;
   /**
    * Developer information messages configuration
    *

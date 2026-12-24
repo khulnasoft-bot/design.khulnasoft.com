@@ -1,15 +1,15 @@
-import js from "@eslint/js";
-import typescriptPlugin from "@typescript-eslint/eslint-plugin";
-import typescriptParser from "@typescript-eslint/parser";
-import {defineConfig} from "eslint/config";
-import prettierConfig from "eslint-config-prettier";
-import importXPlugin from "eslint-plugin-import-x";
-import onlyWarnPlugin from "eslint-plugin-only-warn";
-import prettierPlugin from "eslint-plugin-prettier";
-import sortDestructureKeysPlugin from "eslint-plugin-sort-destructure-keys";
-import unusedImportsPlugin from "eslint-plugin-unused-imports";
-import globals from "globals";
-import tseslint from "typescript-eslint";
+import js from '@eslint/js';
+import typescriptPlugin from '@typescript-eslint/eslint-plugin';
+import typescriptParser from '@typescript-eslint/parser';
+import { defineConfig } from 'eslint/config';
+import prettierConfig from 'eslint-config-prettier';
+import importXPlugin from 'eslint-plugin-import-x';
+import onlyWarnPlugin from 'eslint-plugin-only-warn';
+import prettierPlugin from 'eslint-plugin-prettier';
+import sortDestructureKeysPlugin from 'eslint-plugin-sort-destructure-keys';
+import unusedImportsPlugin from 'eslint-plugin-unused-imports';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 const config = defineConfig([
   // ESLint recommended rules
@@ -23,9 +23,9 @@ const config = defineConfig([
     },
   },
   {
-    files: ["**/*.{js,mjs,cjs,jsx,ts,tsx}"],
+    files: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'],
     languageOptions: {
-      ecmaVersion: "latest",
+      ecmaVersion: 'latest',
       globals: {
         ...globals.node,
         ...globals.es2025,
@@ -34,127 +34,131 @@ const config = defineConfig([
       parserOptions: {
         tsconfigRootDir: import.meta.dirname,
       },
-      sourceType: "module",
+      sourceType: 'module',
     },
     plugins: {
-      "@typescript-eslint": typescriptPlugin,
-      "import-x": importXPlugin,
-      "only-warn": onlyWarnPlugin,
+      '@typescript-eslint': typescriptPlugin,
+      'import-x': importXPlugin,
+      'only-warn': onlyWarnPlugin,
       prettier: prettierPlugin,
-      "sort-destructure-keys": sortDestructureKeysPlugin,
-      "unused-imports": unusedImportsPlugin,
+      'sort-destructure-keys': sortDestructureKeysPlugin,
+      'unused-imports': unusedImportsPlugin,
     },
     rules: {
-      "@typescript-eslint/consistent-type-imports": "error",
-      "@typescript-eslint/no-empty-object-type": "off",
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-unused-vars": "off",
-      "import-x/consistent-type-specifier-style": ["error", "prefer-top-level"],
-      "import-x/newline-after-import": ["error", {count: 1}],
-      "import-x/no-duplicates": "error",
-      "import-x/order": [
-        "error",
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-empty-object-type': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-unused-vars': 'off',
+      'import-x/consistent-type-specifier-style': ['error', 'prefer-top-level'],
+      'import-x/newline-after-import': ['error', { count: 1 }],
+      'import-x/no-duplicates': 'error',
+      'import-x/order': [
+        'error',
         {
           alphabetize: {
             caseInsensitive: true,
-            order: "asc",
+            order: 'asc',
           },
           groups: [
-            "type",
-            "builtin",
-            "external",
-            "internal",
-            "parent",
-            "sibling",
-            "index",
-            "object",
-            "unknown",
+            'type',
+            'builtin',
+            'external',
+            'internal',
+            'parent',
+            'sibling',
+            'index',
+            'object',
+            'unknown',
           ],
-          "newlines-between": "always",
+          'newlines-between': 'always',
           pathGroups: [
             {
-              group: "type",
-              pattern: "server-only",
-              position: "before",
+              group: 'type',
+              pattern: 'server-only',
+              position: 'before',
             },
             {
-              group: "unknown",
-              pattern: "**/*.+(css|sass|scss)",
-              patternOptions: {dot: true, nocomment: true},
-              position: "after",
+              group: 'unknown',
+              pattern: '**/*.+(css|sass|scss)',
+              patternOptions: { dot: true, nocomment: true },
+              position: 'after',
             },
             {
-              group: "unknown",
-              pattern: "{.,..}/**/*.+(css|sass|scss)",
-              patternOptions: {dot: true, nocomment: true},
-              position: "after",
+              group: 'unknown',
+              pattern: '{.,..}/**/*.+(css|sass|scss)',
+              patternOptions: { dot: true, nocomment: true },
+              position: 'after',
             },
             {
-              group: "internal",
-              pattern: "~env",
-              position: "before",
+              group: 'internal',
+              pattern: '~env',
+              position: 'before',
             },
             {
-              group: "internal",
-              pattern: "@/**",
-              position: "after",
+              group: 'internal',
+              pattern: '@/**',
+              position: 'after',
             },
           ],
-          pathGroupsExcludedImportTypes: ["type"],
+          pathGroupsExcludedImportTypes: ['type'],
           warnOnUnassignedImports: true,
         },
       ],
-      "no-console": "warn",
-      "no-unused-vars": "off",
-      "object-curly-spacing": ["error", "never"],
-      "padding-line-between-statements": [
-        "error",
-        {blankLine: "always", next: "*", prev: "directive"},
-        {blankLine: "any", next: "directive", prev: "directive"},
-        {blankLine: "always", next: "*", prev: ["const", "let", "var"]},
-        {blankLine: "any", next: ["const", "let", "var"], prev: ["const", "let", "var"]},
-        {blankLine: "always", next: "return", prev: "*"},
+      'no-console': 'warn',
+      'no-unused-vars': 'off',
+      'object-curly-spacing': ['error', 'never'],
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', next: '*', prev: 'directive' },
+        { blankLine: 'any', next: 'directive', prev: 'directive' },
+        { blankLine: 'always', next: '*', prev: ['const', 'let', 'var'] },
+        {
+          blankLine: 'any',
+          next: ['const', 'let', 'var'],
+          prev: ['const', 'let', 'var'],
+        },
+        { blankLine: 'always', next: 'return', prev: '*' },
       ],
-      "prettier/prettier": "error",
-      "sort-destructure-keys/sort-destructure-keys": [
-        "error",
+      'prettier/prettier': 'error',
+      'sort-destructure-keys/sort-destructure-keys': [
+        'error',
         {
           caseSensitive: true,
         },
       ],
-      "sort-imports": [
-        "error",
+      'sort-imports': [
+        'error',
         {
           allowSeparatedGroups: true,
           ignoreCase: false,
           ignoreDeclarationSort: true,
           ignoreMemberSort: false,
-          memberSyntaxSortOrder: ["none", "all", "multiple", "single"],
+          memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
         },
       ],
-      "sort-keys": [
-        "error",
-        "asc",
+      'sort-keys': [
+        'error',
+        'asc',
         {
           caseSensitive: true,
           minKeys: 2,
           natural: false,
         },
       ],
-      "unused-imports/no-unused-imports": "error",
-      "unused-imports/no-unused-vars": [
-        "error",
+      'unused-imports/no-unused-imports': 'error',
+      'unused-imports/no-unused-vars': [
+        'error',
         {
-          args: "after-used",
-          argsIgnorePattern: "^_",
-          caughtErrors: "none",
-          vars: "all",
-          varsIgnorePattern: "^_",
+          args: 'after-used',
+          argsIgnorePattern: '^_',
+          caughtErrors: 'none',
+          vars: 'all',
+          varsIgnorePattern: '^_',
         },
       ],
     },
     settings: {
-      "import-x/resolver": {
+      'import-x/resolver': {
         node: true,
         typescript: true,
       },
@@ -162,31 +166,31 @@ const config = defineConfig([
   },
   // Disable type checking for config files (.*.js, .*.cjs, .*.mjs)
   {
-    files: [".*.js", ".*.cjs", ".*.mjs"],
+    files: ['.*.js', '.*.cjs', '.*.mjs'],
     ...tseslint.configs.disableTypeChecked,
   },
   {
     ignores: [
-      "**/.temp/**",
-      "**/.next/**",
-      "**/.swc/**",
-      "**/.turbo/**",
-      "**/.cache/**",
-      "**/.build/**",
-      "**/.vercel/**",
-      "**/.DS_Store",
-      "**/dist/**",
-      "**/build/**",
-      "**/public/**",
-      "**/node_modules/**",
-      "**/coverage/**",
-      "**/.contentlayer/",
-      "**/__snapshots__/**",
-      "**/pnpm-lock.yaml",
-      "**/.source/**",
-      "**/next-env.d.ts",
-      "!.vscode/**",
-      "!scripts/**",
+      '**/.temp/**',
+      '**/.next/**',
+      '**/.swc/**',
+      '**/.turbo/**',
+      '**/.cache/**',
+      '**/.build/**',
+      '**/.vercel/**',
+      '**/.DS_Store',
+      '**/dist/**',
+      '**/build/**',
+      '**/public/**',
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.contentlayer/',
+      '**/__snapshots__/**',
+      '**/pnpm-lock.yaml',
+      '**/.source/**',
+      '**/next-env.d.ts',
+      '!.vscode/**',
+      '!scripts/**',
     ],
   },
 ]);

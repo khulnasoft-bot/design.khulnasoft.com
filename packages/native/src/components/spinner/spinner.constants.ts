@@ -1,12 +1,12 @@
-import {Easing, FadeIn, FadeOut} from "react-native-reanimated";
+import { Easing, FadeIn, FadeOut } from 'react-native-reanimated';
 
 /**
  * Display names for Spinner components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.Spinner.Root",
-  INDICATOR: "KhulnasoftUINative.Spinner.Indicator",
-  ICON: "KhulnasoftUINative.Spinner.Icon",
+  ROOT: 'KhulnasoftUINative.Spinner.Root',
+  INDICATOR: 'KhulnasoftUINative.Spinner.Indicator',
+  ICON: 'KhulnasoftUINative.Spinner.Icon',
 } as const;
 
 /**

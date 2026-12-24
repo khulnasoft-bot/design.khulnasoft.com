@@ -1,6 +1,10 @@
-import {useAnimatedStyle, useSharedValue, withTiming} from "react-native-reanimated";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+import {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   createContext,
   getAnimationState,
@@ -8,30 +12,33 @@ import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
-import {useControlField} from "../control-field/control-field.context";
+} from '../../helpers/internal/utils';
+import { useControlField } from '../control-field/control-field.context';
 import type {
   CheckboxAnimationContextValue,
   CheckboxIndicatorAnimation,
   CheckboxRootAnimation,
-} from "./checkbox.types";
+} from './checkbox.types';
 
 const [CheckboxAnimationProvider, useCheckboxAnimation] =
   createContext<CheckboxAnimationContextValue>({
-    name: "CheckboxAnimationContext",
+    name: 'CheckboxAnimationContext',
   });
 
-export {CheckboxAnimationProvider, useCheckboxAnimation};
+export { CheckboxAnimationProvider, useCheckboxAnimation };
 
 // --------------------------------------------------
 
-export function useCheckboxRootAnimation(options: {animation: CheckboxRootAnimation | undefined}) {
-  const {animation} = options;
+export function useCheckboxRootAnimation(options: {
+  animation: CheckboxRootAnimation | undefined;
+}) {
+  const { animation } = options;
 
   const isCheckboxPressed = useSharedValue(false);
   const controlFieldContext = useControlField();
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -42,14 +49,14 @@ export function useCheckboxRootAnimation(options: {animation: CheckboxRootAnimat
 
   const scaleValue = getAnimationValueProperty({
     animationValue: animationConfig?.scale,
-    property: "value",
+    property: 'value',
     defaultValue: [1, 0.96] as [number, number],
   });
 
   const scaleTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.scale,
-    property: "timingConfig",
-    defaultValue: {duration: 150},
+    property: 'timingConfig',
+    defaultValue: { duration: 150 },
   });
 
   const rContainerStyle = useAnimatedStyle(() => {
@@ -57,12 +64,17 @@ export function useCheckboxRootAnimation(options: {animation: CheckboxRootAnimat
       return {};
     }
 
-    const pressed = isCheckboxPressed.get() || (controlFieldContext?.isPressed.get() ?? false);
+    const pressed =
+      isCheckboxPressed.get() ||
+      (controlFieldContext?.isPressed.get() ?? false);
 
     return {
       transform: [
         {
-          scale: withTiming(pressed ? scaleValue[1] : scaleValue[0], scaleTimingConfig),
+          scale: withTiming(
+            pressed ? scaleValue[1] : scaleValue[0],
+            scaleTimingConfig,
+          ),
         },
       ],
     };
@@ -81,12 +93,12 @@ export function useCheckboxIndicatorAnimation(options: {
   animation: CheckboxIndicatorAnimation | undefined;
   isSelected: boolean | undefined;
 }) {
-  const {animation, isSelected} = options;
+  const { animation, isSelected } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -96,49 +108,49 @@ export function useCheckboxIndicatorAnimation(options: {
   // Opacity animation
   const opacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 1] as [number, number],
   });
   const opacityTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.opacity,
-    property: "timingConfig",
-    defaultValue: {duration: 100},
+    property: 'timingConfig',
+    defaultValue: { duration: 100 },
   });
 
   // BorderRadius animation
   const borderRadiusValue = getAnimationValueProperty({
     animationValue: animationConfig?.borderRadius,
-    property: "value",
+    property: 'value',
     defaultValue: [8, 0] as [number, number],
   });
   const borderRadiusTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.borderRadius,
-    property: "timingConfig",
-    defaultValue: {duration: 50},
+    property: 'timingConfig',
+    defaultValue: { duration: 50 },
   });
 
   // TranslateX animation
   const translateXValue = getAnimationValueProperty({
     animationValue: animationConfig?.translateX,
-    property: "value",
+    property: 'value',
     defaultValue: [-4, 0] as [number, number],
   });
   const translateXTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.translateX,
-    property: "timingConfig",
-    defaultValue: {duration: 100},
+    property: 'timingConfig',
+    defaultValue: { duration: 100 },
   });
 
   // Scale animation
   const scaleValue = getAnimationValueProperty({
     animationValue: animationConfig?.scale,
-    property: "value",
+    property: 'value',
     defaultValue: [0.8, 1] as [number, number],
   });
   const scaleTimingConfig = getAnimationValueMergedConfig({
     animationValue: animationConfig?.scale,
-    property: "timingConfig",
-    defaultValue: {duration: 100},
+    property: 'timingConfig',
+    defaultValue: { duration: 100 },
   });
 
   const rContainerStyle = useAnimatedStyle(() => {
@@ -158,7 +170,10 @@ export function useCheckboxIndicatorAnimation(options: {
     }
 
     return {
-      opacity: withTiming(isSelected ? opacityValue[1] : opacityValue[0], opacityTimingConfig),
+      opacity: withTiming(
+        isSelected ? opacityValue[1] : opacityValue[0],
+        opacityTimingConfig,
+      ),
       borderRadius: withTiming(
         isSelected ? borderRadiusValue[1] : borderRadiusValue[0],
         borderRadiusTimingConfig,
@@ -171,7 +186,10 @@ export function useCheckboxIndicatorAnimation(options: {
           ),
         },
         {
-          scale: withTiming(isSelected ? scaleValue[1] : scaleValue[0], scaleTimingConfig),
+          scale: withTiming(
+            isSelected ? scaleValue[1] : scaleValue[0],
+            scaleTimingConfig,
+          ),
         },
       ],
     };

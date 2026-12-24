@@ -1,10 +1,10 @@
-import {Platform} from "react-native";
+import { Platform } from 'react-native';
 
 /**
  * Display name constants for ScrollShadow components
  */
 export const SCROLL_SHADOW_DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.ScrollShadow",
+  ROOT: 'KhulnasoftUINative.ScrollShadow',
 } as const;
 
 /**
@@ -34,7 +34,10 @@ export const DEFAULT_SCROLL_EVENT_THROTTLE = 16;
  *
  * @see https://reactnative.dev/docs/view-style-props#backgroundimage
  */
-const {major: RN_MAJOR = 0, minor: RN_MINOR = 0} = Platform.constants?.reactNativeVersion ?? {};
+const { major: RN_MAJOR = 0, minor: RN_MINOR = 0 } =
+  Platform.constants?.reactNativeVersion ?? {};
 
 export const BACKGROUND_IMAGE_STYLE_KEY =
-  RN_MAJOR > 0 || RN_MINOR >= 87 ? "backgroundImage" : "experimental_backgroundImage";
+  RN_MAJOR > 0 || RN_MINOR >= 87
+    ? 'backgroundImage'
+    : 'experimental_backgroundImage';

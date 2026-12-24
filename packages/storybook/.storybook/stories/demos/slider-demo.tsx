@@ -1,5 +1,5 @@
-import {Label, Slider} from "@khulnasoft/react";
-import React from "react";
+import { Label, Slider } from '@khulnasoft/react';
+import React from 'react';
 
 export function SliderDemo() {
   return (
@@ -7,7 +7,7 @@ export function SliderDemo() {
       <Slider
         className="w-full max-w-xs"
         defaultValue={250}
-        formatOptions={{currency: "USD", style: "currency"}}
+        formatOptions={{ currency: 'USD', style: 'currency' }}
         maxValue={500}
         minValue={0}
         step={10}

@@ -8,39 +8,39 @@
   cursor: var(--cursor-interactive);
 
   /* Field-level help text (siblings of the button), indented to align under the label */
-  & > [data-slot="description"],
-  & > [data-slot="field-error"] {
+  & > [data-slot='description'],
+  & > [data-slot='field-error'] {
     @apply w-full min-w-0 cursor-default ps-7 text-xs text-wrap wrap-break-word text-muted select-none;
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply select-none;
   }
 
-  .checkbox__content [data-slot="label"] {
+  .checkbox__content [data-slot='label'] {
     cursor: var(--cursor-interactive);
   }
 
   /* Disabled state */
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
 
-    [data-slot="description"],
-    [data-slot="field-error"] {
+    [data-slot='description'],
+    [data-slot='field-error'] {
       @apply status-disabled;
     }
   }
 
   /* Indicator styles */
-  &[data-selected="true"],
-  &[data-indeterminate="true"] {
+  &[data-selected='true'],
+  &[data-indeterminate='true'] {
     .checkbox__indicator {
       border-color: var(--accent-foreground);
     }
   }
 
   /* Checkmark SVG indicator */
-  [data-slot="checkbox-default-indicator--checkmark"] {
+  [data-slot='checkbox-default-indicator--checkmark'] {
     @apply size-2.5 stroke-[2.5px] text-accent-foreground;
 
     /**
@@ -49,20 +49,24 @@
     @apply transition-all duration-200 motion-reduce:transition-none;
   }
 
-  &[data-selected="true"] [data-slot="checkbox-default-indicator--checkmark"] {
+  &[data-selected='true'] [data-slot='checkbox-default-indicator--checkmark'] {
     transition: stroke-dashoffset 150ms linear 15ms;
   }
 
   /* Invalid + Selected: checkmark icon color */
-  &[data-invalid="true"][data-selected="true"] [data-slot="checkbox-default-indicator--checkmark"],
-  &[data-invalid="true"][aria-checked="true"] [data-slot="checkbox-default-indicator--checkmark"],
-  &[aria-invalid="true"][data-selected="true"] [data-slot="checkbox-default-indicator--checkmark"],
-  &[aria-invalid="true"][aria-checked="true"] [data-slot="checkbox-default-indicator--checkmark"] {
+  &[data-invalid='true'][data-selected='true']
+    [data-slot='checkbox-default-indicator--checkmark'],
+  &[data-invalid='true'][aria-checked='true']
+    [data-slot='checkbox-default-indicator--checkmark'],
+  &[aria-invalid='true'][data-selected='true']
+    [data-slot='checkbox-default-indicator--checkmark'],
+  &[aria-invalid='true'][aria-checked='true']
+    [data-slot='checkbox-default-indicator--checkmark'] {
     @apply text-danger-foreground;
   }
 
   /* Indeterminate line indicator */
-  [data-slot="checkbox-default-indicator--indeterminate"] {
+  [data-slot='checkbox-default-indicator--indeterminate'] {
     @apply absolute size-3 text-accent-foreground opacity-0;
 
     /**
@@ -73,15 +77,16 @@
     @apply motion-reduce:transition-none;
   }
 
-  &[data-indeterminate="true"] [data-slot="checkbox-default-indicator--indeterminate"] {
+  &[data-indeterminate='true']
+    [data-slot='checkbox-default-indicator--indeterminate'] {
     @apply opacity-100;
   }
 
   /* Invalid + Indeterminate: indeterminate icon color */
-  &[data-indeterminate="true"][data-invalid="true"]
-    [data-slot="checkbox-default-indicator--indeterminate"],
-  &[data-indeterminate="true"][aria-invalid="true"]
-    [data-slot="checkbox-default-indicator--indeterminate"] {
+  &[data-indeterminate='true'][data-invalid='true']
+    [data-slot='checkbox-default-indicator--indeterminate'],
+  &[data-indeterminate='true'][aria-invalid='true']
+    [data-slot='checkbox-default-indicator--indeterminate'] {
     @apply text-danger-foreground;
   }
 }
@@ -123,15 +128,15 @@
   /* Interactive states */
   /* Focus */
   .checkbox:focus-visible &,
-  .checkbox:has([data-slot="checkbox-content"][data-focus-visible="true"]) &,
-  .checkbox [data-slot="checkbox-content"][data-focus-visible="true"] & {
+  .checkbox:has([data-slot='checkbox-content'][data-focus-visible='true']) &,
+  .checkbox [data-slot='checkbox-content'][data-focus-visible='true'] & {
     @apply status-focused;
   }
 
   /* Hover */
   .checkbox:hover &,
-  .checkbox:has([data-slot="checkbox-content"][data-hovered="true"]) &,
-  .checkbox [data-slot="checkbox-content"][data-hovered="true"] & {
+  .checkbox:has([data-slot='checkbox-content'][data-hovered='true']) &,
+  .checkbox [data-slot='checkbox-content'][data-hovered='true'] & {
     @apply border-field-border-hover;
 
     &::before {
@@ -141,14 +146,14 @@
 
   /* Pressed */
   .checkbox:active &,
-  .checkbox:has([data-slot="checkbox-content"][data-pressed="true"]) &,
-  .checkbox [data-slot="checkbox-content"][data-pressed="true"] & {
+  .checkbox:has([data-slot='checkbox-content'][data-pressed='true']) &,
+  .checkbox [data-slot='checkbox-content'][data-pressed='true'] & {
   }
 
   /* Selection states */
   /* Selected */
-  .checkbox[aria-checked="true"] &,
-  .checkbox[data-selected="true"] & {
+  .checkbox[aria-checked='true'] &,
+  .checkbox[data-selected='true'] & {
     @apply border-transparent text-accent-foreground;
 
     &::before {
@@ -157,7 +162,7 @@
   }
 
   /* Indeterminate */
-  .checkbox[data-indeterminate="true"] & {
+  .checkbox[data-indeterminate='true'] & {
     @apply border-transparent text-accent-foreground;
 
     &::before {
@@ -166,9 +171,12 @@
   }
 
   /* Indeterminate + Pressed */
-  .checkbox:active[data-indeterminate="true"] &,
-  .checkbox[data-pressed="true"][data-indeterminate="true"] &,
-  .checkbox:has([data-slot="checkbox-content"][data-pressed="true"])[data-indeterminate="true"] & {
+  .checkbox:active[data-indeterminate='true'] &,
+  .checkbox[data-pressed='true'][data-indeterminate='true'] &,
+  .checkbox:has(
+      [data-slot='checkbox-content'][data-pressed='true']
+    )[data-indeterminate='true']
+    & {
     &::before {
       @apply bg-accent-hover;
     }
@@ -176,22 +184,22 @@
 
   /* Validation states */
   /* Invalid (only when not selected/indeterminate) */
-  .checkbox[data-invalid="true"]:not([aria-checked="true"]):not([data-selected="true"]):not(
-      [data-indeterminate="true"]
-    )
+  .checkbox[data-invalid='true']:not([aria-checked='true']):not(
+      [data-selected='true']
+    ):not([data-indeterminate='true'])
     &,
-  .checkbox[aria-invalid="true"]:not([aria-checked="true"]):not([data-selected="true"]):not(
-      [data-indeterminate="true"]
-    )
+  .checkbox[aria-invalid='true']:not([aria-checked='true']):not(
+      [data-selected='true']
+    ):not([data-indeterminate='true'])
     & {
     @apply status-invalid-field;
   }
 
   /* Invalid + Selected */
-  .checkbox[data-invalid="true"][aria-checked="true"] &,
-  .checkbox[data-invalid="true"][data-selected="true"] &,
-  .checkbox[aria-invalid="true"][aria-checked="true"] &,
-  .checkbox[aria-invalid="true"][data-selected="true"] & {
+  .checkbox[data-invalid='true'][aria-checked='true'] &,
+  .checkbox[data-invalid='true'][data-selected='true'] &,
+  .checkbox[aria-invalid='true'][aria-checked='true'] &,
+  .checkbox[aria-invalid='true'][data-selected='true'] & {
     @apply border-transparent bg-danger text-danger-foreground;
 
     &::before {
@@ -200,8 +208,8 @@
   }
 
   /* Invalid + Indeterminate */
-  .checkbox[data-indeterminate="true"][aria-invalid="true"] &,
-  .checkbox[data-indeterminate="true"][data-invalid="true"] & {
+  .checkbox[data-indeterminate='true'][aria-invalid='true'] &,
+  .checkbox[data-indeterminate='true'][data-invalid='true'] & {
     @apply text-danger-foreground;
 
     &::before {
@@ -238,8 +246,8 @@
 
   /* Hover state */
   .checkbox:hover &,
-  .checkbox:has([data-slot="checkbox-content"][data-hovered="true"]) &,
-  .checkbox [data-slot="checkbox-content"][data-hovered="true"] & {
+  .checkbox:has([data-slot='checkbox-content'][data-hovered='true']) &,
+  .checkbox [data-slot='checkbox-content'][data-hovered='true'] & {
     @apply border-field-border-hover;
   }
 }
@@ -250,17 +258,17 @@
 }
 
 /* Unselected state background for secondary variant */
-.checkbox--secondary:not([aria-checked="true"]):not([data-selected="true"]):not(
-    [data-indeterminate="true"]
+.checkbox--secondary:not([aria-checked='true']):not([data-selected='true']):not(
+    [data-indeterminate='true']
   )
   .checkbox__control {
   background-color: var(--checkbox-control-bg);
 }
 
 /* Selected or indeterminate state on secondary variant */
-.checkbox--secondary[aria-checked="true"] .checkbox__control,
-.checkbox--secondary[data-selected="true"] .checkbox__control,
-.checkbox--secondary[data-indeterminate="true"] .checkbox__control {
+.checkbox--secondary[aria-checked='true'] .checkbox__control,
+.checkbox--secondary[data-selected='true'] .checkbox__control,
+.checkbox--secondary[data-indeterminate='true'] .checkbox__control {
   &::before {
     @apply bg-accent;
   }

@@ -1,4 +1,4 @@
-import type {SheetRenderProps} from "react-aria-components/Sheet";
+import type { SheetRenderProps } from 'react-aria-components/Sheet';
 
 const HANDLE_DRAG_VELOCITY = 0.4;
 const SHEET_CLOSE_THRESHOLD = 0.25;
@@ -53,17 +53,18 @@ export function sheetDismissTarget({
   current: number;
   elapsed: number;
   isDismissable: boolean;
-  swipeDirection: SheetRenderProps["swipeDirection"];
+  swipeDirection: SheetRenderProps['swipeDirection'];
   rest: number;
   extent: number;
   size: number;
   viewport: number;
   travel: number;
 }) {
-  const bidirectional = swipeDirection === "horizontal" || swipeDirection === "vertical";
+  const bidirectional =
+    swipeDirection === 'horizontal' || swipeDirection === 'vertical';
   const dismissesTowardStart = bidirectional
     ? travel > 0 || (travel === 0 && current < rest)
-    : swipeDirection === "bottom" || swipeDirection === "right";
+    : swipeDirection === 'bottom' || swipeDirection === 'right';
   const pointerDragged = dismissesTowardStart ? travel : -travel;
   const scrollDragged = dismissesTowardStart ? rest - current : current - rest;
   const dragged = Math.max(pointerDragged, scrollDragged);
@@ -85,7 +86,11 @@ export function sheetDismissTarget({
   return rest;
 }
 
-export function nearestSheetSnap(targets: number[], current: number, velocity: number) {
+export function nearestSheetSnap(
+  targets: number[],
+  current: number,
+  velocity: number,
+) {
   if (targets.length === 0) return null;
 
   if (velocity > HANDLE_DRAG_VELOCITY) {

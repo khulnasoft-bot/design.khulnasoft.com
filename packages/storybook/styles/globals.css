@@ -1,6 +1,6 @@
-@import "@khulnasoft/styles";
+@import '@khulnasoft/styles';
 
-@source "../../react/src/components/**/*.{ts,tsx,js,jsx}";
+@source '../../react/src/components/**/*.{ts,tsx,js,jsx}';
 
 /* Important: This source is important to make sure storybook styles are compiled */
 
@@ -39,14 +39,14 @@
   } */
 }
 
-[data-theme="light"],
+[data-theme='light'],
 .light {
   /* --background: #f9f9f9; */
   /* --skeleton-animation: none; */ /* possible values: shimmer, pulse, none */
 }
 
 /* Dark theme overrides using data-theme or class */
-[data-theme="dark"],
+[data-theme='dark'],
 .dark {
   /* Your values */
   /* --radius: 0.5rem; */

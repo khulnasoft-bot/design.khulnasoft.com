@@ -1,5 +1,5 @@
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
 
 /**
  * Animation hook for ControlField root component
@@ -8,7 +8,7 @@ import type {AnimationRootDisableAll} from "../../helpers/internal/types";
 export function useControlFieldRootAnimation(options: {
   animation: AnimationRootDisableAll | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 

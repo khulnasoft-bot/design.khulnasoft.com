@@ -1,10 +1,16 @@
-import {forwardRef, type FC} from "react";
-import {View} from "react-native";
-import {useLibraryTheme, type KhulnasoftUINativeTheme} from "../../helpers/internal/hooks";
-import type {ViewRef} from "../../helpers/internal/types";
-import {GlassView} from "../glass-view";
-import {DISPLAY_NAME} from "./theme-background.constants";
-import type {ThemeBackgroundContentProps, ThemeBackgroundProps} from "./theme-background.types";
+import { forwardRef, type FC } from 'react';
+import { View } from 'react-native';
+import {
+  useLibraryTheme,
+  type KhulnasoftUINativeTheme,
+} from '../../helpers/internal/hooks';
+import type { ViewRef } from '../../helpers/internal/types';
+import { GlassView } from '../glass-view';
+import { DISPLAY_NAME } from './theme-background.constants';
+import type {
+  ThemeBackgroundContentProps,
+  ThemeBackgroundProps,
+} from './theme-background.types';
 
 /**
  * Default background content per library theme. Single source of truth for
@@ -49,7 +55,10 @@ export const useHasDefaultThemeBackground = (): boolean => {
  * `'overlay'` default.
  */
 const ThemeBackground = forwardRef<ViewRef, ThemeBackgroundProps>(
-  ({children, className, fallbackColor, forceFallbackColor, ...props}, ref) => {
+  (
+    { children, className, fallbackColor, forceFallbackColor, ...props },
+    ref,
+  ) => {
     const theme = useLibraryTheme();
 
     const ThemeContent = THEME_BACKGROUND_CONTENT[theme];
@@ -58,7 +67,10 @@ const ThemeBackground = forwardRef<ViewRef, ThemeBackgroundProps>(
       <View ref={ref} className={className} {...props}>
         {children ??
           (ThemeContent ? (
-            <ThemeContent fallbackColor={fallbackColor} forceFallbackColor={forceFallbackColor} />
+            <ThemeContent
+              fallbackColor={fallbackColor}
+              forceFallbackColor={forceFallbackColor}
+            />
           ) : null)}
       </View>
     );

@@ -1,7 +1,7 @@
-import {useMemo} from "react";
-import type {ImageStyle, StyleProp, TextStyle, ViewStyle} from "react-native";
-import {StyleSheet} from "react-native";
-import {useResolveClassNames} from "uniwind";
+import { useMemo } from 'react';
+import type { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { useResolveClassNames } from 'uniwind';
 
 /**
  * Combined style type from React Native
@@ -68,16 +68,21 @@ function useResolvedStyleProperty<K extends keyof Style>(
   params: UseResolvedStylePropertyParamsMultiple<K>,
 ): (Style[K] | undefined)[];
 function useResolvedStyleProperty<K extends keyof Style>(
-  params: UseResolvedStylePropertyParamsSingle<K> | UseResolvedStylePropertyParamsMultiple<K>,
+  params:
+    | UseResolvedStylePropertyParamsSingle<K>
+    | UseResolvedStylePropertyParamsMultiple<K>,
 ): Style[K] | undefined | (Style[K] | undefined)[] {
-  const {className, style} = params;
+  const { className, style } = params;
 
-  const resolvedClassName = useResolveClassNames(className ?? "");
-  const resolvedStyle = useMemo(() => (style ? StyleSheet.flatten(style) : undefined), [style]);
+  const resolvedClassName = useResolveClassNames(className ?? '');
+  const resolvedStyle = useMemo(
+    () => (style ? StyleSheet.flatten(style) : undefined),
+    [style],
+  );
 
   return useMemo(() => {
     // Check if we're resolving multiple properties
-    if ("propertyNames" in params) {
+    if ('propertyNames' in params) {
       return params.propertyNames.map((propertyName) => {
         // Style prop takes precedence over className
         if (resolvedStyle && propertyName in resolvedStyle) {
@@ -110,4 +115,4 @@ function useResolvedStyleProperty<K extends keyof Style>(
   }, [resolvedStyle, resolvedClassName, params]);
 }
 
-export {useResolvedStyleProperty};
+export { useResolvedStyleProperty };

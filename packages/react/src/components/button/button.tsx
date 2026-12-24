@@ -1,19 +1,20 @@
-"use client";
+'use client';
 
-import type {ButtonVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { ButtonVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {buttonVariants} from "@khulnasoft/styles";
-import {use, useMemo} from "react";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
+import { buttonVariants } from '@khulnasoft/styles';
+import { use, useMemo } from 'react';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
 
-import {useResolvedClassName} from "../../utils";
-import {BUTTON_GROUP_CHILD, ButtonGroupContext} from "../button-group";
+import { useResolvedClassName } from '../../utils';
+import { BUTTON_GROUP_CHILD, ButtonGroupContext } from '../button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Button Root
  * -----------------------------------------------------------------------------------------------*/
-interface ButtonRootProps extends ComponentPropsWithRef<typeof ButtonPrimitive>, ButtonVariants {
+interface ButtonRootProps
+  extends ComponentPropsWithRef<typeof ButtonPrimitive>, ButtonVariants {
   [BUTTON_GROUP_CHILD]?: boolean;
 }
 
@@ -36,10 +37,13 @@ const ButtonRoot = ({
   const shouldUseContext = isButtonGroupChild === true;
 
   // Merge props with precedence: direct props > context props
-  const finalSize = size ?? (shouldUseContext ? buttonGroupContext?.size : undefined);
-  const finalVariant = variant ?? (shouldUseContext ? buttonGroupContext?.variant : undefined);
+  const finalSize =
+    size ?? (shouldUseContext ? buttonGroupContext?.size : undefined);
+  const finalVariant =
+    variant ?? (shouldUseContext ? buttonGroupContext?.variant : undefined);
   const finalIsDisabled =
-    isDisabled ?? (shouldUseContext ? buttonGroupContext?.isDisabled : undefined);
+    isDisabled ??
+    (shouldUseContext ? buttonGroupContext?.isDisabled : undefined);
   const finalFullWidth =
     fullWidth ?? (shouldUseContext ? buttonGroupContext?.fullWidth : undefined);
 
@@ -69,11 +73,11 @@ const ButtonRoot = ({
   );
 };
 
-ButtonRoot.displayName = "KhulnasoftUI.Button";
+ButtonRoot.displayName = 'KhulnasoftUI.Button';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ButtonRoot};
+export { ButtonRoot };
 
-export type {ButtonRootProps};
+export type { ButtonRootProps };

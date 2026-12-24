@@ -1,6 +1,6 @@
-import type {ViewProps} from "react-native";
-import type {ThemeColor} from "../../helpers/external/hooks";
-import type {ExpoBlurTint} from "../../optional/expo-blur";
+import type { ViewProps } from 'react-native';
+import type { ThemeColor } from '../../helpers/external/hooks';
+import type { ExpoBlurTint } from '../../optional/expo-blur';
 
 /**
  * Props for the GlassView component

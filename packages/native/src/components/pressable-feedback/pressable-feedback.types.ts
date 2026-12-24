@@ -1,12 +1,16 @@
-import type {PressableProps, ViewProps, ViewStyle} from "react-native";
-import type {AnimatedProps, SharedValue, WithTimingConfig} from "react-native-reanimated";
+import type { PressableProps, ViewProps, ViewStyle } from 'react-native';
+import type {
+  AnimatedProps,
+  SharedValue,
+  WithTimingConfig,
+} from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRoot,
   AnimationValue,
   ElementSlots,
-} from "../../helpers/internal/types";
-import type {RippleSlots} from "./pressable-feedback.styles";
+} from '../../helpers/internal/types';
+import type { RippleSlots } from './pressable-feedback.styles';
 
 /**
  * Scale animation configuration shared by the root's built-in scale and the PressableFeedback.Scale compound part.
@@ -204,7 +208,10 @@ export type PressableFeedbackRootAnimation = AnimationRoot<{
 /**
  * Props for PressableFeedback root component
  */
-export interface PressableFeedbackProps extends Omit<AnimatedProps<PressableProps>, "disabled"> {
+export interface PressableFeedbackProps extends Omit<
+  AnimatedProps<PressableProps>,
+  'disabled'
+> {
   /**
    * Whether the pressable component is disabled
    * @default false

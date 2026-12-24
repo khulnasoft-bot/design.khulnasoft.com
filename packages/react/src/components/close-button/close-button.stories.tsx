@@ -1,30 +1,30 @@
-import type {CloseButtonProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { CloseButtonProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React, {useState} from "react";
+import { Icon } from '@iconify/react';
+import React, { useState } from 'react';
 
-import {CloseButton} from "./index";
+import { CloseButton } from './index';
 
 export default {
   argTypes: {
     isDisabled: {
-      control: "boolean",
+      control: 'boolean',
     },
     variant: {
-      control: "select",
-      options: ["default"],
+      control: 'select',
+      options: ['default'],
     },
   },
   component: CloseButton,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Buttons/CloseButton",
+  title: 'Components/Buttons/CloseButton',
 } as Meta<typeof CloseButton>;
 
 const defaultArgs: CloseButtonProps = {
-  variant: "default",
+  variant: 'default',
   isDisabled: false,
 };
 

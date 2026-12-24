@@ -1,18 +1,25 @@
-import {forwardRef, useMemo} from "react";
-import {KhulnasoftText} from "../../helpers/internal/components";
-import {AnimationSettingsProvider, useFormField} from "../../helpers/internal/contexts";
-import type {PressableRef, TextRef} from "../../helpers/internal/types";
-import {childrenToString, createContext} from "../../helpers/internal/utils";
-import * as LabelPrimitives from "../../primitives/label";
-import {useControlField} from "../control-field/control-field.context";
-import {useRadioGroupItem} from "../radio-group/radio-group.context";
-import {useLabelRootAnimation} from "./label.animation";
-import {DISPLAY_NAME} from "./label.constants";
-import {labelClassNames} from "./label.styles";
-import type {LabelContextValue, LabelProps, LabelTextProps} from "./label.types";
+import { forwardRef, useMemo } from 'react';
+import { KhulnasoftText } from '../../helpers/internal/components';
+import {
+  AnimationSettingsProvider,
+  useFormField,
+} from '../../helpers/internal/contexts';
+import type { PressableRef, TextRef } from '../../helpers/internal/types';
+import { childrenToString, createContext } from '../../helpers/internal/utils';
+import * as LabelPrimitives from '../../primitives/label';
+import { useControlField } from '../control-field/control-field.context';
+import { useRadioGroupItem } from '../radio-group/radio-group.context';
+import { useLabelRootAnimation } from './label.animation';
+import { DISPLAY_NAME } from './label.constants';
+import { labelClassNames } from './label.styles';
+import type {
+  LabelContextValue,
+  LabelProps,
+  LabelTextProps,
+} from './label.types';
 
 const [LabelProvider, useLabel] = createContext<LabelContextValue>({
-  name: "LabelContext",
+  name: 'LabelContext',
 });
 
 // --------------------------------------------------
@@ -33,18 +40,26 @@ const Label = forwardRef<PressableRef, LabelProps>((props, ref) => {
   const radioGroupItemContext = useRadioGroupItem();
 
   const isInsideField = formField?.hasFieldPadding ?? false;
-  const isInsideControlField = Boolean(controlFieldContext) || Boolean(radioGroupItemContext);
+  const isInsideControlField =
+    Boolean(controlFieldContext) || Boolean(radioGroupItemContext);
 
   // Merge form field state with local props (local takes precedence)
   const isDisabled =
-    localIsDisabled !== undefined ? localIsDisabled : (formField?.isDisabled ?? false);
+    localIsDisabled !== undefined
+      ? localIsDisabled
+      : (formField?.isDisabled ?? false);
   const isRequired =
-    localIsRequired !== undefined ? localIsRequired : (formField?.isRequired ?? false);
-  const isInvalid = localIsInvalid !== undefined ? localIsInvalid : (formField?.isInvalid ?? false);
+    localIsRequired !== undefined
+      ? localIsRequired
+      : (formField?.isRequired ?? false);
+  const isInvalid =
+    localIsInvalid !== undefined
+      ? localIsInvalid
+      : (formField?.isInvalid ?? false);
 
   const stringifiedChildren = childrenToString(children);
 
-  const {isAllAnimationsDisabled} = useLabelRootAnimation({
+  const { isAllAnimationsDisabled } = useLabelRootAnimation({
     animation,
   });
 
@@ -80,7 +95,11 @@ const Label = forwardRef<PressableRef, LabelProps>((props, ref) => {
           className={rootClassName}
           {...restProps}
         >
-          {stringifiedChildren ? <LabelText>{stringifiedChildren}</LabelText> : children}
+          {stringifiedChildren ? (
+            <LabelText>{stringifiedChildren}</LabelText>
+          ) : (
+            children
+          )}
         </LabelPrimitives.Root>
       </LabelProvider>
     </AnimationSettingsProvider>
@@ -90,11 +109,12 @@ const Label = forwardRef<PressableRef, LabelProps>((props, ref) => {
 // --------------------------------------------------
 
 const LabelText = forwardRef<TextRef, LabelTextProps>((props, ref) => {
-  const {children, className, classNames, styles, style, ...restProps} = props;
+  const { children, className, classNames, styles, style, ...restProps } =
+    props;
 
-  const {isDisabled, isRequired, isInvalid} = useLabel();
+  const { isDisabled, isRequired, isInvalid } = useLabel();
 
-  const {text, asterisk} = labelClassNames.label({
+  const { text, asterisk } = labelClassNames.label({
     isDisabled,
     isInvalid,
   });
@@ -117,7 +137,7 @@ const LabelText = forwardRef<TextRef, LabelTextProps>((props, ref) => {
       {children}
       {isRequired && (
         <KhulnasoftText className={asteriskClassName} style={styles?.asterisk}>
-          {" "}
+          {' '}
           *
         </KhulnasoftText>
       )}
@@ -148,5 +168,5 @@ const CompoundLabel = Object.assign(Label, {
   Text: LabelText,
 });
 
-export {useLabel};
+export { useLabel };
 export default CompoundLabel;

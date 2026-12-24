@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ChipVariants} from "@khulnasoft/styles";
-import type {ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ChipVariants } from '@khulnasoft/styles';
+import type { ReactNode } from 'react';
 
-import {chipVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { chipVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Chip Context
@@ -23,37 +23,41 @@ const ChipContext = createContext<ChipContext>({});
  * Chip Root
  * -----------------------------------------------------------------------------------------------*/
 interface ChipRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
   /** Chip color. */
-  color?: ChipVariants["color"];
+  color?: ChipVariants['color'];
   /** Chip size. */
-  size?: ChipVariants["size"];
+  size?: ChipVariants['size'];
   /** Chip variant. */
-  variant?: ChipVariants["variant"];
+  variant?: ChipVariants['variant'];
 }
 
-const ChipRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const ChipRoot = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   color,
   size,
   variant,
   ...props
-}: ChipRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ChipRootProps<E>>) => {
-  const slots = React.useMemo(() => chipVariants({color, size, variant}), [color, size, variant]);
+}: ChipRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ChipRootProps<E>>) => {
+  const slots = React.useMemo(
+    () => chipVariants({ color, size, variant }),
+    [color, size, variant],
+  );
 
   const chipChildren = React.useMemo(() => {
-    if (typeof children === "string" || typeof children === "number") {
+    if (typeof children === 'string' || typeof children === 'number') {
       return <ChipLabel>{children}</ChipLabel>;
     }
 
     return children;
   }, [children]);
 
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <ChipContext value={contextValue}>
@@ -68,24 +72,25 @@ const ChipRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-ChipRoot.displayName = "KhulnasoftUI.Chip";
+ChipRoot.displayName = 'KhulnasoftUI.Chip';
 
 /* -------------------------------------------------------------------------------------------------
  * Chip Label
  * -----------------------------------------------------------------------------------------------*/
 interface ChipLabelProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ChipLabel = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const ChipLabel = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: ChipLabelProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ChipLabelProps<E>>) => {
-  const {slots} = use(ChipContext);
+}: ChipLabelProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ChipLabelProps<E>>) => {
+  const { slots } = use(ChipContext);
 
   return (
     <dom.span
@@ -98,11 +103,11 @@ const ChipLabel = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-ChipLabel.displayName = "KhulnasoftUI.Chip.Label";
+ChipLabel.displayName = 'KhulnasoftUI.Chip.Label';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ChipRoot, ChipLabel};
+export { ChipRoot, ChipLabel };
 
-export type {ChipRootProps, ChipLabelProps};
+export type { ChipRootProps, ChipLabelProps };

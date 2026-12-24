@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ComboBoxInputGroup,
@@ -6,7 +6,7 @@ import {
   ComboBoxRoot,
   ComboBoxTrigger,
   ComboBoxValue,
-} from "./combo-box";
+} from './combo-box';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,7 +19,10 @@ export const ComboBox = Object.assign(ComboBoxRoot, {
   Popover: ComboBoxPopover,
 });
 
-export type ComboBox<T extends object = object, M extends "single" | "multiple" = "single"> = {
+export type ComboBox<
+  T extends object = object,
+  M extends 'single' | 'multiple' = 'single',
+> = {
   Props: ComponentProps<typeof ComboBoxRoot<T, M>>;
   RootProps: ComponentProps<typeof ComboBoxRoot<T, M>>;
   InputGroupProps: ComponentProps<typeof ComboBoxInputGroup>;
@@ -31,7 +34,13 @@ export type ComboBox<T extends object = object, M extends "single" | "multiple" 
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ComboBoxInputGroup, ComboBoxPopover, ComboBoxRoot, ComboBoxTrigger, ComboBoxValue};
+export {
+  ComboBoxInputGroup,
+  ComboBoxPopover,
+  ComboBoxRoot,
+  ComboBoxTrigger,
+  ComboBoxValue,
+};
 
 export type {
   ComboBoxRootProps,
@@ -41,16 +50,16 @@ export type {
   ComboBoxValueRenderProps,
   ComboBoxTriggerProps,
   ComboBoxPopoverProps,
-} from "./combo-box";
+} from './combo-box';
 
 /* -------------------------------------------------------------------------------------------------
  * Context
  * -----------------------------------------------------------------------------------------------*/
-export {ComboBoxContext} from "./combo-box";
+export { ComboBoxContext } from './combo-box';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {comboBoxVariants} from "@khulnasoft/styles";
+export { comboBoxVariants } from '@khulnasoft/styles';
 
-export type {ComboBoxVariants} from "@khulnasoft/styles";
+export type { ComboBoxVariants } from '@khulnasoft/styles';

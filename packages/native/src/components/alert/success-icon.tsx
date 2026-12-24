@@ -1,12 +1,12 @@
-import React from "react";
-import Svg, {Path} from "react-native-svg";
-import type {AlertIconProps} from "./alert.types";
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
+import type { AlertIconProps } from './alert.types';
 
 /**
  * Success check circle icon for the Alert indicator.
  * Used for the "success" status value.
  */
-export const SuccessIcon: React.FC<AlertIconProps> = ({size = 20, color}) => {
+export const SuccessIcon: React.FC<AlertIconProps> = ({ size = 20, color }) => {
   return (
     <Svg
       width={size}
@@ -25,4 +25,4 @@ export const SuccessIcon: React.FC<AlertIconProps> = ({size = 20, color}) => {
   );
 };
 
-SuccessIcon.displayName = "KhulnasoftUINative.Alert.SuccessIcon";
+SuccessIcon.displayName = 'KhulnasoftUINative.Alert.SuccessIcon';

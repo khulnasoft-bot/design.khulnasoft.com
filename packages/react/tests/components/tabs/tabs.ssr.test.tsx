@@ -1,9 +1,9 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Tabs} from "@/components/tabs";
+import { Tabs } from '@/components/tabs';
 
-describe("Tabs SSR", () => {
-  it("renders without hydration mismatch with controlled selectedKey and Tabs.Indicator", async () => {
+describe('Tabs SSR', () => {
+  it('renders without hydration mismatch with controlled selectedKey and Tabs.Indicator', async () => {
     await ssrSmoke(
       <Tabs data-testid="tabs" selectedKey="analytics">
         <Tabs.ListContainer>

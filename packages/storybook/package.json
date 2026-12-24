@@ -1,15 +1,15 @@
 {
   "name": "@khulnasoft/storybook",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "storybook dev --host 127.0.0.1 --port 6006 --no-open",
     "build": "storybook build",
-    "start": "storybook start",
+    "dev": "storybook dev --host 127.0.0.1 --port 6006 --no-open",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc --noEmit",
-    "test": "node -e \"process.exit(0)\""
+    "start": "storybook start",
+    "test": "node -e \"process.exit(0)\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@gravity-ui/icons": "2.24.1",

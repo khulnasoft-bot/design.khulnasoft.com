@@ -1,17 +1,17 @@
 /**
  * Regex pattern for digits only
  */
-export const REGEXP_ONLY_DIGITS = "^\\d+$";
+export const REGEXP_ONLY_DIGITS = '^\\d+$';
 
 /**
  * Regex pattern for letters only
  */
-export const REGEXP_ONLY_CHARS = "^[a-zA-Z]+$";
+export const REGEXP_ONLY_CHARS = '^[a-zA-Z]+$';
 
 /**
  * Regex pattern for digits and letters
  */
-export const REGEXP_ONLY_DIGITS_AND_CHARS = "^[a-zA-Z0-9]+$";
+export const REGEXP_ONLY_DIGITS_AND_CHARS = '^[a-zA-Z0-9]+$';
 
 /**
  * Default paste transformer that extracts OTP from pasted text
@@ -26,6 +26,6 @@ export function defaultPasteTransformer(maxLength: number) {
     const otpRegex = new RegExp(`(?<!\\d)(\\d{${maxLength}})(?!\\d)`);
     const match = pasted.match(otpRegex);
 
-    return match?.[1] ?? "";
+    return match?.[1] ?? '';
   };
 }

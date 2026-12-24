@@ -1,41 +1,51 @@
-import {forwardRef} from "react";
-import {View} from "react-native";
-import * as Slot from "../slot";
-import type {IndicatorProps, IndicatorRef, RootProps, RootRef} from "./activity-indicator.types";
+import { forwardRef } from 'react';
+import { View } from 'react-native';
+import * as Slot from '../slot';
+import type {
+  IndicatorProps,
+  IndicatorRef,
+  RootProps,
+  RootRef,
+} from './activity-indicator.types';
 
 // --------------------------------------------------
 
-const Root = forwardRef<RootRef, RootProps>(({asChild, isLoading = true, ...props}, ref) => {
-  const Component = asChild ? Slot.View : View;
+const Root = forwardRef<RootRef, RootProps>(
+  ({ asChild, isLoading = true, ...props }, ref) => {
+    const Component = asChild ? Slot.View : View;
 
-  return (
-    <Component
-      ref={ref}
-      accessible
-      accessibilityRole="progressbar"
-      accessibilityState={{busy: isLoading}}
-      {...props}
-    />
-  );
-});
+    return (
+      <Component
+        ref={ref}
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityState={{ busy: isLoading }}
+        {...props}
+      />
+    );
+  },
+);
 
-Root.displayName = "KhulnasoftUINative.Primitive.ActivityIndicator.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.ActivityIndicator.Root';
 
 // --------------------------------------------------
 
-const Indicator = forwardRef<IndicatorRef, IndicatorProps>(({asChild, ...props}, ref) => {
-  const Component = asChild ? Slot.View : View;
+const Indicator = forwardRef<IndicatorRef, IndicatorProps>(
+  ({ asChild, ...props }, ref) => {
+    const Component = asChild ? Slot.View : View;
 
-  return (
-    <Component
-      ref={ref}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      {...props}
-    />
-  );
-});
+    return (
+      <Component
+        ref={ref}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        {...props}
+      />
+    );
+  },
+);
 
-Indicator.displayName = "KhulnasoftUINative.Primitive.ActivityIndicator.Indicator";
+Indicator.displayName =
+  'KhulnasoftUINative.Primitive.ActivityIndicator.Indicator';
 
-export {Indicator, Root};
+export { Indicator, Root };

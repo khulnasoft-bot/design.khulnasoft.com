@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {CardVariants} from "@khulnasoft/styles";
-import type {ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { CardVariants } from '@khulnasoft/styles';
+import type { ReactNode } from 'react';
 
-import {cardVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { cardVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {SurfaceContext} from "../surface";
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { SurfaceContext } from '../surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Card Context
@@ -24,38 +24,42 @@ const CardContext = createContext<CardContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Card Root
  * -----------------------------------------------------------------------------------------------*/
-interface CardRootProps<E extends keyof React.JSX.IntrinsicElements = "div"> extends DOMRenderProps<
-  E,
-  undefined
-> {
+interface CardRootProps<
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+> extends DOMRenderProps<E, undefined> {
   children: ReactNode;
   className?: string;
   /** Visual variant. @default "default" */
-  variant?: CardVariants["variant"];
+  variant?: CardVariants['variant'];
 }
 
-const CardRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const CardRoot = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
-  variant = "default",
+  variant = 'default',
   ...props
-}: CardRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof CardRootProps<E>>) => {
-  const slots = React.useMemo(() => cardVariants({variant}), [variant]);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+}: CardRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof CardRootProps<E>>) => {
+  const slots = React.useMemo(() => cardVariants({ variant }), [variant]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
   const surfaceContextValue = React.useMemo(
-    () => ({variant: variant as SurfaceVariants["variant"]}),
+    () => ({ variant: variant as SurfaceVariants['variant'] }),
     [variant],
   );
 
   const content = (
-    <dom.div className={slots.base({className})} data-slot="card" {...(props as any)}>
+    <dom.div
+      className={slots.base({ className })}
+      data-slot="card"
+      {...(props as any)}
+    >
       {children}
     </dom.div>
   );
 
   return (
     <CardContext value={contextValue}>
-      {variant === "transparent" ? (
+      {variant === 'transparent' ? (
         content
       ) : (
         // Allows inner components to apply "on-surface" colors for proper contrast
@@ -65,23 +69,24 @@ const CardRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardRoot.displayName = "KhulnasoftUI.Card";
+CardRoot.displayName = 'KhulnasoftUI.Card';
 
 /* -------------------------------------------------------------------------------------------------
  * Card Header
  * -----------------------------------------------------------------------------------------------*/
 interface CardHeaderProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CardHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const CardHeader = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
-}: CardHeaderProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof CardHeaderProps<E>>) => {
-  const {slots} = use(CardContext);
+}: CardHeaderProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof CardHeaderProps<E>>) => {
+  const { slots } = use(CardContext);
 
   return (
     <dom.div
@@ -92,25 +97,25 @@ const CardHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardHeader.displayName = "KhulnasoftUI.Card.Header";
+CardHeader.displayName = 'KhulnasoftUI.Card.Header';
 
 /* -------------------------------------------------------------------------------------------------
  * Card Title
  * -----------------------------------------------------------------------------------------------*/
-interface CardTitleProps<E extends keyof React.JSX.IntrinsicElements = "h3"> extends DOMRenderProps<
-  E,
-  undefined
-> {
+interface CardTitleProps<
+  E extends keyof React.JSX.IntrinsicElements = 'h3',
+> extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CardTitle = <E extends keyof React.JSX.IntrinsicElements = "h3">({
+const CardTitle = <E extends keyof React.JSX.IntrinsicElements = 'h3'>({
   children,
   className,
   ...props
-}: CardTitleProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof CardTitleProps<E>>) => {
-  const {slots} = use(CardContext);
+}: CardTitleProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof CardTitleProps<E>>) => {
+  const { slots } = use(CardContext);
 
   return (
     <dom.h3
@@ -123,25 +128,25 @@ const CardTitle = <E extends keyof React.JSX.IntrinsicElements = "h3">({
   );
 };
 
-CardTitle.displayName = "KhulnasoftUI.Card.Title";
+CardTitle.displayName = 'KhulnasoftUI.Card.Title';
 
 /* -------------------------------------------------------------------------------------------------
  * Card Description
  * -----------------------------------------------------------------------------------------------*/
 interface CardDescriptionProps<
-  E extends keyof React.JSX.IntrinsicElements = "p",
+  E extends keyof React.JSX.IntrinsicElements = 'p',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CardDescription = <E extends keyof React.JSX.IntrinsicElements = "p">({
+const CardDescription = <E extends keyof React.JSX.IntrinsicElements = 'p'>({
   children,
   className,
   ...props
 }: CardDescriptionProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof CardDescriptionProps<E>>) => {
-  const {slots} = use(CardContext);
+  const { slots } = use(CardContext);
 
   return (
     <dom.p
@@ -154,23 +159,24 @@ const CardDescription = <E extends keyof React.JSX.IntrinsicElements = "p">({
   );
 };
 
-CardDescription.displayName = "KhulnasoftUI.Card.Description";
+CardDescription.displayName = 'KhulnasoftUI.Card.Description';
 
 /* -------------------------------------------------------------------------------------------------
  * Card Content
  * -----------------------------------------------------------------------------------------------*/
 interface CardContentProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CardContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const CardContent = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
-}: CardContentProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof CardContentProps<E>>) => {
-  const {slots} = use(CardContext);
+}: CardContentProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof CardContentProps<E>>) => {
+  const { slots } = use(CardContext);
 
   return (
     <dom.div
@@ -181,23 +187,24 @@ const CardContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardContent.displayName = "KhulnasoftUI.Card.Content";
+CardContent.displayName = 'KhulnasoftUI.Card.Content';
 
 /* -------------------------------------------------------------------------------------------------
  * Card Footer
  * -----------------------------------------------------------------------------------------------*/
 interface CardFooterProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CardFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const CardFooter = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
-}: CardFooterProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof CardFooterProps<E>>) => {
-  const {slots} = use(CardContext);
+}: CardFooterProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof CardFooterProps<E>>) => {
+  const { slots } = use(CardContext);
 
   return (
     <dom.div
@@ -208,12 +215,19 @@ const CardFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardFooter.displayName = "KhulnasoftUI.Card.Footer";
+CardFooter.displayName = 'KhulnasoftUI.Card.Footer';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFooter};
+export {
+  CardRoot,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+};
 
 export type {
   CardRootProps,

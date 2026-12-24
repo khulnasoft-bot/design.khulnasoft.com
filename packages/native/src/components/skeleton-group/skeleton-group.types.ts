@@ -1,10 +1,10 @@
-import type {StyleProp, ViewStyle} from "react-native";
-import type {SkeletonProps} from "../skeleton/skeleton.types";
+import type { StyleProp, ViewStyle } from 'react-native';
+import type { SkeletonProps } from '../skeleton/skeleton.types';
 
 /**
  * Props for the SkeletonGroup root component
  */
-export interface SkeletonGroupRootProps extends Omit<SkeletonProps, "style"> {
+export interface SkeletonGroupRootProps extends Omit<SkeletonProps, 'style'> {
   /**
    * When true, hides the entire group when isLoading is false.
    * Use this to prevent layout issues when skeleton contains wrapper elements.

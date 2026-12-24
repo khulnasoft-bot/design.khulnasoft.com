@@ -1,23 +1,26 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SliderVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {SliderRenderProps} from "react-aria-components/Slider";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SliderVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { SliderRenderProps } from 'react-aria-components/Slider';
 
-import {sliderVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {useLocale} from "react-aria-components/I18nProvider";
+import { sliderVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { useLocale } from 'react-aria-components/I18nProvider';
 import {
   SliderOutput as SliderOutputPrimitive,
   Slider as SliderPrimitive,
   SliderThumb as SliderThumbPrimitive,
   SliderTrack as SliderTrackPrimitive,
-} from "react-aria-components/Slider";
+} from 'react-aria-components/Slider';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Context
@@ -32,12 +35,13 @@ const SliderContext = createContext<SliderContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Slider Root
  * -----------------------------------------------------------------------------------------------*/
-interface SliderRootProps extends ComponentPropsWithRef<typeof SliderPrimitive>, SliderVariants {}
+interface SliderRootProps
+  extends ComponentPropsWithRef<typeof SliderPrimitive>, SliderVariants {}
 
 const SliderRoot = ({
   children,
   className,
-  orientation = "horizontal",
+  orientation = 'horizontal',
   ...props
 }: SliderRootProps) => {
   const slots = React.useMemo(() => sliderVariants({}), []);
@@ -50,23 +54,25 @@ const SliderRoot = ({
       className={useResolvedClassName(className, slots.base())}
     >
       {(values) => (
-        <SliderContext value={{slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <SliderContext value={{ slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </SliderContext>
       )}
     </SliderPrimitive>
   );
 };
 
-SliderRoot.displayName = "KhulnasoftUI.Slider";
+SliderRoot.displayName = 'KhulnasoftUI.Slider';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Output
  * -----------------------------------------------------------------------------------------------*/
-interface SliderOutputProps extends ComponentPropsWithRef<typeof SliderOutputPrimitive> {}
+interface SliderOutputProps extends ComponentPropsWithRef<
+  typeof SliderOutputPrimitive
+> {}
 
-const SliderOutput = ({children, className, ...props}: SliderOutputProps) => {
-  const {slots} = use(SliderContext);
+const SliderOutput = ({ children, className, ...props }: SliderOutputProps) => {
+  const { slots } = use(SliderContext);
 
   return (
     <SliderOutputPrimitive
@@ -76,22 +82,25 @@ const SliderOutput = ({children, className, ...props}: SliderOutputProps) => {
     >
       {children
         ? children
-        : ({state}) => state.values.map((_, i) => state.getThumbValueLabel(i)).join(" – ")}
+        : ({ state }) =>
+            state.values.map((_, i) => state.getThumbValueLabel(i)).join(' – ')}
     </SliderOutputPrimitive>
   );
 };
 
-SliderOutput.displayName = "KhulnasoftUI.Slider.Output";
+SliderOutput.displayName = 'KhulnasoftUI.Slider.Output';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Track
  * -----------------------------------------------------------------------------------------------*/
-interface SliderTrackProps extends ComponentPropsWithRef<typeof SliderTrackPrimitive> {}
+interface SliderTrackProps extends ComponentPropsWithRef<
+  typeof SliderTrackPrimitive
+> {}
 
-const SliderTrack = ({children, className, ...props}: SliderTrackProps) => {
-  const {slots, state} = use(SliderContext);
+const SliderTrack = ({ children, className, ...props }: SliderTrackProps) => {
+  const { slots, state } = use(SliderContext);
 
-  const {getThumbPercent, values} = state?.state || {};
+  const { getThumbPercent, values } = state?.state || {};
 
   const singleThumb = values?.length && values.length === 1;
 
@@ -109,12 +118,12 @@ const SliderTrack = ({children, className, ...props}: SliderTrackProps) => {
       data-slot="slider-track"
       {...(singleThumb
         ? {
-            "data-fill-end": dataAttr(fillWidth == 100),
-            "data-fill-start": dataAttr(fillWidth > 0),
+            'data-fill-end': dataAttr(fillWidth == 100),
+            'data-fill-start': dataAttr(fillWidth > 0),
           }
         : {
-            "data-fill-end": dataAttr(startOffset! * 100 + fillWidth == 100),
-            "data-fill-start": dataAttr(startOffset == 0),
+            'data-fill-end': dataAttr(startOffset! * 100 + fillWidth == 100),
+            'data-fill-start': dataAttr(startOffset == 0),
           })}
       {...props}
     >
@@ -123,33 +132,34 @@ const SliderTrack = ({children, className, ...props}: SliderTrackProps) => {
   );
 };
 
-SliderTrack.displayName = "KhulnasoftUI.Slider.Track";
+SliderTrack.displayName = 'KhulnasoftUI.Slider.Track';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Fill
  * -----------------------------------------------------------------------------------------------*/
 interface SliderFillProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
 }
 
-const SliderFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const SliderFill = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   style,
   ...props
-}: SliderFillProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SliderFillProps<E>>) => {
-  const {slots, state} = use(SliderContext);
-  const {direction} = useLocale();
+}: SliderFillProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SliderFillProps<E>>) => {
+  const { slots, state } = use(SliderContext);
+  const { direction } = useLocale();
 
-  const {getThumbPercent, orientation, values} = state?.state || {};
+  const { getThumbPercent, orientation, values } = state?.state || {};
 
   const [startOffset, endOffset] = [
     values?.length && values.length > 1 ? getThumbPercent?.(0) : 0,
     getThumbPercent?.(values?.length ? values.length - 1 : 0),
   ].sort();
 
-  const isVertical = orientation === "vertical";
+  const isVertical = orientation === 'vertical';
 
   return (
     <dom.div
@@ -159,7 +169,8 @@ const SliderFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
       style={{
         ...style,
         // Match the locale direction used by React Aria's thumb positioning.
-        [isVertical ? "bottom" : direction === "rtl" ? "right" : "left"]: `${startOffset! * 100}%`,
+        [isVertical ? 'bottom' : direction === 'rtl' ? 'right' : 'left']:
+          `${startOffset! * 100}%`,
         ...(isVertical
           ? {
               height: `${(endOffset! - startOffset!) * 100}%`,
@@ -173,15 +184,17 @@ const SliderFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderFill.displayName = "KhulnasoftUI.Slider.Fill";
+SliderFill.displayName = 'KhulnasoftUI.Slider.Fill';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Thumb
  * -----------------------------------------------------------------------------------------------*/
-interface SliderThumbProps extends ComponentPropsWithRef<typeof SliderThumbPrimitive> {}
+interface SliderThumbProps extends ComponentPropsWithRef<
+  typeof SliderThumbPrimitive
+> {}
 
-const SliderThumb = ({children, className, ...props}: SliderThumbProps) => {
-  const {slots} = use(SliderContext);
+const SliderThumb = ({ children, className, ...props }: SliderThumbProps) => {
+  const { slots } = use(SliderContext);
 
   return (
     <SliderThumbPrimitive
@@ -194,12 +207,16 @@ const SliderThumb = ({children, className, ...props}: SliderThumbProps) => {
   );
 };
 
-SliderThumb.displayName = "KhulnasoftUI.Slider.Thumb";
+SliderThumb.displayName = 'KhulnasoftUI.Slider.Thumb';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Indicators
  * -----------------------------------------------------------------------------------------------*/
-function getIndicatorProps(state: SliderRenderProps["state"], value: number, direction: string) {
+function getIndicatorProps(
+  state: SliderRenderProps['state'],
+  value: number,
+  direction: string,
+) {
   const minValue = state.getThumbMinValue(0);
   const maxValue = state.getThumbMaxValue(state.values.length - 1);
   const startValue = state.values.length > 1 ? state.values[0]! : minValue;
@@ -207,27 +224,33 @@ function getIndicatorProps(state: SliderRenderProps["state"], value: number, dir
   const percent = minValue === maxValue ? 0 : state.getValuePercent(value);
 
   return {
-    "data-disabled": dataAttr(state.isDisabled),
-    "data-filled": dataAttr(value >= startValue && value <= endValue),
-    "data-value": value,
+    'data-disabled': dataAttr(state.isDisabled),
+    'data-filled': dataAttr(value >= startValue && value <= endValue),
+    'data-value': value,
     style: {
-      [state.orientation === "vertical" ? "bottom" : direction === "rtl" ? "right" : "left"]:
-        `${percent * 100}%`,
+      [state.orientation === 'vertical'
+        ? 'bottom'
+        : direction === 'rtl'
+          ? 'right'
+          : 'left']: `${percent * 100}%`,
     },
   };
 }
 
 function getDecimalPlaces(value: number) {
-  const [coefficient, exponent = "0"] = value.toString().split("e");
+  const [coefficient, exponent = '0'] = value.toString().split('e');
 
-  return Math.max(0, (coefficient!.split(".")[1]?.length ?? 0) - Number(exponent));
+  return Math.max(
+    0,
+    (coefficient!.split('.')[1]?.length ?? 0) - Number(exponent),
+  );
 }
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Steps
  * -----------------------------------------------------------------------------------------------*/
 interface SliderStepsProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
 }
@@ -237,13 +260,16 @@ interface SliderStepsProps<
  * Omitted for invalid ranges or more than 1,000 dots to avoid unbounded DOM output.
  * Exposes slider-steps and slider-step data-slot hooks; dots expose data-value and data-filled.
  */
-const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
 }: SliderStepsProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof SliderStepsProps<E> | "children">) => {
-  const {slots, state: renderState} = use(SliderContext);
-  const {direction} = useLocale();
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof SliderStepsProps<E> | 'children'
+  >) => {
+  const { slots, state: renderState } = use(SliderContext);
+  const { direction } = useLocale();
   const state = renderState?.state;
 
   if (!state) return null;
@@ -252,7 +278,8 @@ const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = "div">({
   const maxValue = state.getThumbMaxValue(state.values.length - 1);
   const stepCount = (maxValue - minValue) / state.step;
   // Account for decimal division such as (0.3 - 0) / 0.1 without adding an off-step endpoint.
-  const count = Math.floor(stepCount + Number.EPSILON * Math.max(1, stepCount) * 4) + 1;
+  const count =
+    Math.floor(stepCount + Number.EPSILON * Math.max(1, stepCount) * 4) + 1;
 
   if (
     !Number.isFinite(minValue) ||
@@ -267,7 +294,10 @@ const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = "div">({
     return null;
   }
 
-  const precision = Math.max(getDecimalPlaces(minValue), getDecimalPlaces(state.step));
+  const precision = Math.max(
+    getDecimalPlaces(minValue),
+    getDecimalPlaces(state.step),
+  );
 
   return (
     <dom.div
@@ -279,7 +309,7 @@ const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = "div">({
       {...(props as any)}
       aria-hidden="true"
     >
-      {Array.from({length: count}, (_, index) => {
+      {Array.from({ length: count }, (_, index) => {
         // Avoid cumulative floating-point drift in decimal steps and data-value hooks.
         const rawValue = minValue + index * state.step;
         const value = Math.min(
@@ -300,24 +330,25 @@ const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderSteps.displayName = "KhulnasoftUI.Slider.Steps";
+SliderSteps.displayName = 'KhulnasoftUI.Slider.Steps';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Marks
  * -----------------------------------------------------------------------------------------------*/
 interface SliderMarksProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
 }
 
 /** Composed after Slider.Track. Contains Slider.Mark labels and exposes data-slot="slider-marks". */
-const SliderMarks = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const SliderMarks = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
-}: SliderMarksProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SliderMarksProps<E>>) => {
-  const {slots, state} = use(SliderContext);
-  const {direction} = useLocale();
+}: SliderMarksProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SliderMarksProps<E>>) => {
+  const { slots, state } = use(SliderContext);
+  const { direction } = useLocale();
 
   return (
     <dom.div
@@ -332,13 +363,13 @@ const SliderMarks = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderMarks.displayName = "KhulnasoftUI.Slider.Marks";
+SliderMarks.displayName = 'KhulnasoftUI.Slider.Marks';
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Mark
  * -----------------------------------------------------------------------------------------------*/
 interface SliderMarkProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
   /** Value at which to position the label. Values outside the slider bounds are not rendered. */
@@ -346,15 +377,16 @@ interface SliderMarkProps<
 }
 
 /** Exposes data-slot="slider-mark", data-value, data-filled, and data-disabled. */
-const SliderMark = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const SliderMark = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   style,
   value,
   ...props
-}: SliderMarkProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SliderMarkProps<E>>) => {
-  const {slots, state: renderState} = use(SliderContext);
-  const {direction} = useLocale();
+}: SliderMarkProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SliderMarkProps<E>>) => {
+  const { slots, state: renderState } = use(SliderContext);
+  const { direction } = useLocale();
   const state = renderState?.state;
 
   if (
@@ -366,7 +398,11 @@ const SliderMark = <E extends keyof React.JSX.IntrinsicElements = "div">({
     return null;
   }
 
-  const {style: position, ...indicatorProps} = getIndicatorProps(state, value, direction);
+  const { style: position, ...indicatorProps } = getIndicatorProps(
+    state,
+    value,
+    direction,
+  );
 
   return (
     <dom.div
@@ -374,14 +410,14 @@ const SliderMark = <E extends keyof React.JSX.IntrinsicElements = "div">({
       data-slot="slider-mark"
       {...indicatorProps}
       {...(props as any)}
-      style={{...style, ...position}}
+      style={{ ...style, ...position }}
     >
       {children ?? state.getFormattedValue(value)}
     </dom.div>
   );
 };
 
-SliderMark.displayName = "KhulnasoftUI.Slider.Mark";
+SliderMark.displayName = 'KhulnasoftUI.Slider.Mark';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

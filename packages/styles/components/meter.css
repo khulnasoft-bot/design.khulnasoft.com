@@ -6,14 +6,14 @@
 .meter {
   @apply grid w-full gap-1;
   grid-template-areas:
-    "label output"
-    "track track";
+    'label output'
+    'track track';
   grid-template-columns: 1fr auto;
 
   /* Default color tokens (accent) */
   --meter-fill: var(--accent);
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit text-sm font-medium;
 
     grid-area: label;
@@ -49,11 +49,11 @@
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
 
-    [data-slot="label"] {
+    [data-slot='label'] {
       @apply opacity-100;
     }
   }

@@ -1,15 +1,21 @@
-import type {Color} from "react-aria-components";
+import type { Color } from 'react-aria-components';
 
-import {cleanup, render, runAllTimers, screen, setupUser} from "@khulnasoft/testing/helpers";
+import {
+  cleanup,
+  render,
+  runAllTimers,
+  screen,
+  setupUser,
+} from '@khulnasoft/testing/helpers';
 
-import {ColorArea} from "@/components/color-area";
-import {ColorPicker} from "@/components/color-picker";
-import {ColorSlider} from "@/components/color-slider";
-import {ColorSwatch} from "@/components/color-swatch";
-import {ColorSwatchPicker} from "@/components/color-swatch-picker";
-import {Label} from "@/components/label";
+import { ColorArea } from '@/components/color-area';
+import { ColorPicker } from '@/components/color-picker';
+import { ColorSlider } from '@/components/color-slider';
+import { ColorSwatch } from '@/components/color-swatch';
+import { ColorSwatchPicker } from '@/components/color-swatch-picker';
+import { Label } from '@/components/label';
 
-const presets = ["#ef4444", "#22c55e", "#3b82f6"];
+const presets = ['#ef4444', '#22c55e', '#3b82f6'];
 
 const renderColorPicker = (
   props: {
@@ -19,7 +25,10 @@ const renderColorPicker = (
   } = {},
 ) => {
   return render(
-    <ColorPicker defaultValue={props.defaultValue ?? "#0485F7"} onChange={props.onChange}>
+    <ColorPicker
+      defaultValue={props.defaultValue ?? '#0485F7'}
+      onChange={props.onChange}
+    >
       <ColorPicker.Trigger>
         <ColorSwatch size="lg" />
         <Label>Pick a color</Label>
@@ -54,12 +63,12 @@ const renderColorPicker = (
   );
 };
 
-describe("ColorPicker", () => {
+describe('ColorPicker', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
   });
 
   afterEach(() => {
@@ -68,41 +77,47 @@ describe("ColorPicker", () => {
     vi.useRealTimers();
   });
 
-  it("exposes data-slots and BEM block", () => {
+  it('exposes data-slots and BEM block', () => {
     renderColorPicker();
 
     const root = document.querySelector('[data-slot="color-picker"]');
 
     expect(root).not.toBeNull();
-    expect(root?.className).toEqual(expect.stringContaining("color-picker"));
-    expect(document.querySelector('[data-slot="color-picker-trigger"]')).not.toBeNull();
+    expect(root?.className).toEqual(expect.stringContaining('color-picker'));
+    expect(
+      document.querySelector('[data-slot="color-picker-trigger"]'),
+    ).not.toBeNull();
   });
 
-  it("supports opening and closing the popover", async () => {
+  it('supports opening and closing the popover', async () => {
     renderColorPicker();
 
-    await user.click(screen.getByRole("button", {name: /Pick a color/}));
+    await user.click(screen.getByRole('button', { name: /Pick a color/ }));
     runAllTimers();
 
-    expect(document.querySelector('[data-slot="color-picker-popover"]')).not.toBeNull();
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText("Hue")).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="color-picker-popover"]'),
+    ).not.toBeNull();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByText('Hue')).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
-    expect(document.querySelector('[data-slot="color-picker-popover"]')).toBeNull();
+    expect(
+      document.querySelector('[data-slot="color-picker-popover"]'),
+    ).toBeNull();
   });
 
-  it("supports updating color via ColorSwatchPicker item", async () => {
+  it('supports updating color via ColorSwatchPicker item', async () => {
     const onChange = vi.fn();
 
-    renderColorPicker({withSwatches: true, onChange});
+    renderColorPicker({ withSwatches: true, onChange });
 
-    await user.click(screen.getByRole("button", {name: /Pick a color/}));
+    await user.click(screen.getByRole('button', { name: /Pick a color/ }));
     runAllTimers();
 
-    const options = screen.getAllByRole("option");
+    const options = screen.getAllByRole('option');
 
     expect(options.length).toBeGreaterThan(0);
 
@@ -112,6 +127,6 @@ describe("ColorPicker", () => {
     expect(onChange).toHaveBeenCalled();
     const color = onChange.mock.calls[0]?.[0];
 
-    expect(color.toString("hex").toLowerCase()).toBe("#22c55e");
+    expect(color.toString('hex').toLowerCase()).toBe('#22c55e');
   });
 });

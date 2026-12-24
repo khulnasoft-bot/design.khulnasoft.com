@@ -1,12 +1,12 @@
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-export type Theme = "light" | "dark";
+export type Theme = 'light' | 'dark';
 
 /**
  * Hook to manage theme switching for a specific container
  */
 export function useThemeToggle(containerRef?: React.RefObject<HTMLElement>) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>('light');
 
   /**
    * Apply theme to the container element
@@ -17,12 +17,12 @@ export function useThemeToggle(containerRef?: React.RefObject<HTMLElement>) {
 
       if (element) {
         // Remove existing theme classes/attributes
-        element.classList.remove("light", "dark");
-        element.removeAttribute("data-theme");
+        element.classList.remove('light', 'dark');
+        element.removeAttribute('data-theme');
 
         // Apply new theme
         element.classList.add(newTheme);
-        element.setAttribute("data-theme", newTheme);
+        element.setAttribute('data-theme', newTheme);
       }
 
       setTheme(newTheme);
@@ -34,7 +34,7 @@ export function useThemeToggle(containerRef?: React.RefObject<HTMLElement>) {
    * Toggle between light and dark themes
    */
   const toggleTheme = useCallback(() => {
-    const newTheme = theme === "light" ? "dark" : "light";
+    const newTheme = theme === 'light' ? 'dark' : 'light';
 
     applyTheme(newTheme);
   }, [theme, applyTheme]);
@@ -58,7 +58,9 @@ export function useThemeToggle(containerRef?: React.RefObject<HTMLElement>) {
  * Get system preferred color scheme
  */
 export function getSystemTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === 'undefined') return 'light';
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
 }

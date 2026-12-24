@@ -1,36 +1,46 @@
-import {createContext, forwardRef, use, useMemo} from "react";
-import type {GestureResponderEvent, StyleProp, ViewStyle} from "react-native";
-import {StyleSheet, useWindowDimensions, View} from "react-native";
-import Animated from "react-native-reanimated";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {cn} from "../../helpers/external/utils";
+import { createContext, forwardRef, use, useMemo } from 'react';
+import type { GestureResponderEvent, StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { cn } from '../../helpers/external/utils';
 import {
   FullWindowOverlay,
   KhulnasoftText,
   ThemeBackground,
-} from "../../helpers/internal/components";
-import {PopupSheetContent} from "../../helpers/internal/components/popup-sheet-content";
-import {AnimationSettingsProvider, useAnimationSettings} from "../../helpers/internal/contexts";
+} from '../../helpers/internal/components';
+import { PopupSheetContent } from '../../helpers/internal/components/popup-sheet-content';
+import {
+  AnimationSettingsProvider,
+  useAnimationSettings,
+} from '../../helpers/internal/contexts';
 import {
   usePopupOverlayAnimation,
   usePopupPopoverContentAnimation,
   usePopupRootAnimation,
-} from "../../helpers/internal/hooks";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import * as PopoverPrimitives from "../../primitives/popover";
-import * as PopoverPrimitivesTypes from "../../primitives/popover/popover.types";
-import type {BottomSheetRef} from "../bottom-sheet/bottom-sheet.types";
-import {CloseButton} from "../close-button";
-import {ArrowSvg} from "./arrow-svg";
-import {PopoverAnimationProvider, usePopoverAnimation} from "./popover.animation";
+} from '../../helpers/internal/hooks';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import * as PopoverPrimitives from '../../primitives/popover';
+import * as PopoverPrimitivesTypes from '../../primitives/popover/popover.types';
+import type { BottomSheetRef } from '../bottom-sheet/bottom-sheet.types';
+import { CloseButton } from '../close-button';
+import { ArrowSvg } from './arrow-svg';
+import {
+  PopoverAnimationProvider,
+  usePopoverAnimation,
+} from './popover.animation';
 import {
   DEFAULT_ALIGN_OFFSET,
   DEFAULT_INSETS,
   DEFAULT_OFFSET,
   DISPLAY_NAME,
-} from "./popover.constants";
-import {popoverClassNames, popoverStyleSheet} from "./popover.styles";
+} from './popover.constants';
+import { popoverClassNames, popoverStyleSheet } from './popover.styles';
 import type {
   PopoverArrowProps,
   PopoverCloseProps,
@@ -45,11 +55,15 @@ import type {
   PopoverRootProps,
   PopoverTitleProps,
   PopoverTriggerProps,
-} from "./popover.types";
+} from './popover.types';
 
-const AnimatedOverlay = Animated.createAnimatedComponent(PopoverPrimitives.Overlay);
+const AnimatedOverlay = Animated.createAnimatedComponent(
+  PopoverPrimitives.Overlay,
+);
 
-const AnimatedContent = Animated.createAnimatedComponent(PopoverPrimitives.Content);
+const AnimatedContent = Animated.createAnimatedComponent(
+  PopoverPrimitives.Content,
+);
 
 const usePopover = PopoverPrimitives.useRootContext;
 
@@ -59,22 +73,26 @@ const PopoverContentContext = createContext<PopoverContentContextValue>({
 
 // --------------------------------------------------
 
-const PopoverRoot = forwardRef<PopoverPrimitivesTypes.RootRef, PopoverRootProps>(
+const PopoverRoot = forwardRef<
+  PopoverPrimitivesTypes.RootRef,
+  PopoverRootProps
+>(
   (
     {
       children,
       isOpen: isOpenProp,
       isDefaultOpen,
       onOpenChange: onOpenChangeProp,
-      presentation = "popover",
+      presentation = 'popover',
       animation,
       ...props
     },
     ref,
   ) => {
-    const {isAllAnimationsDisabled, progress, isDragging} = usePopupRootAnimation({
-      animation,
-    });
+    const { isAllAnimationsDisabled, progress, isDragging } =
+      usePopupRootAnimation({
+        animation,
+      });
 
     const animationContextValue = useMemo(
       () => ({
@@ -112,11 +130,12 @@ const PopoverRoot = forwardRef<PopoverPrimitivesTypes.RootRef, PopoverRootProps>
 
 // --------------------------------------------------
 
-const PopoverTrigger = forwardRef<PopoverPrimitivesTypes.TriggerRef, PopoverTriggerProps>(
-  (props, ref) => {
-    return <PopoverPrimitives.Trigger ref={ref} {...props} />;
-  },
-);
+const PopoverTrigger = forwardRef<
+  PopoverPrimitivesTypes.TriggerRef,
+  PopoverTriggerProps
+>((props, ref) => {
+  return <PopoverPrimitives.Trigger ref={ref} {...props} />;
+});
 
 // --------------------------------------------------
 
@@ -127,11 +146,11 @@ const PopoverPortal = ({
   unstable_accessibilityContainerViewIsModal,
   ...props
 }: PopoverPortalProps) => {
-  const {presentation} = usePopover();
+  const { presentation } = usePopover();
   const animationSettingsContext = useAnimationSettings();
   const animationContext = usePopoverAnimation();
 
-  const portalClassName = popoverClassNames.portal({className});
+  const portalClassName = popoverClassNames.portal({ className });
 
   /**
    * The bottom sheet presents natively above everything, so it skips the
@@ -147,7 +166,7 @@ const PopoverPortal = ({
     <PopoverPrimitives.Portal {...props}>
       <AnimationSettingsProvider value={animationSettingsContext}>
         <PopoverAnimationProvider value={animationContext}>
-          {presentation === "bottom-sheet" ? (
+          {presentation === 'bottom-sheet' ? (
             content
           ) : (
             <FullWindowOverlay
@@ -167,20 +186,28 @@ const PopoverPortal = ({
 
 // --------------------------------------------------
 
-const PopoverOverlay = forwardRef<PopoverPrimitivesTypes.OverlayRef, PopoverOverlayProps>(
-  ({className, style, animation, isAnimatedStyleActive = true, ...props}, ref) => {
-    const {isOpen, presentation} = usePopover();
+const PopoverOverlay = forwardRef<
+  PopoverPrimitivesTypes.OverlayRef,
+  PopoverOverlayProps
+>(
+  (
+    { className, style, animation, isAnimatedStyleActive = true, ...props },
+    ref,
+  ) => {
+    const { isOpen, presentation } = usePopover();
 
-    const overlayClassName = popoverClassNames.overlay({className});
+    const overlayClassName = popoverClassNames.overlay({ className });
 
-    const {rContainerStyle, entering, exiting} = usePopupOverlayAnimation({
+    const { rContainerStyle, entering, exiting } = usePopupOverlayAnimation({
       animation,
     });
 
-    const overlayStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const overlayStyle = isAnimatedStyleActive
+      ? [rContainerStyle, style]
+      : style;
 
     // The bottom sheet dims the screen natively.
-    if (presentation === "bottom-sheet") {
+    if (presentation === 'bottom-sheet') {
       return null;
     }
 
@@ -195,7 +222,7 @@ const PopoverOverlay = forwardRef<PopoverPrimitivesTypes.OverlayRef, PopoverOver
           ref={ref}
           className={overlayClassName}
           style={overlayStyle}
-          pointerEvents={isOpen ? "auto" : "none"}
+          pointerEvents={isOpen ? 'auto' : 'none'}
           {...props}
         />
       </Animated.View>
@@ -212,15 +239,22 @@ const PopoverOverlay = forwardRef<PopoverPrimitivesTypes.OverlayRef, PopoverOver
  * nothing. Pass `children` to host arbitrary content (gradients, images)
  * with the container's positioning and clipping applied.
  */
-const PopoverContentBackground = forwardRef<ViewRef, PopoverContentBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const contentBackgroundClassName = popoverClassNames.contentBackground({
-      className,
-    });
+const PopoverContentBackground = forwardRef<
+  ViewRef,
+  PopoverContentBackgroundProps
+>(({ className, ...props }, ref) => {
+  const contentBackgroundClassName = popoverClassNames.contentBackground({
+    className,
+  });
 
-    return <ThemeBackground ref={ref} className={contentBackgroundClassName} {...props} />;
-  },
-);
+  return (
+    <ThemeBackground
+      ref={ref}
+      className={contentBackgroundClassName}
+      {...props}
+    />
+  );
+});
 
 // --------------------------------------------------
 
@@ -230,8 +264,8 @@ const PopoverContentPopover = forwardRef<
 >(
   (
     {
-      placement = "bottom",
-      align = "center",
+      placement = 'bottom',
+      align = 'center',
       avoidCollisions = true,
       offset = DEFAULT_OFFSET,
       alignOffset = DEFAULT_ALIGN_OFFSET,
@@ -244,10 +278,10 @@ const PopoverContentPopover = forwardRef<
     },
     ref,
   ) => {
-    const {contentLayout} = usePopover();
+    const { contentLayout } = usePopover();
 
     const safeAreaInsets = useSafeAreaInsets();
-    const {height: screenHeight} = useWindowDimensions();
+    const { height: screenHeight } = useWindowDimensions();
 
     // Initially useRelativePosition returns { position: 'absolute', opacity: 0, top: dimensions.height }
     // So we need to wait for the content to be ready before showing it
@@ -264,18 +298,20 @@ const PopoverContentPopover = forwardRef<
       className,
     });
 
-    const {isDrivenEntering, rEnteringStyle, entering, exiting} = usePopupPopoverContentAnimation({
-      placement,
-      offset,
-      animation,
-      isReady,
-    });
+    const { isDrivenEntering, rEnteringStyle, entering, exiting } =
+      usePopupPopoverContentAnimation({
+        placement,
+        offset,
+        animation,
+        isReady,
+      });
 
     /**
      * Background layer rendered behind the popover content. `undefined`
      * falls back to the theme-aware default; `null` removes the layer.
      */
-    const backgroundElement = background === undefined ? <PopoverContentBackground /> : background;
+    const backgroundElement =
+      background === undefined ? <PopoverContentBackground /> : background;
 
     const contentChildren = (
       <>
@@ -288,7 +324,7 @@ const PopoverContentPopover = forwardRef<
     // via a shared value once it has been measured and positioned (`isReady`).
     if (isDrivenEntering) {
       return (
-        <PopoverContentContext value={{placement}}>
+        <PopoverContentContext value={{ placement }}>
           {/* The wrapper must fill the portal: Android only dispatches native
               touches to children inside their parent's bounds, so a
               zero-height wrapper breaks native scrolling in the content. */}
@@ -307,9 +343,13 @@ const PopoverContentPopover = forwardRef<
               alignOffset={alignOffset}
               insets={insets}
               collapsable={false}
-              pointerEvents={isReady ? undefined : "none"}
+              pointerEvents={isReady ? undefined : 'none'}
               className={contentClassName}
-              style={[popoverStyleSheet.contentContainer, style, rEnteringStyle]}
+              style={[
+                popoverStyleSheet.contentContainer,
+                style,
+                rEnteringStyle,
+              ]}
               {...props}
             >
               {contentChildren}
@@ -323,7 +363,7 @@ const PopoverContentPopover = forwardRef<
     // on mount, so a hidden probe measures the content before the visible node
     // mounts and plays the Keyframe.
     return (
-      <PopoverContentContext value={{placement}}>
+      <PopoverContentContext value={{ placement }}>
         {isReady && (
           <AnimatedContent
             ref={ref}
@@ -354,7 +394,7 @@ const PopoverContentPopover = forwardRef<
           offset={offset}
           alignOffset={alignOffset}
           insets={insets}
-          className={cn(contentClassName, "absolute opacity-0")}
+          className={cn(contentClassName, 'absolute opacity-0')}
           style={[popoverStyleSheet.contentContainer, style]}
           {...props}
         >
@@ -367,17 +407,23 @@ const PopoverContentPopover = forwardRef<
 
 // --------------------------------------------------
 
-const PopoverContentBottomSheet = forwardRef<BottomSheetRef, PopoverContentBottomSheetProps>(
-  ({children, presentation: _presentation, ...props}, ref) => {
-    const {isOpen, onOpenChange} = usePopover();
+const PopoverContentBottomSheet = forwardRef<
+  BottomSheetRef,
+  PopoverContentBottomSheetProps
+>(({ children, presentation: _presentation, ...props }, ref) => {
+  const { isOpen, onOpenChange } = usePopover();
 
-    return (
-      <PopupSheetContent ref={ref} isOpen={isOpen} onOpenChange={onOpenChange} {...props}>
-        {children}
-      </PopupSheetContent>
-    );
-  },
-);
+  return (
+    <PopupSheetContent
+      ref={ref}
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      {...props}
+    >
+      {children}
+    </PopupSheetContent>
+  );
+});
 
 // --------------------------------------------------
 
@@ -385,7 +431,7 @@ const PopoverContent = forwardRef<
   PopoverPrimitivesTypes.ContentRef | BottomSheetRef,
   PopoverContentProps
 >((props, ref) => {
-  const {presentation: contextPresentation} = usePopover();
+  const { presentation: contextPresentation } = usePopover();
 
   if (__DEV__) {
     if (props.presentation !== contextPresentation) {
@@ -395,7 +441,7 @@ const PopoverContent = forwardRef<
     }
   }
 
-  if (props.presentation === "bottom-sheet") {
+  if (props.presentation === 'bottom-sheet') {
     return (
       <PopoverContentBottomSheet
         ref={ref as React.Ref<BottomSheetRef>}
@@ -414,25 +460,27 @@ const PopoverContent = forwardRef<
 
 // --------------------------------------------------
 
-const PopoverClose = forwardRef<PressableRef, PopoverCloseProps>((props, ref) => {
-  const {onPress: onPressProp, ...restProps} = props;
-  const {onOpenChange} = usePopover();
+const PopoverClose = forwardRef<PressableRef, PopoverCloseProps>(
+  (props, ref) => {
+    const { onPress: onPressProp, ...restProps } = props;
+    const { onOpenChange } = usePopover();
 
-  const onPress = (ev: GestureResponderEvent) => {
-    onOpenChange(false);
-    if (typeof onPressProp === "function") {
-      onPressProp(ev);
-    }
-  };
+    const onPress = (ev: GestureResponderEvent) => {
+      onOpenChange(false);
+      if (typeof onPressProp === 'function') {
+        onPressProp(ev);
+      }
+    };
 
-  return <CloseButton ref={ref} onPress={onPress} {...restProps} />;
-});
+    return <CloseButton ref={ref} onPress={onPress} {...restProps} />;
+  },
+);
 
 // --------------------------------------------------
 
 const PopoverTitle = forwardRef<TextRef, PopoverTitleProps>(
-  ({className, children, ...props}, ref) => {
-    const titleClassName = popoverClassNames.label({className});
+  ({ className, children, ...props }, ref) => {
+    const titleClassName = popoverClassNames.label({ className });
 
     return (
       <KhulnasoftText
@@ -451,7 +499,7 @@ const PopoverTitle = forwardRef<TextRef, PopoverTitleProps>(
 // --------------------------------------------------
 
 const PopoverDescription = forwardRef<TextRef, PopoverDescriptionProps>(
-  ({className, children, ...props}, ref) => {
+  ({ className, children, ...props }, ref) => {
     const descriptionClassName = popoverClassNames.description({
       className,
     });
@@ -487,13 +535,16 @@ const PopoverArrow = forwardRef<ViewRef, PopoverArrowProps>(
     },
     ref,
   ) => {
-    const [themeColorOverlay, themeColorBorder] = useThemeColor(["overlay", "border"]);
-    const {triggerPosition, contentLayout} = usePopover();
-    const {placement: placementContext} = use(PopoverContentContext);
+    const [themeColorOverlay, themeColorBorder] = useThemeColor([
+      'overlay',
+      'border',
+    ]);
+    const { triggerPosition, contentLayout } = usePopover();
+    const { placement: placementContext } = use(PopoverContentContext);
 
     const placement = placementLocal || placementContext;
 
-    const arrowClassName = popoverClassNames.arrow({className});
+    const arrowClassName = popoverClassNames.arrow({ className });
 
     if (
       !triggerPosition ||
@@ -513,11 +564,11 @@ const PopoverArrow = forwardRef<ViewRef, PopoverArrowProps>(
       const triggerCenterY = triggerPosition.pageY + triggerPosition.height / 2;
 
       const baseStyle: ViewStyle = {
-        position: "absolute",
+        position: 'absolute',
       };
 
       switch (placement) {
-        case "top":
+        case 'top':
           return {
             ...baseStyle,
             bottom: -height + strokeBaselineInset,
@@ -526,7 +577,7 @@ const PopoverArrow = forwardRef<ViewRef, PopoverArrowProps>(
               contentLayout.width - width - 12,
             ),
           };
-        case "bottom":
+        case 'bottom':
           return {
             ...baseStyle,
             top: -height + strokeBaselineInset,
@@ -536,7 +587,7 @@ const PopoverArrow = forwardRef<ViewRef, PopoverArrowProps>(
             ),
           };
 
-        case "left":
+        case 'left':
           return {
             ...baseStyle,
             right: -height + strokeBaselineInset,
@@ -546,7 +597,7 @@ const PopoverArrow = forwardRef<ViewRef, PopoverArrowProps>(
             ),
           };
 
-        case "right":
+        case 'right':
           return {
             ...baseStyle,
             left: -height + strokeBaselineInset,
@@ -651,5 +702,5 @@ const Popover = Object.assign(PopoverRoot, {
   Description: PopoverDescription,
 });
 
-export {usePopover, usePopoverAnimation};
+export { usePopover, usePopoverAnimation };
 export default Popover;

@@ -1,8 +1,14 @@
-import {useLayoutEffect, useMemo, useRef, type ForwardedRef, type Ref} from "react";
-import {Platform, type LayoutRectangle} from "react-native";
-import type {ViewRef} from "../types";
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ForwardedRef,
+  type Ref,
+} from 'react';
+import { Platform, type LayoutRectangle } from 'react-native';
+import type { ViewRef } from '../types';
 
-const IS_WEB = Platform.OS === "web";
+const IS_WEB = Platform.OS === 'web';
 
 interface UseWebContentLayoutSyncArgs {
   /** Ref forwarded to the content by the consumer */
@@ -47,7 +53,7 @@ export function useWebContentLayoutSync({
 
     return (node: ViewRef | null) => {
       contentRef.current = node;
-      if (typeof ref === "function") {
+      if (typeof ref === 'function') {
         ref(node);
       } else if (ref) {
         ref.current = node;
@@ -64,7 +70,7 @@ export function useWebContentLayoutSync({
       if (x === contentLayout.x && y === contentLayout.y) {
         return;
       }
-      setContentLayout({...contentLayout, x, y});
+      setContentLayout({ ...contentLayout, x, y });
     });
   }, [positionStyle, contentLayout, setContentLayout]);
 

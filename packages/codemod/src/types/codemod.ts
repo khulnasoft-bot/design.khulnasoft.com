@@ -4,7 +4,7 @@ export const codemods = [
   'khulnasoftui-provider',
   'tailwindcss-khulnasoftui',
   'css-variables',
-  'npmrc'
+  'npmrc',
 ] as const;
 
 export type Codemods = (typeof codemods)[number];

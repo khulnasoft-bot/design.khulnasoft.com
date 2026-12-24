@@ -1,23 +1,30 @@
-import {Children, forwardRef, useMemo} from "react";
-import {type StyleProp, type ViewStyle} from "react-native";
-import {useThemeColor} from "../../helpers/external/hooks";
+import { Children, forwardRef, useMemo } from 'react';
+import { type StyleProp, type ViewStyle } from 'react-native';
+import { useThemeColor } from '../../helpers/external/hooks';
 import {
   KhulnasoftText,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {CloseIcon} from "../../helpers/internal/components/close-icon";
-import {AnimationSettingsProvider, FormFieldProvider} from "../../helpers/internal/contexts";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import {childrenToString, createContext} from "../../helpers/internal/utils";
-import * as TagGroupPrimitives from "../../primitives/tag-group";
+} from '../../helpers/internal/components';
+import { CloseIcon } from '../../helpers/internal/components/close-icon';
+import {
+  AnimationSettingsProvider,
+  FormFieldProvider,
+} from '../../helpers/internal/contexts';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import { childrenToString, createContext } from '../../helpers/internal/utils';
+import * as TagGroupPrimitives from '../../primitives/tag-group';
 import {
   useItemContext as usePrimitiveItemContext,
   useRootContext as usePrimitiveRootContext,
-} from "../../primitives/tag-group";
-import {useTagGroupRootAnimation} from "./tag-group.animation";
-import {DISPLAY_NAME} from "./tag-group.constants";
-import {tagGroupClassNames, tagGroupStyleSheet} from "./tag-group.styles";
+} from '../../primitives/tag-group';
+import { useTagGroupRootAnimation } from './tag-group.animation';
+import { DISPLAY_NAME } from './tag-group.constants';
+import { tagGroupClassNames, tagGroupStyleSheet } from './tag-group.styles';
 import type {
   TagGroupContextValue,
   TagGroupItemBackgroundProps,
@@ -27,14 +34,15 @@ import type {
   TagGroupListProps,
   TagGroupProps,
   TagRenderProps,
-} from "./tag-group.types";
+} from './tag-group.types';
 
 /**
  * Internal context for size and variant. Not exported — consumers use useTagGroup or useTagGroupItem.
  */
-const [TagGroupProvider, useInnerTagGroupContext] = createContext<TagGroupContextValue>({
-  name: "TagGroupContext",
-});
+const [TagGroupProvider, useInnerTagGroupContext] =
+  createContext<TagGroupContextValue>({
+    name: 'TagGroupContext',
+  });
 
 /** Re-exports primitive useRootContext */
 const useTagGroup = usePrimitiveRootContext;
@@ -47,8 +55,8 @@ const useTagGroupItem = usePrimitiveItemContext;
 const TagGroupRoot = forwardRef<ViewRef, TagGroupProps>((props, ref) => {
   const {
     children,
-    size = "md",
-    variant = "default",
+    size = 'md',
+    variant = 'default',
     className,
     style,
     animation,
@@ -62,7 +70,7 @@ const TagGroupRoot = forwardRef<ViewRef, TagGroupProps>((props, ref) => {
     className,
   });
 
-  const {isAllAnimationsDisabled} = useTagGroupRootAnimation({
+  const { isAllAnimationsDisabled } = useTagGroupRootAnimation({
     animation,
   });
 
@@ -113,7 +121,7 @@ const TagGroupRoot = forwardRef<ViewRef, TagGroupProps>((props, ref) => {
 // --------------------------------------------------
 
 const TagGroupList = forwardRef<ViewRef, TagGroupListProps>((props, ref) => {
-  const {children, className, style, renderEmptyState, ...restProps} = props;
+  const { children, className, style, renderEmptyState, ...restProps } = props;
 
   const listClassName = tagGroupClassNames.list({
     className,
@@ -144,8 +152,8 @@ const TagGroupList = forwardRef<ViewRef, TagGroupListProps>((props, ref) => {
  * the active variant (`surface` → surface token, `default` → default token).
  */
 const TagGroupItemBackground = forwardRef<ViewRef, TagGroupItemBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const {size, variant} = useInnerTagGroupContext();
+  ({ className, ...props }, ref) => {
+    const { size, variant } = useInnerTagGroupContext();
 
     const tagBackgroundClassName = tagGroupClassNames.tagBackground({
       size,
@@ -156,7 +164,7 @@ const TagGroupItemBackground = forwardRef<ViewRef, TagGroupItemBackgroundProps>(
       <ThemeBackground
         ref={ref}
         className={tagBackgroundClassName}
-        fallbackColor={variant === "surface" ? "surface" : "default"}
+        fallbackColor={variant === 'surface' ? 'surface' : 'default'}
         {...props}
       />
     );
@@ -165,53 +173,76 @@ const TagGroupItemBackground = forwardRef<ViewRef, TagGroupItemBackgroundProps>(
 
 // --------------------------------------------------
 
-const TagGroupItem = forwardRef<PressableRef, TagGroupItemProps>((props, ref) => {
-  const {
-    children,
-    className,
-    style,
-    id,
-    isDisabled: isDisabledProp,
-    background,
-    ...restProps
-  } = props;
+const TagGroupItem = forwardRef<PressableRef, TagGroupItemProps>(
+  (props, ref) => {
+    const {
+      children,
+      className,
+      style,
+      id,
+      isDisabled: isDisabledProp,
+      background,
+      ...restProps
+    } = props;
 
-  const {variant, size} = useInnerTagGroupContext();
-  const hasDefaultThemeBackground = useHasDefaultThemeBackground();
+    const { variant, size } = useInnerTagGroupContext();
+    const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-  const {selectedKeys, disabledKeys, isDisabled: isRootDisabled} = usePrimitiveRootContext();
+    const {
+      selectedKeys,
+      disabledKeys,
+      isDisabled: isRootDisabled,
+    } = usePrimitiveRootContext();
 
-  const isSelected = selectedKeys.has(id);
-  const isDisabled = isRootDisabled || disabledKeys.has(id) || (isDisabledProp ?? false);
+    const isSelected = selectedKeys.has(id);
+    const isDisabled =
+      isRootDisabled || disabledKeys.has(id) || (isDisabledProp ?? false);
 
-  const tagClassName = tagGroupClassNames.tag({
-    variant,
-    size,
-    isSelected,
-    isDisabled,
-    className,
-  });
-
-  /**
-   * Background layer rendered behind the tag surface.
-   * - `undefined`: theme-aware default while unselected (selection paints
-   *   its own accent tint) when the active theme registers default
-   *   background content
-   * - custom node: replaces the default layer
-   * - `null`: removes the layer
-   */
-  const backgroundElement =
-    background !== undefined ? (
-      background
-    ) : hasDefaultThemeBackground && !isSelected ? (
-      <TagGroupItemBackground />
-    ) : null;
-
-  if (typeof children === "function") {
-    const renderProps: TagRenderProps = {
+    const tagClassName = tagGroupClassNames.tag({
+      variant,
+      size,
       isSelected,
       isDisabled,
-    };
+      className,
+    });
+
+    /**
+     * Background layer rendered behind the tag surface.
+     * - `undefined`: theme-aware default while unselected (selection paints
+     *   its own accent tint) when the active theme registers default
+     *   background content
+     * - custom node: replaces the default layer
+     * - `null`: removes the layer
+     */
+    const backgroundElement =
+      background !== undefined ? (
+        background
+      ) : hasDefaultThemeBackground && !isSelected ? (
+        <TagGroupItemBackground />
+      ) : null;
+
+    if (typeof children === 'function') {
+      const renderProps: TagRenderProps = {
+        isSelected,
+        isDisabled,
+      };
+
+      return (
+        <TagGroupPrimitives.Item
+          ref={ref}
+          id={id}
+          isDisabled={isDisabledProp}
+          className={tagClassName}
+          style={[tagGroupStyleSheet.tag, style] as StyleProp<ViewStyle>}
+          {...restProps}
+        >
+          {backgroundElement}
+          {children(renderProps)}
+        </TagGroupPrimitives.Item>
+      );
+    }
+
+    const stringifiedChildren = childrenToString(children);
 
     return (
       <TagGroupPrimitives.Item
@@ -223,89 +254,80 @@ const TagGroupItem = forwardRef<PressableRef, TagGroupItemProps>((props, ref) =>
         {...restProps}
       >
         {backgroundElement}
-        {children(renderProps)}
+        {stringifiedChildren ? (
+          <TagGroupItemLabel>{stringifiedChildren}</TagGroupItemLabel>
+        ) : (
+          children
+        )}
       </TagGroupPrimitives.Item>
-    );
-  }
-
-  const stringifiedChildren = childrenToString(children);
-
-  return (
-    <TagGroupPrimitives.Item
-      ref={ref}
-      id={id}
-      isDisabled={isDisabledProp}
-      className={tagClassName}
-      style={[tagGroupStyleSheet.tag, style] as StyleProp<ViewStyle>}
-      {...restProps}
-    >
-      {backgroundElement}
-      {stringifiedChildren ? (
-        <TagGroupItemLabel>{stringifiedChildren}</TagGroupItemLabel>
-      ) : (
-        children
-      )}
-    </TagGroupPrimitives.Item>
-  );
-});
-
-// --------------------------------------------------
-
-const TagGroupItemLabel = forwardRef<TextRef, TagGroupItemLabelProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
-
-  const {isSelected} = usePrimitiveItemContext();
-  const {size} = useInnerTagGroupContext();
-
-  const tagLabelClassName = tagGroupClassNames.tagLabel({
-    size,
-    isSelected,
-    className,
-  });
-
-  return (
-    <TagGroupPrimitives.ItemLabel asChild>
-      <KhulnasoftText ref={ref} className={tagLabelClassName} {...restProps}>
-        {children}
-      </KhulnasoftText>
-    </TagGroupPrimitives.ItemLabel>
-  );
-});
-
-// --------------------------------------------------
-const TagGroupItemRemoveButton = forwardRef<PressableRef, TagGroupItemRemoveButtonProps>(
-  (props, ref) => {
-    const {children, className, iconProps, hitSlop = 8, ...restProps} = props;
-
-    const {isSelected} = usePrimitiveItemContext();
-
-    const [themeColorFieldForeground, themeColorAccentForeground] = useThemeColor([
-      "field-foreground",
-      "accent-soft-foreground",
-    ]);
-
-    const removeButtonClassName = tagGroupClassNames.removeButton({
-      className,
-    });
-
-    const defaultIconColor = isSelected ? themeColorAccentForeground : themeColorFieldForeground;
-
-    const defaultIcon = (
-      <CloseIcon size={iconProps?.size ?? 12} color={iconProps?.color ?? defaultIconColor} />
-    );
-
-    return (
-      <TagGroupPrimitives.RemoveButton
-        ref={ref}
-        className={removeButtonClassName}
-        hitSlop={hitSlop}
-        {...restProps}
-      >
-        {children ?? defaultIcon}
-      </TagGroupPrimitives.RemoveButton>
     );
   },
 );
+
+// --------------------------------------------------
+
+const TagGroupItemLabel = forwardRef<TextRef, TagGroupItemLabelProps>(
+  (props, ref) => {
+    const { children, className, ...restProps } = props;
+
+    const { isSelected } = usePrimitiveItemContext();
+    const { size } = useInnerTagGroupContext();
+
+    const tagLabelClassName = tagGroupClassNames.tagLabel({
+      size,
+      isSelected,
+      className,
+    });
+
+    return (
+      <TagGroupPrimitives.ItemLabel asChild>
+        <KhulnasoftText ref={ref} className={tagLabelClassName} {...restProps}>
+          {children}
+        </KhulnasoftText>
+      </TagGroupPrimitives.ItemLabel>
+    );
+  },
+);
+
+// --------------------------------------------------
+const TagGroupItemRemoveButton = forwardRef<
+  PressableRef,
+  TagGroupItemRemoveButtonProps
+>((props, ref) => {
+  const { children, className, iconProps, hitSlop = 8, ...restProps } = props;
+
+  const { isSelected } = usePrimitiveItemContext();
+
+  const [themeColorFieldForeground, themeColorAccentForeground] = useThemeColor(
+    ['field-foreground', 'accent-soft-foreground'],
+  );
+
+  const removeButtonClassName = tagGroupClassNames.removeButton({
+    className,
+  });
+
+  const defaultIconColor = isSelected
+    ? themeColorAccentForeground
+    : themeColorFieldForeground;
+
+  const defaultIcon = (
+    <CloseIcon
+      size={iconProps?.size ?? 12}
+      color={iconProps?.color ?? defaultIconColor}
+    />
+  );
+
+  return (
+    <TagGroupPrimitives.RemoveButton
+      ref={ref}
+      className={removeButtonClassName}
+      hitSlop={hitSlop}
+      {...restProps}
+    >
+      {children ?? defaultIcon}
+    </TagGroupPrimitives.RemoveButton>
+  );
+});
 
 // --------------------------------------------------
 
@@ -314,7 +336,8 @@ TagGroupList.displayName = DISPLAY_NAME.TAG_GROUP_LIST;
 TagGroupItem.displayName = DISPLAY_NAME.TAG_GROUP_ITEM;
 TagGroupItemBackground.displayName = DISPLAY_NAME.TAG_GROUP_ITEM_BACKGROUND;
 TagGroupItemLabel.displayName = DISPLAY_NAME.TAG_GROUP_ITEM_LABEL;
-TagGroupItemRemoveButton.displayName = DISPLAY_NAME.TAG_GROUP_ITEM_REMOVE_BUTTON;
+TagGroupItemRemoveButton.displayName =
+  DISPLAY_NAME.TAG_GROUP_ITEM_REMOVE_BUTTON;
 
 // --------------------------------------------------
 
@@ -362,5 +385,5 @@ const TagGroup = Object.assign(TagGroupRoot, {
   ItemRemoveButton: TagGroupItemRemoveButton,
 });
 
-export {TagGroup, useTagGroup, useTagGroupItem};
+export { TagGroup, useTagGroup, useTagGroupItem };
 export default TagGroup;

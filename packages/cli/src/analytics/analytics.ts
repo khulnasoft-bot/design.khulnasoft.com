@@ -1,31 +1,39 @@
-import {PostHog} from "posthog-node";
+import { PostHog } from 'posthog-node';
 
-import {getErrorMessage} from "./utils";
+import { getErrorMessage } from './utils';
 
-export type AgentsMdEvent = "AGENTS_MD_SUCCESS" | "AGENTS_MD_ERROR";
-export type DesignMdEvent = "DESIGN_MD_SUCCESS" | "DESIGN_MD_ERROR";
+export type AgentsMdEvent = 'AGENTS_MD_SUCCESS' | 'AGENTS_MD_ERROR';
+export type DesignMdEvent = 'DESIGN_MD_SUCCESS' | 'DESIGN_MD_ERROR';
 
 export interface AgentsMdProperties {
-  selection?: "react" | "native" | "migration";
+  selection?: 'react' | 'native' | 'migration';
   outputFiles?: string[];
   outputFileCount?: number;
   duration?: number;
   [key: string]: unknown;
 }
 
-const APP_NAME = "cli";
-const DISTINCT_ID = "cli-anonymous";
+const APP_NAME = 'cli';
+const DISTINCT_ID = 'cli-anonymous';
 
 export class Analytics {
   private posthog: PostHog | null = null;
 
-  constructor({dryRun, host, key}: {host: string; key: string; dryRun?: boolean}) {
+  constructor({
+    dryRun,
+    host,
+    key,
+  }: {
+    host: string;
+    key: string;
+    dryRun?: boolean;
+  }) {
     if (dryRun) {
       return;
     }
 
     if (key && host) {
-      this.posthog = new PostHog(key, {host});
+      this.posthog = new PostHog(key, { host });
     }
   }
 
@@ -39,7 +47,7 @@ export class Analytics {
     this.posthog?.capture({
       distinctId: DISTINCT_ID,
       event,
-      properties: {app: APP_NAME, ...properties},
+      properties: { app: APP_NAME, ...properties },
     });
   }
 
@@ -50,7 +58,7 @@ export class Analytics {
     properties = {},
   }: {
     error: unknown;
-    errorEvent: "AGENTS_MD_ERROR" | "DESIGN_MD_ERROR";
+    errorEvent: 'AGENTS_MD_ERROR' | 'DESIGN_MD_ERROR';
     fallbackMessage?: string;
     properties?: AgentsMdProperties;
   }) {

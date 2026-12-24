@@ -1,25 +1,35 @@
-import {forwardRef, useMemo} from "react";
-import {View} from "react-native";
-import type {ThemeColor} from "../../helpers/external/hooks";
-import {ThemeBackground, useHasDefaultThemeBackground} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import * as Slot from "../../primitives/slot";
-import {useSurfaceRootAnimation} from "./surface.animation";
-import {DISPLAY_NAME} from "./surface.constants";
-import {SurfaceProvider, useSurface} from "./surface.context";
-import {surfaceClassNames, surfaceStyleSheet} from "./surface.styles";
-import type {SurfaceBackgroundProps, SurfaceRootProps, SurfaceVariant} from "./surface.types";
+import { forwardRef, useMemo } from 'react';
+import { View } from 'react-native';
+import type { ThemeColor } from '../../helpers/external/hooks';
+import {
+  ThemeBackground,
+  useHasDefaultThemeBackground,
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import * as Slot from '../../primitives/slot';
+import { useSurfaceRootAnimation } from './surface.animation';
+import { DISPLAY_NAME } from './surface.constants';
+import { SurfaceProvider, useSurface } from './surface.context';
+import { surfaceClassNames, surfaceStyleSheet } from './surface.styles';
+import type {
+  SurfaceBackgroundProps,
+  SurfaceRootProps,
+  SurfaceVariant,
+} from './surface.types';
 
 /**
  * Android / web fallback token per surface variant — forwarded to the
  * theme background content so the opaque fallback matches the variant's
  * surface tint. The transparent variant renders no background layer.
  */
-const SURFACE_FALLBACK_COLOR: Record<Exclude<SurfaceVariant, "transparent">, ThemeColor> = {
-  default: "surface",
-  secondary: "surface-secondary",
-  tertiary: "surface-tertiary",
+const SURFACE_FALLBACK_COLOR: Record<
+  Exclude<SurfaceVariant, 'transparent'>,
+  ThemeColor
+> = {
+  default: 'surface',
+  secondary: 'surface-secondary',
+  tertiary: 'surface-tertiary',
 };
 
 // --------------------------------------------------
@@ -32,14 +42,16 @@ const SURFACE_FALLBACK_COLOR: Record<Exclude<SurfaceVariant, "transparent">, The
  * with the container's positioning and clipping applied.
  */
 const SurfaceBackground = forwardRef<ViewRef, SurfaceBackgroundProps>(
-  ({className, ...props}, ref) => {
+  ({ className, ...props }, ref) => {
     const surface = useSurface();
-    const variant = surface?.variant ?? "default";
+    const variant = surface?.variant ?? 'default';
 
-    const backgroundClassName = surfaceClassNames.background({className});
+    const backgroundClassName = surfaceClassNames.background({ className });
 
     const fallbackColor =
-      variant === "transparent" ? SURFACE_FALLBACK_COLOR.default : SURFACE_FALLBACK_COLOR[variant];
+      variant === 'transparent'
+        ? SURFACE_FALLBACK_COLOR.default
+        : SURFACE_FALLBACK_COLOR[variant];
 
     return (
       <ThemeBackground
@@ -58,7 +70,7 @@ const SurfaceRoot = forwardRef<ViewRef, SurfaceRootProps>(
   (
     {
       children,
-      variant = "default",
+      variant = 'default',
       className,
       style,
       animation,
@@ -71,9 +83,9 @@ const SurfaceRoot = forwardRef<ViewRef, SurfaceRootProps>(
     const RootComponent = asChild ? Slot.View : View;
     const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-    const rootClassName = surfaceClassNames.root({variant, className});
+    const rootClassName = surfaceClassNames.root({ variant, className });
 
-    const {isAllAnimationsDisabled} = useSurfaceRootAnimation({
+    const { isAllAnimationsDisabled } = useSurfaceRootAnimation({
       animation,
     });
 
@@ -84,7 +96,7 @@ const SurfaceRoot = forwardRef<ViewRef, SurfaceRootProps>(
       [isAllAnimationsDisabled],
     );
 
-    const contextValue = useMemo(() => ({variant}), [variant]);
+    const contextValue = useMemo(() => ({ variant }), [variant]);
 
     /**
      * Background layer rendered behind the surface content.
@@ -97,7 +109,7 @@ const SurfaceRoot = forwardRef<ViewRef, SurfaceRootProps>(
      */
     const backgroundElement = asChild ? null : background !== undefined ? (
       background
-    ) : hasDefaultThemeBackground && variant !== "transparent" ? (
+    ) : hasDefaultThemeBackground && variant !== 'transparent' ? (
       <SurfaceBackground />
     ) : null;
 
@@ -152,4 +164,4 @@ const Surface = Object.assign(SurfaceRoot, {
 
 export default Surface;
 
-export {useSurface};
+export { useSurface };

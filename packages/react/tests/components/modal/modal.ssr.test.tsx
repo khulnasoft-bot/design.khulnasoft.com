@@ -1,13 +1,13 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {ModalFixture} from "./fixtures";
+import { ModalFixture } from './fixtures';
 
-describe("Modal SSR", () => {
-  it("renders without hydration mismatch when closed", async () => {
+describe('Modal SSR', () => {
+  it('renders without hydration mismatch when closed', async () => {
     await ssrSmoke(<ModalFixture />);
   });
 
-  it("renders without hydration mismatch when defaultOpen", async () => {
+  it('renders without hydration mismatch when defaultOpen', async () => {
     await ssrSmoke(<ModalFixture defaultOpen />);
   });
 });

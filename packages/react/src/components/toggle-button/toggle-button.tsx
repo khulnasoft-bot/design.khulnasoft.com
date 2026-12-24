@@ -1,20 +1,22 @@
-"use client";
+'use client';
 
-import type {ToggleButtonVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { ToggleButtonVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {toggleButtonVariants} from "@khulnasoft/styles";
-import {use, useMemo} from "react";
-import {ToggleButton as ToggleButtonPrimitive} from "react-aria-components/ToggleButton";
+import { toggleButtonVariants } from '@khulnasoft/styles';
+import { use, useMemo } from 'react';
+import { ToggleButton as ToggleButtonPrimitive } from 'react-aria-components/ToggleButton';
 
-import {useResolvedClassName} from "../../utils";
-import {ToggleButtonGroupContext} from "../toggle-button-group";
+import { useResolvedClassName } from '../../utils';
+import { ToggleButtonGroupContext } from '../toggle-button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * ToggleButton Root
  * -----------------------------------------------------------------------------------------------*/
 interface ToggleButtonRootProps
-  extends ComponentPropsWithRef<typeof ToggleButtonPrimitive>, ToggleButtonVariants {}
+  extends
+    ComponentPropsWithRef<typeof ToggleButtonPrimitive>,
+    ToggleButtonVariants {}
 
 const ToggleButtonRoot = ({
   children,
@@ -55,11 +57,11 @@ const ToggleButtonRoot = ({
   );
 };
 
-ToggleButtonRoot.displayName = "KhulnasoftUI.ToggleButton";
+ToggleButtonRoot.displayName = 'KhulnasoftUI.ToggleButton';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ToggleButtonRoot};
+export { ToggleButtonRoot };
 
-export type {ToggleButtonRootProps};
+export type { ToggleButtonRootProps };

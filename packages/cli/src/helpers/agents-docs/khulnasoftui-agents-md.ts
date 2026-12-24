@@ -11,24 +11,24 @@
  * Original Next.js code is licensed under the MIT License.
  */
 
-import fs from "node:fs";
-import path from "node:path";
+import fs from 'node:fs';
+import path from 'node:path';
 
-import {cloneDocsFolder} from "./clone-docs";
+import { cloneDocsFolder } from './clone-docs';
 import {
   buildDocTree,
   collectDemoFiles,
   collectDocFiles,
   collectMigrationDocFiles,
-} from "./doc-tree";
+} from './doc-tree';
 import {
   ensureGitignoreEntry,
   generateKhulnasoftuiMdIndex,
   injectIntoClaudeMd,
-} from "./index-and-inject";
-import {getKhulnasoftuiVersions} from "./workspace-versions";
+} from './index-and-inject';
+import { getKhulnasoftuiVersions } from './workspace-versions';
 
-export type DocSelection = "react" | "native" | "migration";
+export type DocSelection = 'react' | 'native' | 'migration';
 
 export {
   buildDocTree,
@@ -41,11 +41,14 @@ export {
   injectIntoClaudeMd,
 };
 
-export type {GitignoreStatus, KhulnasoftuiMdIndexData} from "./index-and-inject";
-export type {KhulnasoftuiVersionsResult} from "./workspace-versions";
+export type {
+  GitignoreStatus,
+  KhulnasoftuiMdIndexData,
+} from './index-and-inject';
+export type { KhulnasoftuiVersionsResult } from './workspace-versions';
 
 /** Default branch for all docs (React, Native, and migration). */
-const DEFAULT_DOCS_BRANCH = "v3";
+const DEFAULT_DOCS_BRANCH = 'v3';
 
 interface PullOptions {
   cwd: string;
@@ -61,16 +64,16 @@ interface PullResult {
 }
 
 export async function pullDocs(options: PullOptions): Promise<PullResult> {
-  const {cwd, docsDir, selection, useSsh} = options;
+  const { cwd, docsDir, selection, useSsh } = options;
 
   const gitRef = DEFAULT_DOCS_BRANCH;
 
-  const docsPath = docsDir ?? path.join(cwd, ".khulnasoftui-docs");
+  const docsPath = docsDir ?? path.join(cwd, '.khulnasoftui-docs');
 
   try {
     // Ensure the docs directory exists (but don't remove it - preserve other libraries)
     if (!fs.existsSync(docsPath)) {
-      fs.mkdirSync(docsPath, {recursive: true});
+      fs.mkdirSync(docsPath, { recursive: true });
     }
 
     await cloneDocsFolder(gitRef, docsPath, selection, useSsh ?? false);

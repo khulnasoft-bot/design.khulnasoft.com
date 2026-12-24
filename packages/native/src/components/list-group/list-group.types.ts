@@ -1,5 +1,5 @@
-import type {PressableProps, TextProps, ViewProps} from "react-native";
-import type {SurfaceVariant} from "../surface/surface.types";
+import type { PressableProps, TextProps, ViewProps } from 'react-native';
+import type { SurfaceVariant } from '../surface/surface.types';
 
 /**
  * Props for the ListGroup.Root component.

@@ -1,4 +1,4 @@
-import type {SAFE_ANY} from '@helpers/type';
+import type { SAFE_ANY } from '@helpers/type';
 
 import jscodeshift from 'jscodeshift';
 
@@ -6,12 +6,16 @@ import {
   KHULNASOFTUI_PLUGIN,
   KHULNASOFTUI_PREFIX,
   NEXTUI_PLUGIN,
-  NEXTUI_PREFIX
+  NEXTUI_PREFIX,
 } from '../../../constants/prefix';
-import {getStore, updateAffectedFiles, writeFileAndUpdateStore} from '../../store';
+import {
+  getStore,
+  updateAffectedFiles,
+  writeFileAndUpdateStore,
+} from '../../store';
 
-import {migrateCallExpressionName, migrateImportName} from './migrate-common';
-import {migrateImportPackage} from './migrate-import';
+import { migrateCallExpressionName, migrateImportName } from './migrate-common';
+import { migrateImportPackage } from './migrate-import';
 
 export function migrateTailwindcss(paths: string[]) {
   for (const path of paths) {
@@ -24,13 +28,21 @@ export function migrateTailwindcss(paths: string[]) {
     let dirtyFlag = false;
 
     // Migrate const {nextui} = require("xxx") --> const {khulnasoftui} = require("xxx")
-    dirtyFlag = migrateImportName(parsedContent, NEXTUI_PLUGIN, KHULNASOFTUI_PLUGIN);
+    dirtyFlag = migrateImportName(
+      parsedContent,
+      NEXTUI_PLUGIN,
+      KHULNASOFTUI_PLUGIN,
+    );
 
     // Migrate const {xxx} = require("nextui") --> const {xxx} = require("khulnasoftui") -- (optional avoid user skip the "import-khulnasoftui" codemod)
     dirtyFlag = migrateImportPackage(parsedContent);
 
     // Migrate plugin call expression nextui() -> khulnasoftui()
-    dirtyFlag = migrateCallExpressionName(parsedContent, NEXTUI_PLUGIN, KHULNASOFTUI_PLUGIN);
+    dirtyFlag = migrateCallExpressionName(
+      parsedContent,
+      NEXTUI_PLUGIN,
+      KHULNASOFTUI_PLUGIN,
+    );
 
     // Migrate the content path from `@nextui-org/theme` to `@khulnasoft/theme`
     parsedContent.find(jscodeshift.ObjectExpression).forEach((path) => {
@@ -46,7 +58,10 @@ export function migrateTailwindcss(paths: string[]) {
               typeof element.value === 'string' &&
               element.value.includes(NEXTUI_PREFIX)
             ) {
-              element.value = element.value.replace(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX);
+              element.value = element.value.replace(
+                NEXTUI_PREFIX,
+                KHULNASOFTUI_PREFIX,
+              );
               dirtyFlag = true;
             }
           });

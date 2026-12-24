@@ -1,11 +1,14 @@
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
 import {
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
-import {ENTERING_ANIMATION_CONFIG, EXITING_ANIMATION_CONFIG} from "./description.constants";
-import type {DescriptionAnimation} from "./description.types";
+} from '../../helpers/internal/utils';
+import {
+  ENTERING_ANIMATION_CONFIG,
+  EXITING_ANIMATION_CONFIG,
+} from './description.constants';
+import type { DescriptionAnimation } from './description.types';
 
 // --------------------------------------------------
 
@@ -17,9 +20,10 @@ export function useDescriptionAnimation(options: {
   animation: DescriptionAnimation | undefined;
   hideOnInvalid: boolean;
 }) {
-  const {animation, hideOnInvalid} = options;
+  const { animation, hideOnInvalid } = options;
 
-  const {animationConfig, isAnimationDisabled} = getRootAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } =
+    getRootAnimationState(animation);
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -30,18 +34,20 @@ export function useDescriptionAnimation(options: {
 
   const enteringValue = getAnimationValueProperty({
     animationValue: animationConfig?.entering,
-    property: "value",
+    property: 'value',
     defaultValue: ENTERING_ANIMATION_CONFIG,
   });
 
   const exitingValue = getAnimationValueProperty({
     animationValue: animationConfig?.exiting,
-    property: "value",
+    property: 'value',
     defaultValue: EXITING_ANIMATION_CONFIG,
   });
 
   return {
-    entering: isAnimationDisabledValue || !hideOnInvalid ? undefined : enteringValue,
-    exiting: isAnimationDisabledValue || !hideOnInvalid ? undefined : exitingValue,
+    entering:
+      isAnimationDisabledValue || !hideOnInvalid ? undefined : enteringValue,
+    exiting:
+      isAnimationDisabledValue || !hideOnInvalid ? undefined : exitingValue,
   };
 }

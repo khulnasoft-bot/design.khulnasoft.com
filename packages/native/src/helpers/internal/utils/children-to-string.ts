@@ -1,5 +1,5 @@
-import {Children, isValidElement, type ReactNode} from "react";
-import type {SharedValue} from "react-native-reanimated";
+import { Children, isValidElement, type ReactNode } from 'react';
+import type { SharedValue } from 'react-native-reanimated';
 
 /**
  * Recursively checks if children contain any React elements.
@@ -9,7 +9,7 @@ import type {SharedValue} from "react-native-reanimated";
  * @returns True if children contain React elements, false otherwise
  */
 function hasReactElements(children: ReactNode): boolean {
-  if (children == null || typeof children === "boolean") {
+  if (children == null || typeof children === 'boolean') {
     return false;
   }
 
@@ -32,7 +32,7 @@ function hasReactElements(children: ReactNode): boolean {
  * @returns A string representation of the children or null if not convertible
  */
 export function childrenToString(
-  children: ReactNode | Omit<SharedValue<ReactNode>, "set" | "modify">,
+  children: ReactNode | Omit<SharedValue<ReactNode>, 'set' | 'modify'>,
 ): string | null {
   // Handle null/undefined
   if (children == null) {
@@ -40,17 +40,17 @@ export function childrenToString(
   }
 
   // Handle string directly
-  if (typeof children === "string") {
+  if (typeof children === 'string') {
     return children;
   }
 
   // Handle number
-  if (typeof children === "number") {
+  if (typeof children === 'number') {
     return String(children);
   }
 
   // Handle boolean (usually we don't want to render true/false as text)
-  if (typeof children === "boolean") {
+  if (typeof children === 'boolean') {
     return null;
   }
 
@@ -70,21 +70,21 @@ export function childrenToString(
     const stringified = children
       .map((child) => {
         // Recursively handle each child
-        if (typeof child === "string" || typeof child === "number") {
+        if (typeof child === 'string' || typeof child === 'number') {
           return String(child);
         }
         // Skip booleans, null, undefined
-        if (child == null || typeof child === "boolean") {
-          return "";
+        if (child == null || typeof child === 'boolean') {
+          return '';
         }
         // Recursively process nested arrays (only if they don't contain React elements)
         if (Array.isArray(child)) {
           const nested = childrenToString(child);
-          return nested ?? "";
+          return nested ?? '';
         }
         return String(child);
       })
-      .join("");
+      .join('');
 
     return stringified || null;
   }

@@ -1,7 +1,10 @@
-import React from "react";
-import {TextInput as RNTextInput, type TextInputProps as RNTextInputProps} from "react-native";
-import {useTextInputComponent} from "../../external/hooks";
-import type {TextInputRef} from "../types";
+import React from 'react';
+import {
+  TextInput as RNTextInput,
+  type TextInputProps as RNTextInputProps,
+} from 'react-native';
+import { useTextInputComponent } from '../../external/hooks';
+import type { TextInputRef } from '../types';
 
 /**
  * Props for KhulnasoftTextInput component
@@ -38,14 +41,15 @@ export interface KhulnasoftTextInputProps extends RNTextInputProps {}
  * </KhulnasoftUINativeProvider>
  * ```
  */
-export const KhulnasoftTextInput = React.forwardRef<TextInputRef, KhulnasoftTextInputProps>(
-  (props, ref) => {
-    const {textInputProps} = useTextInputComponent();
+export const KhulnasoftTextInput = React.forwardRef<
+  TextInputRef,
+  KhulnasoftTextInputProps
+>((props, ref) => {
+  const { textInputProps } = useTextInputComponent();
 
-    const mergedProps = Object.assign({}, textInputProps, props);
+  const mergedProps = Object.assign({}, textInputProps, props);
 
-    return <RNTextInput ref={ref} {...mergedProps} />;
-  },
-);
+  return <RNTextInput ref={ref} {...mergedProps} />;
+});
 
-KhulnasoftTextInput.displayName = "KhulnasoftTextInput";
+KhulnasoftTextInput.displayName = 'KhulnasoftTextInput';

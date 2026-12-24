@@ -1,17 +1,17 @@
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "spinner__root",
+  base: 'spinner__root',
   variants: {
     size: {
-      sm: "spinner__root--size-sm",
-      md: "spinner__root--size-md",
-      lg: "spinner__root--size-lg",
+      sm: 'spinner__root--size-sm',
+      md: 'spinner__root--size-md',
+      lg: 'spinner__root--size-lg',
     },
   },
   defaultVariants: {
-    size: "md",
+    size: 'md',
   },
 });
 
@@ -35,7 +35,7 @@ const root = tv({
  * set `isAnimatedStyleActive={false}` on `Spinner.Indicator`.
  */
 const indicator = tv({
-  base: "spinner__indicator",
+  base: 'spinner__indicator',
 });
 
 export const spinnerClassNames = combineStyles({

@@ -1,8 +1,8 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {AVATAR_GROUP_CHILD} from "../avatar-group/avatar-group-context";
+import { AVATAR_GROUP_CHILD } from '../avatar-group/avatar-group-context';
 
-import {AvatarFallback, AvatarImage, AvatarRoot} from "./avatar";
+import { AvatarFallback, AvatarImage, AvatarRoot } from './avatar';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,23 +23,23 @@ export type Avatar = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {AvatarRoot, AvatarImage, AvatarFallback};
+export { AvatarRoot, AvatarImage, AvatarFallback };
 
 export type {
   AvatarRootProps,
   AvatarRootProps as AvatarProps,
   AvatarImageProps,
   AvatarFallbackProps,
-} from "./avatar";
+} from './avatar';
 
 /* -------------------------------------------------------------------------------------------------
  * Re-export AVATAR_GROUP_CHILD for type declarations
  * -----------------------------------------------------------------------------------------------*/
-export {AVATAR_GROUP_CHILD};
+export { AVATAR_GROUP_CHILD };
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {avatarVariants} from "@khulnasoft/styles";
+export { avatarVariants } from '@khulnasoft/styles';
 
-export type {AvatarVariants} from "@khulnasoft/styles";
+export type { AvatarVariants } from '@khulnasoft/styles';

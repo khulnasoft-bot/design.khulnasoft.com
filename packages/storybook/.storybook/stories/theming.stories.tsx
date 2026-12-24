@@ -1,4 +1,4 @@
-import type {Meta} from "@storybook/react";
+import type { Meta } from '@storybook/react';
 
 import {
   Alert,
@@ -23,36 +23,48 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Tooltip,
-} from "@khulnasoft/react";
-import React, {useEffect, useState} from "react";
+} from '@khulnasoft/react';
+import React, { useEffect, useState } from 'react';
 
 const meta: Meta = {
   parameters: {
-    layout: "fullscreen",
+    layout: 'fullscreen',
   },
-  title: "Theming/Themes",
+  title: 'Theming/Themes',
 };
 
 export default meta;
 
-type Mode = "light" | "dark";
+type Mode = 'light' | 'dark';
 
 const THEMES = [
-  {id: "default", name: "Default", note: "@khulnasoft/styles as shipped"},
-  {id: "arcade", name: "Arcade", note: "Ink outlines and key-cap shadows · 5 component files"},
-  {id: "ledger", name: "Ledger", note: "Square, hairline, flat · almost only tokens"},
+  { id: 'default', name: 'Default', note: '@khulnasoft/styles as shipped' },
+  {
+    id: 'arcade',
+    name: 'Arcade',
+    note: 'Ink outlines and key-cap shadows · 5 component files',
+  },
+  {
+    id: 'ledger',
+    name: 'Ledger',
+    note: 'Square, hairline, flat · almost only tokens',
+  },
 ] as const;
 
-type ThemeId = (typeof THEMES)[number]["id"];
+type ThemeId = (typeof THEMES)[number]['id'];
 
 const readMode = (): Mode =>
-  document.documentElement.classList.contains("dark") ? "dark" : "light";
+  document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 
 /**
  * Activates a theme the way an app does: one attribute on `<html>`.
  * Storybook's toolbar keeps writing `light` / `dark` there, so this follows it.
  */
-type Desired = {mode: Mode; onModeChange: (mode: Mode) => void; theme: ThemeId};
+type Desired = {
+  mode: Mode;
+  onModeChange: (mode: Mode) => void;
+  theme: ThemeId;
+};
 
 /**
  * One desired theme and one observer for the whole page. With an observer per hook call, a
@@ -73,24 +85,35 @@ const applyDesired = () => {
     return;
   }
 
-  const next = desired.theme === "default" ? desired.mode : `${desired.theme}-${desired.mode}`;
+  const next =
+    desired.theme === 'default'
+      ? desired.mode
+      : `${desired.theme}-${desired.mode}`;
 
-  if (root.getAttribute("data-theme") !== next) root.setAttribute("data-theme", next);
+  if (root.getAttribute('data-theme') !== next)
+    root.setAttribute('data-theme', next);
 };
 
-const useTheme = (theme: ThemeId, mode: Mode, onModeChange: (mode: Mode) => void) => {
+const useTheme = (
+  theme: ThemeId,
+  mode: Mode,
+  onModeChange: (mode: Mode) => void,
+) => {
   useEffect(() => {
     const root = document.documentElement;
-    const entry: Desired = {mode, onModeChange, theme};
+    const entry: Desired = { mode, onModeChange, theme };
 
     desired = entry;
-    root.classList.remove("light", "dark");
+    root.classList.remove('light', 'dark');
     root.classList.add(mode);
     applyDesired();
 
     if (!observer) {
       observer = new MutationObserver(applyDesired);
-      observer.observe(root, {attributeFilter: ["class", "data-theme"], attributes: true});
+      observer.observe(root, {
+        attributeFilter: ['class', 'data-theme'],
+        attributes: true,
+      });
     }
 
     return () => {
@@ -100,14 +123,22 @@ const useTheme = (theme: ThemeId, mode: Mode, onModeChange: (mode: Mode) => void
       // Nothing to follow once the story unmounts; stop watching <html> for the other stories.
       observer?.disconnect();
       observer = null;
-      root.setAttribute("data-theme", readMode());
+      root.setAttribute('data-theme', readMode());
     };
   }, [theme, mode, onModeChange]);
 };
 
-const Section = ({children, title}: {children: React.ReactNode; title: string}) => (
+const Section = ({
+  children,
+  title,
+}: {
+  children: React.ReactNode;
+  title: string;
+}) => (
   <section className="flex flex-col gap-3">
-    <h2 className="text-xs font-medium tracking-wide text-muted uppercase">{title}</h2>
+    <h2 className="text-xs font-medium tracking-wide text-muted uppercase">
+      {title}
+    </h2>
     {children}
   </section>
 );
@@ -230,7 +261,11 @@ const KitchenSink = () => (
             Remember me
           </Checkbox.Content>
         </Checkbox>
-        <ToggleButtonGroup aria-label="View" defaultSelectedKeys={["week"]} selectionMode="single">
+        <ToggleButtonGroup
+          aria-label="View"
+          defaultSelectedKeys={['week']}
+          selectionMode="single"
+        >
           <ToggleButton id="day">Day</ToggleButton>
           <ToggleButton id="week">Week</ToggleButton>
           <ToggleButton id="month">Month</ToggleButton>
@@ -306,8 +341,8 @@ const KitchenSink = () => (
                 </Modal.Header>
                 <Modal.Body>
                   <p className="text-sm text-muted">
-                    The theme sits on the html element, so modals, popovers, and tooltips pick it up
-                    as well.
+                    The theme sits on the html element, so modals, popovers, and
+                    tooltips pick it up as well.
                   </p>
                 </Modal.Body>
                 <Modal.Footer>
@@ -354,12 +389,14 @@ const Toolbar = ({
 }) => (
   <div className="flex flex-wrap items-end justify-between gap-4">
     <div className="flex flex-col gap-2">
-      <span className="text-xs font-medium tracking-wide text-muted uppercase">Theme</span>
+      <span className="text-xs font-medium tracking-wide text-muted uppercase">
+        Theme
+      </span>
       <div className="flex flex-wrap gap-2">
         {THEMES.map((item) => (
           <Button
             key={item.id}
-            variant={item.id === theme ? "primary" : "secondary"}
+            variant={item.id === theme ? 'primary' : 'secondary'}
             onPress={() => onThemeChange(item.id)}
           >
             {item.name}
@@ -367,13 +404,14 @@ const Toolbar = ({
         ))}
       </div>
       <code className="text-xs text-muted">
-        &lt;html data-theme=&quot;{theme === "default" ? mode : `${theme}-${mode}`}&quot;&gt; ·{" "}
+        &lt;html data-theme=&quot;
+        {theme === 'default' ? mode : `${theme}-${mode}`}&quot;&gt; ·{' '}
         {THEMES.find((item) => item.id === theme)?.note}
       </code>
     </div>
     <Switch
-      isSelected={mode === "dark"}
-      onChange={(isDark) => onModeChange(isDark ? "dark" : "light")}
+      isSelected={mode === 'dark'}
+      onChange={(isDark) => onModeChange(isDark ? 'dark' : 'light')}
     >
       <Switch.Content>
         <Switch.Control>
@@ -387,7 +425,7 @@ const Toolbar = ({
 
 /** Same React tree, three looks. Only the `data-theme` attribute on `<html>` changes. */
 export const NamedThemes = () => {
-  const [theme, setTheme] = useState<ThemeId>("arcade");
+  const [theme, setTheme] = useState<ThemeId>('arcade');
   const [mode, setMode] = useState<Mode>(readMode);
 
   useTheme(theme, mode, setMode);
@@ -396,13 +434,21 @@ export const NamedThemes = () => {
     <div className="min-h-screen bg-background p-6 text-foreground lg:p-10">
       <div className="mx-auto flex max-w-5xl flex-col gap-8">
         <header className="flex flex-col gap-1">
-          <h1 className="text-xl font-semibold">One component tree, three themes</h1>
+          <h1 className="text-xl font-semibold">
+            One component tree, three themes
+          </h1>
           <p className="text-sm text-muted">
-            No props change below. A theme is a CSS folder (variables + a few BEM overrides) that an
-            agent can write with the khulnasoftui-theming skill.
+            No props change below. A theme is a CSS folder (variables + a few
+            BEM overrides) that an agent can write with the khulnasoftui-theming
+            skill.
           </p>
         </header>
-        <Toolbar mode={mode} theme={theme} onModeChange={setMode} onThemeChange={setTheme} />
+        <Toolbar
+          mode={mode}
+          theme={theme}
+          onModeChange={setMode}
+          onThemeChange={setTheme}
+        />
         <KitchenSink />
       </div>
     </div>
@@ -415,19 +461,24 @@ export const Tokens = () => {
   const [hue, setHue] = useState(300);
   const [radius, setRadius] = useState(0.5);
 
-  useTheme("default", mode, setMode);
+  useTheme('default', mode, setMode);
 
   useEffect(() => {
     const root = document.documentElement;
 
     // Calculated tokens (hover, soft, borders) only recompute on the root element.
-    root.style.setProperty("--accent", `oklch(0.58 0.2 ${hue})`);
-    root.style.setProperty("--focus", `oklch(0.58 0.2 ${hue})`);
-    root.style.setProperty("--radius", `${radius}rem`);
-    root.style.setProperty("--field-radius", `${radius * 1.5}rem`);
+    root.style.setProperty('--accent', `oklch(0.58 0.2 ${hue})`);
+    root.style.setProperty('--focus', `oklch(0.58 0.2 ${hue})`);
+    root.style.setProperty('--radius', `${radius}rem`);
+    root.style.setProperty('--field-radius', `${radius * 1.5}rem`);
 
     return () => {
-      for (const token of ["--accent", "--focus", "--radius", "--field-radius"]) {
+      for (const token of [
+        '--accent',
+        '--focus',
+        '--radius',
+        '--field-radius',
+      ]) {
         root.style.removeProperty(token);
       }
     };
@@ -439,8 +490,8 @@ export const Tokens = () => {
         <header className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold">Two tokens, every component</h1>
           <p className="text-sm text-muted">
-            The sliders set --accent and --radius on the html element. Hover, soft, and focus colors
-            are derived from them.
+            The sliders set --accent and --radius on the html element. Hover,
+            soft, and focus colors are derived from them.
           </p>
         </header>
         <div className="grid items-end gap-6 sm:grid-cols-[1fr_1fr_auto]">
@@ -472,8 +523,8 @@ export const Tokens = () => {
             </Slider.Track>
           </Slider>
           <Switch
-            isSelected={mode === "dark"}
-            onChange={(isDark) => setMode(isDark ? "dark" : "light")}
+            isSelected={mode === 'dark'}
+            onChange={(isDark) => setMode(isDark ? 'dark' : 'light')}
           >
             <Switch.Content>
               <Switch.Control>
@@ -502,7 +553,7 @@ export const Tokens = () => {
  * The CSS is separate from the implementation, so it works on any framework.
  */
 export const WithoutReactComponents = () => {
-  const [theme, setTheme] = useState<ThemeId>("arcade");
+  const [theme, setTheme] = useState<ThemeId>('arcade');
   const [mode, setMode] = useState<Mode>(readMode);
   const [isOn, setIsOn] = useState(true);
 
@@ -514,8 +565,9 @@ export const WithoutReactComponents = () => {
         <header className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold">Plain HTML, same themes</h1>
           <p className="text-sm text-muted">
-            Everything in the box below is a native element with KhulnasoftUI class names. Vue,
-            Svelte, Rails, or a static page get the same look and the same themes.
+            Everything in the box below is a native element with KhulnasoftUI
+            class names. Vue, Svelte, Rails, or a static page get the same look
+            and the same themes.
           </p>
         </header>
 
@@ -523,7 +575,11 @@ export const WithoutReactComponents = () => {
           {THEMES.map((item) => (
             <button
               key={item.id}
-              className={item.id === theme ? "button button--primary" : "button button--secondary"}
+              className={
+                item.id === theme
+                  ? 'button button--primary'
+                  : 'button button--secondary'
+              }
               type="button"
               onClick={() => setTheme(item.id)}
             >
@@ -533,7 +589,7 @@ export const WithoutReactComponents = () => {
           <button
             className="button button--tertiary"
             type="button"
-            onClick={() => setMode(mode === "dark" ? "light" : "dark")}
+            onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}
           >
             Toggle dark mode
           </button>
@@ -542,10 +598,16 @@ export const WithoutReactComponents = () => {
         <div className="card card--default">
           <div className="card__header">
             <h3 className="card__title">Notifications</h3>
-            <p className="card__description">Choose what you want to hear about.</p>
+            <p className="card__description">
+              Choose what you want to hear about.
+            </p>
           </div>
           <div className="card__content flex flex-col gap-4">
-            <input className="input input--full-width" placeholder="you@example.com" type="email" />
+            <input
+              className="input input--full-width"
+              placeholder="you@example.com"
+              type="email"
+            />
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip chip--accent chip--soft">
                 <span className="chip__label">New</span>

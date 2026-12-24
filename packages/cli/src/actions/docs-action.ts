@@ -1,11 +1,11 @@
-import type {DocSelection} from "@helpers/agents-docs/khulnasoftui-agents-md";
-import type {DesignPlatform} from "@helpers/design-md";
-import type {DesignMdOptions, DocsOptions} from "@helpers/type";
+import type { DocSelection } from '@helpers/agents-docs/khulnasoftui-agents-md';
+import type { DesignPlatform } from '@helpers/design-md';
+import type { DesignMdOptions, DocsOptions } from '@helpers/type';
 
-import fs from "node:fs";
-import path from "node:path";
+import fs from 'node:fs';
+import path from 'node:path';
 
-import chalk from "chalk";
+import chalk from 'chalk';
 
 import {
   buildDocTree,
@@ -17,23 +17,32 @@ import {
   getKhulnasoftuiVersions,
   injectIntoClaudeMd,
   pullDocs,
-} from "@helpers/agents-docs/khulnasoftui-agents-md";
-import {designMdUrl, downloadDesignMd, writeDesignMd} from "@helpers/design-md";
-import {ValidationError} from "@helpers/errors";
-import {exitWithJson, fail, isJsonMode, rethrowIfExit} from "@helpers/json-output";
-import {Logger} from "@helpers/logger";
-import {getAnalytics, shutdown} from "src/analytics";
-import {showAnalyticsNotice} from "src/analytics/notice";
-import {getConfirm, getSelect, getText} from "src/prompts";
-import {compareVersions} from "src/scripts/helpers";
+} from '@helpers/agents-docs/khulnasoftui-agents-md';
+import {
+  designMdUrl,
+  downloadDesignMd,
+  writeDesignMd,
+} from '@helpers/design-md';
+import { ValidationError } from '@helpers/errors';
+import {
+  exitWithJson,
+  fail,
+  isJsonMode,
+  rethrowIfExit,
+} from '@helpers/json-output';
+import { Logger } from '@helpers/logger';
+import { getAnalytics, shutdown } from 'src/analytics';
+import { showAnalyticsNotice } from 'src/analytics/notice';
+import { getConfirm, getSelect, getText } from 'src/prompts';
+import { compareVersions } from 'src/scripts/helpers';
 
-const DOCS_DIR_NAME = ".khulnasoftui-docs";
+const DOCS_DIR_NAME = '.khulnasoftui-docs';
 
 function formatSelectionText(selection: DocSelection): string {
-  if (selection === "react") return "KhulnasoftUI React";
-  if (selection === "native") return "KhulnasoftUI Native";
+  if (selection === 'react') return 'KhulnasoftUI React';
+  if (selection === 'native') return 'KhulnasoftUI Native';
 
-  return "KhulnasoftUI Migration";
+  return 'KhulnasoftUI Migration';
 }
 
 function formatSize(bytes: number): string {
@@ -59,38 +68,41 @@ function detectInstalledPackages(cwd: string): {
 }
 
 /** First @khulnasoft/react release these docs describe */
-const MIN_KHULNASOFTUI_REACT_VERSION = "3.0.0";
+const MIN_KHULNASOFTUI_REACT_VERSION = '3.0.0';
 
 interface ValidationResult {
   isValid: boolean;
   warnings: string[];
 }
 
-function validateRequirements(cwd: string, selection: DocSelection): ValidationResult {
-  const packageJsonPath = path.join(cwd, "package.json");
+function validateRequirements(
+  cwd: string,
+  selection: DocSelection,
+): ValidationResult {
+  const packageJsonPath = path.join(cwd, 'package.json');
 
   if (!fs.existsSync(packageJsonPath)) {
     // No package.json, skip validation
-    return {isValid: true, warnings: []};
+    return { isValid: true, warnings: [] };
   }
 
   try {
-    const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf-8"));
+    const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
     const dependencies = packageJson.dependencies || {};
     const devDependencies = packageJson.devDependencies || {};
-    const allDeps = {...dependencies, ...devDependencies};
+    const allDeps = { ...dependencies, ...devDependencies };
 
     const warnings: string[] = [];
 
     // Check Tailwind CSS >= v4 (only warn if installed with wrong version)
-    const tailwindVersion = allDeps.tailwindcss || allDeps["@tailwindcss/vite"];
+    const tailwindVersion = allDeps.tailwindcss || allDeps['@tailwindcss/vite'];
 
     if (tailwindVersion) {
       // `v` is stripped too, otherwise `v3.4.0` parses to NaN and the
       // comparison below silently passes
-      const cleanVersion = tailwindVersion.replace(/^[<=>^v~]+/, "");
+      const cleanVersion = tailwindVersion.replace(/^[<=>^v~]+/, '');
       // Extract major version number
-      const majorVersion = parseInt(cleanVersion.split(".")[0] || "0", 10);
+      const majorVersion = parseInt(cleanVersion.split('.')[0] || '0', 10);
 
       if (majorVersion < 4) {
         warnings.push(
@@ -100,13 +112,13 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
     }
 
     // For React docs: Check React >= 19.0.0
-    if (selection === "react") {
+    if (selection === 'react') {
       const reactVersion = allDeps.react;
 
       if (reactVersion) {
-        const cleanVersion = reactVersion.replace(/^[<=>^~]+/, "");
+        const cleanVersion = reactVersion.replace(/^[<=>^~]+/, '');
         // Compare with 19.0.0 - returns -1 if cleanVersion < 19.0.0, 0 if equal, 1 if greater
-        const comparison = compareVersions(cleanVersion, "19.0.0");
+        const comparison = compareVersions(cleanVersion, '19.0.0');
 
         if (comparison < 0) {
           warnings.push(
@@ -114,22 +126,27 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
           );
         }
       } else {
-        warnings.push("React is not installed. KhulnasoftUI requires React 19+.");
+        warnings.push(
+          'React is not installed. KhulnasoftUI requires React 19+.',
+        );
       }
 
       // These docs describe KhulnasoftUI, so anything below the first release is
       // a mismatch. Only check if @khulnasoft/react is installed.
-      const khulnasoftuiReactVersion = allDeps["@khulnasoft/react"];
+      const khulnasoftuiReactVersion = allDeps['@khulnasoft/react'];
 
       if (khulnasoftuiReactVersion) {
         // `v` is stripped too, so a `v2.8.0` pin is compared rather than being
         // mistaken for a dist tag below
-        const cleanVersion = khulnasoftuiReactVersion.replace(/^[<=>^v~]+/, "");
+        const cleanVersion = khulnasoftuiReactVersion.replace(/^[<=>^v~]+/, '');
         // A dist tag (`beta`, `latest`, `npm:@khulnasoft/react@beta`, ...) always
         // resolves to a current release, so there is no version to compare
         const isDistTag = !/^\d/.test(cleanVersion);
 
-        if (!isDistTag && compareVersions(cleanVersion, MIN_KHULNASOFTUI_REACT_VERSION) < 0) {
+        if (
+          !isDistTag &&
+          compareVersions(cleanVersion, MIN_KHULNASOFTUI_REACT_VERSION) < 0
+        ) {
           warnings.push(
             `@khulnasoft/react version ${khulnasoftuiReactVersion} is installed, but these docs are for KhulnasoftUI and require version >= ${MIN_KHULNASOFTUI_REACT_VERSION}, @beta, or @latest.`,
           );
@@ -143,17 +160,22 @@ function validateRequirements(cwd: string, selection: DocSelection): ValidationR
     };
   } catch (err) {
     // If we can't parse package.json, skip validation
-    return {isValid: true, warnings: []};
+    return { isValid: true, warnings: [] };
   }
 }
 
-async function confirmRequirements(cwd: string, selection: DocSelection): Promise<boolean> {
-  if (selection === "migration") {
+async function confirmRequirements(
+  cwd: string,
+  selection: DocSelection,
+): Promise<boolean> {
+  if (selection === 'migration') {
     if (isJsonMode()) {
       return true;
     }
 
-    return getConfirm("Do you want to continue and install the migration docs?");
+    return getConfirm(
+      'Do you want to continue and install the migration docs?',
+    );
   }
 
   const validation = validateRequirements(cwd, selection);
@@ -163,20 +185,20 @@ async function confirmRequirements(cwd: string, selection: DocSelection): Promis
   }
 
   if (isJsonMode()) {
-    throw new ValidationError(validation.warnings.join("\n"));
+    throw new ValidationError(validation.warnings.join('\n'));
   }
 
-  Logger.warn("\n⚠️  KhulnasoftUI requirements not met:");
+  Logger.warn('\n⚠️  KhulnasoftUI requirements not met:');
   for (const warning of validation.warnings) {
     Logger.warn(`  • ${warning}`);
   }
   Logger.newLine();
   Logger.log(
-    "The downloaded documentation is for KhulnasoftUI and may not be compatible with your current setup.",
+    'The downloaded documentation is for KhulnasoftUI and may not be compatible with your current setup.',
   );
   Logger.newLine();
 
-  return getConfirm("Do you want to continue anyway?");
+  return getConfirm('Do you want to continue anyway?');
 }
 
 export async function docsAction(options: DocsOptions) {
@@ -198,22 +220,30 @@ export async function docsAction(options: DocsOptions) {
     let outputFiles: string[] | undefined;
 
     // Determine selection from flags (only one library at a time)
-    const flagCount = [options.react, options.native, options.migration].filter(Boolean).length;
+    const flagCount = [options.react, options.native, options.migration].filter(
+      Boolean,
+    ).length;
 
     if (flagCount > 1) {
       throw new ValidationError(
-        "Only one library option is supported at a time. Use --react, --native, or --migration (not in combination).",
+        'Only one library option is supported at a time. Use --react, --native, or --migration (not in combination).',
       );
     }
 
     if (options.react || options.native || options.migration) {
-      selection = options.migration ? "migration" : options.native ? "native" : "react";
+      selection = options.migration
+        ? 'migration'
+        : options.native
+          ? 'native'
+          : 'react';
     } else {
       // Autodetect installed packages
-      const {hasNative, hasReact} = detectInstalledPackages(cwd);
+      const { hasNative, hasReact } = detectInstalledPackages(cwd);
 
       if (isJsonMode() && hasReact === hasNative) {
-        throw new ValidationError("Pass --react, --native, or --migration when using --json.");
+        throw new ValidationError(
+          'Pass --react, --native, or --migration when using --json.',
+        );
       }
 
       if (hasReact && hasNative) {
@@ -228,15 +258,23 @@ export async function docsAction(options: DocsOptions) {
         }
       } else if (hasReact) {
         // Only React found - use it automatically
-        selection = "react";
+        selection = 'react';
         if (!isJsonMode()) {
-          Logger.log(chalk.dim("Detected @khulnasoft/react, using KhulnasoftUI React docs"));
+          Logger.log(
+            chalk.dim(
+              'Detected @khulnasoft/react, using KhulnasoftUI React docs',
+            ),
+          );
         }
       } else if (hasNative) {
         // Only Native found - use it automatically
-        selection = "native";
+        selection = 'native';
         if (!isJsonMode()) {
-          Logger.log(chalk.dim("Detected khulnasoftui-native, using KhulnasoftUI Native docs"));
+          Logger.log(
+            chalk.dim(
+              'Detected khulnasoftui-native, using KhulnasoftUI Native docs',
+            ),
+          );
         }
       } else {
         // Neither found - prompt for selection with warning
@@ -254,16 +292,20 @@ export async function docsAction(options: DocsOptions) {
     // Normalize output files to array (if not already set from prompt)
     if (!outputFiles) {
       if (options.output) {
-        outputFiles = Array.isArray(options.output) ? options.output : [options.output];
+        outputFiles = Array.isArray(options.output)
+          ? options.output
+          : [options.output];
       } else if (isJsonMode()) {
-        throw new ValidationError("Pass --output <file> when using --json.");
+        throw new ValidationError('Pass --output <file> when using --json.');
       } else {
         const promptedFile = await promptForOutputFile();
 
         if (promptedFile) {
-          outputFiles = Array.isArray(promptedFile) ? promptedFile : [promptedFile];
+          outputFiles = Array.isArray(promptedFile)
+            ? promptedFile
+            : [promptedFile];
         } else {
-          outputFiles = ["AGENTS.md"];
+          outputFiles = ['AGENTS.md'];
         }
       }
     }
@@ -280,7 +322,9 @@ export async function docsAction(options: DocsOptions) {
     const selectionText = formatSelectionText(selection);
 
     if (!isJsonMode()) {
-      Logger.log(`\nDownloading ${selectionText} documentation to ${chalk.cyan(DOCS_DIR_NAME)}...`);
+      Logger.log(
+        `\nDownloading ${selectionText} documentation to ${chalk.cyan(DOCS_DIR_NAME)}...`,
+      );
     }
 
     const pullResult = await pullDocs({
@@ -298,10 +342,10 @@ export async function docsAction(options: DocsOptions) {
     let reactSections: ReturnType<typeof buildDocTree> | undefined;
     let nativeSections: ReturnType<typeof buildDocTree> | undefined;
     let migrationSections: ReturnType<typeof buildDocTree> | undefined;
-    let reactDemoFiles: {relativePath: string}[] | undefined;
+    let reactDemoFiles: { relativePath: string }[] | undefined;
 
-    if (selection === "react") {
-      const reactDocsPath = path.join(docsPath, "react");
+    if (selection === 'react') {
+      const reactDocsPath = path.join(docsPath, 'react');
 
       if (fs.existsSync(reactDocsPath)) {
         const reactDocFiles = collectDocFiles(reactDocsPath);
@@ -309,15 +353,15 @@ export async function docsAction(options: DocsOptions) {
         reactSections = buildDocTree(reactDocFiles);
       }
 
-      const reactDemosPath = path.join(docsPath, "react", "demos");
+      const reactDemosPath = path.join(docsPath, 'react', 'demos');
 
       if (fs.existsSync(reactDemosPath)) {
         reactDemoFiles = collectDemoFiles(reactDemosPath);
       }
     }
 
-    if (selection === "native") {
-      const nativeDocsPath = path.join(docsPath, "native");
+    if (selection === 'native') {
+      const nativeDocsPath = path.join(docsPath, 'native');
 
       if (fs.existsSync(nativeDocsPath)) {
         const nativeDocFiles = collectDocFiles(nativeDocsPath);
@@ -326,8 +370,8 @@ export async function docsAction(options: DocsOptions) {
       }
     }
 
-    if (selection === "migration") {
-      const migrationDocsPath = path.join(docsPath, "migration");
+    if (selection === 'migration') {
+      const migrationDocsPath = path.join(docsPath, 'migration');
 
       if (fs.existsSync(migrationDocsPath)) {
         const migrationDocFiles = collectMigrationDocFiles(migrationDocsPath);
@@ -336,10 +380,12 @@ export async function docsAction(options: DocsOptions) {
       }
     }
 
-    const reactDocsLinkPath = selection === "react" ? `./${DOCS_DIR_NAME}/react` : undefined;
-    const nativeDocsLinkPath = selection === "native" ? `./${DOCS_DIR_NAME}/native` : undefined;
+    const reactDocsLinkPath =
+      selection === 'react' ? `./${DOCS_DIR_NAME}/react` : undefined;
+    const nativeDocsLinkPath =
+      selection === 'native' ? `./${DOCS_DIR_NAME}/native` : undefined;
     const migrationDocsLinkPath =
-      selection === "migration" ? `./${DOCS_DIR_NAME}/migration` : undefined;
+      selection === 'migration' ? `./${DOCS_DIR_NAME}/migration` : undefined;
 
     // Generate index content once (reused for all output files)
     const indexData: Parameters<typeof generateKhulnasoftuiMdIndex>[0] = {
@@ -349,7 +395,8 @@ export async function docsAction(options: DocsOptions) {
 
     if (nativeDocsLinkPath) indexData.nativeDocsPath = nativeDocsLinkPath;
     if (nativeSections) indexData.nativeSections = nativeSections;
-    if (migrationDocsLinkPath) indexData.migrationDocsPath = migrationDocsLinkPath;
+    if (migrationDocsLinkPath)
+      indexData.migrationDocsPath = migrationDocsLinkPath;
     if (migrationSections) indexData.migrationSections = migrationSections;
     if (reactDocsLinkPath) indexData.reactDocsPath = reactDocsLinkPath;
     if (reactSections) indexData.reactSections = reactSections;
@@ -357,11 +404,17 @@ export async function docsAction(options: DocsOptions) {
 
     // Generate index content for the selected library only
     const reactIndexContent =
-      selection === "react" ? generateKhulnasoftuiMdIndex(indexData, "react") : undefined;
+      selection === 'react'
+        ? generateKhulnasoftuiMdIndex(indexData, 'react')
+        : undefined;
     const nativeIndexContent =
-      selection === "native" ? generateKhulnasoftuiMdIndex(indexData, "native") : undefined;
+      selection === 'native'
+        ? generateKhulnasoftuiMdIndex(indexData, 'native')
+        : undefined;
     const migrationIndexContent =
-      selection === "migration" ? generateKhulnasoftuiMdIndex(indexData, "migration") : undefined;
+      selection === 'migration'
+        ? generateKhulnasoftuiMdIndex(indexData, 'migration')
+        : undefined;
 
     // Write to all output files
     const gitignoreResult = ensureGitignoreEntry(cwd);
@@ -370,11 +423,11 @@ export async function docsAction(options: DocsOptions) {
       const filePath = path.join(cwd, outputFile);
       let sizeBefore = 0;
       let isNewFile = true;
-      let existingContent = "";
+      let existingContent = '';
 
       if (fs.existsSync(filePath)) {
-        existingContent = fs.readFileSync(filePath, "utf-8");
-        sizeBefore = Buffer.byteLength(existingContent, "utf-8");
+        existingContent = fs.readFileSync(filePath, 'utf-8');
+        sizeBefore = Buffer.byteLength(existingContent, 'utf-8');
         isNewFile = false;
       }
 
@@ -385,12 +438,12 @@ export async function docsAction(options: DocsOptions) {
         migrationIndexContent,
       );
 
-      fs.writeFileSync(filePath, newContent, "utf-8");
+      fs.writeFileSync(filePath, newContent, 'utf-8');
 
-      const sizeAfter = Buffer.byteLength(newContent, "utf-8");
+      const sizeAfter = Buffer.byteLength(newContent, 'utf-8');
 
       if (!isJsonMode()) {
-        const action = isNewFile ? "Created" : "Updated";
+        const action = isNewFile ? 'Created' : 'Updated';
         const sizeInfo = isNewFile
           ? formatSize(sizeAfter)
           : `${formatSize(sizeBefore)} → ${formatSize(sizeAfter)}`;
@@ -406,26 +459,32 @@ export async function docsAction(options: DocsOptions) {
       Logger.newLine();
 
       // Show description of what was installed
-      Logger.log(chalk.cyan("📚 What was installed:"));
-      Logger.log(`  • Documentation files downloaded to ${chalk.bold(`${DOCS_DIR_NAME}/`)}`);
-      Logger.log(`  • Index generated in ${chalk.bold(outputFiles.join(", "))}`);
-      if (selection === "react") {
+      Logger.log(chalk.cyan('📚 What was installed:'));
+      Logger.log(
+        `  • Documentation files downloaded to ${chalk.bold(`${DOCS_DIR_NAME}/`)}`,
+      );
+      Logger.log(
+        `  • Index generated in ${chalk.bold(outputFiles.join(', '))}`,
+      );
+      if (selection === 'react') {
         Logger.log(`  • Demo files included for React code examples`);
       }
       Logger.newLine();
-      Logger.log(chalk.cyan("💡 How it works:"));
+      Logger.log(chalk.cyan('💡 How it works:'));
       Logger.log(
         `  • AI assistants (like Claude, Cursor) can now reference ${selectionText} docs directly`,
       );
       Logger.log(
         `  • The index in ${chalk.bold(outputFiles[0])} helps assistants find relevant documentation`,
       );
-      Logger.log(`  • Run ${chalk.bold("khulnasoftui agents-md")} again to update docs`);
+      Logger.log(
+        `  • Run ${chalk.bold('khulnasoftui agents-md')} again to update docs`,
+      );
       Logger.newLine();
     }
 
     analytics?.track({
-      event: "AGENTS_MD_SUCCESS",
+      event: 'AGENTS_MD_SUCCESS',
       properties: {
         duration: Date.now() - startTime,
         outputFileCount: outputFiles.length,
@@ -436,7 +495,7 @@ export async function docsAction(options: DocsOptions) {
     await shutdown();
     exitWithJson(
       {
-        command: "agents-md",
+        command: 'agents-md',
         gitignoreUpdated: gitignoreResult.updated,
         ok: true,
         outputFiles,
@@ -449,22 +508,22 @@ export async function docsAction(options: DocsOptions) {
     rethrowIfExit(error);
     analytics?.trackError({
       error,
-      errorEvent: "AGENTS_MD_ERROR",
-      fallbackMessage: "Failed to run agents-md",
-      properties: {duration: Date.now() - startTime},
+      errorEvent: 'AGENTS_MD_ERROR',
+      fallbackMessage: 'Failed to run agents-md',
+      properties: { duration: Date.now() - startTime },
     });
 
     await shutdown();
     exitWithJson(
       {
-        command: "agents-md",
+        command: 'agents-md',
         error: error instanceof Error ? error.message : String(error),
         ok: false,
       },
       1,
     );
     Logger.newLine();
-    Logger.prefix("error", "❌ Failed to download KhulnasoftUI documentation");
+    Logger.prefix('error', '❌ Failed to download KhulnasoftUI documentation');
     Logger.log(error instanceof Error ? error.message : String(error));
     if (error instanceof Error && error.stack) {
       Logger.grey(error.stack);
@@ -484,43 +543,46 @@ export async function designMdAction(options: DesignMdOptions) {
 
   try {
     const cwd = process.cwd();
-    const interactive = !isJsonMode() && !!process.stdin.isTTY && !!process.stdout.isTTY;
+    const interactive =
+      !isJsonMode() && !!process.stdin.isTTY && !!process.stdout.isTTY;
     let selection: DesignPlatform;
 
     if (options.react && options.native) {
-      throw new ValidationError("Use only one platform option: --react or --native.");
+      throw new ValidationError(
+        'Use only one platform option: --react or --native.',
+      );
     }
 
     if (options.react || options.native) {
-      selection = options.native ? "native" : "react";
+      selection = options.native ? 'native' : 'react';
     } else {
-      const {hasNative, hasReact} = detectInstalledPackages(cwd);
+      const { hasNative, hasReact } = detectInstalledPackages(cwd);
 
       if (hasReact !== hasNative) {
-        selection = hasNative ? "native" : "react";
+        selection = hasNative ? 'native' : 'react';
       } else {
         if (!interactive) {
           throw new ValidationError(
-            "Pass --react or --native when the platform cannot be detected without prompting.",
+            'Pass --react or --native when the platform cannot be detected without prompting.',
           );
         }
 
-        const selected = await getSelect("Select design guidance to download", [
-          {title: "KhulnasoftUI React", value: "react"},
-          {title: "KhulnasoftUI Native", value: "native"},
+        const selected = await getSelect('Select design guidance to download', [
+          { title: 'KhulnasoftUI React', value: 'react' },
+          { title: 'KhulnasoftUI Native', value: 'native' },
         ]);
 
         if (selected === undefined) {
-          cancelDocs("design-md");
+          cancelDocs('design-md');
         }
         selection = selected as DesignPlatform;
       }
     }
 
-    const output = options.output ?? "DESIGN.md";
+    const output = options.output ?? 'DESIGN.md';
 
     if (!output.trim()) {
-      throw new ValidationError("Pass a non-empty file path to --output.");
+      throw new ValidationError('Pass a non-empty file path to --output.');
     }
 
     const outputFile = path.resolve(cwd, output);
@@ -534,7 +596,7 @@ export async function designMdAction(options: DesignMdOptions) {
 
     writeDesignMd(outputFile, content);
     analytics?.track({
-      event: "DESIGN_MD_SUCCESS",
+      event: 'DESIGN_MD_SUCCESS',
       properties: {
         duration: Date.now() - startTime,
         outputFileCount: 1,
@@ -543,49 +605,60 @@ export async function designMdAction(options: DesignMdOptions) {
       },
     });
     await shutdown();
-    exitWithJson({command: "design-md", ok: true, outputFile, selection, sourceUrl}, 0);
-    Logger.success(
-      `Saved KhulnasoftUI ${selection === "react" ? "React" : "Native"} design guidance to ${outputFile}`,
+    exitWithJson(
+      { command: 'design-md', ok: true, outputFile, selection, sourceUrl },
+      0,
     );
-    Logger.log("Add a reference in AGENTS.md, CLAUDE.md, or your editor rules:");
-    const reference = path.relative(cwd, outputFile).split(path.sep).join("/");
+    Logger.success(
+      `Saved KhulnasoftUI ${selection === 'react' ? 'React' : 'Native'} design guidance to ${outputFile}`,
+    );
+    Logger.log(
+      'Add a reference in AGENTS.md, CLAUDE.md, or your editor rules:',
+    );
+    const reference = path.relative(cwd, outputFile).split(path.sep).join('/');
 
-    Logger.log(`Follow [DESIGN.md](<${reference}>) for all visual and interaction decisions.`);
+    Logger.log(
+      `Follow [DESIGN.md](<${reference}>) for all visual and interaction decisions.`,
+    );
   } catch (error) {
     rethrowIfExit(error);
     analytics?.trackError({
       error,
-      errorEvent: "DESIGN_MD_ERROR",
-      fallbackMessage: "Failed to run design-md",
-      properties: {duration: Date.now() - startTime},
+      errorEvent: 'DESIGN_MD_ERROR',
+      fallbackMessage: 'Failed to run design-md',
+      properties: { duration: Date.now() - startTime },
     });
     await shutdown();
-    fail("design-md", error);
+    fail('design-md', error);
   }
 
   process.exit(0);
 }
 
-function cancelDocs(command: "agents-md" | "design-md" = "agents-md"): never {
-  exitWithJson({cancelled: true, command, ok: true}, 0);
-  if (command === "design-md") {
-    Logger.log("Cancelled.");
+function cancelDocs(command: 'agents-md' | 'design-md' = 'agents-md'): never {
+  exitWithJson({ cancelled: true, command, ok: true }, 0);
+  if (command === 'design-md') {
+    Logger.log('Cancelled.');
   } else {
-    Logger.warn("\nCancelled.");
+    Logger.warn('\nCancelled.');
   }
   process.exit(0);
 }
 
-async function promptForLibrarySelection(neitherFound: boolean = false): Promise<DocSelection> {
+async function promptForLibrarySelection(
+  neitherFound: boolean = false,
+): Promise<DocSelection> {
   if (neitherFound && !isJsonMode()) {
-    Logger.warn("Neither @khulnasoft/react nor khulnasoftui-native is installed in this project.");
+    Logger.warn(
+      'Neither @khulnasoft/react nor khulnasoftui-native is installed in this project.',
+    );
     Logger.newLine();
   }
 
-  const selection = await getSelect("Select docs to include", [
-    {title: "KhulnasoftUI React", value: "react"},
-    {title: "KhulnasoftUI Native", value: "native"},
-    {title: "KhulnasoftUI Migration", value: "migration"},
+  const selection = await getSelect('Select docs to include', [
+    { title: 'KhulnasoftUI React', value: 'react' },
+    { title: 'KhulnasoftUI Native', value: 'native' },
+    { title: 'KhulnasoftUI Migration', value: 'migration' },
   ]);
 
   if (selection === undefined) {
@@ -600,9 +673,9 @@ async function promptForOptions(neitherFound?: boolean): Promise<{
   targetFiles: string[];
 }> {
   if (!isJsonMode()) {
-    Logger.log(chalk.cyan("KhulnasoftUI Documentation for AI Agents"));
+    Logger.log(chalk.cyan('KhulnasoftUI Documentation for AI Agents'));
     Logger.info(
-      "Download the latest KhulnasoftUI documentation for AI agents to the current project\n",
+      'Download the latest KhulnasoftUI documentation for AI agents to the current project\n',
     );
   }
 
@@ -617,25 +690,25 @@ async function promptForOptions(neitherFound?: boolean): Promise<{
 }
 
 async function promptForOutputFile(): Promise<string | string[]> {
-  const targetFileSelect = await getSelect("Target markdown file", [
-    {title: "AGENTS.md", value: "AGENTS.md"},
-    {title: "CLAUDE.md", value: "CLAUDE.md"},
-    {title: "Both", value: "__both__"},
-    {title: "Custom...", value: "__custom__"},
+  const targetFileSelect = await getSelect('Target markdown file', [
+    { title: 'AGENTS.md', value: 'AGENTS.md' },
+    { title: 'CLAUDE.md', value: 'CLAUDE.md' },
+    { title: 'Both', value: '__both__' },
+    { title: 'Custom...', value: '__custom__' },
   ]);
 
   if (targetFileSelect === undefined) {
     cancelDocs();
   }
 
-  if (targetFileSelect === "__both__") {
-    return ["AGENTS.md", "CLAUDE.md"];
+  if (targetFileSelect === '__both__') {
+    return ['AGENTS.md', 'CLAUDE.md'];
   }
 
   let targetFile = targetFileSelect;
 
-  if (targetFile === "__custom__") {
-    const customFile = await getText("Enter custom file path", "AGENTS.md");
+  if (targetFile === '__custom__') {
+    const customFile = await getText('Enter custom file path', 'AGENTS.md');
 
     if (customFile === undefined || !customFile.trim()) {
       cancelDocs();

@@ -1,11 +1,14 @@
-import type {Command} from "commander";
+import type { Command } from 'commander';
 
-import {docAction} from "../actions/doc-action";
+import { docAction } from '../actions/doc-action';
 
 export function registerDocCommand(cmd: Command) {
   cmd
-    .command("doc")
-    .description("Shows the documentation for a KhulnasoftUI React component")
-    .argument("<component>", "Component name, for example button or button-group")
+    .command('doc')
+    .description('Shows the documentation for a KhulnasoftUI React component')
+    .argument(
+      '<component>',
+      'Component name, for example button or button-group',
+    )
     .action(docAction);
 }

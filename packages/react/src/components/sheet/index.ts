@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   SheetBackdrop,
@@ -14,7 +14,7 @@ import {
   SheetNestedRoot,
   SheetRoot,
   SheetTrigger,
-} from "./sheet";
+} from './sheet';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -86,11 +86,11 @@ export type {
   SheetFooterProps,
   SheetHandleProps,
   SheetCloseTriggerProps,
-} from "./sheet";
+} from './sheet';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {sheetVariants} from "@khulnasoft/styles";
+export { sheetVariants } from '@khulnasoft/styles';
 
-export type {SheetVariants} from "@khulnasoft/styles";
+export type { SheetVariants } from '@khulnasoft/styles';

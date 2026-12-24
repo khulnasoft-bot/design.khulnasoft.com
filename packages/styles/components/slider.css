@@ -4,11 +4,11 @@
   @apply grid w-full gap-1;
 
   grid-template-areas:
-    "label output"
-    "track track";
+    'label output'
+    'track track';
   grid-template-columns: 1fr auto;
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit text-sm font-medium;
 
     grid-area: label;
@@ -37,7 +37,7 @@
   .slider__step {
     @apply absolute size-[3px] rounded-full bg-muted/25;
 
-    &[data-filled="true"] {
+    &[data-filled='true'] {
       @apply bg-accent-foreground/25;
     }
   }
@@ -59,7 +59,7 @@
     transition: color 200ms var(--ease-smooth);
     @apply motion-reduce:transition-none;
 
-    &[data-filled="true"] {
+    &[data-filled='true'] {
       @apply text-foreground;
     }
   }
@@ -81,7 +81,7 @@
     /* after: Visible thumb element */
     &::after {
       @apply relative z-10 rounded-lg bg-accent-foreground text-black shadow-field;
-      content: "";
+      content: '';
 
       /**
        * Transitions
@@ -90,7 +90,7 @@
     }
 
     /* Dragging state - cursor changes and thumb scales down */
-    &[data-dragging="true"] {
+    &[data-dragging='true'] {
       @apply cursor-grabbing;
 
       &::after {
@@ -99,36 +99,36 @@
     }
 
     /* Focus state - increase z-index */
-    &[data-focus-visible="true"] {
+    &[data-focus-visible='true'] {
       @apply z-10 status-focused;
     }
 
     /* Disabled state */
-    &[data-disabled="true"] {
+    &[data-disabled='true'] {
       @apply cursor-default;
     }
   }
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
 
-    [data-slot="label"] {
+    [data-slot='label'] {
       @apply opacity-100;
     }
   }
 
   /* Horizontal orientation */
-  &[data-orientation="horizontal"] {
+  &[data-orientation='horizontal'] {
     flex-direction: column;
 
     &:has(> .slider__marks) {
       grid-template-areas:
-        "label output"
-        "track track"
-        "marks marks";
+        'label output'
+        'track track'
+        'marks marks';
     }
 
     .slider__steps .slider__step {
@@ -144,8 +144,8 @@
       @apply -translate-x-1/2;
     }
 
-    .slider__steps[data-direction="rtl"] .slider__step,
-    .slider__marks[data-direction="rtl"] .slider__mark {
+    .slider__steps[data-direction='rtl'] .slider__step,
+    .slider__marks[data-direction='rtl'] .slider__mark {
       @apply translate-x-1/2;
     }
 
@@ -155,11 +155,11 @@
       /* Thumb width is 1.5rem (24px), so half is 0.75rem (12px) */
       @apply border-x-[0.75rem] border-x-transparent;
 
-      &[data-fill-start="true"] {
+      &[data-fill-start='true'] {
         @apply border-s-accent;
       }
 
-      &[data-fill-end="true"] {
+      &[data-fill-end='true'] {
         @apply border-e-accent;
       }
     }
@@ -183,22 +183,22 @@
   }
 
   /* Vertical orientation */
-  &[data-orientation="vertical"] {
+  &[data-orientation='vertical'] {
     @apply h-full gap-2;
 
     flex-direction: row;
     grid-template-areas:
-      "output"
-      "track"
-      "label";
+      'output'
+      'track'
+      'label';
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr;
 
     &:has(> .slider__marks) {
       grid-template-areas:
-        "output output"
-        "track marks"
-        "label label";
+        'output output'
+        'track marks'
+        'label label';
       grid-template-columns: auto auto;
       justify-content: center;
     }
@@ -224,7 +224,7 @@
       text-align: center;
     }
 
-    [data-slot="label"] {
+    [data-slot='label'] {
       text-align: center;
     }
 
@@ -235,11 +235,11 @@
       @apply border-y-[0.75rem] border-y-transparent;
       justify-self: center;
 
-      &[data-fill-start="true"] {
+      &[data-fill-start='true'] {
         @apply border-b-accent;
       }
 
-      &[data-fill-end="true"] {
+      &[data-fill-end='true'] {
         @apply border-t-accent;
       }
     }

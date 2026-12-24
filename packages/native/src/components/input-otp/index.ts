@@ -4,6 +4,6 @@ export {
   REGEXP_ONLY_DIGITS,
   REGEXP_ONLY_DIGITS_AND_CHARS,
   useInputOTP,
-} from "./input-otp";
-export {inputOTPClassNames} from "./input-otp.styles";
-export type * from "./input-otp.types";
+} from './input-otp';
+export { inputOTPClassNames } from './input-otp.styles';
+export type * from './input-otp.types';

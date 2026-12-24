@@ -1,21 +1,21 @@
-import React from "react";
-import {StyleSheet} from "react-native";
-import Svg, {Defs, LinearGradient, Rect, Stop} from "react-native-svg";
-import {colorKit} from "../../helpers/external/utils";
-import {DISPLAY_NAME} from "./skeleton.constants";
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { colorKit } from '../../helpers/external/utils';
+import { DISPLAY_NAME } from './skeleton.constants';
 
-const LinearGradientComponent: React.FC<{colors?: string[]}> = ({
-  colors = ["transparent", "rgba(255, 255, 255, 0.5)", "transparent"],
+const LinearGradientComponent: React.FC<{ colors?: string[] }> = ({
+  colors = ['transparent', 'rgba(255, 255, 255, 0.5)', 'transparent'],
 }) => {
-  const gradientId = colors.join("-");
+  const gradientId = colors.join('-');
 
   return (
     <Svg style={StyleSheet.absoluteFill}>
       <Defs>
         <LinearGradient id={gradientId} x1={0} y1={0.5} x2={1} y2={0.5}>
           {colors.map((color, index) => {
-            const isTransparent = color === "transparent";
-            const processedColor = isTransparent ? "#FFFFFF" : color;
+            const isTransparent = color === 'transparent';
+            const processedColor = isTransparent ? '#FFFFFF' : color;
             const opacity = isTransparent ? 0 : colorKit.getAlpha(color);
 
             return (
@@ -29,7 +29,13 @@ const LinearGradientComponent: React.FC<{colors?: string[]}> = ({
           })}
         </LinearGradient>
       </Defs>
-      <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${gradientId})`} />
+      <Rect
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+        fill={`url(#${gradientId})`}
+      />
     </Svg>
   );
 };

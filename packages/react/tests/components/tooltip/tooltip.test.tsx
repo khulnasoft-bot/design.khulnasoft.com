@@ -1,7 +1,14 @@
-import {act, cleanup, render, runAllTimers, screen, setupUser} from "@khulnasoft/testing/helpers";
+import {
+  act,
+  cleanup,
+  render,
+  runAllTimers,
+  screen,
+  setupUser,
+} from '@khulnasoft/testing/helpers';
 
-import {Button} from "@/components/button";
-import {Tooltip} from "@/components/tooltip";
+import { Button } from '@/components/button';
+import { Tooltip } from '@/components/tooltip';
 
 /** Prime RAC tooltip warmup flag (first hover races under fake timers). */
 const primeTooltipWarmup = async (user: ReturnType<typeof setupUser>) => {
@@ -12,7 +19,7 @@ const primeTooltipWarmup = async (user: ReturnType<typeof setupUser>) => {
     </Tooltip>,
   );
 
-  await user.hover(screen.getByRole("button", {name: "Warmup"}));
+  await user.hover(screen.getByRole('button', { name: 'Warmup' }));
   view.unmount();
 
   await act(async () => {
@@ -20,12 +27,12 @@ const primeTooltipWarmup = async (user: ReturnType<typeof setupUser>) => {
   });
 };
 
-describe("Tooltip", () => {
+describe('Tooltip', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeEach(async () => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
     await primeTooltipWarmup(user);
   });
 
@@ -35,7 +42,7 @@ describe("Tooltip", () => {
     vi.useRealTimers();
   });
 
-  it("exposes Tooltip.Trigger data-slot", () => {
+  it('exposes Tooltip.Trigger data-slot', () => {
     render(
       <Tooltip delay={0}>
         <Tooltip.Trigger aria-label="Info">
@@ -45,10 +52,12 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
 
-    expect(document.querySelector('[data-slot="tooltip-trigger"]')).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="tooltip-trigger"]'),
+    ).not.toBeNull();
   });
 
-  it("renders content on hover with BEM block", async () => {
+  it('renders content on hover with BEM block', async () => {
     render(
       <Tooltip delay={0}>
         <Button>Hover me</Button>
@@ -56,18 +65,18 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
 
-    await user.hover(screen.getByRole("button", {name: "Hover me"}));
+    await user.hover(screen.getByRole('button', { name: 'Hover me' }));
     await act(async () => {
       vi.advanceTimersByTime(0);
     });
 
-    const tooltip = screen.getByRole("tooltip");
+    const tooltip = screen.getByRole('tooltip');
 
-    expect(tooltip).toHaveTextContent("Hover tip");
-    expect(tooltip.className).toEqual(expect.stringContaining("tooltip"));
+    expect(tooltip).toHaveTextContent('Hover tip');
+    expect(tooltip.className).toEqual(expect.stringContaining('tooltip'));
   });
 
-  it("supports hiding content after closeDelay on unhover", async () => {
+  it('supports hiding content after closeDelay on unhover', async () => {
     render(
       <Tooltip closeDelay={300} delay={0}>
         <Button>Hover me</Button>
@@ -75,26 +84,26 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
 
-    const trigger = screen.getByRole("button", {name: "Hover me"});
+    const trigger = screen.getByRole('button', { name: 'Hover me' });
 
     await user.hover(trigger);
     await act(async () => {
       vi.advanceTimersByTime(0);
     });
 
-    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
     await user.unhover(trigger);
-    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
     await act(async () => {
       vi.advanceTimersByTime(300);
     });
 
-    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
-  it("supports isDisabled without showing content", async () => {
+  it('supports isDisabled without showing content', async () => {
     render(
       <Tooltip isDisabled delay={0}>
         <Button>Hover me</Button>
@@ -102,15 +111,15 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
 
-    await user.hover(screen.getByRole("button", {name: "Hover me"}));
+    await user.hover(screen.getByRole('button', { name: 'Hover me' }));
     await act(async () => {
       vi.advanceTimersByTime(0);
     });
 
-    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
-  it("renders arrow slot when composed", async () => {
+  it('renders arrow slot when composed', async () => {
     render(
       <Tooltip delay={0}>
         <Button>Hover me</Button>
@@ -121,12 +130,14 @@ describe("Tooltip", () => {
       </Tooltip>,
     );
 
-    await user.hover(screen.getByRole("button", {name: "Hover me"}));
+    await user.hover(screen.getByRole('button', { name: 'Hover me' }));
     await act(async () => {
       vi.advanceTimersByTime(0);
     });
 
-    expect(screen.getByRole("tooltip")).toBeInTheDocument();
-    expect(document.querySelector('[data-slot="tooltip-arrow"]')).not.toBeNull();
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="tooltip-arrow"]'),
+    ).not.toBeNull();
   });
 });

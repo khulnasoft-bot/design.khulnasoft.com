@@ -1,43 +1,43 @@
-import type {Key} from "../rac";
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Key } from '../rac';
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React, {useState} from "react";
+import { Icon } from '@iconify/react';
+import React, { useState } from 'react';
 
-import {ToggleButton} from "../toggle-button";
+import { ToggleButton } from '../toggle-button';
 
-import {ToggleButtonGroup} from "./";
+import { ToggleButtonGroup } from './';
 
 const meta: Meta<typeof ToggleButtonGroup> = {
   argTypes: {
     fullWidth: {
-      control: "boolean",
+      control: 'boolean',
     },
     isDetached: {
-      control: "boolean",
+      control: 'boolean',
     },
     isDisabled: {
-      control: "boolean",
+      control: 'boolean',
     },
     orientation: {
-      control: "select",
-      options: ["horizontal", "vertical"],
+      control: 'select',
+      options: ['horizontal', 'vertical'],
     },
     selectionMode: {
-      control: "select",
-      options: ["single", "multiple"],
+      control: 'select',
+      options: ['single', 'multiple'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
   },
   component: ToggleButtonGroup,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Buttons/ToggleButtonGroup",
+  tags: ['autodocs'],
+  title: 'Components/Buttons/ToggleButtonGroup',
 };
 
 export default meta;
@@ -83,7 +83,11 @@ export const Sizes: Story = {
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
@@ -103,7 +107,11 @@ export const Sizes: Story = {
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
@@ -123,7 +131,11 @@ export const Sizes: Story = {
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
@@ -189,7 +201,11 @@ export const AttachedVsDetached: Story = {
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
@@ -207,7 +223,11 @@ export const AttachedVsDetached: Story = {
           <ToggleButton isIconOnly aria-label="Underline" id="underline">
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
         </ToggleButtonGroup>
@@ -261,7 +281,10 @@ export const SelectionMode: Story = {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Single selection</p>
-        <ToggleButtonGroup defaultSelectedKeys={["center"]} selectionMode="single">
+        <ToggleButtonGroup
+          defaultSelectedKeys={['center']}
+          selectionMode="single"
+        >
           <ToggleButton id="left">
             <Icon icon="gravity-ui:text-align-left" />
             Left
@@ -280,7 +303,10 @@ export const SelectionMode: Story = {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-sm text-muted">Multiple selection</p>
-        <ToggleButtonGroup defaultSelectedKeys={["bold", "underline"]} selectionMode="multiple">
+        <ToggleButtonGroup
+          defaultSelectedKeys={['bold', 'underline']}
+          selectionMode="multiple"
+        >
           <ToggleButton isIconOnly aria-label="Bold" id="bold">
             <Icon icon="gravity-ui:bold" />
           </ToggleButton>
@@ -292,7 +318,11 @@ export const SelectionMode: Story = {
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
@@ -304,7 +334,7 @@ export const SelectionMode: Story = {
 
 export const Controlled: Story = {
   render: function ControlledStory() {
-    const [selectedKeys, setSelectedKeys] = useState(new Set<Key>(["bold"]));
+    const [selectedKeys, setSelectedKeys] = useState(new Set<Key>(['bold']));
 
     return (
       <div className="flex flex-col gap-4">
@@ -324,15 +354,19 @@ export const Controlled: Story = {
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:underline" />
           </ToggleButton>
-          <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+          <ToggleButton
+            isIconOnly
+            aria-label="Strikethrough"
+            id="strikethrough"
+          >
             <ToggleButtonGroup.Separator />
             <Icon icon="gravity-ui:strikethrough" />
           </ToggleButton>
         </ToggleButtonGroup>
         <p className="text-sm text-muted">
-          Selected:{" "}
+          Selected:{' '}
           <span className="font-medium">
-            {selectedKeys.size > 0 ? [...selectedKeys].join(", ") : "None"}
+            {selectedKeys.size > 0 ? [...selectedKeys].join(', ') : 'None'}
           </span>
         </p>
       </div>
@@ -401,7 +435,10 @@ export const WithoutSeparator: Story = {
 export const WithLabels: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
-      <ToggleButtonGroup defaultSelectedKeys={["italic"]} selectionMode="multiple">
+      <ToggleButtonGroup
+        defaultSelectedKeys={['italic']}
+        selectionMode="multiple"
+      >
         <ToggleButton id="bold">
           <Icon icon="gravity-ui:bold" />
           Bold
@@ -423,8 +460,10 @@ export const WithLabels: Story = {
 
 export const Examples: Story = {
   render: function ExamplesStory() {
-    const [alignment, setAlignment] = useState(new Set<Key>(["left"]));
-    const [formatting, setFormatting] = useState(new Set<Key>(["bold", "underline"]));
+    const [alignment, setAlignment] = useState(new Set<Key>(['left']));
+    const [formatting, setFormatting] = useState(
+      new Set<Key>(['bold', 'underline']),
+    );
 
     return (
       <div className="flex flex-col items-start gap-8">
@@ -448,7 +487,11 @@ export const Examples: Story = {
                 <ToggleButtonGroup.Separator />
                 <Icon icon="gravity-ui:underline" />
               </ToggleButton>
-              <ToggleButton isIconOnly aria-label="Strikethrough" id="strikethrough">
+              <ToggleButton
+                isIconOnly
+                aria-label="Strikethrough"
+                id="strikethrough"
+              >
                 <ToggleButtonGroup.Separator />
                 <Icon icon="gravity-ui:strikethrough" />
               </ToggleButton>
@@ -479,7 +522,7 @@ export const Examples: Story = {
           <p className="text-sm text-muted">View mode switcher</p>
           <ToggleButtonGroup
             disallowEmptySelection
-            defaultSelectedKeys={["grid"]}
+            defaultSelectedKeys={['grid']}
             selectionMode="single"
             size="sm"
           >

@@ -1,7 +1,12 @@
 /* Arcade Theme - Card */
 /* The key-cap shadow comes from --surface-shadow; the card only adds the outline. */
 
-:is(.arcade-light, .arcade-dark, [data-theme="arcade-light"], [data-theme="arcade-dark"]) {
+:is(
+  .arcade-light,
+  .arcade-dark,
+  [data-theme='arcade-light'],
+  [data-theme='arcade-dark']
+) {
   .card {
     border: var(--arcade-outline) solid var(--border);
   }

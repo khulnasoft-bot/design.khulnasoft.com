@@ -1,8 +1,8 @@
-import {Logger} from '@helpers/logger';
+import { Logger } from '@helpers/logger';
 
-import {type Codemods, codemods} from '../types';
+import { type Codemods, codemods } from '../types';
 
-import {migrateAction} from './migrate-action';
+import { migrateAction } from './migrate-action';
 
 function printUsage() {
   Logger.grey('Usage: ');
@@ -26,5 +26,5 @@ export async function codemodAction(codemod: Codemods) {
     process.exit(0);
   }
 
-  migrateAction(['.'], {codemod});
+  migrateAction(['.'], { codemod });
 }

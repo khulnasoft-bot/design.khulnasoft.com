@@ -1,5 +1,5 @@
-import TypographyComponent from "./text";
-import {textClassNames as typographyClassNamesValue} from "./text.styles";
+import TypographyComponent from './text';
+import { textClassNames as typographyClassNamesValue } from './text.styles';
 import type {
   TextAlign as TextAlignSource,
   TextCodeProps as TextCodePropsSource,
@@ -9,9 +9,9 @@ import type {
   TextRootProps as TextRootPropsSource,
   TextType as TextTypeSource,
   TextWeight as TextWeightSource,
-} from "./text.types";
+} from './text.types';
 
-export {TypographyComponent as Typography};
+export { TypographyComponent as Typography };
 
 export const typographyClassNames = typographyClassNamesValue;
 

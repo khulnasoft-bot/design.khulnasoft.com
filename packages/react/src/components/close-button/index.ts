@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {CloseButtonRoot} from "./close-button";
+import { CloseButtonRoot } from './close-button';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type CloseButton = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {CloseButtonRoot};
+export { CloseButtonRoot };
 
-export type {CloseButtonRootProps, CloseButtonRootProps as CloseButtonProps} from "./close-button";
+export type {
+  CloseButtonRootProps,
+  CloseButtonRootProps as CloseButtonProps,
+} from './close-button';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {closeButtonVariants} from "@khulnasoft/styles";
+export { closeButtonVariants } from '@khulnasoft/styles';
 
-export type {CloseButtonVariants} from "@khulnasoft/styles";
+export type { CloseButtonVariants } from '@khulnasoft/styles';

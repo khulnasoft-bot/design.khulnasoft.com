@@ -1,22 +1,22 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Description} from "../description";
-import {FieldError} from "../field-error";
-import {Input} from "../input";
-import {Label} from "../label";
-import {TextArea} from "../textarea";
+import { Description } from '../description';
+import { FieldError } from '../field-error';
+import { Input } from '../input';
+import { Label } from '../label';
+import { TextArea } from '../textarea';
 
-import {TextField} from "./index";
+import { TextField } from './index';
 
 const meta: Meta<typeof TextField> = {
   component: TextField,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Forms/TextField",
+  tags: ['autodocs'],
+  title: 'Components/Forms/TextField',
 };
 
 export default meta;
@@ -60,7 +60,11 @@ export const WithTextArea: Story = {
       </TextField>
       <TextField name="detailedDescription">
         <Label>Detailed description</Label>
-        <TextArea className="w-[280px]" placeholder="Provide more details..." rows={4} />
+        <TextArea
+          className="w-[280px]"
+          placeholder="Provide more details..."
+          rows={4}
+        />
         <Description>Minimum 4 rows</Description>
       </TextField>
       <TextField name="review">
@@ -69,7 +73,7 @@ export const WithTextArea: Story = {
           className="w-[280px]"
           placeholder="Share your experience..."
           rows={6}
-          style={{resize: "vertical"}}
+          style={{ resize: 'vertical' }}
         />
         <Description>Resizable vertically</Description>
       </TextField>
@@ -86,7 +90,10 @@ export const Required: Story = {
       </TextField>
       <TextField isRequired name="address">
         <Label>Delivery address</Label>
-        <TextArea className="w-[280px]" placeholder="123 Main St, Anytown, USA" />
+        <TextArea
+          className="w-[280px]"
+          placeholder="123 Main St, Anytown, USA"
+        />
         <Description>Make sure to include the zip code</Description>
       </TextField>
     </div>
@@ -103,7 +110,10 @@ export const WithDescription: Story = {
       </TextField>
       <TextField name="address">
         <Label>Delivery address</Label>
-        <TextArea className="w-[280px]" placeholder="123 Main St, Anytown, USA" />
+        <TextArea
+          className="w-[280px]"
+          placeholder="123 Main St, Anytown, USA"
+        />
         <Description>Make sure to include the zip code</Description>
       </TextField>
     </div>
@@ -120,7 +130,10 @@ export const Invalid: Story = {
       </TextField>
       <TextField isInvalid isRequired name="address">
         <Label>Delivery address</Label>
-        <TextArea className="w-[280px]" placeholder="123 Main St, Anytown, USA" />
+        <TextArea
+          className="w-[280px]"
+          placeholder="123 Main St, Anytown, USA"
+        />
         <FieldError>The address is invalid</FieldError>
       </TextField>
     </div>
@@ -137,7 +150,10 @@ export const Disabled: Story = {
       </TextField>
       <TextField isDisabled name="message">
         <Label>Your message</Label>
-        <TextArea className="w-[280px]" placeholder="Tell us more about yourself..." />
+        <TextArea
+          className="w-[280px]"
+          placeholder="Tell us more about yourself..."
+        />
         <Description>Min 50 characters</Description>
       </TextField>
     </div>
@@ -167,8 +183,8 @@ export const InputTypes: Story = {
 
 export const Controlled: Story = {
   render: () => {
-    const [inputValue, setInputValue] = React.useState("");
-    const [TextAreaValue, setTextAreaValue] = React.useState("");
+    const [inputValue, setInputValue] = React.useState('');
+    const [TextAreaValue, setTextAreaValue] = React.useState('');
 
     return (
       <div className="flex flex-col gap-4">
@@ -179,8 +195,13 @@ export const Controlled: Story = {
         </TextField>
         <TextField name="bio" value={TextAreaValue} onChange={setTextAreaValue}>
           <Label>Your bio</Label>
-          <TextArea className="w-[280px]" placeholder="Tell us about yourself..." />
-          <Description>Character count: {TextAreaValue.length} / 500</Description>
+          <TextArea
+            className="w-[280px]"
+            placeholder="Tell us about yourself..."
+          />
+          <Description>
+            Character count: {TextAreaValue.length} / 500
+          </Description>
         </TextField>
       </div>
     );
@@ -189,8 +210,8 @@ export const Controlled: Story = {
 
 export const WithValidation: Story = {
   render: () => {
-    const [username, setUsername] = React.useState("");
-    const [bio, setBio] = React.useState("");
+    const [username, setUsername] = React.useState('');
+    const [bio, setBio] = React.useState('');
     const isUsernameInvalid = username.length > 0 && username.length < 3;
     const isBioInvalid = bio.length > 0 && bio.length < 20;
 
@@ -211,9 +232,18 @@ export const WithValidation: Story = {
             <Description>Choose a unique username</Description>
           )}
         </TextField>
-        <TextField isRequired isInvalid={isBioInvalid} name="bio" value={bio} onChange={setBio}>
+        <TextField
+          isRequired
+          isInvalid={isBioInvalid}
+          name="bio"
+          value={bio}
+          onChange={setBio}
+        >
           <Label>Bio</Label>
-          <TextArea className="w-[280px]" placeholder="Tell us about yourself..." />
+          <TextArea
+            className="w-[280px]"
+            placeholder="Tell us about yourself..."
+          />
           {isBioInvalid ? (
             <FieldError>Bio must be at least 20 characters</FieldError>
           ) : (

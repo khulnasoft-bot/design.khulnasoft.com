@@ -5,15 +5,15 @@
  * @type {import("prettier").Config}
  */
 export default {
-  arrowParens: "always",
+  arrowParens: 'always',
   bracketSameLine: false,
   bracketSpacing: false,
-  endOfLine: "auto",
+  endOfLine: 'auto',
   jsxSingleQuote: false,
   printWidth: 100,
   semi: true,
   singleQuote: false,
   tabWidth: 2,
-  trailingComma: "all",
+  trailingComma: 'all',
   useTabs: false,
 };

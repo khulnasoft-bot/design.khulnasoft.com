@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   DropdownItem,
@@ -10,7 +10,7 @@ import {
   DropdownSubmenuIndicator,
   DropdownSubmenuTrigger,
   DropdownTrigger,
-} from "./dropdown";
+} from './dropdown';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -66,11 +66,11 @@ export type {
   DropdownSubmenuIndicatorProps,
   DropdownSubmenuTriggerProps,
   DropdownTriggerProps,
-} from "./dropdown";
+} from './dropdown';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dropdownVariants} from "@khulnasoft/styles";
+export { dropdownVariants } from '@khulnasoft/styles';
 
-export type {DropdownVariants} from "@khulnasoft/styles";
+export type { DropdownVariants } from '@khulnasoft/styles';

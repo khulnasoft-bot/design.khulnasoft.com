@@ -1,34 +1,34 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "input-otp__root",
+  base: 'input-otp__root',
 });
 
 const group = tv({
-  base: "input-otp__group",
+  base: 'input-otp__group',
 });
 
 const slot = tv({
-  base: "input-otp__slot",
+  base: 'input-otp__slot',
   variants: {
     variant: {
-      primary: "input-otp__slot--variant-primary",
-      secondary: "input-otp__slot--variant-secondary",
+      primary: 'input-otp__slot--variant-primary',
+      secondary: 'input-otp__slot--variant-secondary',
     },
     isActive: {
-      true: "input-otp__slot--is-active",
+      true: 'input-otp__slot--is-active',
     },
     isInvalid: {
-      true: "input-otp__slot--is-invalid",
+      true: 'input-otp__slot--is-invalid',
     },
     isDisabled: {
-      true: "input-otp__slot--is-disabled",
+      true: 'input-otp__slot--is-disabled',
     },
   },
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
     isActive: false,
     isInvalid: false,
     isDisabled: false,
@@ -41,23 +41,23 @@ const slot = tv({
  * content (gradients, images).
  */
 const slotBackground = tv({
-  base: "input-otp__slot-background",
+  base: 'input-otp__slot-background',
 });
 
 const slotPlaceholder = tv({
-  base: "input-otp__slot-placeholder",
+  base: 'input-otp__slot-placeholder',
 });
 
 const slotValue = tv({
-  base: "input-otp__slot-value",
+  base: 'input-otp__slot-value',
 });
 
 const slotCaret = tv({
-  base: "input-otp__slot-caret",
+  base: 'input-otp__slot-caret',
 });
 
 const separator = tv({
-  base: "input-otp__separator",
+  base: 'input-otp__separator',
 });
 
 export const inputOTPClassNames = combineStyles({
@@ -73,6 +73,6 @@ export const inputOTPClassNames = combineStyles({
 
 export const inputOTPStyleSheet = StyleSheet.create({
   slotRoot: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

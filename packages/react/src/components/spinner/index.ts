@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {SpinnerRoot} from "./spinner";
+import { SpinnerRoot } from './spinner';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type Spinner = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SpinnerRoot};
+export { SpinnerRoot };
 
-export type {SpinnerRootProps, SpinnerRootProps as SpinnerProps} from "./spinner";
+export type {
+  SpinnerRootProps,
+  SpinnerRootProps as SpinnerProps,
+} from './spinner';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {spinnerVariants} from "@khulnasoft/styles";
+export { spinnerVariants } from '@khulnasoft/styles';
 
-export type {SpinnerVariants} from "@khulnasoft/styles";
+export type { SpinnerVariants } from '@khulnasoft/styles';

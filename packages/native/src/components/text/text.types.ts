@@ -1,4 +1,4 @@
-import type {TextProps as RNTextProps} from "react-native";
+import type { TextProps as RNTextProps } from 'react-native';
 
 /**
  * Semantic type variants for the Text component.
@@ -8,7 +8,16 @@ import type {TextProps as RNTextProps} from "react-native";
  * line-heights. `code` maps to a chip-like monospaced style.
  */
 export type TextType =
-  "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "body" | "body-sm" | "body-xs" | "code";
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'h4'
+  | 'h5'
+  | 'h6'
+  | 'body'
+  | 'body-sm'
+  | 'body-xs'
+  | 'code';
 
 /**
  * Horizontal text alignment.
@@ -17,17 +26,17 @@ export type TextType =
  *
  * @note `justify` is iOS-only on React Native; Android falls back to left.
  */
-export type TextAlign = "start" | "center" | "end" | "justify";
+export type TextAlign = 'start' | 'center' | 'end' | 'justify';
 
 /**
  * Semantic foreground color preset.
  */
-export type TextColor = "default" | "muted";
+export type TextColor = 'default' | 'muted';
 
 /**
  * Font weight override, applied independently of the `type` variant.
  */
-export type TextWeight = "normal" | "medium" | "semibold" | "bold";
+export type TextWeight = 'normal' | 'medium' | 'semibold' | 'bold';
 
 /**
  * Props for the Text component root
@@ -71,26 +80,26 @@ export interface TextRootProps extends RNTextProps {
 /**
  * Props for Text.Heading sub-component
  */
-export interface TextHeadingProps extends Omit<TextRootProps, "type"> {
+export interface TextHeadingProps extends Omit<TextRootProps, 'type'> {
   /**
    * Heading level, restricted to heading types
    * @default 'h1'
    */
-  type?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  type?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
 /**
  * Props for Text.Paragraph sub-component
  */
-export interface TextParagraphProps extends Omit<TextRootProps, "type"> {
+export interface TextParagraphProps extends Omit<TextRootProps, 'type'> {
   /**
    * Paragraph type, restricted to body types
    * @default 'body'
    */
-  type?: "body" | "body-sm" | "body-xs";
+  type?: 'body' | 'body-sm' | 'body-xs';
 }
 
 /**
  * Props for Text.Code sub-component
  */
-export interface TextCodeProps extends Omit<TextRootProps, "type"> {}
+export interface TextCodeProps extends Omit<TextRootProps, 'type'> {}

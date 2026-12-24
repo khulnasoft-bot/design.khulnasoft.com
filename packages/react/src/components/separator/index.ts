@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {SeparatorRoot} from "./separator";
+import { SeparatorRoot } from './separator';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type Separator = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SeparatorRoot};
+export { SeparatorRoot };
 
-export type {SeparatorRootProps, SeparatorRootProps as SeparatorProps} from "./separator";
+export type {
+  SeparatorRootProps,
+  SeparatorRootProps as SeparatorProps,
+} from './separator';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {separatorVariants} from "@khulnasoft/styles";
+export { separatorVariants } from '@khulnasoft/styles';
 
-export type {SeparatorVariants} from "@khulnasoft/styles";
+export type { SeparatorVariants } from '@khulnasoft/styles';

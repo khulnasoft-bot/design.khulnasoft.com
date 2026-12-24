@@ -2,7 +2,12 @@
 /* Every button is an outlined key cap: a hard bottom shadow that the button
    travels into while it is pressed. */
 
-:is(.arcade-light, .arcade-dark, [data-theme="arcade-light"], [data-theme="arcade-dark"]) {
+:is(
+  .arcade-light,
+  .arcade-dark,
+  [data-theme='arcade-light'],
+  [data-theme='arcade-dark']
+) {
   .button {
     /* A shadow utility (not raw box-shadow) so the focus ring still composes with it */
     @apply font-semibold shadow-[0_var(--arcade-depth)_0_0_var(--arcade-edge)];
@@ -16,7 +21,7 @@
 
     /* Replace the default scale with key travel. Both selectors, always. */
     &:active,
-    &[data-pressed="true"] {
+    &[data-pressed='true'] {
       @apply shadow-[0_0_0_0_var(--arcade-edge)];
       transform: none;
       translate: 0 var(--arcade-depth);
@@ -28,7 +33,7 @@
     @apply border-transparent shadow-none;
 
     &:active,
-    &[data-pressed="true"] {
+    &[data-pressed='true'] {
       @apply shadow-none;
       translate: none;
     }

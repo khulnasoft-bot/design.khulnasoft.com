@@ -22,4 +22,4 @@ export const DEFAULT_TOAST_TIMEOUT = 4000;
 export const DEFAULT_EXIT_DURATION = 300;
 
 // Modifiers match KeyboardEvent boolean props; other keys match event.code.
-export const DEFAULT_HOTKEY: string[] = ["altKey", "KeyT"];
+export const DEFAULT_HOTKEY: string[] = ['altKey', 'KeyT'];

@@ -1,6 +1,6 @@
-import React from "react";
-import type {ReactChild} from "../types";
-import {getElementByDisplayName} from "./get-element-by-display-name";
+import React from 'react';
+import type { ReactChild } from '../types';
+import { getElementByDisplayName } from './get-element-by-display-name';
 
 export const getElementWithDefault = (
   children: React.ReactNode,

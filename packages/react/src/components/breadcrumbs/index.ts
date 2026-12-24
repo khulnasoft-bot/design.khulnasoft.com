@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {BreadcrumbsItem, BreadcrumbsRoot} from "./breadcrumbs";
+import { BreadcrumbsItem, BreadcrumbsRoot } from './breadcrumbs';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,17 +19,17 @@ export type Breadcrumbs = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {BreadcrumbsRoot, BreadcrumbsItem};
+export { BreadcrumbsRoot, BreadcrumbsItem };
 
 export type {
   BreadcrumbsRootProps,
   BreadcrumbsRootProps as BreadcrumbsProps,
   BreadcrumbsItemProps,
-} from "./breadcrumbs";
+} from './breadcrumbs';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {breadcrumbsVariants} from "@khulnasoft/styles";
+export { breadcrumbsVariants } from '@khulnasoft/styles';
 
-export type {BreadcrumbsVariants} from "@khulnasoft/styles";
+export type { BreadcrumbsVariants } from '@khulnasoft/styles';

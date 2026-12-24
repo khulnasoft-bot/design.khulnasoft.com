@@ -18,13 +18,13 @@
   /* Cursor */
   cursor: var(--cursor-interactive);
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply pointer-events-none w-fit max-w-full min-w-0 select-none;
     /* Let a long unbroken word wrap inside the item instead of overflowing it */
     overflow-wrap: break-word;
   }
 
-  [data-slot="description"] {
+  [data-slot='description'] {
     @apply pointer-events-none text-wrap select-none;
   }
 
@@ -34,7 +34,7 @@
   }
 
   /* Let a wrapper around the label (e.g. label + description column) shrink so the label can wrap */
-  > :has([data-slot="label"]) {
+  > :has([data-slot='label']) {
     @apply min-w-0;
   }
 
@@ -47,36 +47,36 @@
      React Aria always sets data-focused when it owns the item, so the native
      fallback is scoped to consumers rendering this class outside React Aria. */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Focus state */
   &:focus,
-  &[data-focus="true"] {
+  &[data-focus='true'] {
   }
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.98);
   }
 
   /* Hover state */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default;
     }
   }
 
   /* Selected state */
-  &[aria-selected="true"],
-  &[data-selected="true"] {
+  &[aria-selected='true'],
+  &[data-selected='true'] {
   }
 
   /* Disabled state */
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -94,7 +94,7 @@
   @apply transition duration-250 motion-reduce:transition-none;
 
   /* Checkmark SVG indicator */
-  [data-slot="list-box-item-indicator--checkmark"] {
+  [data-slot='list-box-item-indicator--checkmark'] {
     @apply size-2.5;
 
     /**
@@ -103,8 +103,10 @@
     @apply transition-all duration-300 motion-reduce:transition-none;
   }
 
-  .list-box-item[aria-selected="true"] [data-slot="list-box-item-indicator--checkmark"],
-  .list-box-item[data-selected="true"] [data-slot="list-box-item-indicator--checkmark"] {
+  .list-box-item[aria-selected='true']
+    [data-slot='list-box-item-indicator--checkmark'],
+  .list-box-item[data-selected='true']
+    [data-slot='list-box-item-indicator--checkmark'] {
     /**
      * Transitions
      * CRITICAL: motion-reduce must be AFTER transition for correct override specificity
@@ -124,7 +126,7 @@
     @apply text-danger;
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply text-danger;
   }
 }

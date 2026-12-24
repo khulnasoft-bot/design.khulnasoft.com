@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   SearchFieldClearButton,
@@ -6,7 +6,7 @@ import {
   SearchFieldInput,
   SearchFieldRoot,
   SearchFieldSearchIcon,
-} from "./search-field";
+} from './search-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -46,11 +46,11 @@ export type {
   SearchFieldInputProps,
   SearchFieldSearchIconProps,
   SearchFieldClearButtonProps,
-} from "./search-field";
+} from './search-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {searchFieldVariants} from "@khulnasoft/styles";
+export { searchFieldVariants } from '@khulnasoft/styles';
 
-export type {SearchFieldVariants} from "@khulnasoft/styles";
+export type { SearchFieldVariants } from '@khulnasoft/styles';

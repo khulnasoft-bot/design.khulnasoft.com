@@ -1,20 +1,20 @@
-import type {ViewProps, ViewStyle} from "react-native";
-import type {WithSpringConfig} from "react-native-reanimated";
-import type {KhulnasoftTextProps} from "../../helpers/internal/components/khulnasoft-text";
+import type { ViewProps, ViewStyle } from 'react-native';
+import type { WithSpringConfig } from 'react-native-reanimated';
+import type { KhulnasoftTextProps } from '../../helpers/internal/components/khulnasoft-text';
 import type {
   Animation,
   AnimationRootDisableAll,
   AnimationValue,
-} from "../../helpers/internal/types";
-import type {ElementSlots} from "../../helpers/internal/types/theme";
+} from '../../helpers/internal/types';
+import type { ElementSlots } from '../../helpers/internal/types/theme';
 import type {
   FillProps as PrimitiveFillProps,
   OutputProps as PrimitiveOutputProps,
   RootProps as PrimitiveRootProps,
   ThumbProps as PrimitiveThumbProps,
   TrackProps as PrimitiveTrackProps,
-} from "../../primitives/slider/slider.types";
-import type {OutputSlots, ThumbSlots} from "./slider.styles";
+} from '../../primitives/slider/slider.types';
+import type { OutputSlots, ThumbSlots } from './slider.styles';
 
 /**
  * Props for the Slider root component.
@@ -48,7 +48,7 @@ interface SliderOutputProps extends PrimitiveOutputProps {
   classNames?: ElementSlots<OutputSlots>;
 
   /** Props forwarded to the inner Text component when using the default text content */
-  textProps?: Omit<KhulnasoftTextProps, "children">;
+  textProps?: Omit<KhulnasoftTextProps, 'children'>;
 }
 
 /**

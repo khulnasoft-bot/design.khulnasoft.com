@@ -1,13 +1,13 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {DrawerFixture} from "./fixtures";
+import { DrawerFixture } from './fixtures';
 
-describe("Drawer SSR", () => {
-  it("renders without hydration mismatch when closed", async () => {
+describe('Drawer SSR', () => {
+  it('renders without hydration mismatch when closed', async () => {
     await ssrSmoke(<DrawerFixture />);
   });
 
-  it("renders without hydration mismatch when defaultOpen", async () => {
+  it('renders without hydration mismatch when defaultOpen', async () => {
     await ssrSmoke(<DrawerFixture defaultOpen />);
   });
 });

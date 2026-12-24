@@ -1,24 +1,24 @@
-"use client";
+'use client';
 
-import type {ComponentPropsWithRef} from "react";
+import type { ComponentPropsWithRef } from 'react';
 
-import React from "react";
-import {Form as FormPrimitive} from "react-aria-components/Form";
+import React from 'react';
+import { Form as FormPrimitive } from 'react-aria-components/Form';
 
 /* -------------------------------------------------------------------------------------------------
  * Form Root
  * -----------------------------------------------------------------------------------------------*/
 interface FormRootProps extends ComponentPropsWithRef<typeof FormPrimitive> {}
 
-const FormRoot = ({...props}: FormRootProps) => {
+const FormRoot = ({ ...props }: FormRootProps) => {
   return <FormPrimitive {...props} />;
 };
 
-FormRoot.displayName = "KhulnasoftUI.Form";
+FormRoot.displayName = 'KhulnasoftUI.Form';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {FormRoot};
+export { FormRoot };
 
-export type {FormRootProps};
+export type { FormRootProps };

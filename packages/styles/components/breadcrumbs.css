@@ -7,11 +7,11 @@
     @apply relative text-sm leading-5 font-medium text-muted no-underline opacity-100;
 
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply underline;
     }
 
-    &[data-current="true"] {
+    &[data-current='true'] {
       @apply text-link opacity-100;
     }
   }

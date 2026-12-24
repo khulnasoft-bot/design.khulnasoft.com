@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ReactNode } from 'react';
 
-import {fieldsetVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { fieldsetVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   ButtonContext,
   CheckboxGroupContext,
@@ -14,10 +14,10 @@ import {
   SliderContext,
   ToggleButtonContext,
   ToggleButtonGroupContext,
-} from "react-aria-components";
+} from 'react-aria-components';
 
-import {composeSlotClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import { composeSlotClassName } from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Fieldset Context
@@ -32,30 +32,33 @@ const FieldsetContext = createContext<FieldsetContext>({});
  * Fieldset Root
  * -----------------------------------------------------------------------------------------------*/
 interface FieldsetRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "fieldset",
+  E extends keyof React.JSX.IntrinsicElements = 'fieldset',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const FieldsetRoot = <E extends keyof React.JSX.IntrinsicElements = "fieldset">({
+const FieldsetRoot = <
+  E extends keyof React.JSX.IntrinsicElements = 'fieldset',
+>({
   children,
   className,
   ...props
-}: FieldsetRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof FieldsetRootProps<E>>) => {
+}: FieldsetRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof FieldsetRootProps<E>>) => {
   const slots = React.useMemo(() => fieldsetVariants({}), []);
 
   // Mirror native `<fieldset disabled>` as `data-disabled="true"` so the
   // existing `[data-disabled="true"] .label` (and similar) ancestor selectors
   // cascade disabled styling to descendant fields, just like a direct
   // `isDisabled` prop on TextField/Checkbox/etc. would.
-  const isDisabled = "disabled" in props && props.disabled === true;
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const isDisabled = 'disabled' in props && props.disabled === true;
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <FieldsetContext value={contextValue}>
       <dom.fieldset
-        className={slots?.base({className})}
+        className={slots?.base({ className })}
         data-disabled={isDisabled || undefined}
         data-slot="fieldset"
         {...(props as any)}
@@ -77,13 +80,13 @@ const FieldsetRoot = <E extends keyof React.JSX.IntrinsicElements = "fieldset">(
           //    keeps returning `isDisabled: false`.
           <Provider
             values={[
-              [ButtonContext, {isDisabled: true}],
-              [CheckboxGroupContext, {isDisabled: true}],
-              [LinkContext, {isDisabled: true}],
-              [RadioGroupContext, {isDisabled: true}],
-              [SliderContext, {isDisabled: true}],
-              [ToggleButtonContext, {isDisabled: true}],
-              [ToggleButtonGroupContext, {isDisabled: true}],
+              [ButtonContext, { isDisabled: true }],
+              [CheckboxGroupContext, { isDisabled: true }],
+              [LinkContext, { isDisabled: true }],
+              [RadioGroupContext, { isDisabled: true }],
+              [SliderContext, { isDisabled: true }],
+              [ToggleButtonContext, { isDisabled: true }],
+              [ToggleButtonGroupContext, { isDisabled: true }],
             ]}
           >
             {children}
@@ -96,23 +99,26 @@ const FieldsetRoot = <E extends keyof React.JSX.IntrinsicElements = "fieldset">(
   );
 };
 
-FieldsetRoot.displayName = "KhulnasoftUI.Fieldset";
+FieldsetRoot.displayName = 'KhulnasoftUI.Fieldset';
 
 /* -------------------------------------------------------------------------------------------------
  * Fieldset Legend
  * -----------------------------------------------------------------------------------------------*/
 interface FieldsetLegendProps<
-  E extends keyof React.JSX.IntrinsicElements = "legend",
+  E extends keyof React.JSX.IntrinsicElements = 'legend',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const FieldsetLegend = <E extends keyof React.JSX.IntrinsicElements = "legend">({
+const FieldsetLegend = <
+  E extends keyof React.JSX.IntrinsicElements = 'legend',
+>({
   className,
   ...props
-}: FieldsetLegendProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof FieldsetLegendProps<E>>) => {
-  const {slots} = use(FieldsetContext);
+}: FieldsetLegendProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof FieldsetLegendProps<E>>) => {
+  const { slots } = use(FieldsetContext);
 
   return (
     <dom.legend
@@ -123,23 +129,24 @@ const FieldsetLegend = <E extends keyof React.JSX.IntrinsicElements = "legend">(
   );
 };
 
-FieldsetLegend.displayName = "KhulnasoftUI.Fieldset.Legend";
+FieldsetLegend.displayName = 'KhulnasoftUI.Fieldset.Legend';
 
 /* -------------------------------------------------------------------------------------------------
  * Field Group
  * -----------------------------------------------------------------------------------------------*/
 interface FieldGroupProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const FieldGroup = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const FieldGroup = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...rest
-}: FieldGroupProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof FieldGroupProps<E>>) => {
-  const {slots} = use(FieldsetContext);
+}: FieldGroupProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof FieldGroupProps<E>>) => {
+  const { slots } = use(FieldsetContext);
 
   return (
     <dom.div
@@ -150,25 +157,25 @@ const FieldGroup = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-FieldGroup.displayName = "KhulnasoftUI.Fieldset.Group";
+FieldGroup.displayName = 'KhulnasoftUI.Fieldset.Group';
 
 /* -------------------------------------------------------------------------------------------------
  * Field Actions
  * -----------------------------------------------------------------------------------------------*/
 interface FieldsetActionsProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const FieldsetActions = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const FieldsetActions = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...rest
 }: FieldsetActionsProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof FieldsetActionsProps<E>>) => {
-  const {slots} = use(FieldsetContext);
+  const { slots } = use(FieldsetContext);
 
   return (
     <dom.div
@@ -181,11 +188,16 @@ const FieldsetActions = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-FieldsetActions.displayName = "KhulnasoftUI.Fieldset.Actions";
+FieldsetActions.displayName = 'KhulnasoftUI.Fieldset.Actions';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {FieldsetRoot, FieldsetLegend, FieldGroup, FieldsetActions};
+export { FieldsetRoot, FieldsetLegend, FieldGroup, FieldsetActions };
 
-export type {FieldsetRootProps, FieldsetLegendProps, FieldGroupProps, FieldsetActionsProps};
+export type {
+  FieldsetRootProps,
+  FieldsetLegendProps,
+  FieldGroupProps,
+  FieldsetActionsProps,
+};

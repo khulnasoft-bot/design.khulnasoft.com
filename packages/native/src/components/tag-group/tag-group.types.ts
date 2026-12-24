@@ -1,16 +1,16 @@
-import type {TextProps, ViewProps} from "react-native";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import type * as TagGroupPrimitivesTypes from "../../primitives/tag-group/tag-group.types";
+import type { TextProps, ViewProps } from 'react-native';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import type * as TagGroupPrimitivesTypes from '../../primitives/tag-group/tag-group.types';
 
 /**
  * Size variants for TagGroup tags
  */
-export type TagGroupSize = "sm" | "md" | "lg";
+export type TagGroupSize = 'sm' | 'md' | 'lg';
 
 /**
  * Visual variant for TagGroup tags
  */
-export type TagGroupVariant = "default" | "surface";
+export type TagGroupVariant = 'default' | 'surface';
 
 /**
  * Render props passed to TagGroup.Item's render function children
@@ -26,7 +26,10 @@ export interface TagRenderProps {
  * Props for the TagGroup root component.
  * Wraps the primitive Root with size, variant, and animation support.
  */
-export interface TagGroupProps extends Omit<TagGroupPrimitivesTypes.RootProps, "asChild"> {
+export interface TagGroupProps extends Omit<
+  TagGroupPrimitivesTypes.RootProps,
+  'asChild'
+> {
   /** Size of all tags in the group @default "md" */
   size?: TagGroupSize;
 
@@ -76,10 +79,11 @@ export type TagGroupItemBackgroundProps = ViewProps & {
  */
 export interface TagGroupItemProps extends Omit<
   TagGroupPrimitivesTypes.ItemProps,
-  "asChild" | "children"
+  'asChild' | 'children'
 > {
   /** Tag content: string, elements, or a render function receiving TagRenderProps */
-  children?: React.ReactNode | ((renderProps: TagRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((renderProps: TagRenderProps) => React.ReactNode);
 
   /** Additional CSS classes for the tag */
   className?: string;
@@ -124,7 +128,7 @@ export interface TagRemoveButtonIconProps {
  */
 export interface TagGroupItemRemoveButtonProps extends Omit<
   TagGroupPrimitivesTypes.RemoveButtonProps,
-  "asChild"
+  'asChild'
 > {
   /** Custom icon or content for the remove button */
   children?: React.ReactNode;

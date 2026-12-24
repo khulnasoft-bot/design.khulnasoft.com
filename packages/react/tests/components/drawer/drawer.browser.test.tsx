@@ -1,11 +1,11 @@
-import {render} from "@khulnasoft/testing/browser";
-import {isDocumentScrollLocked} from "@khulnasoft/testing/helpers";
-import {page, userEvent} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { isDocumentScrollLocked } from '@khulnasoft/testing/helpers';
+import { page, userEvent } from 'vitest/browser';
 
-import {DrawerFixture} from "./fixtures";
+import { DrawerFixture } from './fixtures';
 
 // The exit transition lives in CSS; Vite Tailwind compiles `@/styles.css`.
-import "@/styles.css";
+import '@/styles.css';
 
 const renderDrawer = () => render(<DrawerFixture />);
 
@@ -15,8 +15,8 @@ const runningAnimations = (dialog: HTMLElement) => {
   return dialog.getAnimations().length + (content?.getAnimations().length ?? 0);
 };
 
-describe("Drawer (browser)", () => {
-  it("runs the enter animation when the drawer opens", async () => {
+describe('Drawer (browser)', () => {
+  it('runs the enter animation when the drawer opens', async () => {
     await render(<DrawerFixture placement="bottom" />);
 
     const names: string[] = [];
@@ -35,23 +35,23 @@ describe("Drawer (browser)", () => {
     };
 
     requestAnimationFrame(tick);
-    await page.getByRole("button", {name: "Open Drawer"}).click();
+    await page.getByRole('button', { name: 'Open Drawer' }).click();
     await new Promise((resolve) => setTimeout(resolve, 300));
 
-    expect(names).toContain("khulnasoftui-drawer-enter-bottom");
+    expect(names).toContain('khulnasoftui-drawer-enter-bottom');
 
-    const dialog = page.getByRole("dialog").element() as HTMLElement;
+    const dialog = page.getByRole('dialog').element() as HTMLElement;
 
-    await expect.poll(() => getComputedStyle(dialog).translate).toBe("0px");
+    await expect.poll(() => getComputedStyle(dialog).translate).toBe('0px');
   });
 
-  it.each(["pointercancel", "lostpointercapture"])(
-    "supports recovery after %s interrupts a drag",
+  it.each(['pointercancel', 'lostpointercapture'])(
+    'supports recovery after %s interrupts a drag',
     async (eventType) => {
       await render(<DrawerFixture placement="bottom" />);
-      await page.getByRole("button", {name: "Open Drawer"}).click();
+      await page.getByRole('button', { name: 'Open Drawer' }).click();
 
-      const dialog = page.getByRole("dialog");
+      const dialog = page.getByRole('dialog');
       const element = dialog.element() as HTMLElement;
 
       await expect.poll(() => runningAnimations(element)).toBe(0);
@@ -66,7 +66,7 @@ describe("Drawer (browser)", () => {
             clientY: rect.top + 8 + offset,
             isPrimary: true,
             pointerId: 1,
-            pointerType: "touch",
+            pointerType: 'touch',
           }),
         );
 
@@ -74,35 +74,37 @@ describe("Drawer (browser)", () => {
       element.setPointerCapture = () => {};
       element.releasePointerCapture = () => {};
 
-      dispatch("pointerdown", 0);
-      dispatch("pointermove", 40);
+      dispatch('pointerdown', 0);
+      dispatch('pointermove', 40);
       expect(element.getBoundingClientRect().top).toBeCloseTo(rect.top + 40);
       dispatch(eventType, 40);
 
-      await expect.poll(() => element.getBoundingClientRect().top).toBeCloseTo(rect.top);
-      await expect.poll(() => element.style.transition).toBe("");
+      await expect
+        .poll(() => element.getBoundingClientRect().top)
+        .toBeCloseTo(rect.top);
+      await expect.poll(() => element.style.transition).toBe('');
       await expect.element(dialog).toBeInTheDocument();
 
       // Events from the cancelled gesture cannot move or dismiss the drawer.
-      dispatch("pointermove", rect.height);
-      dispatch("pointerup", rect.height);
+      dispatch('pointermove', rect.height);
+      dispatch('pointerup', rect.height);
       expect(element.getBoundingClientRect().top).toBeCloseTo(rect.top);
       await expect.element(dialog).toBeInTheDocument();
 
       // A fresh gesture still works, and its normal capture release must not cancel dismissal.
-      dispatch("pointerdown", 0);
-      dispatch("pointermove", rect.height);
-      dispatch("pointerup", rect.height);
-      dispatch("lostpointercapture", rect.height);
+      dispatch('pointerdown', 0);
+      dispatch('pointermove', rect.height);
+      dispatch('pointerup', rect.height);
+      dispatch('lostpointercapture', rect.height);
       await expect.element(dialog).not.toBeInTheDocument();
     },
   );
 
-  it("supports an in-progress drag when a child loses pointer capture", async () => {
+  it('supports an in-progress drag when a child loses pointer capture', async () => {
     await render(<DrawerFixture placement="bottom" />);
-    await page.getByRole("button", {name: "Open Drawer"}).click();
+    await page.getByRole('button', { name: 'Open Drawer' }).click();
 
-    const dialog = page.getByRole("dialog");
+    const dialog = page.getByRole('dialog');
     const element = dialog.element() as HTMLElement;
 
     await expect.poll(() => runningAnimations(element)).toBe(0);
@@ -121,7 +123,7 @@ describe("Drawer (browser)", () => {
           clientY: rect.top + 8 + offset,
           isPrimary: true,
           pointerId: 1,
-          pointerType: "touch",
+          pointerType: 'touch',
         }),
       );
 
@@ -129,29 +131,29 @@ describe("Drawer (browser)", () => {
     element.setPointerCapture = () => {};
     element.releasePointerCapture = () => {};
 
-    dispatch(element, "pointerdown", 0);
-    dispatch(element, "pointermove", 40);
+    dispatch(element, 'pointerdown', 0);
+    dispatch(element, 'pointermove', 40);
     expect(element.getBoundingClientRect().top).toBeCloseTo(rect.top + 40);
 
     // Taking capture fires lostpointercapture on the hit child first. That must not abort the drag.
-    dispatch(header as HTMLElement, "lostpointercapture", 40);
+    dispatch(header as HTMLElement, 'lostpointercapture', 40);
 
     expect(element.getBoundingClientRect().top).toBeCloseTo(rect.top + 40);
-    expect(element.style.transform).toBe("translateY(40px)");
+    expect(element.style.transform).toBe('translateY(40px)');
 
-    dispatch(element, "pointermove", 80);
+    dispatch(element, 'pointermove', 80);
     expect(element.getBoundingClientRect().top).toBeCloseTo(rect.top + 80);
     await expect.element(dialog).toBeInTheDocument();
   });
 
-  it("supports focus trap, scroll lock, and Escape focus restore", async () => {
+  it('supports focus trap, scroll lock, and Escape focus restore', async () => {
     await renderDrawer();
 
-    const trigger = page.getByRole("button", {name: "Open Drawer"});
+    const trigger = page.getByRole('button', { name: 'Open Drawer' });
 
     await trigger.click();
 
-    const dialog = page.getByRole("dialog");
+    const dialog = page.getByRole('dialog');
 
     await expect.element(dialog).toBeInTheDocument();
     expect(isDocumentScrollLocked()).toBe(true);
@@ -160,19 +162,19 @@ describe("Drawer (browser)", () => {
     await userEvent.tab();
     expect(dialog.element().contains(document.activeElement)).toBe(true);
 
-    await userEvent.keyboard("{Escape}");
+    await userEvent.keyboard('{Escape}');
 
     await expect.element(dialog).not.toBeInTheDocument();
     expect(isDocumentScrollLocked()).toBe(false);
     await expect.element(trigger).toHaveFocus();
   });
 
-  it("runs the exit transition after a swipe-to-dismiss", async () => {
+  it('runs the exit transition after a swipe-to-dismiss', async () => {
     await render(<DrawerFixture placement="bottom" />);
 
-    await page.getByRole("button", {name: "Open Drawer"}).click();
+    await page.getByRole('button', { name: 'Open Drawer' }).click();
 
-    const dialog = page.getByRole("dialog");
+    const dialog = page.getByRole('dialog');
 
     await expect.element(dialog).toBeInTheDocument();
 
@@ -184,7 +186,8 @@ describe("Drawer (browser)", () => {
     const rect = element.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const startY = rect.top + 8;
-    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const wait = (ms: number) =>
+      new Promise((resolve) => setTimeout(resolve, ms));
     const dispatch = (type: string, y: number) =>
       element.dispatchEvent(
         new PointerEvent(type, {
@@ -194,7 +197,7 @@ describe("Drawer (browser)", () => {
           clientY: y,
           isPrimary: true,
           pointerId: 1,
-          pointerType: "touch",
+          pointerType: 'touch',
         }),
       );
 
@@ -202,13 +205,13 @@ describe("Drawer (browser)", () => {
     element.setPointerCapture = () => {};
     element.releasePointerCapture = () => {};
 
-    dispatch("pointerdown", startY);
-    dispatch("pointermove", startY + 40);
+    dispatch('pointerdown', startY);
+    dispatch('pointermove', startY + 40);
     await wait(20);
-    dispatch("pointermove", startY + rect.height);
+    dispatch('pointermove', startY + rect.height);
     // A real finger rests for at least a frame before lifting.
     await wait(50);
-    dispatch("pointerup", startY + rect.height);
+    dispatch('pointerup', startY + rect.height);
 
     // `transition: none` is applied while dragging. If it outlives the drag, no transition
     // runs on exit and the drawer unmounts without sliding out.
@@ -216,7 +219,10 @@ describe("Drawer (browser)", () => {
       .poll(() =>
         element
           .getAnimations()
-          .some((animation) => (animation as CSSTransition).transitionProperty === "translate"),
+          .some(
+            (animation) =>
+              (animation as CSSTransition).transitionProperty === 'translate',
+          ),
       )
       .toBe(true);
 

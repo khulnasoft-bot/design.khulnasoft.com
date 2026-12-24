@@ -1,13 +1,13 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from 'react';
 
-import {render} from "@khulnasoft/testing/browser";
+import { render } from '@khulnasoft/testing/browser';
 
-import {Checkbox} from "@/components/checkbox";
-import {InputGroup} from "@/components/input-group";
-import {Label} from "@/components/label";
-import {TextField} from "@/components/textfield";
+import { Checkbox } from '@/components/checkbox';
+import { InputGroup } from '@/components/input-group';
+import { Label } from '@/components/label';
+import { TextField } from '@/components/textfield';
 
-import "@/styles.css";
+import '@/styles.css';
 
 const fixture = (suffix: ReactNode) => (
   <TextField aria-label="Amount">
@@ -21,7 +21,9 @@ const fixture = (suffix: ReactNode) => (
 
 /** The parts of the group's settled computed style that the focus state changes. */
 const focusStyleOf = async (element: Element) => {
-  await Promise.all(element.getAnimations().map((animation) => animation.finished));
+  await Promise.all(
+    element.getAnimations().map((animation) => animation.finished),
+  );
   const style = getComputedStyle(element);
 
   return {
@@ -32,19 +34,23 @@ const focusStyleOf = async (element: Element) => {
   };
 };
 
-describe("InputGroup (browser)", () => {
-  describe("focus state", () => {
+describe('InputGroup (browser)', () => {
+  describe('focus state', () => {
     it("renders the focus state when the group's own input is focused", async () => {
-      await render(fixture("USD"));
+      await render(fixture('USD'));
       const group = document.querySelector('[data-slot="input-group"]')!;
       const idle = await focusStyleOf(group);
 
-      (document.querySelector('[data-slot="input-group-input"]') as HTMLInputElement).focus();
+      (
+        document.querySelector(
+          '[data-slot="input-group-input"]',
+        ) as HTMLInputElement
+      ).focus();
 
       expect(await focusStyleOf(group)).not.toEqual(idle);
     });
 
-    it("renders no focus state when an input inside the suffix is focused", async () => {
+    it('renders no focus state when an input inside the suffix is focused', async () => {
       await render(
         fixture(
           <Checkbox>

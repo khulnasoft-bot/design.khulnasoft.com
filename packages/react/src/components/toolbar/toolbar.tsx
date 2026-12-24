@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import type {ToolbarVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { ToolbarVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {toolbarVariants} from "@khulnasoft/styles";
-import React from "react";
-import {SeparatorContext} from "react-aria-components/Separator";
-import {ToggleButtonGroupContext} from "react-aria-components/ToggleButtonGroup";
-import {Toolbar as ToolbarPrimitive} from "react-aria-components/Toolbar";
+import { toolbarVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { SeparatorContext } from 'react-aria-components/Separator';
+import { ToggleButtonGroupContext } from 'react-aria-components/ToggleButtonGroup';
+import { Toolbar as ToolbarPrimitive } from 'react-aria-components/Toolbar';
 
-import {useResolvedClassName} from "../../utils";
+import { useResolvedClassName } from '../../utils';
 
 /* -------------------------------------------------------------------------------------------------
  * Toolbar Root
@@ -21,18 +21,20 @@ const ToolbarRoot = ({
   children,
   className,
   isAttached,
-  orientation = "horizontal",
+  orientation = 'horizontal',
   ...props
 }: ToolbarRootProps) => {
   const styles = React.useMemo(
-    () => toolbarVariants({isAttached, orientation}),
+    () => toolbarVariants({ isAttached, orientation }),
     [isAttached, orientation],
   );
 
   return (
-    <ToggleButtonGroupContext.Provider value={{orientation}}>
+    <ToggleButtonGroupContext.Provider value={{ orientation }}>
       <SeparatorContext.Provider
-        value={{orientation: orientation === "horizontal" ? "vertical" : "horizontal"}}
+        value={{
+          orientation: orientation === 'horizontal' ? 'vertical' : 'horizontal',
+        }}
       >
         <ToolbarPrimitive
           className={useResolvedClassName(className, styles)}
@@ -47,10 +49,10 @@ const ToolbarRoot = ({
   );
 };
 
-ToolbarRoot.displayName = "KhulnasoftUI.Toolbar";
+ToolbarRoot.displayName = 'KhulnasoftUI.Toolbar';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ToolbarRoot};
-export type {ToolbarRootProps};
+export { ToolbarRoot };
+export type { ToolbarRootProps };

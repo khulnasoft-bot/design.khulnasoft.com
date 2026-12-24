@@ -2,9 +2,13 @@ import {
   KHULNASOFTUI_PLUGIN,
   KHULNASOFTUI_PREFIX,
   NEXTUI_PLUGIN,
-  NEXTUI_PREFIX
+  NEXTUI_PREFIX,
 } from '../../../constants/prefix';
-import {getStore, updateAffectedFiles, writeFileAndUpdateStore} from '../../store';
+import {
+  getStore,
+  updateAffectedFiles,
+  writeFileAndUpdateStore,
+} from '../../store';
 
 export function migrateLeftFiles(files: string[]) {
   for (const file of files) {

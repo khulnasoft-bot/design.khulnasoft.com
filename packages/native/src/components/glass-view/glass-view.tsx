@@ -1,21 +1,23 @@
-import {forwardRef} from "react";
-import {Platform, View} from "react-native";
-import {useUniwind, withUniwind} from "uniwind";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {useLibraryTheme} from "../../helpers/internal/hooks";
-import type {ViewRef} from "../../helpers/internal/types";
-import ExpoBlur from "../../optional/expo-blur";
+import { forwardRef } from 'react';
+import { Platform, View } from 'react-native';
+import { useUniwind, withUniwind } from 'uniwind';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { useLibraryTheme } from '../../helpers/internal/hooks';
+import type { ViewRef } from '../../helpers/internal/types';
+import ExpoBlur from '../../optional/expo-blur';
 import {
   DEFAULT_FALLBACK_COLOR,
   DEFAULT_INTENSITY,
   DISPLAY_NAME,
   GLASS_THEME_VALUE,
-} from "./glass-view.constants";
-import {glassViewClassNames} from "./glass-view.styles";
-import type {GlassViewProps} from "./glass-view.types";
-import {flattenColorOverBackground} from "./glass-view.utils";
+} from './glass-view.constants';
+import { glassViewClassNames } from './glass-view.styles';
+import type { GlassViewProps } from './glass-view.types';
+import { flattenColorOverBackground } from './glass-view.utils';
 
-const StyledExpoBlurView = ExpoBlur ? withUniwind(ExpoBlur.BlurView) : undefined;
+const StyledExpoBlurView = ExpoBlur
+  ? withUniwind(ExpoBlur.BlurView)
+  : undefined;
 
 /**
  * Returns `true` when the active library theme (the `--theme` CSS variable)
@@ -51,13 +53,16 @@ const GlassView = forwardRef<ViewRef, GlassViewProps>((props, ref) => {
     ...restProps
   } = props;
 
-  const {theme} = useUniwind();
-  const [tokenColor, backgroundColor] = useThemeColor([fallbackColor, "background"]);
+  const { theme } = useUniwind();
+  const [tokenColor, backgroundColor] = useThemeColor([
+    fallbackColor,
+    'background',
+  ]);
 
-  const rootClassName = glassViewClassNames.root({className});
+  const rootClassName = glassViewClassNames.root({ className });
 
-  if (Platform.OS === "ios" && StyledExpoBlurView && !forceFallbackColor) {
-    const resolvedTint = tint ?? (theme.endsWith("dark") ? "dark" : "light");
+  if (Platform.OS === 'ios' && StyledExpoBlurView && !forceFallbackColor) {
+    const resolvedTint = tint ?? (theme.endsWith('dark') ? 'dark' : 'light');
 
     return (
       <StyledExpoBlurView
@@ -73,13 +78,16 @@ const GlassView = forwardRef<ViewRef, GlassViewProps>((props, ref) => {
     );
   }
 
-  const flattenedBackgroundColor = flattenColorOverBackground(tokenColor, backgroundColor);
+  const flattenedBackgroundColor = flattenColorOverBackground(
+    tokenColor,
+    backgroundColor,
+  );
 
   return (
     <View
       ref={ref}
       className={rootClassName}
-      style={[{backgroundColor: flattenedBackgroundColor}, style]}
+      style={[{ backgroundColor: flattenedBackgroundColor }, style]}
       {...restProps}
     >
       {children}

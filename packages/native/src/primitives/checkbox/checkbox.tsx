@@ -1,8 +1,16 @@
-import {createContext, forwardRef, useContext} from "react";
-import {type GestureResponderEvent, Pressable, View} from "react-native";
-import type {PressableRef, SlottablePressableProps} from "../../helpers/internal/types";
-import * as Slot from "../slot";
-import type {IndicatorProps, IndicatorRef, RootProps, RootRef} from "./checkbox.types";
+import { createContext, forwardRef, useContext } from 'react';
+import { type GestureResponderEvent, Pressable, View } from 'react-native';
+import type {
+  PressableRef,
+  SlottablePressableProps,
+} from '../../helpers/internal/types';
+import * as Slot from '../slot';
+import type {
+  IndicatorProps,
+  IndicatorRef,
+  RootProps,
+  RootRef,
+} from './checkbox.types';
 
 interface RootContext extends RootProps {
   nativeID?: string;
@@ -12,7 +20,14 @@ const CheckboxContext = createContext<RootContext | null>(null);
 
 const Root = forwardRef<RootRef, RootProps>(
   (
-    {isDisabled = false, isSelected, onSelectedChange, isInvalid = false, nativeID, ...props},
+    {
+      isDisabled = false,
+      isSelected,
+      onSelectedChange,
+      isInvalid = false,
+      nativeID,
+      ...props
+    },
     ref,
   ) => {
     return (
@@ -31,13 +46,13 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.Checkbox.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Checkbox.Root';
 
 function useCheckboxContext() {
   const context = useContext(CheckboxContext);
   if (!context) {
     throw new Error(
-      "Checkbox compound components cannot be rendered outside the Checkbox component",
+      'Checkbox compound components cannot be rendered outside the Checkbox component',
     );
   }
   return context;
@@ -46,8 +61,9 @@ function useCheckboxContext() {
 // --------------------------------------------------
 
 const Trigger = forwardRef<PressableRef, SlottablePressableProps>(
-  ({asChild, onPress: onPressProp, ...props}, ref) => {
-    const {isDisabled, isSelected, onSelectedChange, nativeID} = useCheckboxContext();
+  ({ asChild, onPress: onPressProp, ...props }, ref) => {
+    const { isDisabled, isSelected, onSelectedChange, nativeID } =
+      useCheckboxContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (isDisabled) return;
@@ -77,25 +93,27 @@ const Trigger = forwardRef<PressableRef, SlottablePressableProps>(
   },
 );
 
-Trigger.displayName = "KhulnasoftUINative.Primitive.Checkbox.Trigger";
+Trigger.displayName = 'KhulnasoftUINative.Primitive.Checkbox.Trigger';
 
 // --------------------------------------------------
 
-const Indicator = forwardRef<IndicatorRef, IndicatorProps>(({asChild, ...props}, ref) => {
-  const {isSelected, isDisabled} = useCheckboxContext();
+const Indicator = forwardRef<IndicatorRef, IndicatorProps>(
+  ({ asChild, ...props }, ref) => {
+    const { isSelected, isDisabled } = useCheckboxContext();
 
-  const Component = asChild ? Slot.View : View;
-  return (
-    <Component
-      ref={ref}
-      aria-disabled={isDisabled}
-      aria-hidden={!isSelected}
-      role={"presentation"}
-      {...props}
-    />
-  );
-});
+    const Component = asChild ? Slot.View : View;
+    return (
+      <Component
+        ref={ref}
+        aria-disabled={isDisabled}
+        aria-hidden={!isSelected}
+        role={'presentation'}
+        {...props}
+      />
+    );
+  },
+);
 
-Indicator.displayName = "KhulnasoftUINative.Primitive.Checkbox.Indicator";
+Indicator.displayName = 'KhulnasoftUINative.Primitive.Checkbox.Indicator';
 
-export {Indicator, Root, useCheckboxContext};
+export { Indicator, Root, useCheckboxContext };

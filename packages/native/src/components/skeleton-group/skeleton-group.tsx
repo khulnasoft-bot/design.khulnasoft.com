@@ -1,27 +1,37 @@
-import React, {useMemo, type PropsWithChildren} from "react";
+import React, { useMemo, type PropsWithChildren } from 'react';
 
-import {View} from "react-native";
-import {createContext} from "../../helpers/internal/utils";
-import Skeleton from "../skeleton/skeleton";
-import {DISPLAY_NAME} from "./skeleton-group.constants";
-import {skeletonGroupClassNames} from "./skeleton-group.styles";
+import { View } from 'react-native';
+import { createContext } from '../../helpers/internal/utils';
+import Skeleton from '../skeleton/skeleton';
+import { DISPLAY_NAME } from './skeleton-group.constants';
+import { skeletonGroupClassNames } from './skeleton-group.styles';
 import type {
   SkeletonGroupContextValue,
   SkeletonGroupItemProps,
   SkeletonGroupRootProps,
-} from "./skeleton-group.types";
+} from './skeleton-group.types';
 
-const [SkeletonGroupProvider, useSkeletonGroupContext] = createContext<SkeletonGroupContextValue>({
-  name: "SkeletonGroupContext",
-  errorMessage: "useSkeletonGroupContext: must be used within a SkeletonGroup",
-});
+const [SkeletonGroupProvider, useSkeletonGroupContext] =
+  createContext<SkeletonGroupContextValue>({
+    name: 'SkeletonGroupContext',
+    errorMessage:
+      'useSkeletonGroupContext: must be used within a SkeletonGroup',
+  });
 
 // --------------------------------------------------
 
-const SkeletonGroupRoot: React.FC<PropsWithChildren<SkeletonGroupRootProps>> = (props) => {
-  const {children, className, style, isSkeletonOnly = false, ...restProps} = props;
+const SkeletonGroupRoot: React.FC<PropsWithChildren<SkeletonGroupRootProps>> = (
+  props,
+) => {
+  const {
+    children,
+    className,
+    style,
+    isSkeletonOnly = false,
+    ...restProps
+  } = props;
 
-  const rootClassName = skeletonGroupClassNames.root({className});
+  const rootClassName = skeletonGroupClassNames.root({ className });
 
   const contextValue = useMemo<SkeletonGroupContextValue>(
     () => ({
@@ -81,4 +91,4 @@ const SkeletonGroup = Object.assign(SkeletonGroupRoot, {
 });
 
 export default SkeletonGroup;
-export {useSkeletonGroupContext};
+export { useSkeletonGroupContext };

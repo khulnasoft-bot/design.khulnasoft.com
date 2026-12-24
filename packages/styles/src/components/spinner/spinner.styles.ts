@@ -1,26 +1,26 @@
-import type {VariantProps} from "tailwind-variants";
+import type { VariantProps } from 'tailwind-variants';
 
-import {tv} from "tailwind-variants";
+import { tv } from 'tailwind-variants';
 
 export const spinnerVariants = tv({
-  base: "spinner",
+  base: 'spinner',
   defaultVariants: {
-    color: "accent",
-    size: "md",
+    color: 'accent',
+    size: 'md',
   },
   variants: {
     color: {
-      accent: "spinner--accent",
-      current: "spinner--current",
-      danger: "spinner--danger",
-      success: "spinner--success",
-      warning: "spinner--warning",
+      accent: 'spinner--accent',
+      current: 'spinner--current',
+      danger: 'spinner--danger',
+      success: 'spinner--success',
+      warning: 'spinner--warning',
     },
     size: {
-      lg: "spinner--lg",
-      md: "spinner--md",
-      sm: "spinner--sm",
-      xl: "spinner--xl",
+      lg: 'spinner--lg',
+      md: 'spinner--md',
+      sm: 'spinner--sm',
+      xl: 'spinner--xl',
     },
   },
 });

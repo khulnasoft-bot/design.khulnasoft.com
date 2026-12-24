@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import type {DescriptionVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {TextProps} from "react-aria-components/Text";
+import type { DescriptionVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { TextProps } from 'react-aria-components/Text';
 
-import {descriptionVariants} from "@khulnasoft/styles";
-import {useMemo} from "react";
-import {Text} from "react-aria-components/Text";
+import { descriptionVariants } from '@khulnasoft/styles';
+import { useMemo } from 'react';
+import { Text } from 'react-aria-components/Text';
 
-import {useHasTextSlot} from "../../utils/use-has-text-slot";
+import { useHasTextSlot } from '../../utils/use-has-text-slot';
 
 /* -------------------------------------------------------------------------------------------------
  * Description Root
@@ -16,26 +16,38 @@ import {useHasTextSlot} from "../../utils/use-has-text-slot";
 interface DescriptionRootProps
   extends ComponentPropsWithRef<typeof Text>, TextProps, DescriptionVariants {}
 
-const DescriptionRoot = ({children, className, ...rest}: DescriptionRootProps) => {
-  const resolvedClassName = useMemo(() => descriptionVariants({className}), [className]);
-  const hasDescription = useHasTextSlot("description");
+const DescriptionRoot = ({
+  children,
+  className,
+  ...rest
+}: DescriptionRootProps) => {
+  const resolvedClassName = useMemo(
+    () => descriptionVariants({ className }),
+    [className],
+  );
+  const hasDescription = useHasTextSlot('description');
 
   if (!hasDescription) {
     return null;
   }
 
   return (
-    <Text className={resolvedClassName} data-slot="description" slot="description" {...rest}>
+    <Text
+      className={resolvedClassName}
+      data-slot="description"
+      slot="description"
+      {...rest}
+    >
       {children}
     </Text>
   );
 };
 
-DescriptionRoot.displayName = "KhulnasoftUI.Description";
+DescriptionRoot.displayName = 'KhulnasoftUI.Description';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {DescriptionRoot};
+export { DescriptionRoot };
 
-export type {DescriptionRootProps};
+export type { DescriptionRootProps };

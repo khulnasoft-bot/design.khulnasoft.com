@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ColorSwatchRoot} from "./color-swatch";
+import { ColorSwatchRoot } from './color-swatch';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type ColorSwatch = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ColorSwatchRoot};
+export { ColorSwatchRoot };
 
-export type {ColorSwatchRootProps, ColorSwatchRootProps as ColorSwatchProps} from "./color-swatch";
+export type {
+  ColorSwatchRootProps,
+  ColorSwatchRootProps as ColorSwatchProps,
+} from './color-swatch';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorSwatchVariants} from "@khulnasoft/styles";
+export { colorSwatchVariants } from '@khulnasoft/styles';
 
-export type {ColorSwatchVariants} from "@khulnasoft/styles";
+export type { ColorSwatchVariants } from '@khulnasoft/styles';

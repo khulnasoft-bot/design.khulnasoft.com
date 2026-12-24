@@ -1,22 +1,25 @@
-import {forwardRef, useMemo, useRef} from "react";
-import {View, type GestureResponderEvent} from "react-native";
-import {Gesture, GestureDetector} from "react-native-gesture-handler";
-import Animated, {useSharedValue} from "react-native-reanimated";
+import { forwardRef, useMemo, useRef } from 'react';
+import { View, type GestureResponderEvent } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, { useSharedValue } from 'react-native-reanimated';
 import {
   KhulnasoftText,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import {useIsRTL} from "../../helpers/internal/hooks";
-import type {ViewRef} from "../../helpers/internal/types";
-import * as SliderPrimitives from "../../primitives/slider";
-import {useSlider} from "../../primitives/slider";
-import type {SliderRenderProps} from "../../primitives/slider/slider.types";
-import {clamp, snapToStep} from "../../primitives/slider/slider.utils";
-import {useSliderRootAnimation, useSliderThumbAnimation} from "./slider.animation";
-import {DISPLAY_NAME} from "./slider.constants";
-import sliderClassNames, {styleSheet} from "./slider.styles";
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import { useIsRTL } from '../../helpers/internal/hooks';
+import type { ViewRef } from '../../helpers/internal/types';
+import * as SliderPrimitives from '../../primitives/slider';
+import { useSlider } from '../../primitives/slider';
+import type { SliderRenderProps } from '../../primitives/slider/slider.types';
+import { clamp, snapToStep } from '../../primitives/slider/slider.utils';
+import {
+  useSliderRootAnimation,
+  useSliderThumbAnimation,
+} from './slider.animation';
+import { DISPLAY_NAME } from './slider.constants';
+import sliderClassNames, { styleSheet } from './slider.styles';
 import type {
   SliderFillProps,
   SliderOutputProps,
@@ -24,7 +27,7 @@ import type {
   SliderThumbProps,
   SliderTrackBackgroundProps,
   SliderTrackProps,
-} from "./slider.types";
+} from './slider.types';
 
 const AnimatedKnob = Animated.createAnimatedComponent(View);
 
@@ -33,7 +36,7 @@ const AnimatedKnob = Animated.createAnimatedComponent(View);
 const SliderRoot = forwardRef<ViewRef, SliderProps>((props, ref) => {
   const {
     children,
-    orientation = "horizontal",
+    orientation = 'horizontal',
     isDisabled = false,
     animation,
     className,
@@ -41,7 +44,7 @@ const SliderRoot = forwardRef<ViewRef, SliderProps>((props, ref) => {
     ...primitiveProps
   } = props;
 
-  const {isAllAnimationsDisabled} = useSliderRootAnimation({animation});
+  const { isAllAnimationsDisabled } = useSliderRootAnimation({ animation });
 
   const animationSettingsContextValue = useMemo(
     () => ({
@@ -75,13 +78,15 @@ const SliderRoot = forwardRef<ViewRef, SliderProps>((props, ref) => {
 // --------------------------------------------------
 
 const SliderOutput = forwardRef<ViewRef, SliderOutputProps>((props, ref) => {
-  const {children, className, classNames, textProps, style, ...restProps} = props;
+  const { children, className, classNames, textProps, style, ...restProps } =
+    props;
 
-  const {className: textClassNameProps, ...restTextProps} = textProps ?? {};
+  const { className: textClassNameProps, ...restTextProps } = textProps ?? {};
 
-  const {values, orientation, isDisabled, getThumbValueLabel} = useSlider();
+  const { values, orientation, isDisabled, getThumbValueLabel } = useSlider();
 
-  const {container: containerSlot, text: textSlot} = sliderClassNames.output();
+  const { container: containerSlot, text: textSlot } =
+    sliderClassNames.output();
 
   const containerClassName = containerSlot({
     className: [className, classNames?.container],
@@ -90,19 +95,26 @@ const SliderOutput = forwardRef<ViewRef, SliderOutputProps>((props, ref) => {
     className: [textClassNameProps, classNames?.text],
   });
 
-  const defaultContent = values.map((_, i) => getThumbValueLabel(i)).join(" – ");
+  const defaultContent = values
+    .map((_, i) => getThumbValueLabel(i))
+    .join(' – ');
 
   const resolvedChildren =
-    typeof children === "function"
+    typeof children === 'function'
       ? children({
-          state: {values, getThumbValueLabel},
+          state: { values, getThumbValueLabel },
           orientation,
           isDisabled,
         })
       : children;
 
   return (
-    <SliderPrimitives.Output ref={ref} className={containerClassName} style={style} {...restProps}>
+    <SliderPrimitives.Output
+      ref={ref}
+      className={containerClassName}
+      style={style}
+      {...restProps}
+    >
       {resolvedChildren ?? (
         <KhulnasoftText className={textClassName} {...restTextProps}>
           {defaultContent}
@@ -122,7 +134,7 @@ const SliderOutput = forwardRef<ViewRef, SliderOutputProps>((props, ref) => {
  * with the container's positioning and clipping applied.
  */
 const SliderTrackBackground = forwardRef<ViewRef, SliderTrackBackgroundProps>(
-  ({className, ...props}, ref) => {
+  ({ className, ...props }, ref) => {
     const trackBackgroundClassName = sliderClassNames.trackBackground({
       className,
     });
@@ -141,12 +153,26 @@ const SliderTrackBackground = forwardRef<ViewRef, SliderTrackBackgroundProps>(
 // --------------------------------------------------
 
 const SliderTrack = forwardRef<ViewRef, SliderTrackProps>((props, ref) => {
-  const {children, className, style, hitSlop = 8, background, ...restProps} = props;
+  const {
+    children,
+    className,
+    style,
+    hitSlop = 8,
+    background,
+    ...restProps
+  } = props;
 
   const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-  const {minValue, maxValue, orientation, isDisabled, handleTapAtValue, trackSize, thumbSize} =
-    useSlider();
+  const {
+    minValue,
+    maxValue,
+    orientation,
+    isDisabled,
+    handleTapAtValue,
+    trackSize,
+    thumbSize,
+  } = useSlider();
 
   const trackClassName = sliderClassNames.track({
     orientation,
@@ -167,11 +193,11 @@ const SliderTrack = forwardRef<ViewRef, SliderTrackProps>((props, ref) => {
       .onEnd((event) => {
         if (effectiveTrackSize <= 0) return;
 
-        const pos = orientation === "horizontal" ? event.x : event.y;
+        const pos = orientation === 'horizontal' ? event.x : event.y;
         // Tap coordinates are physical; measure from the leading edge, which
         // is the right side in RTL layouts
         const adjustedPos =
-          orientation === "horizontal"
+          orientation === 'horizontal'
             ? isRTL
               ? trackSize - pos - thumbSize / 2
               : pos - thumbSize / 2
@@ -181,7 +207,15 @@ const SliderTrack = forwardRef<ViewRef, SliderTrackProps>((props, ref) => {
         const rawValue = minValue + pct * (maxValue - minValue);
         handleTapRef.current(rawValue);
       });
-  }, [trackSize, thumbSize, isDisabled, orientation, minValue, maxValue, isRTL]);
+  }, [
+    trackSize,
+    thumbSize,
+    isDisabled,
+    orientation,
+    minValue,
+    maxValue,
+    isRTL,
+  ]);
 
   /**
    * Background layer rendered behind the track surface.
@@ -206,7 +240,7 @@ const SliderTrack = forwardRef<ViewRef, SliderTrackProps>((props, ref) => {
         hitSlop={hitSlop}
         {...restProps}
       >
-        {typeof children === "function" ? (
+        {typeof children === 'function' ? (
           (renderProps: SliderRenderProps) => (
             <>
               {backgroundElement}
@@ -227,24 +261,28 @@ const SliderTrack = forwardRef<ViewRef, SliderTrackProps>((props, ref) => {
 // --------------------------------------------------
 
 const SliderFill = forwardRef<ViewRef, SliderFillProps>((props, ref) => {
-  const {className, style, ...restProps} = props;
+  const { className, style, ...restProps } = props;
 
-  const {values, orientation, getThumbPercent, trackSize, thumbSize} = useSlider();
+  const { values, orientation, getThumbPercent, trackSize, thumbSize } =
+    useSlider();
 
-  const fillClassName = sliderClassNames.fill({orientation, className});
+  const fillClassName = sliderClassNames.fill({ orientation, className });
 
   const isSingleThumb = values.length <= 1;
   const startPercent = isSingleThumb ? 0 : getThumbPercent(0);
-  const endPercent = isSingleThumb ? getThumbPercent(0) : getThumbPercent(values.length - 1);
+  const endPercent = isSingleThumb
+    ? getThumbPercent(0)
+    : getThumbPercent(values.length - 1);
 
   const effectiveTrackSize = trackSize - thumbSize;
 
   const fillStyle = useMemo(() => {
-    if (orientation === "horizontal") {
+    if (orientation === 'horizontal') {
       // Anchor to the Yoga-logical leading edge so the fill grows in the
       // correct direction in both LTR and RTL layouts
       const start = startPercent * effectiveTrackSize;
-      const width = (endPercent - startPercent) * effectiveTrackSize + thumbSize;
+      const width =
+        (endPercent - startPercent) * effectiveTrackSize + thumbSize;
 
       return {
         start,
@@ -307,14 +345,15 @@ const SliderThumb = forwardRef<ViewRef, SliderThumbProps>((props, ref) => {
   const isDragging = isThumbDragging(index);
   const isRTL = useIsRTL();
 
-  const {rKnobStyle} = useSliderThumbAnimation({
+  const { rKnobStyle } = useSliderThumbAnimation({
     animation,
     isDragging,
   });
 
-  const {thumbContainer: containerSlot, thumbKnob: knobSlot} = sliderClassNames.thumb({
-    orientation,
-  });
+  const { thumbContainer: containerSlot, thumbKnob: knobSlot } =
+    sliderClassNames.thumb({
+      orientation,
+    });
 
   const thumbContainerClassName = containerSlot({
     className: [className, classNames?.thumbContainer],
@@ -349,15 +388,24 @@ const SliderThumb = forwardRef<ViewRef, SliderThumbProps>((props, ref) => {
         // Gesture translation is physical; in RTL, dragging towards the
         // physical left (negative translationX) increases the value
         const delta =
-          orientation === "horizontal"
+          orientation === 'horizontal'
             ? isRTL
               ? -event.translationX
               : event.translationX
             : -event.translationY;
         const valueDelta =
-          effectiveTrackSize > 0 ? (delta / effectiveTrackSize) * (maxValue - minValue) : 0;
-        const newValue = clamp(startValue.get() + valueDelta, minValue, maxValue);
-        updateValueRef.current(index, snapToStep(newValue, minValue, maxValue, step));
+          effectiveTrackSize > 0
+            ? (delta / effectiveTrackSize) * (maxValue - minValue)
+            : 0;
+        const newValue = clamp(
+          startValue.get() + valueDelta,
+          minValue,
+          maxValue,
+        );
+        updateValueRef.current(
+          index,
+          snapToStep(newValue, minValue, maxValue, step),
+        );
       })
       .onFinalize(() => {
         setThumbDraggingRef.current(index, false);
@@ -381,11 +429,11 @@ const SliderThumb = forwardRef<ViewRef, SliderThumbProps>((props, ref) => {
     const effectiveTrackSize = trackSize - thumbSize;
     const offset = percent * effectiveTrackSize;
 
-    if (orientation === "horizontal") {
+    if (orientation === 'horizontal') {
       // Yoga-logical `start` resolves to the correct physical side per direction
-      return {start: offset};
+      return { start: offset };
     }
-    return {bottom: offset};
+    return { bottom: offset };
   }, [percent, trackSize, thumbSize, orientation]);
 
   const handleTouchEnd = (event: GestureResponderEvent) => {
@@ -399,7 +447,12 @@ const SliderThumb = forwardRef<ViewRef, SliderThumbProps>((props, ref) => {
         ref={ref}
         index={index}
         className={thumbContainerClassName}
-        style={[styleSheet.borderCurve, positionStyle, stylesProp?.thumbContainer, style]}
+        style={[
+          styleSheet.borderCurve,
+          positionStyle,
+          stylesProp?.thumbContainer,
+          style,
+        ]}
         onTouchEnd={handleTouchEnd}
         hitSlop={hitSlop}
         {...restProps}
@@ -474,5 +527,5 @@ const CompoundSlider = Object.assign(SliderRoot, {
   Thumb: SliderThumb,
 });
 
-export {useSlider};
+export { useSlider };
 export default CompoundSlider;

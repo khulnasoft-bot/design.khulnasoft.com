@@ -1,7 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
+import fs from 'node:fs';
+import path from 'node:path';
 
-import {compareVersions} from "src/scripts/helpers";
+import { compareVersions } from 'src/scripts/helpers';
 
 export interface KhulnasoftuiVersionsResult {
   react?: string;
@@ -9,7 +9,7 @@ export interface KhulnasoftuiVersionsResult {
   error?: string;
 }
 
-type WorkspaceType = "pnpm" | "npm" | "yarn" | "nx" | "lerna" | null;
+type WorkspaceType = 'pnpm' | 'npm' | 'yarn' | 'nx' | 'lerna' | null;
 
 interface WorkspaceInfo {
   isMonorepo: boolean;
@@ -18,16 +18,16 @@ interface WorkspaceInfo {
 }
 
 function detectWorkspace(cwd: string): WorkspaceInfo {
-  const packageJsonPath = path.join(cwd, "package.json");
+  const packageJsonPath = path.join(cwd, 'package.json');
 
   // Check pnpm workspaces (pnpm-workspace.yaml)
-  const pnpmWorkspacePath = path.join(cwd, "pnpm-workspace.yaml");
+  const pnpmWorkspacePath = path.join(cwd, 'pnpm-workspace.yaml');
 
   if (fs.existsSync(pnpmWorkspacePath)) {
     const packages = parsePnpmWorkspace(pnpmWorkspacePath);
 
     if (packages.length > 0) {
-      return {isMonorepo: true, packages, type: "pnpm"};
+      return { isMonorepo: true, packages, type: 'pnpm' };
     }
   }
 
@@ -38,48 +38,48 @@ function detectWorkspace(cwd: string): WorkspaceInfo {
     if (packages.length > 0) {
       // Both use the same `workspaces` field, so the lockfile is what tells
       // them apart. Reporting yarn as npm mislabels the workspace downstream.
-      const isYarn = fs.existsSync(path.join(cwd, "yarn.lock"));
+      const isYarn = fs.existsSync(path.join(cwd, 'yarn.lock'));
 
-      return {isMonorepo: true, packages, type: isYarn ? "yarn" : "npm"};
+      return { isMonorepo: true, packages, type: isYarn ? 'yarn' : 'npm' };
     }
   }
 
   // Check Lerna (lerna.json)
-  const lernaPath = path.join(cwd, "lerna.json");
+  const lernaPath = path.join(cwd, 'lerna.json');
 
   if (fs.existsSync(lernaPath)) {
     const packages = parseLernaConfig(lernaPath);
 
     if (packages.length > 0) {
-      return {isMonorepo: true, packages, type: "lerna"};
+      return { isMonorepo: true, packages, type: 'lerna' };
     }
   }
 
   // Check Nx (nx.json)
-  const nxPath = path.join(cwd, "nx.json");
+  const nxPath = path.join(cwd, 'nx.json');
 
   if (fs.existsSync(nxPath)) {
     const packages = parseNxWorkspace(cwd, packageJsonPath);
 
     if (packages.length > 0) {
-      return {isMonorepo: true, packages, type: "nx"};
+      return { isMonorepo: true, packages, type: 'nx' };
     }
   }
 
-  return {isMonorepo: false, packages: [], type: null};
+  return { isMonorepo: false, packages: [], type: null };
 }
 
 function parsePnpmWorkspace(filePath: string): string[] {
   try {
-    const content = fs.readFileSync(filePath, "utf-8");
-    const lines = content.split("\n");
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const lines = content.split('\n');
     const packages: string[] = [];
     let inPackages = false;
 
     for (const line of lines) {
-      const trimmed = line.replace(/\s+#.*$/, "").trim();
+      const trimmed = line.replace(/\s+#.*$/, '').trim();
 
-      if (!trimmed || trimmed.startsWith("#")) {
+      if (!trimmed || trimmed.startsWith('#')) {
         continue;
       }
 
@@ -88,8 +88,8 @@ function parsePnpmWorkspace(filePath: string): string[] {
       const flow = trimmed.match(/^packages:\s*\[(.*)]$/);
 
       if (flow?.[1] !== undefined) {
-        for (const entry of flow[1].split(",")) {
-          const value = entry.trim().replace(/^["']|["']$/g, "");
+        for (const entry of flow[1].split(',')) {
+          const value = entry.trim().replace(/^["']|["']$/g, '');
 
           if (value) packages.push(value);
         }
@@ -97,12 +97,12 @@ function parsePnpmWorkspace(filePath: string): string[] {
         break;
       }
 
-      if (trimmed === "packages:") {
+      if (trimmed === 'packages:') {
         inPackages = true;
         continue;
       }
       if (inPackages) {
-        if (!trimmed.startsWith("-")) {
+        if (!trimmed.startsWith('-')) {
           break;
         }
         const match = trimmed.match(/^-\s*["']?([^"']+)["']?$/);
@@ -121,7 +121,7 @@ function parsePnpmWorkspace(filePath: string): string[] {
 
 function parsePackageJsonWorkspaces(filePath: string): string[] {
   try {
-    const content = fs.readFileSync(filePath, "utf-8");
+    const content = fs.readFileSync(filePath, 'utf-8');
     const pkg = JSON.parse(content);
 
     if (Array.isArray(pkg.workspaces)) {
@@ -139,14 +139,14 @@ function parsePackageJsonWorkspaces(filePath: string): string[] {
 
 function parseLernaConfig(filePath: string): string[] {
   try {
-    const content = fs.readFileSync(filePath, "utf-8");
+    const content = fs.readFileSync(filePath, 'utf-8');
     const config = JSON.parse(content);
 
     if (Array.isArray(config.packages)) {
       return config.packages;
     }
 
-    return ["packages/*"];
+    return ['packages/*'];
   } catch {
     return [];
   }
@@ -160,11 +160,11 @@ function parseNxWorkspace(cwd: string, packageJsonPath: string): string[] {
       return packages;
     }
   }
-  const defaultPatterns = ["apps/*", "libs/*", "packages/*"];
+  const defaultPatterns = ['apps/*', 'libs/*', 'packages/*'];
   const existingPatterns: string[] = [];
 
   for (const pattern of defaultPatterns) {
-    const basePath = path.join(cwd, pattern.replace("/*", ""));
+    const basePath = path.join(cwd, pattern.replace('/*', ''));
 
     if (fs.existsSync(basePath)) {
       existingPatterns.push(pattern);
@@ -177,29 +177,31 @@ function parseNxWorkspace(cwd: string, packageJsonPath: string): string[] {
 function findKhulnasoftuiInWorkspace(
   cwd: string,
   patterns: string[],
-): {react?: string; native?: string} {
+): { react?: string; native?: string } {
   const packagePaths = expandWorkspacePatterns(cwd, patterns);
   const reactVersions: string[] = [];
   const nativeVersions: string[] = [];
 
   for (const pkgPath of packagePaths) {
-    const packageJsonPath = path.join(pkgPath, "package.json");
+    const packageJsonPath = path.join(pkgPath, 'package.json');
 
     if (!fs.existsSync(packageJsonPath)) continue;
 
     try {
-      const content = fs.readFileSync(packageJsonPath, "utf-8");
+      const content = fs.readFileSync(packageJsonPath, 'utf-8');
       const pkg = JSON.parse(content);
       const reactVersion =
-        pkg.dependencies?.["@khulnasoft/react"] || pkg.devDependencies?.["@khulnasoft/react"];
+        pkg.dependencies?.['@khulnasoft/react'] ||
+        pkg.devDependencies?.['@khulnasoft/react'];
       const nativeVersion =
-        pkg.dependencies?.["khulnasoftui-native"] || pkg.devDependencies?.["khulnasoftui-native"];
+        pkg.dependencies?.['khulnasoftui-native'] ||
+        pkg.devDependencies?.['khulnasoftui-native'];
 
       if (reactVersion) {
-        reactVersions.push(reactVersion.replace(/^[<=>^~]+/, ""));
+        reactVersions.push(reactVersion.replace(/^[<=>^~]+/, ''));
       }
       if (nativeVersion) {
-        nativeVersions.push(nativeVersion.replace(/^[<=>^~]+/, ""));
+        nativeVersions.push(nativeVersion.replace(/^[<=>^~]+/, ''));
       }
     } catch {
       // Skip invalid package.json
@@ -210,8 +212,8 @@ function findKhulnasoftuiInWorkspace(
   const reactVersion = findHighestVersion(reactVersions);
 
   return {
-    ...(nativeVersion ? {native: nativeVersion} : {}),
-    ...(reactVersion ? {react: reactVersion} : {}),
+    ...(nativeVersion ? { native: nativeVersion } : {}),
+    ...(reactVersion ? { react: reactVersion } : {}),
   };
 }
 
@@ -219,9 +221,9 @@ function expandWorkspacePatterns(cwd: string, patterns: string[]): string[] {
   const packagePaths: string[] = [];
 
   for (const pattern of patterns) {
-    if (pattern.startsWith("!")) continue;
+    if (pattern.startsWith('!')) continue;
 
-    if (pattern.includes("*")) {
+    if (pattern.includes('*')) {
       packagePaths.push(...expandGlobPattern(cwd, pattern));
     } else {
       const fullPath = path.join(cwd, pattern);
@@ -236,12 +238,12 @@ function expandWorkspacePatterns(cwd: string, patterns: string[]): string[] {
 }
 
 function expandGlobPattern(cwd: string, pattern: string): string[] {
-  const parts = pattern.split("/");
+  const parts = pattern.split('/');
   const results: string[] = [];
 
   function walk(currentPath: string, partIndex: number): void {
     if (partIndex >= parts.length) {
-      if (fs.existsSync(path.join(currentPath, "package.json"))) {
+      if (fs.existsSync(path.join(currentPath, 'package.json'))) {
         results.push(currentPath);
       }
 
@@ -252,7 +254,7 @@ function expandGlobPattern(cwd: string, pattern: string): string[] {
 
     if (!part) return;
 
-    if (part === "*") {
+    if (part === '*') {
       if (!fs.existsSync(currentPath)) return;
       try {
         for (const entry of fs.readdirSync(currentPath)) {
@@ -260,7 +262,7 @@ function expandGlobPattern(cwd: string, pattern: string): string[] {
 
           if (isDirectory(fullPath)) {
             if (partIndex === parts.length - 1) {
-              if (fs.existsSync(path.join(fullPath, "package.json"))) {
+              if (fs.existsSync(path.join(fullPath, 'package.json'))) {
                 results.push(fullPath);
               }
             } else {
@@ -271,7 +273,7 @@ function expandGlobPattern(cwd: string, pattern: string): string[] {
       } catch {
         // Permission denied
       }
-    } else if (part === "**") {
+    } else if (part === '**') {
       walkRecursive(currentPath, results);
     } else {
       walk(path.join(currentPath, part), partIndex + 1);
@@ -286,13 +288,13 @@ function expandGlobPattern(cwd: string, pattern: string): string[] {
 function walkRecursive(dir: string, results: string[]): void {
   if (!fs.existsSync(dir)) return;
 
-  if (fs.existsSync(path.join(dir, "package.json"))) {
+  if (fs.existsSync(path.join(dir, 'package.json'))) {
     results.push(dir);
   }
 
   try {
     for (const entry of fs.readdirSync(dir)) {
-      if (entry === "node_modules" || entry.startsWith(".")) continue;
+      if (entry === 'node_modules' || entry.startsWith('.')) continue;
       const fullPath = path.join(dir, entry);
 
       if (isDirectory(fullPath)) {
@@ -324,32 +326,36 @@ function findHighestVersion(versions: string[]): string | null {
   });
 }
 
-export function getKhulnasoftuiVersions(cwd: string): KhulnasoftuiVersionsResult {
-  const packageJsonPath = path.join(cwd, "package.json");
+export function getKhulnasoftuiVersions(
+  cwd: string,
+): KhulnasoftuiVersionsResult {
+  const packageJsonPath = path.join(cwd, 'package.json');
 
   if (!fs.existsSync(packageJsonPath)) {
     return {
-      error: "No package.json found in the current directory",
+      error: 'No package.json found in the current directory',
     };
   }
 
   try {
-    const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf-8"));
+    const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
     const dependencies = packageJson.dependencies || {};
     const devDependencies = packageJson.devDependencies || {};
 
-    const reactVersion = dependencies["@khulnasoft/react"] || devDependencies["@khulnasoft/react"];
+    const reactVersion =
+      dependencies['@khulnasoft/react'] || devDependencies['@khulnasoft/react'];
     const nativeVersion =
-      dependencies["khulnasoftui-native"] || devDependencies["khulnasoftui-native"];
+      dependencies['khulnasoftui-native'] ||
+      devDependencies['khulnasoftui-native'];
 
     const result: KhulnasoftuiVersionsResult = {};
 
     if (reactVersion) {
-      result.react = reactVersion.replace(/^[<=>^~]+/, "");
+      result.react = reactVersion.replace(/^[<=>^~]+/, '');
     }
 
     if (nativeVersion) {
-      result.native = nativeVersion.replace(/^[<=>^~]+/, "");
+      result.native = nativeVersion.replace(/^[<=>^~]+/, '');
     }
 
     // If neither found, check for monorepo workspace
@@ -374,7 +380,7 @@ export function getKhulnasoftuiVersions(cwd: string): KhulnasoftuiVersionsResult
       } else {
         return {
           error:
-            "KhulnasoftUI packages (@khulnasoft/react or khulnasoftui-native) are not installed in this project.",
+            'KhulnasoftUI packages (@khulnasoft/react or khulnasoftui-native) are not installed in this project.',
         };
       }
     }

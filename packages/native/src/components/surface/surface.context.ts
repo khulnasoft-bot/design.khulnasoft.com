@@ -1,5 +1,5 @@
-import {createContext} from "../../helpers/internal/utils";
-import type {SurfaceContextValue} from "./surface.types";
+import { createContext } from '../../helpers/internal/utils';
+import type { SurfaceContextValue } from './surface.types';
 
 // --------------------------------------------------
 
@@ -11,8 +11,8 @@ import type {SurfaceContextValue} from "./surface.types";
  * Surface component graph.
  */
 const [SurfaceProvider, useSurface] = createContext<SurfaceContextValue>({
-  name: "SurfaceContext",
+  name: 'SurfaceContext',
   strict: false,
 });
 
-export {SurfaceProvider, useSurface};
+export { SurfaceProvider, useSurface };

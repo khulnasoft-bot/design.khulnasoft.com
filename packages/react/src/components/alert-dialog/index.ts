@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   AlertDialogBackdrop,
@@ -12,7 +12,7 @@ import {
   AlertDialogIcon,
   AlertDialogRoot,
   AlertDialogTrigger,
-} from "./alert-dialog";
+} from './alert-dialog';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -76,11 +76,11 @@ export type {
   AlertDialogFooterProps,
   AlertDialogIconProps,
   AlertDialogCloseTriggerProps,
-} from "./alert-dialog";
+} from './alert-dialog';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {alertDialogVariants} from "@khulnasoft/styles";
+export { alertDialogVariants } from '@khulnasoft/styles';
 
-export type {AlertDialogVariants} from "@khulnasoft/styles";
+export type { AlertDialogVariants } from '@khulnasoft/styles';

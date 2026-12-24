@@ -1,5 +1,11 @@
-import {extendTailwindMerge} from "tailwind-merge";
-import {cx, tv as tvBase, type CnOptions, type TV, type TWMergeConfig} from "tailwind-variants";
+import { extendTailwindMerge } from 'tailwind-merge';
+import {
+  cx,
+  tv as tvBase,
+  type CnOptions,
+  type TV,
+  type TWMergeConfig,
+} from 'tailwind-variants';
 
 /**
  * Shared `tailwind-merge` configuration for KhulnasoftUI Native.
@@ -8,8 +14,8 @@ import {cx, tv as tvBase, type CnOptions, type TV, type TWMergeConfig} from "tai
  */
 export const twMergeConfig: TWMergeConfig = {
   classGroups: {
-    opacity: [{opacity: ["disabled"]}],
-    "border-w": [{border: ["field-width"]}],
+    opacity: [{ opacity: ['disabled'] }],
+    'border-w': [{ border: ['field-width'] }],
   },
 };
 
@@ -50,7 +56,7 @@ type RecipeConfig = NonNullable<Parameters<TV>[1]>;
  * Recipe config with the v3-only `twMergeConfig` field. v4 dropped it from
  * its types, so it is declared here to compile against both majors.
  */
-type LegacyRecipeConfig = RecipeConfig & {twMergeConfig?: TWMergeConfig};
+type LegacyRecipeConfig = RecipeConfig & { twMergeConfig?: TWMergeConfig };
 
 /**
  * Builds the per-recipe config that works with `tailwind-variants` v3 and v4.
@@ -87,4 +93,5 @@ const getRecipeConfig = (config: Parameters<TV>[1]): RecipeConfig => {
  *
  * @see https://www.tailwind-variants.org/docs/config#advanced-custom-tv-wrapper
  */
-export const tv: TV = (options, config) => tvBase(options, getRecipeConfig(config));
+export const tv: TV = (options, config) =>
+  tvBase(options, getRecipeConfig(config));

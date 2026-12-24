@@ -1,5 +1,5 @@
-export {default as SubMenu, useSubMenu} from "./sub-menu";
-export {subMenuClassNames} from "./sub-menu.styles";
+export { default as SubMenu, useSubMenu } from './sub-menu';
+export { subMenuClassNames } from './sub-menu.styles';
 export type {
   SubMenuBackgroundProps,
   SubMenuContentProps,
@@ -8,4 +8,4 @@ export type {
   SubMenuRootRef,
   SubMenuTriggerProps,
   SubMenuTriggerRef,
-} from "./sub-menu.types";
+} from './sub-menu.types';

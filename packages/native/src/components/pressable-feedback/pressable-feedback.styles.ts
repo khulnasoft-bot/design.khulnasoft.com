@@ -1,10 +1,10 @@
 /* eslint-disable prettier/prettier */
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "pressable-feedback__root",
+  base: 'pressable-feedback__root',
 });
 
 /**
@@ -29,7 +29,7 @@ const root = tv({
  * set `isAnimatedStyleActive={false}` on `PressableFeedback.Highlight`.
  */
 const highlight = tv({
-  base: "pressable-feedback__highlight",
+  base: 'pressable-feedback__highlight',
 });
 
 /**
@@ -65,8 +65,8 @@ const highlight = tv({
  */
 const ripple = tv({
   slots: {
-    container: "pressable-feedback__ripple-container",
-    ripple: "pressable-feedback__ripple",
+    container: 'pressable-feedback__ripple-container',
+    ripple: 'pressable-feedback__ripple',
   },
 });
 
@@ -78,7 +78,7 @@ export const pressableFeedbackClassNames = combineStyles({
 
 export const pressableFeedbackStyleSheet = StyleSheet.create({
   root: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });
 

@@ -1,22 +1,30 @@
-import {getCommandDescAndLog} from '@helpers/utils';
-import {Command} from 'commander';
+import { getCommandDescAndLog } from '@helpers/utils';
+import { Command } from 'commander';
 
 import pkg from '../package.json';
 
-import {codemodAction} from './actions/codemod-action';
-import {migrateAction} from './actions/migrate-action';
-import {handleCodemodParseError, runCodemodPreAction} from './program';
-import {codemods} from './types';
+import { codemodAction } from './actions/codemod-action';
+import { migrateAction } from './actions/migrate-action';
+import { handleCodemodParseError, runCodemodPreAction } from './program';
+import { codemods } from './types';
 
 const khulnasoftui = new Command();
 
 khulnasoftui
   .name(pkg.name)
   .usage('[command]')
-  .description(getCommandDescAndLog(`\nKhulnasoftUI Codemod v${pkg.version}\n`, pkg.description))
+  .description(
+    getCommandDescAndLog(
+      `\nKhulnasoftUI Codemod v${pkg.version}\n`,
+      pkg.description,
+    ),
+  )
   .version(pkg.version, '-v, --version', 'Output the current version')
   .helpOption('-h, --help', 'Display help for command')
-  .argument('[codemod]', `Specify which codemod to run\nCodemods: ${codemods.join(', ')}`)
+  .argument(
+    '[codemod]',
+    `Specify which codemod to run\nCodemods: ${codemods.join(', ')}`,
+  )
   .allowUnknownOption()
   .option('-d, --debug', 'Enable debug mode')
   .option('-f, --format', 'Format the affected files with Prettier')

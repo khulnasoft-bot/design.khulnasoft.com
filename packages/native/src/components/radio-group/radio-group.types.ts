@@ -1,10 +1,10 @@
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import type {ItemProps, RootProps} from "../../primitives/radio-group";
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import type { ItemProps, RootProps } from '../../primitives/radio-group';
 
 /**
  * Props for RadioGroup root component
  */
-export interface RadioGroupProps extends Omit<RootProps, "asChild"> {
+export interface RadioGroupProps extends Omit<RootProps, 'asChild'> {
   /** Radio group content */
   children?: React.ReactNode;
   /** Custom class name */
@@ -28,7 +28,7 @@ export interface RadioGroupItemContextValue {
   /** Whether the radio item is invalid */
   isInvalid?: boolean;
   /** Variant style for the radio item */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /** Callback to change the selection state (selects this item in the group) */
   onSelectedChange?: (isSelected: boolean) => void;
 }
@@ -48,15 +48,16 @@ export interface RadioGroupItemRenderProps {
 /**
  * Props for the RadioGroupItem component
  */
-export interface RadioGroupItemProps extends Omit<ItemProps, "children"> {
+export interface RadioGroupItemProps extends Omit<ItemProps, 'children'> {
   /** Radio item content, or a render function */
-  children?: React.ReactNode | ((props: RadioGroupItemRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: RadioGroupItemRenderProps) => React.ReactNode);
   /** Whether the radio item is invalid @default false */
   isInvalid?: boolean;
   /** Variant style for the radio item
    * @default 'primary'
    */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /** Custom class name */
   className?: string;
 }

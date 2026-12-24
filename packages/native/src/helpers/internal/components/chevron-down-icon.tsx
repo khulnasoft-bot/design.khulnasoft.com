@@ -1,5 +1,5 @@
-import React from "react";
-import Svg, {Path} from "react-native-svg";
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
 
 interface ChevronDownIconProps {
   size?: number;
@@ -12,7 +12,7 @@ interface ChevronDownIconProps {
  */
 export const ChevronDownIcon: React.FC<ChevronDownIconProps> = ({
   size = 16,
-  color = "currentColor",
+  color = 'currentColor',
 }) => {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -25,4 +25,4 @@ export const ChevronDownIcon: React.FC<ChevronDownIconProps> = ({
   );
 };
 
-ChevronDownIcon.displayName = "KhulnasoftUINative.ChevronDownIcon";
+ChevronDownIcon.displayName = 'KhulnasoftUINative.ChevronDownIcon';

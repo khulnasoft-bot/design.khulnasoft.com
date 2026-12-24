@@ -1,13 +1,13 @@
-import React from "react";
+import React from 'react';
 import Animated, {
   Easing,
   useAnimatedProps,
   useDerivedValue,
   withDelay,
   withTiming,
-} from "react-native-reanimated";
-import Svg, {Path} from "react-native-svg";
-import {useThemeColor} from "../../external/hooks";
+} from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
+import { useThemeColor } from '../../external/hooks';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -32,7 +32,7 @@ export const AnimatedCheckIcon: React.FC<CheckIconProps> = ({
   enterDuration = ENTER_DURATION,
   exitDuration = EXIT_DURATION,
 }) => {
-  const themeColorForeground = useThemeColor("foreground");
+  const themeColorForeground = useThemeColor('foreground');
 
   const checkProgress = useDerivedValue(() => {
     if (isSelected) {
@@ -44,7 +44,7 @@ export const AnimatedCheckIcon: React.FC<CheckIconProps> = ({
         }),
       );
     } else {
-      return withTiming(0, {duration: exitDuration});
+      return withTiming(0, { duration: exitDuration });
     }
   });
 
@@ -54,7 +54,12 @@ export const AnimatedCheckIcon: React.FC<CheckIconProps> = ({
   }));
 
   return (
-    <Svg width={size} height={size} viewBox={`0 0 ${DEFAULT_SIZE} ${DEFAULT_SIZE}`} fill="none">
+    <Svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${DEFAULT_SIZE} ${DEFAULT_SIZE}`}
+      fill="none"
+    >
       <AnimatedPath
         d="M4 9.5L8 13L14 6"
         stroke={color ?? themeColorForeground}
@@ -67,4 +72,4 @@ export const AnimatedCheckIcon: React.FC<CheckIconProps> = ({
   );
 };
 
-AnimatedCheckIcon.displayName = "KhulnasoftUINative.AnimatedCheckIcon";
+AnimatedCheckIcon.displayName = 'KhulnasoftUINative.AnimatedCheckIcon';

@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ScrollShadowRoot} from "./scroll-shadow";
+import { ScrollShadowRoot } from './scroll-shadow';
 
 /* -------------------------------------------------------------------------------------------------
  * Component
@@ -17,24 +17,24 @@ export type ScrollShadow = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ScrollShadowRoot};
+export { ScrollShadowRoot };
 
 export type {
   ScrollShadowRootProps,
   ScrollShadowRootProps as ScrollShadowProps,
   ScrollShadowVisibility,
-} from "./scroll-shadow";
+} from './scroll-shadow';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {scrollShadowVariants} from "@khulnasoft/styles";
+export { scrollShadowVariants } from '@khulnasoft/styles';
 
-export type {ScrollShadowVariants} from "@khulnasoft/styles";
+export type { ScrollShadowVariants } from '@khulnasoft/styles';
 
 /* -------------------------------------------------------------------------------------------------
  * Hooks
  * -----------------------------------------------------------------------------------------------*/
-export {useScrollShadow} from "./use-scroll-shadow";
+export { useScrollShadow } from './use-scroll-shadow';
 
-export type {UseScrollShadowProps} from "./use-scroll-shadow";
+export type { UseScrollShadowProps } from './use-scroll-shadow';

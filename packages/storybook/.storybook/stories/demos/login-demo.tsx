@@ -1,8 +1,14 @@
-import {Person} from "@gravity-ui/icons";
-import {Avatar, Button, Card, CloseButton, Separator} from "@khulnasoft/react";
-import React from "react";
+import { Person } from '@gravity-ui/icons';
+import {
+  Avatar,
+  Button,
+  Card,
+  CloseButton,
+  Separator,
+} from '@khulnasoft/react';
+import React from 'react';
 
-import {AppleIcon, GoogleIcon} from "./components/icons";
+import { AppleIcon, GoogleIcon } from './components/icons';
 
 export function LoginDemo() {
   return (
@@ -23,7 +29,9 @@ export function LoginDemo() {
         <Button className="w-full">Get Started</Button>
         <div className="flex w-full items-center gap-2 py-2">
           <Separator className="flex-1" />
-          <p className="text-center text-xs font-medium text-muted uppercase">Or</p>
+          <p className="text-center text-xs font-medium text-muted uppercase">
+            Or
+          </p>
           <Separator className="flex-1" />
         </div>
         <Button className="w-full" variant="tertiary">

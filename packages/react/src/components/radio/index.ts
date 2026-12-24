@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {RadioContent, RadioControl, RadioIndicator, RadioRoot} from "./radio";
+import { RadioContent, RadioControl, RadioIndicator, RadioRoot } from './radio';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +23,7 @@ export type Radio = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {RadioContent, RadioControl, RadioIndicator, RadioRoot};
+export { RadioContent, RadioControl, RadioIndicator, RadioRoot };
 
 export type {
   RadioRootProps,
@@ -33,11 +33,11 @@ export type {
   RadioIndicatorProps,
   RadioFieldRenderProps,
   RadioButtonRenderProps,
-} from "./radio";
+} from './radio';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {radioVariants} from "@khulnasoft/styles";
+export { radioVariants } from '@khulnasoft/styles';
 
-export type {RadioVariants} from "@khulnasoft/styles";
+export type { RadioVariants } from '@khulnasoft/styles';

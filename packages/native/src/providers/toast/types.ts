@@ -1,6 +1,6 @@
-import type {SharedValue} from "react-native-reanimated";
-import type {ToastBaseConfig} from "../../components/toast/toast.base-types";
-import type {ToastStackState} from "./toast-store";
+import type { SharedValue } from 'react-native-reanimated';
+import type { ToastBaseConfig } from '../../components/toast/toast.base-types';
+import type { ToastStackState } from './toast-store';
 
 /**
  * Global toast configuration
@@ -149,7 +149,7 @@ export interface ToastComponentProps {
    * - Single ID: hides that toast
    * - Array of IDs: hides those toasts
    */
-  hide: (ids?: string | string[] | "all") => void;
+  hide: (ids?: string | string[] | 'all') => void;
 }
 
 /**
@@ -162,7 +162,7 @@ export interface ToastShowConfig extends ToastBaseConfig {
    * Set to `'persistent'` to prevent auto-hide (toast will remain until manually dismissed)
    * @default 4000
    */
-  duration?: number | "persistent";
+  duration?: number | 'persistent';
   /**
    * Optional ID for the toast
    * If not provided, one will be generated automatically
@@ -186,7 +186,7 @@ export interface ToastShowConfig extends ToastBaseConfig {
    */
   onActionPress?: (helpers: {
     show: (options: string | ToastShowOptions) => string;
-    hide: (ids?: string | string[] | "all") => void;
+    hide: (ids?: string | string[] | 'all') => void;
   }) => void;
   /**
    * Icon element to display in the toast
@@ -221,7 +221,7 @@ export interface ToastShowOptionsWithComponent {
    * Set to `'persistent'` to prevent auto-hide (toast will remain until manually dismissed)
    * @default 4000
    */
-  duration?: number | "persistent";
+  duration?: number | 'persistent';
   /**
    * Callback function called when the toast is shown
    */
@@ -238,7 +238,7 @@ export interface ToastShowOptionsWithComponent {
  * - If component is NOT provided: all config props are available
  */
 export type ToastShowOptions =
-  ToastShowOptionsWithComponent | (ToastShowConfig & {component?: never});
+  ToastShowOptionsWithComponent | (ToastShowConfig & { component?: never });
 
 /**
  * Represents a single toast item in the state
@@ -257,7 +257,7 @@ export interface ToastItem {
    * Set to `'persistent'` to prevent auto-hide (toast will remain until manually dismissed)
    * @default 4000
    */
-  duration?: number | "persistent";
+  duration?: number | 'persistent';
   /**
    * Callback function called when the toast is shown
    */
@@ -281,9 +281,9 @@ export interface ToastItem {
  * Actions for the toast reducer
  */
 export type ToastAction =
-  | {type: "SHOW"; payload: ToastItem}
-  | {type: "HIDE"; payload: {ids: string[]}}
-  | {type: "HIDE_ALL"};
+  | { type: 'SHOW'; payload: ToastItem }
+  | { type: 'HIDE'; payload: { ids: string[] } }
+  | { type: 'HIDE_ALL' };
 
 /**
  * Toast manager API
@@ -340,7 +340,7 @@ export interface ToastManager {
    * toast.hide(['toast-1', 'toast-2']); // Hide multiple toasts
    * ```
    */
-  hide: (ids?: string | string[] | "all") => void;
+  hide: (ids?: string | string[] | 'all') => void;
 }
 
 /**
@@ -380,7 +380,7 @@ export interface ToastItemRendererProps {
    * - Single ID: hides that toast
    * - Array of IDs: hides those toasts
    */
-  hide: (ids?: string | string[] | "all") => void;
+  hide: (ids?: string | string[] | 'all') => void;
   /**
    * Whether the toast sits behind the visible stack, where it is fully
    * transparent and mounts / unmounts without layout animations

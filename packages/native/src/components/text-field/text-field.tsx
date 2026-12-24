@@ -1,15 +1,21 @@
-import {forwardRef, useMemo} from "react";
-import {View} from "react-native";
-import {AnimationSettingsProvider, FormFieldProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import {useTextFieldRootAnimation} from "./text-field.animation";
-import {DISPLAY_NAME} from "./text-field.constants";
-import {textFieldClassNames} from "./text-field.styles";
-import type {TextFieldContextValue, TextFieldRootProps} from "./text-field.types";
+import { forwardRef, useMemo } from 'react';
+import { View } from 'react-native';
+import {
+  AnimationSettingsProvider,
+  FormFieldProvider,
+} from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import { useTextFieldRootAnimation } from './text-field.animation';
+import { DISPLAY_NAME } from './text-field.constants';
+import { textFieldClassNames } from './text-field.styles';
+import type {
+  TextFieldContextValue,
+  TextFieldRootProps,
+} from './text-field.types';
 
 const [TextFieldProvider, useTextField] = createContext<TextFieldContextValue>({
-  name: "TextFieldContext",
+  name: 'TextFieldContext',
   strict: false,
 });
 
@@ -26,17 +32,17 @@ const TextFieldRoot = forwardRef<ViewRef, TextFieldRootProps>((props, ref) => {
     ...restProps
   } = props;
 
-  const rootClassName = textFieldClassNames.root({className});
+  const rootClassName = textFieldClassNames.root({ className });
 
-  const {isAllAnimationsDisabled} = useTextFieldRootAnimation({animation});
+  const { isAllAnimationsDisabled } = useTextFieldRootAnimation({ animation });
 
   const contextValue = useMemo(
-    () => ({isDisabled, isInvalid, isRequired}),
+    () => ({ isDisabled, isInvalid, isRequired }),
     [isDisabled, isInvalid, isRequired],
   );
 
   const formFieldContextValue = useMemo(
-    () => ({isDisabled, isInvalid, isRequired, hasFieldPadding: false}),
+    () => ({ isDisabled, isInvalid, isRequired, hasFieldPadding: false }),
     [isDisabled, isInvalid, isRequired],
   );
 
@@ -73,4 +79,4 @@ TextFieldRoot.displayName = DISPLAY_NAME.ROOT;
 const TextField = TextFieldRoot;
 
 export default TextField;
-export {useTextField};
+export { useTextField };

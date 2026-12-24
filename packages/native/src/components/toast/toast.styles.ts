@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Toast root styles
@@ -40,7 +40,7 @@ import {combineStyles} from "../../helpers/internal/utils";
  * set `isAnimatedStyleActive={false}` on `Toast.Root`.
  */
 const root = tv({
-  base: "toast__root",
+  base: 'toast__root',
 });
 
 /**
@@ -49,7 +49,7 @@ const root = tv({
  * content (gradients, images).
  */
 const background = tv({
-  base: "toast__background",
+  base: 'toast__background',
 });
 
 /**
@@ -58,7 +58,7 @@ const background = tv({
  * on the UI thread).
  */
 const cover = tv({
-  base: "toast__cover",
+  base: 'toast__cover',
 });
 
 /**
@@ -66,42 +66,42 @@ const cover = tv({
  * stacked behind the front toast, also while the front toast is dragged.
  */
 const coverEdge = tv({
-  base: "toast__cover-edge",
+  base: 'toast__cover-edge',
 });
 
 const label = tv({
-  base: "toast__label",
+  base: 'toast__label',
   variants: {
     variant: {
-      default: "toast__label--variant-default",
-      accent: "toast__label--variant-accent",
-      success: "toast__label--variant-success",
-      warning: "toast__label--variant-warning",
-      danger: "toast__label--variant-danger",
+      default: 'toast__label--variant-default',
+      accent: 'toast__label--variant-accent',
+      success: 'toast__label--variant-success',
+      warning: 'toast__label--variant-warning',
+      danger: 'toast__label--variant-danger',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
 const description = tv({
-  base: "toast__description",
+  base: 'toast__description',
 });
 
 const action = tv({
-  base: "",
+  base: '',
   variants: {
     variant: {
-      default: "",
-      accent: "",
-      success: "toast__action--variant-success",
-      warning: "toast__action--variant-warning",
-      danger: "",
+      default: '',
+      accent: '',
+      success: 'toast__action--variant-success',
+      warning: 'toast__action--variant-warning',
+      danger: '',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -117,6 +117,6 @@ export const toastClassNames = combineStyles({
 
 export const toastStyleSheet = StyleSheet.create({
   root: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

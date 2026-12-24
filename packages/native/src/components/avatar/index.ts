@@ -1,5 +1,5 @@
-export {default as Avatar, useAvatar} from "./avatar";
-export {avatarClassNames} from "./avatar.styles";
+export { default as Avatar, useAvatar } from './avatar';
+export { avatarClassNames } from './avatar.styles';
 export type {
   AvatarBackgroundProps,
   AvatarColor,
@@ -11,4 +11,4 @@ export type {
   AvatarRootProps,
   AvatarRootRef,
   AvatarSize,
-} from "./avatar.types";
+} from './avatar.types';

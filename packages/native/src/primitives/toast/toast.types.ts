@@ -5,7 +5,7 @@ import type {
   SlottableViewProps,
   TextRef,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Context for the toast root component

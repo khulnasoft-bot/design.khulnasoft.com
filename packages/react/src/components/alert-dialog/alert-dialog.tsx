@@ -1,34 +1,41 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {AlertDialogVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, HTMLAttributes, ReactNode} from "react";
-import type {ButtonProps as ButtonPrimitiveProps} from "react-aria-components/Button";
-import type {DialogProps as DialogPrimitiveProps} from "react-aria-components/Dialog";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { AlertDialogVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, HTMLAttributes, ReactNode } from 'react';
+import type { ButtonProps as ButtonPrimitiveProps } from 'react-aria-components/Button';
+import type { DialogProps as DialogPrimitiveProps } from 'react-aria-components/Dialog';
 
-import {alertDialogVariants} from "@khulnasoft/styles";
-import {createContext, use, useMemo} from "react";
+import { alertDialogVariants } from '@khulnasoft/styles';
+import { createContext, use, useMemo } from 'react';
 import {
   DialogTrigger as AlertDialogTriggerPrimitive,
   Dialog as DialogPrimitive,
   Heading as HeadingPrimitive,
   OverlayTriggerStateContext,
-} from "react-aria-components/Dialog";
+} from 'react-aria-components/Dialog';
 import {
   ModalOverlay as ModalOverlayPrimitive,
   Modal as ModalPrimitive,
   Pressable as PressablePrimitive,
-} from "react-aria-components/Modal";
+} from 'react-aria-components/Modal';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {resolveOverlayOpen, useOverlayExitHold} from "../../utils/use-overlay-exit-hold";
-import {CloseButton} from "../close-button";
-import {DangerIcon, InfoIcon, SuccessIcon, WarningIcon} from "../icons";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import {
+  resolveOverlayOpen,
+  useOverlayExitHold,
+} from '../../utils/use-overlay-exit-hold';
+import { CloseButton } from '../close-button';
+import { DangerIcon, InfoIcon, SuccessIcon, WarningIcon } from '../icons';
 
-type AlertDialogPlacement = "auto" | "top" | "center" | "bottom";
+type AlertDialogPlacement = 'auto' | 'top' | 'center' | 'bottom';
 
-type AlertDialogStatus = "default" | "accent" | "success" | "warning" | "danger";
+type AlertDialogStatus =
+  'default' | 'accent' | 'success' | 'warning' | 'danger';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Context
@@ -43,11 +50,13 @@ const AlertDialogContext = createContext<AlertDialogContext>({});
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Root
  * -----------------------------------------------------------------------------------------------*/
-interface AlertDialogRootProps extends ComponentPropsWithRef<typeof AlertDialogTriggerPrimitive> {}
+interface AlertDialogRootProps extends ComponentPropsWithRef<
+  typeof AlertDialogTriggerPrimitive
+> {}
 
-const AlertDialogRoot = ({children, ...props}: AlertDialogRootProps) => {
+const AlertDialogRoot = ({ children, ...props }: AlertDialogRootProps) => {
   const alertDialogContext = useMemo<AlertDialogContext>(
-    () => ({slots: alertDialogVariants(), placement: undefined}),
+    () => ({ slots: alertDialogVariants(), placement: undefined }),
     [],
   );
 
@@ -60,15 +69,19 @@ const AlertDialogRoot = ({children, ...props}: AlertDialogRootProps) => {
   );
 };
 
-AlertDialogRoot.displayName = "KhulnasoftUI.AlertDialog";
+AlertDialogRoot.displayName = 'KhulnasoftUI.AlertDialog';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Trigger
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogTriggerProps extends HTMLAttributes<HTMLDivElement> {}
 
-const AlertDialogTrigger = ({children, className, ...props}: AlertDialogTriggerProps) => {
-  const {slots} = use(AlertDialogContext);
+const AlertDialogTrigger = ({
+  children,
+  className,
+  ...props
+}: AlertDialogTriggerProps) => {
+  const { slots } = use(AlertDialogContext);
 
   return (
     <PressablePrimitive>
@@ -84,13 +97,15 @@ const AlertDialogTrigger = ({children, className, ...props}: AlertDialogTriggerP
   );
 };
 
-AlertDialogTrigger.displayName = "KhulnasoftUI.AlertDialog.Trigger";
+AlertDialogTrigger.displayName = 'KhulnasoftUI.AlertDialog.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Backdrop
  * -----------------------------------------------------------------------------------------------*/
-interface AlertDialogBackdropProps extends ComponentPropsWithRef<typeof ModalOverlayPrimitive> {
-  variant?: AlertDialogVariants["variant"];
+interface AlertDialogBackdropProps extends ComponentPropsWithRef<
+  typeof ModalOverlayPrimitive
+> {
+  variant?: AlertDialogVariants['variant'];
   /**
    * Whether to close the alert dialog when the user interacts outside it.
    * Alert dialogs typically require explicit action, so this defaults to false.
@@ -118,17 +133,20 @@ const AlertDialogBackdrop = ({
   variant,
   ...props
 }: AlertDialogBackdropProps) => {
-  const {slots: contextSlots} = use(AlertDialogContext);
+  const { slots: contextSlots } = use(AlertDialogContext);
   const overlayState = use(OverlayTriggerStateContext);
-  const {isExiting, ref: overlayRef} = useOverlayExitHold(
+  const { isExiting, ref: overlayRef } = useOverlayExitHold(
     resolveOverlayOpen(isOpen, defaultOpen, overlayState),
-    {ref},
+    { ref },
   );
 
-  const updatedSlots = useMemo(() => alertDialogVariants({variant}), [variant]);
+  const updatedSlots = useMemo(
+    () => alertDialogVariants({ variant }),
+    [variant],
+  );
 
   const updatedModalContext = useMemo<AlertDialogContext>(
-    () => ({slots: {...contextSlots, ...updatedSlots}}),
+    () => ({ slots: { ...contextSlots, ...updatedSlots } }),
     [contextSlots, updatedSlots],
   );
 
@@ -150,43 +168,45 @@ const AlertDialogBackdrop = ({
     >
       {(renderProps) => (
         <AlertDialogContext value={updatedModalContext}>
-          {typeof children === "function" ? children(renderProps) : children}{" "}
+          {typeof children === 'function'
+            ? children(renderProps)
+            : children}{' '}
         </AlertDialogContext>
       )}
     </ModalOverlayPrimitive>
   );
 };
 
-AlertDialogBackdrop.displayName = "KhulnasoftUI.AlertDialog.Backdrop";
+AlertDialogBackdrop.displayName = 'KhulnasoftUI.AlertDialog.Backdrop';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Container
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogContainerProps extends Omit<
   ComponentPropsWithRef<typeof ModalPrimitive>,
-  Exclude<keyof AlertDialogBackdropProps, "children" | "className">
+  Exclude<keyof AlertDialogBackdropProps, 'children' | 'className'>
 > {
   /**
    * The placement of the alert dialog on the screen.
    * @default "auto"
    */
   placement?: AlertDialogPlacement;
-  size?: AlertDialogVariants["size"];
+  size?: AlertDialogVariants['size'];
 }
 
 const AlertDialogContainer = ({
   children,
   className,
-  placement = "auto",
+  placement = 'auto',
   size,
   ...props
 }: AlertDialogContainerProps) => {
-  const {slots: contextSlots} = use(AlertDialogContext);
+  const { slots: contextSlots } = use(AlertDialogContext);
 
-  const updatedSlots = useMemo(() => alertDialogVariants({size}), [size]);
+  const updatedSlots = useMemo(() => alertDialogVariants({ size }), [size]);
 
   const updatedContext = useMemo<AlertDialogContext>(
-    () => ({placement, slots: {...contextSlots, ...updatedSlots}}),
+    () => ({ placement, slots: { ...contextSlots, ...updatedSlots } }),
     [placement, contextSlots, updatedSlots],
   );
 
@@ -199,22 +219,26 @@ const AlertDialogContainer = ({
     >
       {(renderProps) => (
         <AlertDialogContext value={updatedContext}>
-          {typeof children === "function" ? children(renderProps) : children}
+          {typeof children === 'function' ? children(renderProps) : children}
         </AlertDialogContext>
       )}
     </ModalPrimitive>
   );
 };
 
-AlertDialogContainer.displayName = "KhulnasoftUI.AlertDialog.Container";
+AlertDialogContainer.displayName = 'KhulnasoftUI.AlertDialog.Container';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Dialog
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogDialogProps extends DialogPrimitiveProps {}
 
-const AlertDialogDialog = ({children, className, ...props}: AlertDialogDialogProps) => {
-  const {placement, slots} = use(AlertDialogContext);
+const AlertDialogDialog = ({
+  children,
+  className,
+  ...props
+}: AlertDialogDialogProps) => {
+  const { placement, slots } = use(AlertDialogContext);
 
   return (
     <DialogPrimitive
@@ -229,15 +253,19 @@ const AlertDialogDialog = ({children, className, ...props}: AlertDialogDialogPro
   );
 };
 
-AlertDialogDialog.displayName = "KhulnasoftUI.AlertDialog.Dialog";
+AlertDialogDialog.displayName = 'KhulnasoftUI.AlertDialog.Dialog';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Header
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogHeaderProps extends HTMLAttributes<HTMLDivElement> {}
 
-const AlertDialogHeader = ({children, className, ...props}: AlertDialogHeaderProps) => {
-  const {slots} = use(AlertDialogContext);
+const AlertDialogHeader = ({
+  children,
+  className,
+  ...props
+}: AlertDialogHeaderProps) => {
+  const { slots } = use(AlertDialogContext);
 
   return (
     <div
@@ -250,15 +278,21 @@ const AlertDialogHeader = ({children, className, ...props}: AlertDialogHeaderPro
   );
 };
 
-AlertDialogHeader.displayName = "KhulnasoftUI.AlertDialog.Header";
+AlertDialogHeader.displayName = 'KhulnasoftUI.AlertDialog.Header';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Heading
  * -----------------------------------------------------------------------------------------------*/
-interface AlertDialogHeadingProps extends ComponentPropsWithRef<typeof HeadingPrimitive> {}
+interface AlertDialogHeadingProps extends ComponentPropsWithRef<
+  typeof HeadingPrimitive
+> {}
 
-const AlertDialogHeading = ({children, className, ...props}: AlertDialogHeadingProps) => {
-  const {slots} = use(AlertDialogContext);
+const AlertDialogHeading = ({
+  children,
+  className,
+  ...props
+}: AlertDialogHeadingProps) => {
+  const { slots } = use(AlertDialogContext);
 
   return (
     <HeadingPrimitive
@@ -272,15 +306,19 @@ const AlertDialogHeading = ({children, className, ...props}: AlertDialogHeadingP
   );
 };
 
-AlertDialogHeading.displayName = "KhulnasoftUI.AlertDialog.Heading";
+AlertDialogHeading.displayName = 'KhulnasoftUI.AlertDialog.Heading';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Body
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogBodyProps extends HTMLAttributes<HTMLDivElement> {}
 
-const AlertDialogBody = ({children, className, ...props}: AlertDialogBodyProps) => {
-  const {slots} = use(AlertDialogContext);
+const AlertDialogBody = ({
+  children,
+  className,
+  ...props
+}: AlertDialogBodyProps) => {
+  const { slots } = use(AlertDialogContext);
 
   return (
     <div
@@ -293,15 +331,19 @@ const AlertDialogBody = ({children, className, ...props}: AlertDialogBodyProps) 
   );
 };
 
-AlertDialogBody.displayName = "KhulnasoftUI.AlertDialog.Body";
+AlertDialogBody.displayName = 'KhulnasoftUI.AlertDialog.Body';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Footer
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogFooterProps extends HTMLAttributes<HTMLDivElement> {}
 
-const AlertDialogFooter = ({children, className, ...props}: AlertDialogFooterProps) => {
-  const {slots} = use(AlertDialogContext);
+const AlertDialogFooter = ({
+  children,
+  className,
+  ...props
+}: AlertDialogFooterProps) => {
+  const { slots } = use(AlertDialogContext);
 
   return (
     <div
@@ -314,13 +356,13 @@ const AlertDialogFooter = ({children, className, ...props}: AlertDialogFooterPro
   );
 };
 
-AlertDialogFooter.displayName = "KhulnasoftUI.AlertDialog.Footer";
+AlertDialogFooter.displayName = 'KhulnasoftUI.AlertDialog.Footer';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Icon
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogIconProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
@@ -331,26 +373,26 @@ interface AlertDialogIconProps<
   status?: AlertDialogStatus;
 }
 
-const AlertDialogIcon = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const AlertDialogIcon = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
-  status = "danger",
+  status = 'danger',
   ...props
 }: AlertDialogIconProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof AlertDialogIconProps<E>>) => {
-  const slots = useMemo(() => alertDialogVariants({status}), [status]);
+  const slots = useMemo(() => alertDialogVariants({ status }), [status]);
 
   const getDefaultIcon = () => {
     switch (status) {
-      case "default":
+      case 'default':
         return <InfoIcon data-slot="alert-dialog-default-icon" />;
-      case "accent":
+      case 'accent':
         return <InfoIcon data-slot="alert-dialog-default-icon" />;
-      case "success":
+      case 'success':
         return <SuccessIcon data-slot="alert-dialog-default-icon" />;
-      case "warning":
+      case 'warning':
         return <WarningIcon data-slot="alert-dialog-default-icon" />;
-      case "danger":
+      case 'danger':
         return <DangerIcon data-slot="alert-dialog-default-icon" />;
       default:
         return <DangerIcon data-slot="alert-dialog-default-icon" />;
@@ -358,21 +400,28 @@ const AlertDialogIcon = <E extends keyof React.JSX.IntrinsicElements = "div">({
   };
 
   return (
-    <dom.div className={slots?.icon({className})} data-slot="alert-dialog-icon" {...(props as any)}>
+    <dom.div
+      className={slots?.icon({ className })}
+      data-slot="alert-dialog-icon"
+      {...(props as any)}
+    >
       {children ?? getDefaultIcon()}
     </dom.div>
   );
 };
 
-AlertDialogIcon.displayName = "KhulnasoftUI.AlertDialog.Icon";
+AlertDialogIcon.displayName = 'KhulnasoftUI.AlertDialog.Icon';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Close Trigger
  * -----------------------------------------------------------------------------------------------*/
 interface AlertDialogCloseTriggerProps extends ButtonPrimitiveProps {}
 
-const AlertDialogCloseTrigger = ({className, ...rest}: AlertDialogCloseTriggerProps) => {
-  const {slots} = use(AlertDialogContext);
+const AlertDialogCloseTrigger = ({
+  className,
+  ...rest
+}: AlertDialogCloseTriggerProps) => {
+  const { slots } = use(AlertDialogContext);
 
   return (
     <CloseButton
@@ -384,7 +433,7 @@ const AlertDialogCloseTrigger = ({className, ...rest}: AlertDialogCloseTriggerPr
   );
 };
 
-AlertDialogCloseTrigger.displayName = "KhulnasoftUI.AlertDialog.CloseTrigger";
+AlertDialogCloseTrigger.displayName = 'KhulnasoftUI.AlertDialog.CloseTrigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

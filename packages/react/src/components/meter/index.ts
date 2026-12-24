@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {MeterFill, MeterOutput, MeterRoot, MeterTrack} from "./meter";
+import { MeterFill, MeterOutput, MeterRoot, MeterTrack } from './meter';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +23,7 @@ export type Meter = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {MeterRoot, MeterOutput, MeterTrack, MeterFill};
+export { MeterRoot, MeterOutput, MeterTrack, MeterFill };
 
 export type {
   MeterRootProps,
@@ -31,11 +31,11 @@ export type {
   MeterOutputProps,
   MeterTrackProps,
   MeterFillProps,
-} from "./meter";
+} from './meter';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {meterVariants} from "@khulnasoft/styles";
+export { meterVariants } from '@khulnasoft/styles';
 
-export type {MeterVariants} from "@khulnasoft/styles";
+export type { MeterVariants } from '@khulnasoft/styles';

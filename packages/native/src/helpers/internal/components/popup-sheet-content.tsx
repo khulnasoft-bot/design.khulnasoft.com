@@ -1,10 +1,10 @@
-import {forwardRef, useEffect, useImperativeHandle, useRef} from "react";
-import BottomSheet from "../../../components/bottom-sheet/bottom-sheet";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import BottomSheet from '../../../components/bottom-sheet/bottom-sheet';
 import type {
   BottomSheetProps,
   BottomSheetRef,
-} from "../../../components/bottom-sheet/bottom-sheet.types";
-import type {PopupSheetContentProps} from "../types/bottom-sheet";
+} from '../../../components/bottom-sheet/bottom-sheet.types';
+import type { PopupSheetContentProps } from '../types/bottom-sheet';
 
 /*
  * Not re-exported from the internal components barrel: this file imports
@@ -16,8 +16,21 @@ import type {PopupSheetContentProps} from "../types/bottom-sheet";
  * `BottomSheet` driven by a popup's open state. Used by Popover, Select, and
  * Menu for `presentation="bottom-sheet"`.
  */
-export const PopupSheetContent = forwardRef<BottomSheetRef, PopupSheetContentProps>(
-  ({children, isOpen, onOpenChange, contentContainerClassName, onDidDismiss, ...props}, ref) => {
+export const PopupSheetContent = forwardRef<
+  BottomSheetRef,
+  PopupSheetContentProps
+>(
+  (
+    {
+      children,
+      isOpen,
+      onOpenChange,
+      contentContainerClassName,
+      onDidDismiss,
+      ...props
+    },
+    ref,
+  ) => {
     const sheetRef = useRef<BottomSheetRef>(null);
     useImperativeHandle(ref, () => sheetRef.current as BottomSheetRef, []);
 
@@ -42,7 +55,7 @@ export const PopupSheetContent = forwardRef<BottomSheetRef, PopupSheetContentPro
      * current. Still open means the sheet closed natively (drag down, dimmed
      * area tap, Android back) and the popup has to follow.
      */
-    const handleDidDismiss: BottomSheetProps["onDidDismiss"] = (event) => {
+    const handleDidDismiss: BottomSheetProps['onDidDismiss'] = (event) => {
       isPresentedRef.current = false;
 
       if (isOpen) {
@@ -54,10 +67,12 @@ export const PopupSheetContent = forwardRef<BottomSheetRef, PopupSheetContentPro
 
     return (
       <BottomSheet ref={sheetRef} onDidDismiss={handleDidDismiss} {...props}>
-        <BottomSheet.Content className={contentContainerClassName}>{children}</BottomSheet.Content>
+        <BottomSheet.Content className={contentContainerClassName}>
+          {children}
+        </BottomSheet.Content>
       </BottomSheet>
     );
   },
 );
 
-PopupSheetContent.displayName = "KhulnasoftUINative.PopupSheetContent";
+PopupSheetContent.displayName = 'KhulnasoftUINative.PopupSheetContent';

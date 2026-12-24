@@ -1,4 +1,4 @@
-import {createContext} from "../utils";
+import { createContext } from '../utils';
 
 /**
  * Context value for the effective layout direction
@@ -12,8 +12,8 @@ export interface LayoutDirectionContextValue {
 
 const [LayoutDirectionProvider, useLayoutDirectionContext] =
   createContext<LayoutDirectionContextValue>({
-    name: "LayoutDirectionContext",
+    name: 'LayoutDirectionContext',
     strict: false,
   });
 
-export {LayoutDirectionProvider, useLayoutDirectionContext};
+export { LayoutDirectionProvider, useLayoutDirectionContext };

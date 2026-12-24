@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   NumberFieldDecrementButton,
@@ -6,7 +6,7 @@ import {
   NumberFieldIncrementButton,
   NumberFieldInput,
   NumberFieldRoot,
-} from "./number-field";
+} from './number-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -46,11 +46,11 @@ export type {
   NumberFieldInputProps,
   NumberFieldIncrementButtonProps,
   NumberFieldDecrementButtonProps,
-} from "./number-field";
+} from './number-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {numberFieldVariants} from "@khulnasoft/styles";
+export { numberFieldVariants } from '@khulnasoft/styles';
 
-export type {NumberFieldVariants} from "@khulnasoft/styles";
+export type { NumberFieldVariants } from '@khulnasoft/styles';

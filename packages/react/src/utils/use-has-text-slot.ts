@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import {createContext, use} from "react";
-import {TextContext} from "react-aria-components/Text";
+import { createContext, use } from 'react';
+import { TextContext } from 'react-aria-components/Text';
 
 /**
  * Collection roots (TagGroup, etc.) whose children are fed to RAC CollectionBuilder
@@ -27,4 +27,4 @@ const useHasTextSlot = (slot: string): boolean => {
   return textContext?.slots?.[slot] != null;
 };
 
-export {FieldSlotsGateContext, useHasTextSlot};
+export { FieldSlotsGateContext, useHasTextSlot };

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 export {
   Collection,
@@ -9,4 +9,4 @@ export {
   Focusable,
   OverlayTriggerStateContext,
   DisclosureStateContext,
-} from "react-aria-components";
+} from 'react-aria-components';

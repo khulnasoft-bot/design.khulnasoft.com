@@ -1,12 +1,15 @@
-import React from "react";
-import Svg, {Path} from "react-native-svg";
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
 
 export interface PersonIconProps {
   size?: number;
   color?: string;
 }
 
-export const PersonIcon: React.FC<PersonIconProps> = ({size = 16, color = "currentColor"}) => {
+export const PersonIcon: React.FC<PersonIconProps> = ({
+  size = 16,
+  color = 'currentColor',
+}) => {
   return (
     <Svg width={size} height={size} viewBox="0 0 16 16" fill="none">
       <Path

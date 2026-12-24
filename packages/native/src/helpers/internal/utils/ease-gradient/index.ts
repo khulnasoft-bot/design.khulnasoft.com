@@ -9,8 +9,8 @@
  * for TypeScript compatibility and integration with the animation system.
  */
 
-import {Easing, type EasingFunction} from "react-native";
-import {createInterpolation} from "./create-interpolation";
+import { Easing, type EasingFunction } from 'react-native';
+import { createInterpolation } from './create-interpolation';
 
 interface ColorStops {
   [location: number]: {
@@ -44,7 +44,11 @@ function easeGradient({
 
   const totalColorStops = initialLocations.length;
 
-  for (let currentStopIndex = 0; currentStopIndex < totalColorStops - 1; currentStopIndex++) {
+  for (
+    let currentStopIndex = 0;
+    currentStopIndex < totalColorStops - 1;
+    currentStopIndex++
+  ) {
     const startLocation = initialLocations[currentStopIndex];
     const endLocation = initialLocations[currentStopIndex + 1];
 
@@ -72,7 +76,11 @@ function easeGradient({
     const currentTransitionLength = endLocation - startLocation;
     const stepSize = 1 / (extraColorStopsPerTransition + 1);
 
-    for (let stepIndex = 0; stepIndex <= extraColorStopsPerTransition + 1; stepIndex++) {
+    for (
+      let stepIndex = 0;
+      stepIndex <= extraColorStopsPerTransition + 1;
+      stepIndex++
+    ) {
       const progress = stepIndex * stepSize;
       const color = colorScale(progress);
       colors.push(color);
@@ -86,4 +94,4 @@ function easeGradient({
   };
 }
 
-export {easeGradient};
+export { easeGradient };

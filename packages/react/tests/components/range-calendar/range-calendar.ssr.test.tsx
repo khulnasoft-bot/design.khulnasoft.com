@@ -1,22 +1,29 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from 'react';
 
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
-import {CalendarDate} from "@internationalized/date";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
+import { CalendarDate } from '@internationalized/date';
 
-import {I18nProvider} from "@/components/rac";
-import {RangeCalendar} from "@/components/range-calendar";
+import { I18nProvider } from '@/components/rac';
+import { RangeCalendar } from '@/components/range-calendar';
 
 const MIN_VALUE = new CalendarDate(2020, 1, 1);
 const MAX_VALUE = new CalendarDate(2030, 12, 31);
 
-const wrapper = ({children}: {children: ReactNode}) => (
+const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider locale="en-US">{children}</I18nProvider>
 );
 
-const RangeCalendarExample = ({defaultYearPickerOpen}: {defaultYearPickerOpen?: boolean}) => (
+const RangeCalendarExample = ({
+  defaultYearPickerOpen,
+}: {
+  defaultYearPickerOpen?: boolean;
+}) => (
   <RangeCalendar
     aria-label="Trip dates"
-    defaultValue={{start: new CalendarDate(2026, 8, 1), end: new CalendarDate(2026, 8, 5)}}
+    defaultValue={{
+      start: new CalendarDate(2026, 8, 1),
+      end: new CalendarDate(2026, 8, 5),
+    }}
     defaultYearPickerOpen={defaultYearPickerOpen}
     maxValue={MAX_VALUE}
     minValue={MIN_VALUE}
@@ -39,23 +46,23 @@ const RangeCalendarExample = ({defaultYearPickerOpen}: {defaultYearPickerOpen?: 
     </RangeCalendar.Grid>
     <RangeCalendar.YearPickerGrid>
       <RangeCalendar.YearPickerGridBody>
-        {({year}) => <RangeCalendar.YearPickerCell year={year} />}
+        {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
       </RangeCalendar.YearPickerGridBody>
     </RangeCalendar.YearPickerGrid>
   </RangeCalendar>
 );
 
-describe("RangeCalendar SSR", () => {
+describe('RangeCalendar SSR', () => {
   beforeEach(() => {
-    vi.setSystemTime(new Date("2026-08-15T12:00:00Z"));
+    vi.setSystemTime(new Date('2026-08-15T12:00:00Z'));
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it("renders and hydrates a controlled range view without mismatches", async () => {
-    const {html} = await ssrSmoke(<RangeCalendarExample />, {wrapper});
+  it('renders and hydrates a controlled range view without mismatches', async () => {
+    const { html } = await ssrSmoke(<RangeCalendarExample />, { wrapper });
 
     expect(html).toContain('data-slot="range-calendar"');
     expect(html).toContain('aria-multiselectable="true"');
@@ -63,11 +70,14 @@ describe("RangeCalendar SSR", () => {
     expect(html).toContain('data-selection-end="true"');
   });
 
-  it("renders and hydrates with the year picker open (frozen system time)", async () => {
-    const {html} = await ssrSmoke(<RangeCalendarExample defaultYearPickerOpen />, {wrapper});
+  it('renders and hydrates with the year picker open (frozen system time)', async () => {
+    const { html } = await ssrSmoke(
+      <RangeCalendarExample defaultYearPickerOpen />,
+      { wrapper },
+    );
 
     expect(html).toContain('data-slot="calendar-year-picker-grid"');
     expect(html).toContain('data-open="true"');
-    expect(html).toContain("2026");
+    expect(html).toContain('2026');
   });
 });

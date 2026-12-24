@@ -1,22 +1,32 @@
-"use client";
+'use client';
 
-import type {RadioGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { RadioGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {radioGroupVariants} from "@khulnasoft/styles";
-import React from "react";
-import {RadioGroup as RadioGroupPrimitive} from "react-aria-components/RadioGroup";
+import { radioGroupVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { RadioGroup as RadioGroupPrimitive } from 'react-aria-components/RadioGroup';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * Radio Group Root
  * -----------------------------------------------------------------------------------------------*/
 interface RadioGroupRootProps
-  extends ComponentPropsWithRef<typeof RadioGroupPrimitive>, RadioGroupVariants {}
+  extends
+    ComponentPropsWithRef<typeof RadioGroupPrimitive>,
+    RadioGroupVariants {}
 
-const RadioGroupRoot = ({children, className, variant, ...props}: RadioGroupRootProps) => {
-  const styles = React.useMemo(() => radioGroupVariants({variant}), [variant]);
+const RadioGroupRoot = ({
+  children,
+  className,
+  variant,
+  ...props
+}: RadioGroupRootProps) => {
+  const styles = React.useMemo(
+    () => radioGroupVariants({ variant }),
+    [variant],
+  );
 
   return (
     <RadioGroupPrimitive
@@ -29,11 +39,11 @@ const RadioGroupRoot = ({children, className, variant, ...props}: RadioGroupRoot
   );
 };
 
-RadioGroupRoot.displayName = "KhulnasoftUI.RadioGroup";
+RadioGroupRoot.displayName = 'KhulnasoftUI.RadioGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {RadioGroupRoot};
+export { RadioGroupRoot };
 
-export type {RadioGroupRootProps};
+export type { RadioGroupRootProps };

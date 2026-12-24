@@ -1,9 +1,9 @@
-import {render, screen} from "@khulnasoft/testing/helpers";
+import { render, screen } from '@khulnasoft/testing/helpers';
 
-import {ProgressCircle} from "@/components/progress-circle";
+import { ProgressCircle } from '@/components/progress-circle';
 
-describe("ProgressCircle", () => {
-  it("renders with progressbar role and accessible name", () => {
+describe('ProgressCircle', () => {
+  it('renders with progressbar role and accessible name', () => {
     render(
       <ProgressCircle aria-label="Loading" value={60}>
         <ProgressCircle.Track>
@@ -13,27 +13,40 @@ describe("ProgressCircle", () => {
       </ProgressCircle>,
     );
 
-    expect(screen.getByRole("progressbar", {name: "Loading"})).toBeInTheDocument();
+    expect(
+      screen.getByRole('progressbar', { name: 'Loading' }),
+    ).toBeInTheDocument();
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     render(
-      <ProgressCircle aria-label="Loading" data-testid="progress-circle" value={50}>
+      <ProgressCircle
+        aria-label="Loading"
+        data-testid="progress-circle"
+        value={50}
+      >
         <ProgressCircle.Track>
           <ProgressCircle.TrackCircle />
           <ProgressCircle.FillCircle />
         </ProgressCircle.Track>
       </ProgressCircle>,
     );
-    const progressCircle = screen.getByTestId("progress-circle");
+    const progressCircle = screen.getByTestId('progress-circle');
 
-    expect(progressCircle).toHaveAttribute("data-slot", "progress-circle");
-    expect(progressCircle.className).toEqual(expect.stringContaining("progress-circle"));
+    expect(progressCircle).toHaveAttribute('data-slot', 'progress-circle');
+    expect(progressCircle.className).toEqual(
+      expect.stringContaining('progress-circle'),
+    );
   });
 
-  it("exposes color BEM modifier", () => {
+  it('exposes color BEM modifier', () => {
     render(
-      <ProgressCircle aria-label="Loading" color="warning" data-testid="progress-circle" value={50}>
+      <ProgressCircle
+        aria-label="Loading"
+        color="warning"
+        data-testid="progress-circle"
+        value={50}
+      >
         <ProgressCircle.Track>
           <ProgressCircle.TrackCircle />
           <ProgressCircle.FillCircle />
@@ -41,14 +54,19 @@ describe("ProgressCircle", () => {
       </ProgressCircle>,
     );
 
-    expect(screen.getByTestId("progress-circle").className).toEqual(
-      expect.stringContaining("progress-circle--warning"),
+    expect(screen.getByTestId('progress-circle').className).toEqual(
+      expect.stringContaining('progress-circle--warning'),
     );
   });
 
-  it("supports data attribute passthrough", () => {
+  it('supports data attribute passthrough', () => {
     render(
-      <ProgressCircle aria-label="Loading" data-foo="bar" data-testid="progress-circle" value={50}>
+      <ProgressCircle
+        aria-label="Loading"
+        data-foo="bar"
+        data-testid="progress-circle"
+        value={50}
+      >
         <ProgressCircle.Track>
           <ProgressCircle.TrackCircle />
           <ProgressCircle.FillCircle />
@@ -56,11 +74,14 @@ describe("ProgressCircle", () => {
       </ProgressCircle>,
     );
 
-    expect(screen.getByTestId("progress-circle")).toHaveAttribute("data-foo", "bar");
+    expect(screen.getByTestId('progress-circle')).toHaveAttribute(
+      'data-foo',
+      'bar',
+    );
   });
 
-  describe("composition", () => {
-    it("exposes data-slot on each sub-part", () => {
+  describe('composition', () => {
+    it('exposes data-slot on each sub-part', () => {
       render(
         <ProgressCircle aria-label="Loading" value={60}>
           <ProgressCircle.Track data-testid="track">
@@ -70,14 +91,17 @@ describe("ProgressCircle", () => {
         </ProgressCircle>,
       );
 
-      expect(screen.getByTestId("track")).toHaveAttribute("data-slot", "progress-circle-track");
-      expect(screen.getByTestId("track-circle")).toHaveAttribute(
-        "data-slot",
-        "progress-circle-track-circle",
+      expect(screen.getByTestId('track')).toHaveAttribute(
+        'data-slot',
+        'progress-circle-track',
       );
-      expect(screen.getByTestId("fill-circle")).toHaveAttribute(
-        "data-slot",
-        "progress-circle-fill-circle",
+      expect(screen.getByTestId('track-circle')).toHaveAttribute(
+        'data-slot',
+        'progress-circle-track-circle',
+      );
+      expect(screen.getByTestId('fill-circle')).toHaveAttribute(
+        'data-slot',
+        'progress-circle-fill-circle',
       );
     });
   });

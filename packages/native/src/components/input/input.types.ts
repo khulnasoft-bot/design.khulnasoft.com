@@ -1,7 +1,7 @@
-import type {ReactNode} from "react";
-import type {TextInputProps, ViewProps} from "react-native";
-import type {ThemeColor} from "../../helpers/external/hooks";
-import type {TextInputRef} from "../../helpers/internal/types";
+import type { ReactNode } from 'react';
+import type { TextInputProps, ViewProps } from 'react-native';
+import type { ThemeColor } from '../../helpers/external/hooks';
+import type { TextInputRef } from '../../helpers/internal/types';
 
 /**
  * Props for the Input.Background sub-component.
@@ -38,7 +38,7 @@ export interface InputProps extends TextInputProps {
    * Variant style for the input
    * @default 'primary'
    */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /**
    * Additional CSS classes for the text input element
    */

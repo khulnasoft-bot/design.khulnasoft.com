@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Root style definition
@@ -22,34 +22,34 @@ import {combineStyles} from "../../helpers/internal/utils";
  * set `isAnimatedStyleActive={false}` on `Checkbox`.
  */
 const root = tv({
-  base: "checkbox__root",
+  base: 'checkbox__root',
   variants: {
     variant: {
-      primary: "checkbox__root--variant-primary",
-      secondary: "checkbox__root--variant-secondary",
+      primary: 'checkbox__root--variant-primary',
+      secondary: 'checkbox__root--variant-secondary',
     },
     isSelected: {
-      true: "",
-      false: "",
+      true: '',
+      false: '',
     },
     isDisabled: {
-      true: "disabled:element-disabled",
-      false: "",
+      true: 'disabled:element-disabled',
+      false: '',
     },
     isInvalid: {
-      true: "checkbox__root--is-invalid",
-      false: "",
+      true: 'checkbox__root--is-invalid',
+      false: '',
     },
   },
   compoundVariants: [
     {
       isSelected: false,
       isInvalid: true,
-      className: "checkbox__root--is-selected-false--is-invalid",
+      className: 'checkbox__root--is-selected-false--is-invalid',
     },
   ],
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
     isSelected: false,
     isDisabled: false,
     isInvalid: false,
@@ -62,7 +62,7 @@ const root = tv({
  * hosting theme-specific layers (e.g. a glass blur layer).
  */
 const background = tv({
-  base: "checkbox__background",
+  base: 'checkbox__background',
 });
 
 /**
@@ -90,11 +90,11 @@ const background = tv({
  * set `isAnimatedStyleActive={false}` on `Checkbox.Indicator`.
  */
 const indicator = tv({
-  base: "checkbox__indicator",
+  base: 'checkbox__indicator',
   variants: {
     isInvalid: {
-      true: "checkbox__indicator--is-invalid",
-      false: "checkbox__indicator--is-invalid-false",
+      true: 'checkbox__indicator--is-invalid',
+      false: 'checkbox__indicator--is-invalid-false',
     },
   },
   defaultVariants: {
@@ -110,6 +110,6 @@ export const checkboxClassNames = combineStyles({
 
 export const checkboxStyleSheet = StyleSheet.create({
   root: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

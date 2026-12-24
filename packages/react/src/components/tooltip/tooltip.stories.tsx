@@ -1,58 +1,58 @@
-import type {Meta} from "@storybook/react";
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Button} from "../button";
-import {Card} from "../card";
+import { Button } from '../button';
+import { Card } from '../card';
 
-import {Tooltip} from "./index";
+import { Tooltip } from './index';
 
 export default {
   argTypes: {
     offset: {
-      control: "number",
+      control: 'number',
     },
     placement: {
-      control: "select",
+      control: 'select',
       options: [
-        "bottom",
-        "bottom left",
-        "bottom right",
-        "bottom start",
-        "bottom end",
-        "top",
-        "top left",
-        "top right",
-        "top start",
-        "top end",
-        "left",
-        "left top",
-        "left bottom",
-        "start",
-        "start top",
-        "start bottom",
-        "right",
-        "right top",
-        "right bottom",
-        "end",
-        "end top",
-        "end bottom",
+        'bottom',
+        'bottom left',
+        'bottom right',
+        'bottom start',
+        'bottom end',
+        'top',
+        'top left',
+        'top right',
+        'top start',
+        'top end',
+        'left',
+        'left top',
+        'left bottom',
+        'start',
+        'start top',
+        'start bottom',
+        'right',
+        'right top',
+        'right bottom',
+        'end',
+        'end top',
+        'end bottom',
       ],
     },
   },
   component: Tooltip,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Overlays/Tooltip",
+  title: 'Components/Overlays/Tooltip',
 } as Meta<typeof Tooltip>;
 
-const defaultArgs: Omit<Tooltip["ContentProps"], "children"> = {
+const defaultArgs: Omit<Tooltip['ContentProps'], 'children'> = {
   showArrow: true,
 };
 
-const Template = (props: Tooltip["ContentProps"]) => (
+const Template = (props: Tooltip['ContentProps']) => (
   <div className="flex items-center justify-center gap-3">
     <Tooltip delay={0}>
       <Button isIconOnly aria-label="More information" variant="tertiary">
@@ -66,7 +66,7 @@ const Template = (props: Tooltip["ContentProps"]) => (
   </div>
 );
 
-const TemplateWithTrigger = (props: Tooltip["ContentProps"]) => (
+const TemplateWithTrigger = (props: Tooltip['ContentProps']) => (
   <div className="flex items-center gap-3">
     <Tooltip delay={0}>
       <Tooltip.Trigger aria-label="Tooltip trigger">
@@ -92,7 +92,7 @@ export const WithTrigger = {
   render: TemplateWithTrigger,
 };
 
-const CardWithTooltipTemplate = (props: Tooltip["ContentProps"]) => (
+const CardWithTooltipTemplate = (props: Tooltip['ContentProps']) => (
   <Card className="w-[200px]">
     <Card.Content className="flex items-center justify-center p-6">
       <Tooltip delay={0}>

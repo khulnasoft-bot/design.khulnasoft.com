@@ -1,13 +1,20 @@
-import {User, cleanup, render, runAllTimers, screen, setupUser} from "@khulnasoft/testing/helpers";
-import {createRef} from "react";
-import {PopoverContext} from "react-aria-components/Popover";
+import {
+  User,
+  cleanup,
+  render,
+  runAllTimers,
+  screen,
+  setupUser,
+} from '@khulnasoft/testing/helpers';
+import { createRef } from 'react';
+import { PopoverContext } from 'react-aria-components/Popover';
 
-import {Button} from "@/components/button";
-import {DatePicker} from "@/components/date-picker";
-import {DateRangePicker} from "@/components/date-range-picker";
-import {Popover} from "@/components/popover";
+import { Button } from '@/components/button';
+import { DatePicker } from '@/components/date-picker';
+import { DateRangePicker } from '@/components/date-range-picker';
+import { Popover } from '@/components/popover';
 
-import {PopoverFixture} from "./fixtures";
+import { PopoverFixture } from './fixtures';
 
 const renderPopover = (
   props: {
@@ -17,15 +24,15 @@ const renderPopover = (
   } = {},
 ) => render(<PopoverFixture {...props} />);
 
-describe("Popover", () => {
+describe('Popover', () => {
   let user: ReturnType<typeof setupUser>;
   let testUtilUser: User;
 
   beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
     testUtilUser = new User({
-      interactionType: "mouse",
+      interactionType: 'mouse',
       advanceTimer: vi.advanceTimersByTime,
     });
   });
@@ -36,9 +43,11 @@ describe("Popover", () => {
     vi.useRealTimers();
   });
 
-  it("calls callback ref cleanup when the overlay closes", () => {
+  it('calls callback ref cleanup when the overlay closes', () => {
     const dispose = vi.fn();
-    const ref = vi.fn((node: HTMLElement | null) => (node ? dispose : undefined));
+    const ref = vi.fn((node: HTMLElement | null) =>
+      node ? dispose : undefined,
+    );
     const fixture = (isOpen: boolean) => (
       <Popover isOpen={isOpen}>
         <Button>Open popover</Button>
@@ -57,11 +66,15 @@ describe("Popover", () => {
     expect(ref).not.toHaveBeenCalledWith(null);
   });
 
-  it("calls the previous callback ref cleanup when the ref changes", () => {
+  it('calls the previous callback ref cleanup when the ref changes', () => {
     const firstCleanup = vi.fn();
     const secondCleanup = vi.fn();
-    const firstRef = vi.fn((node: HTMLElement | null) => (node ? firstCleanup : undefined));
-    const secondRef = vi.fn((node: HTMLElement | null) => (node ? secondCleanup : undefined));
+    const firstRef = vi.fn((node: HTMLElement | null) =>
+      node ? firstCleanup : undefined,
+    );
+    const secondRef = vi.fn((node: HTMLElement | null) =>
+      node ? secondCleanup : undefined,
+    );
     const fixture = (ref: typeof firstRef) => (
       <Popover isOpen>
         <Button>Open popover</Button>
@@ -81,7 +94,7 @@ describe("Popover", () => {
     expect(secondCleanup).toHaveBeenCalledTimes(1);
   });
 
-  it("calls legacy callback refs with null on unmount", () => {
+  it('calls legacy callback refs with null on unmount', () => {
     const ref = vi.fn();
     const view = render(
       <Popover isOpen>
@@ -97,12 +110,12 @@ describe("Popover", () => {
     expect(ref).toHaveBeenLastCalledWith(null);
   });
 
-  it("exposes dialog slots via Dialog tester", async () => {
+  it('exposes dialog slots via Dialog tester', async () => {
     renderPopover();
 
-    const tester = testUtilUser.createTester("Dialog", {
-      root: screen.getByRole("button", {name: "Open popover"}),
-      overlayType: "popover",
+    const tester = testUtilUser.createTester('Dialog', {
+      root: screen.getByRole('button', { name: 'Open popover' }),
+      overlayType: 'popover',
     });
 
     expect(tester.getDialog()).toBeNull();
@@ -113,10 +126,12 @@ describe("Popover", () => {
     const dialog = tester.getDialog();
 
     expect(dialog).not.toBeNull();
-    expect(dialog).toHaveAttribute("data-slot", "popover-dialog");
-    expect(dialog?.className).toEqual(expect.stringContaining("popover__dialog"));
-    expect(screen.getByText("This is the popover content")).toBeInTheDocument();
-    expect(document.querySelector(".popover")).not.toBeNull();
+    expect(dialog).toHaveAttribute('data-slot', 'popover-dialog');
+    expect(dialog?.className).toEqual(
+      expect.stringContaining('popover__dialog'),
+    );
+    expect(screen.getByText('This is the popover content')).toBeInTheDocument();
+    expect(document.querySelector('.popover')).not.toBeNull();
 
     await tester.close();
     runAllTimers();
@@ -124,29 +139,31 @@ describe("Popover", () => {
     expect(tester.getDialog()).toBeNull();
   });
 
-  it("supports Escape dismiss", async () => {
+  it('supports Escape dismiss', async () => {
     const onOpenChange = vi.fn();
 
-    renderPopover({defaultOpen: true, onOpenChange});
+    renderPopover({ defaultOpen: true, onOpenChange });
     runAllTimers();
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it("preserves accessible names supplied to a custom semantic renderer", () => {
+  it('preserves accessible names supplied to a custom semantic renderer', () => {
     render(
       <Popover defaultOpen>
         <Button>Open popover</Button>
         <Popover.Content
           isNonModal
           aria-label="Preview"
-          render={(props) => <div {...props} aria-labelledby={undefined} role="region" />}
+          render={(props) => (
+            <div {...props} aria-labelledby={undefined} role="region" />
+          )}
         >
           Preview content
         </Popover.Content>
@@ -154,10 +171,10 @@ describe("Popover", () => {
     );
     runAllTimers();
 
-    expect(screen.getByRole("region", {name: "Preview"})).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Preview' })).toBeInTheDocument();
   });
 
-  it("keeps the automatic dialog name when no child dialog is present", () => {
+  it('keeps the automatic dialog name when no child dialog is present', () => {
     render(
       <Popover defaultOpen>
         <Button>Open popover</Button>
@@ -168,14 +185,14 @@ describe("Popover", () => {
     );
     runAllTimers();
 
-    expect(screen.getByRole("dialog", {name: "Preview"})).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Preview' })).toBeInTheDocument();
   });
 
   it.each([
-    ["Popover.Content", Popover.Content],
-    ["DatePicker.Popover", DatePicker.Popover],
-    ["DateRangePicker.Popover", DateRangePicker.Popover],
-  ] as const)("supports a context renderer for %s", (_, Content) => {
+    ['Popover.Content', Popover.Content],
+    ['DatePicker.Popover', DatePicker.Popover],
+    ['DateRangePicker.Popover', DateRangePicker.Popover],
+  ] as const)('supports a context renderer for %s', (_, Content) => {
     const triggerRef = createRef<HTMLButtonElement>();
 
     render(
@@ -184,7 +201,9 @@ describe("Popover", () => {
           Open
         </button>
         <PopoverContext
-          value={{render: (props) => <div {...props} data-testid="context-popover" />}}
+          value={{
+            render: (props) => <div {...props} data-testid="context-popover" />,
+          }}
         >
           <Content isOpen aria-label="Preview" triggerRef={triggerRef}>
             Preview content
@@ -194,12 +213,12 @@ describe("Popover", () => {
     );
     runAllTimers();
 
-    expect(screen.getByRole("dialog", {name: "Preview"})).toBe(
-      screen.getByTestId("context-popover"),
+    expect(screen.getByRole('dialog', { name: 'Preview' })).toBe(
+      screen.getByTestId('context-popover'),
     );
   });
 
-  it("keeps naming on the child dialog rather than the generic container", () => {
+  it('keeps naming on the child dialog rather than the generic container', () => {
     render(
       <Popover defaultOpen>
         <Button>Open popover</Button>
@@ -212,13 +231,17 @@ describe("Popover", () => {
     );
     runAllTimers();
 
-    expect(screen.getByRole("dialog", {name: "Preview details"})).toBeInTheDocument();
-    expect(screen.getByTestId("container")).not.toHaveAttribute("aria-label");
-    expect(screen.getByTestId("container")).not.toHaveAttribute("aria-labelledby");
+    expect(
+      screen.getByRole('dialog', { name: 'Preview details' }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('container')).not.toHaveAttribute('aria-label');
+    expect(screen.getByTestId('container')).not.toHaveAttribute(
+      'aria-labelledby',
+    );
   });
 
-  describe("Arrow", () => {
-    it("renders a default arrow when no child is provided", () => {
+  describe('Arrow', () => {
+    it('renders a default arrow when no child is provided', () => {
       render(
         <Popover defaultOpen>
           <Button>Open popover</Button>
@@ -231,11 +254,15 @@ describe("Popover", () => {
 
       runAllTimers();
 
-      expect(document.querySelector('[data-slot="popover-overlay-arrow-group"]')).not.toBeNull();
-      expect(document.querySelector('svg[data-slot="popover-overlay-arrow"]')).not.toBeNull();
+      expect(
+        document.querySelector('[data-slot="popover-overlay-arrow-group"]'),
+      ).not.toBeNull();
+      expect(
+        document.querySelector('svg[data-slot="popover-overlay-arrow"]'),
+      ).not.toBeNull();
     });
 
-    it("tags a custom arrow child with the arrow slot", () => {
+    it('tags a custom arrow child with the arrow slot', () => {
       render(
         <Popover defaultOpen>
           <Button>Open popover</Button>
@@ -250,15 +277,17 @@ describe("Popover", () => {
 
       runAllTimers();
 
-      const custom = screen.getByTestId("custom-arrow");
+      const custom = screen.getByTestId('custom-arrow');
 
-      expect(custom).toHaveAttribute("data-slot", "popover-overlay-arrow");
-      expect(document.querySelector('svg[data-slot="popover-overlay-arrow"]')).toBeNull();
+      expect(custom).toHaveAttribute('data-slot', 'popover-overlay-arrow');
+      expect(
+        document.querySelector('svg[data-slot="popover-overlay-arrow"]'),
+      ).toBeNull();
     });
   });
 
-  describe("Trigger", () => {
-    it("exposes the trigger slot and opens the popover on press", async () => {
+  describe('Trigger', () => {
+    it('exposes the trigger slot and opens the popover on press', async () => {
       render(
         <Popover>
           <Popover.Trigger>Open</Popover.Trigger>
@@ -268,19 +297,21 @@ describe("Popover", () => {
         </Popover>,
       );
 
-      const trigger = screen.getByRole("button", {name: "Open"});
+      const trigger = screen.getByRole('button', { name: 'Open' });
 
-      expect(trigger).toHaveAttribute("data-slot", "popover-trigger");
-      expect(trigger.className).toEqual(expect.stringContaining("popover__trigger"));
+      expect(trigger).toHaveAttribute('data-slot', 'popover-trigger');
+      expect(trigger.className).toEqual(
+        expect.stringContaining('popover__trigger'),
+      );
 
       await user.click(trigger);
       runAllTimers();
 
-      expect(screen.getByText("Trigger content")).toBeInTheDocument();
+      expect(screen.getByText('Trigger content')).toBeInTheDocument();
     });
   });
 
-  it("exposes heading slot", async () => {
+  it('exposes heading slot', async () => {
     render(
       <Popover defaultOpen>
         <Button>Open popover</Button>
@@ -294,8 +325,10 @@ describe("Popover", () => {
 
     runAllTimers();
 
-    const heading = screen.getByRole("heading", {name: "Popover heading"});
+    const heading = screen.getByRole('heading', { name: 'Popover heading' });
 
-    expect(heading.className).toEqual(expect.stringContaining("popover__heading"));
+    expect(heading.className).toEqual(
+      expect.stringContaining('popover__heading'),
+    );
   });
 });

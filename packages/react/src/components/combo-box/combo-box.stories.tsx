@@ -1,34 +1,34 @@
-import type {Key} from "../rac";
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Key } from '../rac';
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import {useAsyncList} from "@react-stately/data";
-import React from "react";
+import { Icon } from '@iconify/react';
+import { useAsyncList } from '@react-stately/data';
+import React from 'react';
 
-import {Avatar, AvatarFallback, AvatarImage} from "../avatar";
-import {Button} from "../button";
-import {Chip} from "../chip";
-import {Description} from "../description";
-import {EmptyState} from "../empty-state";
-import {FieldError} from "../field-error";
-import {Form} from "../form";
-import {Header} from "../header";
-import {Input} from "../input";
-import {Label} from "../label";
-import {ListBox} from "../list-box";
-import {Collection, ListBoxLoadMoreItem} from "../rac";
-import {Separator} from "../separator";
-import {Spinner} from "../spinner";
+import { Avatar, AvatarFallback, AvatarImage } from '../avatar';
+import { Button } from '../button';
+import { Chip } from '../chip';
+import { Description } from '../description';
+import { EmptyState } from '../empty-state';
+import { FieldError } from '../field-error';
+import { Form } from '../form';
+import { Header } from '../header';
+import { Input } from '../input';
+import { Label } from '../label';
+import { ListBox } from '../list-box';
+import { Collection, ListBoxLoadMoreItem } from '../rac';
+import { Separator } from '../separator';
+import { Spinner } from '../spinner';
 
-import {ComboBox} from "./index";
+import { ComboBox } from './index';
 
 const meta: Meta<typeof ComboBox> = {
   component: ComboBox,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Pickers/ComboBox",
+  tags: ['autodocs'],
+  title: 'Components/Pickers/ComboBox',
 };
 
 export default meta;
@@ -282,7 +282,7 @@ export const WithSections: Story = {
 
 export const WithDisabledOptions: Story = {
   render: () => (
-    <ComboBox className="w-[256px]" disabledKeys={["cat", "kangaroo"]}>
+    <ComboBox className="w-[256px]" disabledKeys={['cat', 'kangaroo']}>
       <Label>Animal</Label>
       <ComboBox.InputGroup>
         <Input placeholder="Search animals..." />
@@ -373,7 +373,7 @@ export const Required: Story = {
         data[key] = value.toString();
       });
 
-      alert("Form submitted successfully!");
+      alert('Form submitted successfully!');
     };
 
     return (
@@ -424,39 +424,44 @@ export const CustomValue: Story = {
   render: () => {
     const users = [
       {
-        id: "1",
-        name: "Bob",
-        email: "bob@khulnasoft.com",
-        avatarUrl: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
-        fallback: "B",
+        id: '1',
+        name: 'Bob',
+        email: 'bob@khulnasoft.com',
+        avatarUrl:
+          'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
+        fallback: 'B',
       },
       {
-        id: "2",
-        name: "Fred",
-        email: "fred@khulnasoft.com",
-        avatarUrl: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
-        fallback: "F",
+        id: '2',
+        name: 'Fred',
+        email: 'fred@khulnasoft.com',
+        avatarUrl:
+          'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
+        fallback: 'F',
       },
       {
-        id: "3",
-        name: "Martha",
-        email: "martha@khulnasoft.com",
-        avatarUrl: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
-        fallback: "M",
+        id: '3',
+        name: 'Martha',
+        email: 'martha@khulnasoft.com',
+        avatarUrl:
+          'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg',
+        fallback: 'M',
       },
       {
-        id: "4",
-        name: "John",
-        email: "john@khulnasoft.com",
-        avatarUrl: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
-        fallback: "J",
+        id: '4',
+        name: 'John',
+        email: 'john@khulnasoft.com',
+        avatarUrl:
+          'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
+        fallback: 'J',
       },
       {
-        id: "5",
-        name: "Jane",
-        email: "jane@khulnasoft.com",
-        avatarUrl: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
-        fallback: "J",
+        id: '5',
+        name: 'Jane',
+        email: 'jane@khulnasoft.com',
+        avatarUrl:
+          'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
+        fallback: 'J',
       },
     ];
 
@@ -493,28 +498,28 @@ export const Controlled: Story = {
   render: () => {
     const animals = [
       {
-        id: "cat",
-        name: "Cat",
+        id: 'cat',
+        name: 'Cat',
       },
       {
-        id: "dog",
-        name: "Dog",
+        id: 'dog',
+        name: 'Dog',
       },
       {
-        id: "bird",
-        name: "Bird",
+        id: 'bird',
+        name: 'Bird',
       },
       {
-        id: "fish",
-        name: "Fish",
+        id: 'fish',
+        name: 'Fish',
       },
       {
-        id: "hamster",
-        name: "Hamster",
+        id: 'hamster',
+        name: 'Hamster',
       },
     ];
 
-    const [selectedKey, setSelectedKey] = React.useState<Key | null>("cat");
+    const [selectedKey, setSelectedKey] = React.useState<Key | null>('cat');
 
     const selectedAnimal = animals.find((a) => a.id === selectedKey);
 
@@ -533,7 +538,11 @@ export const Controlled: Story = {
           <ComboBox.Popover>
             <ListBox>
               {animals.map((animal) => (
-                <ListBox.Item key={animal.id} id={animal.id} textValue={animal.name}>
+                <ListBox.Item
+                  key={animal.id}
+                  id={animal.id}
+                  textValue={animal.name}
+                >
                   {animal.name}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -541,7 +550,9 @@ export const Controlled: Story = {
             </ListBox>
           </ComboBox.Popover>
         </ComboBox>
-        <p className="text-sm text-muted">Selected: {selectedAnimal?.name || "None"}</p>
+        <p className="text-sm text-muted">
+          Selected: {selectedAnimal?.name || 'None'}
+        </p>
       </div>
     );
   },
@@ -549,11 +560,15 @@ export const Controlled: Story = {
 
 export const ControlledInputValue: Story = {
   render: () => {
-    const [inputValue, setInputValue] = React.useState("");
+    const [inputValue, setInputValue] = React.useState('');
 
     return (
       <div className="space-y-2">
-        <ComboBox className="w-[256px]" inputValue={inputValue} onInputChange={setInputValue}>
+        <ComboBox
+          className="w-[256px]"
+          inputValue={inputValue}
+          onInputChange={setInputValue}
+        >
           <Label>Search (controlled input)</Label>
           <ComboBox.InputGroup>
             <Input placeholder="Type to search..." />
@@ -588,7 +603,9 @@ export const ControlledInputValue: Story = {
             </ListBox>
           </ComboBox.Popover>
         </ComboBox>
-        <p className="text-sm text-muted">Input value: {inputValue || "(empty)"}</p>
+        <p className="text-sm text-muted">
+          Input value: {inputValue || '(empty)'}
+        </p>
       </div>
     );
   },
@@ -601,9 +618,9 @@ interface Character {
 export const AsynchronousLoading: Story = {
   render: () => {
     const list = useAsyncList<Character>({
-      async load({cursor, filterText, signal}) {
+      async load({ cursor, filterText, signal }) {
         if (cursor) {
-          cursor = cursor.replace(/^http:\/\//i, "https://");
+          cursor = cursor.replace(/^http:\/\//i, 'https://');
         }
 
         const res = await fetch(
@@ -644,7 +661,7 @@ export const AsynchronousLoading: Story = {
               )}
             </Collection>
             <ListBoxLoadMoreItem
-              isLoading={list.loadingState === "loadingMore"}
+              isLoading={list.loadingState === 'loadingMore'}
               onLoadMore={list.loadMore}
             >
               <div className="flex items-center justify-center gap-2 py-2">
@@ -662,11 +679,11 @@ export const AsynchronousLoading: Story = {
 export const CustomFiltering: Story = {
   render: () => {
     const animals = [
-      {id: "cat", name: "Cat"},
-      {id: "dog", name: "Dog"},
-      {id: "bird", name: "Bird"},
-      {id: "fish", name: "Fish"},
-      {id: "hamster", name: "Hamster"},
+      { id: 'cat', name: 'Cat' },
+      { id: 'dog', name: 'Dog' },
+      { id: 'bird', name: 'Bird' },
+      { id: 'fish', name: 'Fish' },
+      { id: 'hamster', name: 'Hamster' },
     ];
 
     return (
@@ -686,7 +703,11 @@ export const CustomFiltering: Story = {
         <ComboBox.Popover>
           <ListBox>
             {animals.map((animal) => (
-              <ListBox.Item key={animal.id} id={animal.id} textValue={animal.name}>
+              <ListBox.Item
+                key={animal.id}
+                id={animal.id}
+                textValue={animal.name}
+              >
                 {animal.name}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
@@ -734,7 +755,9 @@ export const AllowsCustomValue: Story = {
           </ListBox.Item>
         </ListBox>
       </ComboBox.Popover>
-      <Description>You can type any animal name, even if it's not in the list</Description>
+      <Description>
+        You can type any animal name, even if it's not in the list
+      </Description>
     </ComboBox>
   ),
 };
@@ -858,7 +881,9 @@ export const MenuTrigger: Story = {
               </ListBox.Item>
             </ListBox>
           </ComboBox.Popover>
-          <Description>Popover opens when the user edits the input text</Description>
+          <Description>
+            Popover opens when the user edits the input text
+          </Description>
         </ComboBox>
       </div>
 
@@ -899,7 +924,8 @@ export const MenuTrigger: Story = {
             </ListBox>
           </ComboBox.Popover>
           <Description>
-            Popover only opens when the trigger button is pressed or arrow keys are used
+            Popover only opens when the trigger button is pressed or arrow keys
+            are used
           </Description>
         </ComboBox>
       </div>
@@ -951,14 +977,14 @@ export const MultipleSelection: Story = {
 export const MultipleSelectionControlled: Story = {
   render: () => {
     const animals = [
-      {id: "cat", name: "Cat"},
-      {id: "dog", name: "Dog"},
-      {id: "bird", name: "Bird"},
-      {id: "fish", name: "Fish"},
-      {id: "hamster", name: "Hamster"},
+      { id: 'cat', name: 'Cat' },
+      { id: 'dog', name: 'Dog' },
+      { id: 'bird', name: 'Bird' },
+      { id: 'fish', name: 'Fish' },
+      { id: 'hamster', name: 'Hamster' },
     ];
 
-    const [value, setValue] = React.useState<Key[]>(["cat", "dog"]);
+    const [value, setValue] = React.useState<Key[]>(['cat', 'dog']);
 
     return (
       <div className="space-y-2">
@@ -977,7 +1003,11 @@ export const MultipleSelectionControlled: Story = {
           <ComboBox.Popover>
             <ListBox selectionMode="multiple">
               {animals.map((animal) => (
-                <ListBox.Item key={animal.id} id={animal.id} textValue={animal.name}>
+                <ListBox.Item
+                  key={animal.id}
+                  id={animal.id}
+                  textValue={animal.name}
+                >
                   {animal.name}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -985,7 +1015,9 @@ export const MultipleSelectionControlled: Story = {
             </ListBox>
           </ComboBox.Popover>
         </ComboBox>
-        <p className="text-sm text-muted">Selected: {value.join(", ") || "None"}</p>
+        <p className="text-sm text-muted">
+          Selected: {value.join(', ') || 'None'}
+        </p>
       </div>
     );
   },
@@ -994,17 +1026,17 @@ export const MultipleSelectionControlled: Story = {
 export const MultipleSelectionWithTags: Story = {
   render: () => {
     const animals = [
-      {id: "cat", name: "Cat"},
-      {id: "dog", name: "Dog"},
-      {id: "bird", name: "Bird"},
-      {id: "fish", name: "Fish"},
-      {id: "hamster", name: "Hamster"},
+      { id: 'cat', name: 'Cat' },
+      { id: 'dog', name: 'Dog' },
+      { id: 'bird', name: 'Bird' },
+      { id: 'fish', name: 'Fish' },
+      { id: 'hamster', name: 'Hamster' },
     ];
 
     return (
-      <ComboBox<(typeof animals)[number], "multiple">
+      <ComboBox<(typeof animals)[number], 'multiple'>
         className="w-[256px]"
-        defaultValue={["cat", "dog"]}
+        defaultValue={['cat', 'dog']}
         items={animals}
         selectionMode="multiple"
       >
@@ -1014,9 +1046,11 @@ export const MultipleSelectionWithTags: Story = {
           <ComboBox.Trigger />
         </ComboBox.InputGroup>
         <ComboBox.Value className="flex flex-wrap gap-2">
-          {({isPlaceholder, selectedItems}) => {
+          {({ isPlaceholder, selectedItems }) => {
             if (isPlaceholder || selectedItems.length === 0) {
-              return <span className="text-sm text-muted">No animals selected</span>;
+              return (
+                <span className="text-sm text-muted">No animals selected</span>
+              );
             }
 
             return selectedItems.map((item) =>

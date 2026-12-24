@@ -1,21 +1,23 @@
-"use client";
+'use client';
 
-import type {TimeFieldVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {TimeValue} from "react-aria-components/TimeField";
+import type { TimeFieldVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { TimeValue } from 'react-aria-components/TimeField';
 
-import {timeFieldVariants} from "@khulnasoft/styles";
-import React from "react";
-import {TimeField as TimeFieldPrimitive} from "react-aria-components/TimeField";
+import { timeFieldVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { TimeField as TimeFieldPrimitive } from 'react-aria-components/TimeField';
 
-import {dataAttr} from "../../utils/assertion";
-import {useResolvedClassName} from "../../utils/compose";
+import { dataAttr } from '../../utils/assertion';
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * TimeField Root
  * -----------------------------------------------------------------------------------------------*/
 interface TimeFieldRootProps<T extends TimeValue>
-  extends ComponentPropsWithRef<typeof TimeFieldPrimitive<T>>, TimeFieldVariants {}
+  extends
+    ComponentPropsWithRef<typeof TimeFieldPrimitive<T>>,
+    TimeFieldVariants {}
 
 function TimeFieldRoot<T extends TimeValue>({
   children,
@@ -23,7 +25,10 @@ function TimeFieldRoot<T extends TimeValue>({
   fullWidth,
   ...props
 }: TimeFieldRootProps<T>) {
-  const styles = React.useMemo(() => timeFieldVariants({fullWidth}), [fullWidth]);
+  const styles = React.useMemo(
+    () => timeFieldVariants({ fullWidth }),
+    [fullWidth],
+  );
 
   return (
     <TimeFieldPrimitive
@@ -37,11 +42,11 @@ function TimeFieldRoot<T extends TimeValue>({
   );
 }
 
-TimeFieldRoot.displayName = "KhulnasoftUI.TimeField";
+TimeFieldRoot.displayName = 'KhulnasoftUI.TimeField';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {TimeFieldRoot};
+export { TimeFieldRoot };
 
-export type {TimeFieldRootProps};
+export type { TimeFieldRootProps };

@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Root style definition
@@ -24,11 +24,11 @@ import {combineStyles} from "../../helpers/internal/utils";
  * set `isAnimatedStyleActive={false}` on `Switch`.
  */
 const root = tv({
-  base: "switch__root",
+  base: 'switch__root',
   variants: {
     isDisabled: {
-      true: "disabled:element-disabled",
-      false: "",
+      true: 'disabled:element-disabled',
+      false: '',
     },
   },
   defaultVariants: {
@@ -58,7 +58,7 @@ const root = tv({
  * set `isAnimatedStyleActive={false}` on `Switch.Thumb`.
  */
 const thumb = tv({
-  base: "switch__thumb",
+  base: 'switch__thumb',
 });
 
 /**
@@ -67,15 +67,15 @@ const thumb = tv({
  * hosting theme-specific layers (e.g. a glass blur layer).
  */
 const background = tv({
-  base: "switch__background",
+  base: 'switch__background',
 });
 
 const startContent = tv({
-  base: "switch__start-content",
+  base: 'switch__start-content',
 });
 
 const endContent = tv({
-  base: "switch__end-content",
+  base: 'switch__end-content',
 });
 
 export const switchClassNames = combineStyles({
@@ -88,6 +88,6 @@ export const switchClassNames = combineStyles({
 
 export const switchStyleSheet = StyleSheet.create({
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

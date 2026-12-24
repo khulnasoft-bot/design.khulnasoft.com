@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface KhulnasoftUILogoProps {
   className?: string;
@@ -7,7 +7,12 @@ interface KhulnasoftUILogoProps {
   width?: number;
 }
 
-export function KhulnasoftUILogo({className, height, size = 26, width}: KhulnasoftUILogoProps) {
+export function KhulnasoftUILogo({
+  className,
+  height,
+  size = 26,
+  width,
+}: KhulnasoftUILogoProps) {
   // Calculate dimensions based on original aspect ratio (140:44)
   const aspectRatio = 140 / 44;
   const svgHeight = height || size;
@@ -49,14 +54,14 @@ export function KhulnasoftUILogo({className, height, size = 26, width}: Khulnaso
         className="sr-only"
         style={{
           borderWidth: 0,
-          clip: "rect(0, 0, 0, 0)",
-          height: "1px",
-          margin: "-1px",
-          overflow: "hidden",
-          padding: "0",
-          position: "absolute",
-          whiteSpace: "nowrap",
-          width: "1px",
+          clip: 'rect(0, 0, 0, 0)',
+          height: '1px',
+          margin: '-1px',
+          overflow: 'hidden',
+          padding: '0',
+          position: 'absolute',
+          whiteSpace: 'nowrap',
+          width: '1px',
         }}
       >
         KhulnasoftUI

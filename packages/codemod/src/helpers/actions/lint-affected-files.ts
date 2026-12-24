@@ -1,5 +1,5 @@
-import {tryLintFile} from '../lint';
-import {affectedFiles} from '../store';
+import { tryLintFile } from '../lint';
+import { affectedFiles } from '../store';
 
 export async function lintAffectedFiles() {
   try {

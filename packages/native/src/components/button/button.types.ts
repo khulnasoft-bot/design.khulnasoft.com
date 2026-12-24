@@ -1,32 +1,42 @@
-import type {TextProps, ViewProps} from "react-native";
-import type {AnimationRoot, AnimationRootDisableAll} from "../../helpers/internal/types";
+import type { TextProps, ViewProps } from 'react-native';
+import type {
+  AnimationRoot,
+  AnimationRootDisableAll,
+} from '../../helpers/internal/types';
 import type {
   PressableFeedbackHighlightAnimation,
   PressableFeedbackProps,
   PressableFeedbackRippleAnimation,
   PressableFeedbackScaleAnimation,
-} from "../pressable-feedback/pressable-feedback.types";
+} from '../pressable-feedback/pressable-feedback.types';
 
 /**
  * Size variants for the Button component
  */
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /**
  * Variant types for the Button component
  */
 export type ButtonVariant =
-  "primary" | "secondary" | "tertiary" | "outline" | "ghost" | "danger" | "danger-soft";
+  | 'primary'
+  | 'secondary'
+  | 'tertiary'
+  | 'outline'
+  | 'ghost'
+  | 'danger'
+  | 'danger-soft';
 
 /**
  * Feedback variant that determines which PressableFeedback compound parts are rendered
  */
-export type ButtonFeedbackVariant = "scale-highlight" | "scale-ripple" | "scale" | "none";
+export type ButtonFeedbackVariant =
+  'scale-highlight' | 'scale-ripple' | 'scale' | 'none';
 
 /**
  * Shared base props for the Button.Root component (common across all feedback variants)
  */
-type ButtonRootPropsBase = Omit<PressableFeedbackProps, "animation"> & {
+type ButtonRootPropsBase = Omit<PressableFeedbackProps, 'animation'> & {
   /**
    * Visual variant of the button
    * @default 'primary'
@@ -62,7 +72,7 @@ export type ButtonRootPropsScaleHighlight = ButtonRootPropsBase & {
    * Feedback variant that renders Scale + Highlight compound parts
    * @default 'scale-highlight'
    */
-  feedbackVariant?: "scale-highlight";
+  feedbackVariant?: 'scale-highlight';
   /**
    * Animation configuration for scale and highlight feedback
    */
@@ -82,7 +92,7 @@ type ButtonRootPropsScaleRipple = ButtonRootPropsBase & {
   /**
    * Feedback variant that renders Scale + Ripple compound parts
    */
-  feedbackVariant: "scale-ripple";
+  feedbackVariant: 'scale-ripple';
   /**
    * Animation configuration for scale and ripple feedback
    */
@@ -102,7 +112,7 @@ type ButtonRootPropsScale = ButtonRootPropsBase & {
   /**
    * Feedback variant that renders only the built-in scale animation (no highlight or ripple overlay)
    */
-  feedbackVariant: "scale";
+  feedbackVariant: 'scale';
   /**
    * Animation configuration for scale-only feedback
    */
@@ -120,7 +130,7 @@ type ButtonRootPropsNone = ButtonRootPropsBase & {
   /**
    * Feedback variant that disables all feedback effects (no scale, highlight, or ripple)
    */
-  feedbackVariant: "none";
+  feedbackVariant: 'none';
   /**
    * Only 'disable-all' is accepted when feedback is disabled
    */

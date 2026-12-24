@@ -1,20 +1,20 @@
-import fs from "fs";
-import path from "path";
+import fs from 'fs';
+import path from 'path';
 
-import babel from "@rollup/plugin-babel";
-import resolve from "@rollup/plugin-node-resolve";
-import {defineConfig} from "rollup";
-import peerDepsExternal from "rollup-plugin-peer-deps-external";
-import postcss from "rollup-plugin-postcss";
+import babel from '@rollup/plugin-babel';
+import resolve from '@rollup/plugin-node-resolve';
+import { defineConfig } from 'rollup';
+import peerDepsExternal from 'rollup-plugin-peer-deps-external';
+import postcss from 'rollup-plugin-postcss';
 
-const packageJson = JSON.parse(fs.readFileSync("./package.json", "utf-8"));
+const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf-8'));
 
 // Custom plugin to replace version placeholder
 const replaceVersion = () => ({
-  name: "replace-version",
+  name: 'replace-version',
   transform(code, id) {
-    if (id.includes("version.ts") || id.includes("version.js")) {
-      return code.replace("__KHULNASOFTUI_VERSION__", packageJson.version);
+    if (id.includes('version.ts') || id.includes('version.js')) {
+      return code.replace('__KHULNASOFTUI_VERSION__', packageJson.version);
     }
 
     return null;
@@ -22,10 +22,13 @@ const replaceVersion = () => ({
 });
 
 // Get all component directories
-const componentDirs = fs.readdirSync("./src/components").filter((file) => {
-  const fullPath = path.join("./src/components", file);
+const componentDirs = fs.readdirSync('./src/components').filter((file) => {
+  const fullPath = path.join('./src/components', file);
 
-  return fs.statSync(fullPath).isDirectory() && fs.existsSync(path.join(fullPath, "index.ts"));
+  return (
+    fs.statSync(fullPath).isDirectory() &&
+    fs.existsSync(path.join(fullPath, 'index.ts'))
+  );
 });
 
 // Create individual entry points for each component
@@ -37,7 +40,7 @@ const componentEntries = componentDirs.reduce((acc, dir) => {
 
 // All entry points
 const input = {
-  index: "src/index.ts",
+  index: 'src/index.ts',
   ...componentEntries,
 };
 
@@ -58,14 +61,17 @@ const external = [
 const plugins = [
   peerDepsExternal(),
   resolve({
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
+    extensions: ['.js', '.jsx', '.ts', '.tsx'],
   }),
   replaceVersion(),
   babel({
-    babelHelpers: "bundled",
-    exclude: "node_modules/**",
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
-    presets: [["@babel/preset-react", {runtime: "automatic"}], "@babel/preset-typescript"],
+    babelHelpers: 'bundled',
+    exclude: 'node_modules/**',
+    extensions: ['.js', '.jsx', '.ts', '.tsx'],
+    presets: [
+      ['@babel/preset-react', { runtime: 'automatic' }],
+      '@babel/preset-typescript',
+    ],
   }),
   postcss({
     extract: true,
@@ -79,20 +85,20 @@ export default defineConfig({
   input,
   onwarn(warning, warn) {
     // Ignore "use client" directive warnings
-    if (warning.code === "MODULE_LEVEL_DIRECTIVE") {
+    if (warning.code === 'MODULE_LEVEL_DIRECTIVE') {
       return;
     }
     warn(warning);
   },
   output: {
-    dir: "dist",
+    dir: 'dist',
     // Disable sourcemaps
     // Optimize for tree shaking
-    exports: "named",
-    format: "es",
+    exports: 'named',
+    format: 'es',
     hoistTransitiveImports: false,
     preserveModules: true,
-    preserveModulesRoot: "src",
+    preserveModulesRoot: 'src',
     sourcemap: false,
   },
   plugins,

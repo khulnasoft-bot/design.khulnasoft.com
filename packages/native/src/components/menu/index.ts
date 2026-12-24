@@ -1,5 +1,10 @@
-export {default as Menu, useMenu, useMenuAnimation, useMenuItem} from "./menu";
-export {menuClassNames} from "./menu.styles";
+export {
+  default as Menu,
+  useMenu,
+  useMenuAnimation,
+  useMenuItem,
+} from './menu';
+export { menuClassNames } from './menu.styles';
 export type {
   MenuAlign,
   MenuAnimationContextValue,
@@ -31,4 +36,4 @@ export type {
   MenuTriggerRef,
   UseMenuAnimationReturn,
   UseMenuReturn,
-} from "./menu.types";
+} from './menu.types';

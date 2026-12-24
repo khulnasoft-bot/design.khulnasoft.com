@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ColorSwatchPickerIndicator,
   ColorSwatchPickerItem,
   ColorSwatchPickerRoot,
   ColorSwatchPickerSwatch,
-} from "./color-swatch-picker";
+} from './color-swatch-picker';
 
 /* -------------------------------------------------------------------------------------------------
 | * Compound Component
@@ -41,11 +41,11 @@ export type {
   ColorSwatchPickerItemProps,
   ColorSwatchPickerSwatchProps,
   ColorSwatchPickerIndicatorProps,
-} from "./color-swatch-picker";
+} from './color-swatch-picker';
 
 /* -------------------------------------------------------------------------------------------------
 | * Variants
 | * -----------------------------------------------------------------------------------------------*/
-export {colorSwatchPickerVariants} from "@khulnasoft/styles";
+export { colorSwatchPickerVariants } from '@khulnasoft/styles';
 
-export type {ColorSwatchPickerVariants} from "@khulnasoft/styles";
+export type { ColorSwatchPickerVariants } from '@khulnasoft/styles';

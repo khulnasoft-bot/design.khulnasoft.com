@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ListBoxItemVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {ListBoxItemRenderProps} from "react-aria-components/ListBox";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ListBoxItemVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { ListBoxItemRenderProps } from 'react-aria-components/ListBox';
 
-import {listboxItemVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {ListBoxItem as ListBoxItemPrimitive} from "react-aria-components/ListBox";
+import { listboxItemVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { ListBoxItem as ListBoxItemPrimitive } from 'react-aria-components/ListBox';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils";
-import {dom} from "../../utils/dom";
+import { composeSlotClassName, useResolvedClassName } from '../../utils';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * ListBox Item Context
@@ -26,12 +26,22 @@ const ListBoxItemContext = createContext<ListBoxItemContext>({});
  * ListBox Item Root
  * -----------------------------------------------------------------------------------------------*/
 interface ListBoxItemRootProps
-  extends ComponentPropsWithRef<typeof ListBoxItemPrimitive>, ListBoxItemVariants {
+  extends
+    ComponentPropsWithRef<typeof ListBoxItemPrimitive>,
+    ListBoxItemVariants {
   className?: string;
 }
 
-const ListBoxItemRoot = ({children, className, variant, ...props}: ListBoxItemRootProps) => {
-  const slots = React.useMemo(() => listboxItemVariants({variant}), [variant]);
+const ListBoxItemRoot = ({
+  children,
+  className,
+  variant,
+  ...props
+}: ListBoxItemRootProps) => {
+  const slots = React.useMemo(
+    () => listboxItemVariants({ variant }),
+    [variant],
+  );
 
   return (
     <ListBoxItemPrimitive
@@ -40,37 +50,40 @@ const ListBoxItemRoot = ({children, className, variant, ...props}: ListBoxItemRo
       {...props}
     >
       {(values) => (
-        <ListBoxItemContext value={{slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <ListBoxItemContext value={{ slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </ListBoxItemContext>
       )}
     </ListBoxItemPrimitive>
   );
 };
 
-ListBoxItemRoot.displayName = "KhulnasoftUI.ListBoxItem";
+ListBoxItemRoot.displayName = 'KhulnasoftUI.ListBoxItem';
 
 /* -------------------------------------------------------------------------------------------------
  * ListBox Item Indicator
  * -----------------------------------------------------------------------------------------------*/
 interface ListBoxItemIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
-  children?: React.ReactNode | ((props: ListBoxItemRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: ListBoxItemRenderProps) => React.ReactNode);
   className?: string;
 }
 
-const ListBoxItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const ListBoxItemIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: ListBoxItemIndicatorProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ListBoxItemIndicatorProps<E>>) => {
-  const {slots, state} = use(ListBoxItemContext);
+  const { slots, state } = use(ListBoxItemContext);
   const isSelected = state?.isSelected;
 
   const content =
-    typeof children === "function" ? (
+    typeof children === 'function' ? (
       children(state ?? ({} as ListBoxItemRenderProps))
     ) : children ? (
       children
@@ -105,11 +118,11 @@ const ListBoxItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "spa
   );
 };
 
-ListBoxItemIndicator.displayName = "KhulnasoftUI.ListBoxItem.Indicator";
+ListBoxItemIndicator.displayName = 'KhulnasoftUI.ListBoxItem.Indicator';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ListBoxItemRoot, ListBoxItemIndicator};
+export { ListBoxItemRoot, ListBoxItemIndicator };
 
-export type {ListBoxItemRootProps, ListBoxItemIndicatorProps};
+export type { ListBoxItemRootProps, ListBoxItemIndicatorProps };

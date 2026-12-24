@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import type {Agent} from "./detect";
+import type { Agent } from './detect';
 
 /**
  * @example 'test-test' => 'TestTest'
@@ -25,7 +25,7 @@ export interface DoctorCommandOptions extends CommandOptions {
 }
 
 export interface InitOptions {
-  template?: "app" | "pages" | "vite" | "react-router";
+  template?: 'app' | 'pages' | 'vite' | 'react-router';
   package?: Agent;
 }
 
@@ -43,22 +43,26 @@ export interface DesignMdOptions {
   output?: string;
 }
 
-export type AppendKeyValue<T extends SAFE_ANY, K extends keyof any, V extends SAFE_ANY> = {
+export type AppendKeyValue<
+  T extends SAFE_ANY,
+  K extends keyof any,
+  V extends SAFE_ANY,
+> = {
   [P in keyof T | K]?: P extends keyof T ? T[P] : P extends K ? V : never;
 };
 
 export type CommandName =
-  | "init"
-  | "list"
-  | "info"
-  | "doc"
-  | "env"
-  | "upgrade"
-  | "uninstall"
-  | "install"
-  | "doctor"
-  | "design-md"
-  | "agents-md";
+  | 'init'
+  | 'list'
+  | 'info'
+  | 'doc'
+  | 'env'
+  | 'upgrade'
+  | 'uninstall'
+  | 'install'
+  | 'doctor'
+  | 'design-md'
+  | 'agents-md';
 
 /**
  * @example RequiredKey<{a?: 1, b?: 2}, a> => {a: 1, b?: 2}
@@ -79,49 +83,49 @@ export type PartialKey<T, Key extends keyof T> = {
 };
 
 export type ChalkColor =
-  | "black"
-  | "red"
-  | "green"
-  | "yellow"
-  | "blue"
-  | "magenta"
-  | "cyan"
-  | "white"
-  | "gray"
-  | "grey"
-  | "blackBright"
-  | "redBright"
-  | "greenBright"
-  | "yellowBright"
-  | "blueBright"
-  | "magentaBright"
-  | "cyanBright"
-  | "whiteBright"
-  | "bgBlack"
-  | "bgRed"
-  | "bgGreen"
-  | "bgYellow"
-  | "bgBlue"
-  | "bgMagenta"
-  | "bgCyan"
-  | "bgWhite"
-  | "bgGray"
-  | "bgGrey"
-  | "bgBlackBright"
-  | "bgRedBright"
-  | "bgGreenBright"
-  | "bgYellowBright"
-  | "bgBlueBright"
-  | "bgMagentaBright"
-  | "bgCyanBright"
-  | "bgWhiteBright";
+  | 'black'
+  | 'red'
+  | 'green'
+  | 'yellow'
+  | 'blue'
+  | 'magenta'
+  | 'cyan'
+  | 'white'
+  | 'gray'
+  | 'grey'
+  | 'blackBright'
+  | 'redBright'
+  | 'greenBright'
+  | 'yellowBright'
+  | 'blueBright'
+  | 'magentaBright'
+  | 'cyanBright'
+  | 'whiteBright'
+  | 'bgBlack'
+  | 'bgRed'
+  | 'bgGreen'
+  | 'bgYellow'
+  | 'bgBlue'
+  | 'bgMagenta'
+  | 'bgCyan'
+  | 'bgWhite'
+  | 'bgGray'
+  | 'bgGrey'
+  | 'bgBlackBright'
+  | 'bgRedBright'
+  | 'bgGreenBright'
+  | 'bgYellowBright'
+  | 'bgBlueBright'
+  | 'bgMagentaBright'
+  | 'bgCyanBright'
+  | 'bgWhiteBright';
 
 /**
  *  @example UnionToIntersection<{ foo: string } | { bar: string }> --> { foo: string } & { bar: string }
  */
-export type UnionToIntersection<U> = (U extends any ? (arg: U) => any : never) extends (
-  arg: infer I,
-) => any
+export type UnionToIntersection<U> = (
+  U extends any ? (arg: U) => any : never
+) extends (arg: infer I) => any
   ? I
   : never;
 
@@ -129,4 +133,6 @@ export type UnionToIntersection<U> = (U extends any ? (arg: U) => any : never) e
  * @example GetUnionLastValue<0 | 1 | 2> --> 2
  */
 export type GetUnionLastValue<T> =
-  UnionToIntersection<T extends any ? () => T : never> extends () => infer R ? R : never;
+  UnionToIntersection<T extends any ? () => T : never> extends () => infer R
+    ? R
+    : never;

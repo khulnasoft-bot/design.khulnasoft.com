@@ -1,6 +1,9 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ToggleButtonGroupRoot, ToggleButtonGroupSeparator} from "./toggle-button-group";
+import {
+  ToggleButtonGroupRoot,
+  ToggleButtonGroupSeparator,
+} from './toggle-button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,22 +22,25 @@ export type ToggleButtonGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ToggleButtonGroupRoot, ToggleButtonGroupSeparator};
+export { ToggleButtonGroupRoot, ToggleButtonGroupSeparator };
 
 export type {
   ToggleButtonGroupRootProps,
   ToggleButtonGroupRootProps as ToggleButtonGroupProps,
   ToggleButtonGroupSeparatorProps,
-} from "./toggle-button-group";
+} from './toggle-button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Context
  * -----------------------------------------------------------------------------------------------*/
-export {ToggleButtonGroupContext, TOGGLE_BUTTON_GROUP_CHILD} from "./toggle-button-group";
+export {
+  ToggleButtonGroupContext,
+  TOGGLE_BUTTON_GROUP_CHILD,
+} from './toggle-button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {toggleButtonGroupVariants} from "@khulnasoft/styles";
+export { toggleButtonGroupVariants } from '@khulnasoft/styles';
 
-export type {ToggleButtonGroupVariants} from "@khulnasoft/styles";
+export type { ToggleButtonGroupVariants } from '@khulnasoft/styles';

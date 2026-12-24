@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {TableVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { TableVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {tableVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { tableVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   Cell as CellPrimitive,
   Collection as CollectionPrimitive,
@@ -17,12 +17,15 @@ import {
   TableHeader as TableHeaderPrimitive,
   TableLoadMoreItem as TableLoadMoreItemPrimitive,
   Table as TablePrimitive,
-} from "react-aria-components/Table";
-import {cx} from "tailwind-variants";
+} from 'react-aria-components/Table';
+import { cx } from 'tailwind-variants';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {IconChevronUp} from "../icons";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { IconChevronUp } from '../icons';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Context
@@ -35,50 +38,57 @@ const TableContext = createContext<{
  * Table Root
  * -----------------------------------------------------------------------------------------------*/
 interface TableRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
   /** Visual variant. */
-  variant?: TableVariants["variant"];
+  variant?: TableVariants['variant'];
 }
 
-const TableRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const TableRoot = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   variant,
   ...props
-}: TableRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof TableRootProps<E>>) => {
-  const slots = React.useMemo(() => tableVariants({variant}), [variant]);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+}: TableRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof TableRootProps<E>>) => {
+  const slots = React.useMemo(() => tableVariants({ variant }), [variant]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <TableContext value={contextValue}>
-      <dom.div className={slots.base({className})} data-slot="table" {...(props as any)}>
+      <dom.div
+        className={slots.base({ className })}
+        data-slot="table"
+        {...(props as any)}
+      >
         {children}
       </dom.div>
     </TableContext>
   );
 };
 
-TableRoot.displayName = "KhulnasoftUI.Table";
+TableRoot.displayName = 'KhulnasoftUI.Table';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Scroll Container
  * -----------------------------------------------------------------------------------------------*/
 interface TableScrollContainerProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const TableScrollContainer = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const TableScrollContainer = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   className,
   ...props
 }: TableScrollContainerProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof TableScrollContainerProps<E>>) => {
-  const {slots} = use(TableContext);
+  const { slots } = use(TableContext);
 
   return (
     <dom.div
@@ -89,24 +99,24 @@ const TableScrollContainer = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-TableScrollContainer.displayName = "KhulnasoftUI.Table.ScrollContainer";
+TableScrollContainer.displayName = 'KhulnasoftUI.Table.ScrollContainer';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Content
  * -----------------------------------------------------------------------------------------------*/
 interface TableContentProps extends Omit<
   ComponentPropsWithRef<typeof TablePrimitive>,
-  "className"
+  'className'
 > {
   className?: string;
 }
 
 function TableContent({
   className,
-  keyboardNavigationBehavior = "tab",
+  keyboardNavigationBehavior = 'tab',
   ...props
 }: TableContentProps) {
-  const {slots} = use(TableContext);
+  const { slots } = use(TableContext);
 
   return (
     <TablePrimitive
@@ -118,7 +128,7 @@ function TableContent({
   );
 }
 
-(TableContent as React.FC).displayName = "KhulnasoftUI.Table.Content";
+(TableContent as React.FC).displayName = 'KhulnasoftUI.Table.Content';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Header
@@ -127,8 +137,11 @@ interface TableHeaderProps<T extends object> extends ComponentPropsWithRef<
   typeof TableHeaderPrimitive<T>
 > {}
 
-function TableHeader<T extends object>({className, ...props}: TableHeaderProps<T>) {
-  const {slots} = use(TableContext);
+function TableHeader<T extends object>({
+  className,
+  ...props
+}: TableHeaderProps<T>) {
+  const { slots } = use(TableContext);
 
   return (
     <TableHeaderPrimitive
@@ -139,15 +152,17 @@ function TableHeader<T extends object>({className, ...props}: TableHeaderProps<T
   );
 }
 
-(TableHeader as React.FC).displayName = "KhulnasoftUI.Table.Header";
+(TableHeader as React.FC).displayName = 'KhulnasoftUI.Table.Header';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Column
  * -----------------------------------------------------------------------------------------------*/
-interface TableColumnProps extends ComponentPropsWithRef<typeof ColumnPrimitive> {}
+interface TableColumnProps extends ComponentPropsWithRef<
+  typeof ColumnPrimitive
+> {}
 
-const TableColumn = ({className, ref, ...props}: TableColumnProps) => {
-  const {slots} = use(TableContext);
+const TableColumn = ({ className, ref, ...props }: TableColumnProps) => {
+  const { slots } = use(TableContext);
 
   return (
     <ColumnPrimitive
@@ -159,7 +174,7 @@ const TableColumn = ({className, ref, ...props}: TableColumnProps) => {
   );
 };
 
-TableColumn.displayName = "KhulnasoftUI.Table.Column";
+TableColumn.displayName = 'KhulnasoftUI.Table.Column';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Body
@@ -168,8 +183,11 @@ interface TableBodyProps<T extends object> extends ComponentPropsWithRef<
   typeof TableBodyPrimitive<T>
 > {}
 
-function TableBody<T extends object>({className, ...props}: TableBodyProps<T>) {
-  const {slots} = use(TableContext);
+function TableBody<T extends object>({
+  className,
+  ...props
+}: TableBodyProps<T>) {
+  const { slots } = use(TableContext);
 
   return (
     <TableBodyPrimitive
@@ -180,15 +198,17 @@ function TableBody<T extends object>({className, ...props}: TableBodyProps<T>) {
   );
 }
 
-(TableBody as React.FC).displayName = "KhulnasoftUI.Table.Body";
+(TableBody as React.FC).displayName = 'KhulnasoftUI.Table.Body';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Row
  * -----------------------------------------------------------------------------------------------*/
-interface TableRowProps<T extends object> extends ComponentPropsWithRef<typeof RowPrimitive<T>> {}
+interface TableRowProps<T extends object> extends ComponentPropsWithRef<
+  typeof RowPrimitive<T>
+> {}
 
-function TableRow<T extends object>({className, ...props}: TableRowProps<T>) {
-  const {slots} = use(TableContext);
+function TableRow<T extends object>({ className, ...props }: TableRowProps<T>) {
+  const { slots } = use(TableContext);
 
   return (
     <RowPrimitive
@@ -199,15 +219,15 @@ function TableRow<T extends object>({className, ...props}: TableRowProps<T>) {
   );
 }
 
-(TableRow as React.FC).displayName = "KhulnasoftUI.Table.Row";
+(TableRow as React.FC).displayName = 'KhulnasoftUI.Table.Row';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Cell
  * -----------------------------------------------------------------------------------------------*/
 interface TableCellProps extends ComponentPropsWithRef<typeof CellPrimitive> {}
 
-const TableCell = ({className, ref, ...props}: TableCellProps) => {
-  const {slots} = use(TableContext);
+const TableCell = ({ className, ref, ...props }: TableCellProps) => {
+  const { slots } = use(TableContext);
 
   return (
     <CellPrimitive
@@ -219,23 +239,24 @@ const TableCell = ({className, ref, ...props}: TableCellProps) => {
   );
 };
 
-TableCell.displayName = "KhulnasoftUI.Table.Cell";
+TableCell.displayName = 'KhulnasoftUI.Table.Cell';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Footer
  * -----------------------------------------------------------------------------------------------*/
 interface TableFooterProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const TableFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const TableFooter = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   ...props
-}: TableFooterProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof TableFooterProps<E>>) => {
-  const {slots} = use(TableContext);
+}: TableFooterProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof TableFooterProps<E>>) => {
+  const { slots } = use(TableContext);
 
   return (
     <dom.div
@@ -246,7 +267,7 @@ const TableFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-TableFooter.displayName = "KhulnasoftUI.Table.Footer";
+TableFooter.displayName = 'KhulnasoftUI.Table.Footer';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Resizable Container
@@ -255,26 +276,36 @@ interface TableResizableContainerProps extends ComponentPropsWithRef<
   typeof ResizableTableContainerPrimitive
 > {}
 
-const TableResizableContainer = ({className, ref, ...props}: TableResizableContainerProps) => {
+const TableResizableContainer = ({
+  className,
+  ref,
+  ...props
+}: TableResizableContainerProps) => {
   return (
     <ResizableTableContainerPrimitive
       ref={ref}
-      className={cx("table__resizable-container", className)}
+      className={cx('table__resizable-container', className)}
       data-slot="table-resizable-container"
       {...props}
     />
   );
 };
 
-TableResizableContainer.displayName = "KhulnasoftUI.Table.ResizableContainer";
+TableResizableContainer.displayName = 'KhulnasoftUI.Table.ResizableContainer';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Column Resizer
  * -----------------------------------------------------------------------------------------------*/
-interface TableColumnResizerProps extends ComponentPropsWithRef<typeof ColumnResizerPrimitive> {}
+interface TableColumnResizerProps extends ComponentPropsWithRef<
+  typeof ColumnResizerPrimitive
+> {}
 
-const TableColumnResizer = ({className, ref, ...props}: TableColumnResizerProps) => {
-  const {slots} = use(TableContext);
+const TableColumnResizer = ({
+  className,
+  ref,
+  ...props
+}: TableColumnResizerProps) => {
+  const { slots } = use(TableContext);
 
   return (
     <ColumnResizerPrimitive
@@ -286,15 +317,21 @@ const TableColumnResizer = ({className, ref, ...props}: TableColumnResizerProps)
   );
 };
 
-TableColumnResizer.displayName = "KhulnasoftUI.Table.ColumnResizer";
+TableColumnResizer.displayName = 'KhulnasoftUI.Table.ColumnResizer';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Load More Item
  * -----------------------------------------------------------------------------------------------*/
-interface TableLoadMoreItemProps extends ComponentPropsWithRef<typeof TableLoadMoreItemPrimitive> {}
+interface TableLoadMoreItemProps extends ComponentPropsWithRef<
+  typeof TableLoadMoreItemPrimitive
+> {}
 
-const TableLoadMoreItem = ({className, ref, ...props}: TableLoadMoreItemProps) => {
-  const {slots} = use(TableContext);
+const TableLoadMoreItem = ({
+  className,
+  ref,
+  ...props
+}: TableLoadMoreItemProps) => {
+  const { slots } = use(TableContext);
 
   return (
     <TableLoadMoreItemPrimitive
@@ -306,24 +343,26 @@ const TableLoadMoreItem = ({className, ref, ...props}: TableLoadMoreItemProps) =
   );
 };
 
-TableLoadMoreItem.displayName = "KhulnasoftUI.Table.LoadMore";
+TableLoadMoreItem.displayName = 'KhulnasoftUI.Table.LoadMore';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Load More Content
  * -----------------------------------------------------------------------------------------------*/
 interface TableLoadMoreContentProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const TableLoadMoreContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const TableLoadMoreContent = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   className,
   ...props
 }: TableLoadMoreContentProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof TableLoadMoreContentProps<E>>) => {
-  const {slots} = use(TableContext);
+  const { slots } = use(TableContext);
 
   return (
     <dom.div
@@ -334,16 +373,16 @@ const TableLoadMoreContent = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-TableLoadMoreContent.displayName = "KhulnasoftUI.Table.LoadMoreContent";
+TableLoadMoreContent.displayName = 'KhulnasoftUI.Table.LoadMoreContent';
 
 /* -------------------------------------------------------------------------------------------------
  * Table Sortable Column Header
  * -----------------------------------------------------------------------------------------------*/
-type TableSortDirection = "ascending" | "descending";
+type TableSortDirection = 'ascending' | 'descending';
 
 interface TableSortableColumnHeaderProps extends Omit<
-  React.ComponentPropsWithRef<"span">,
-  "children"
+  React.ComponentPropsWithRef<'span'>,
+  'children'
 > {
   /** Label content of the column header. */
   children?: ReactNode;
@@ -374,7 +413,7 @@ const TableSortableColumnHeader = ({
   sortDirection,
   ...props
 }: TableSortableColumnHeaderProps) => {
-  const {slots} = use(TableContext);
+  const { slots } = use(TableContext);
 
   const shouldRenderIndicator = showIndicator && !!sortDirection;
 
@@ -392,14 +431,17 @@ const TableSortableColumnHeader = ({
     } else if (React.isValidElement(indicator)) {
       const element = indicator as React.ReactElement<{
         className?: string;
-        "data-direction"?: TableSortDirection;
-        "data-slot"?: "table-sortable-column-indicator";
+        'data-direction'?: TableSortDirection;
+        'data-slot'?: 'table-sortable-column-indicator';
       }>;
 
       indicatorElement = React.cloneElement(element, {
-        className: composeSlotClassName(slots?.sortableColumnIndicator, element.props.className),
-        "data-direction": sortDirection,
-        "data-slot": "table-sortable-column-indicator",
+        className: composeSlotClassName(
+          slots?.sortableColumnIndicator,
+          element.props.className,
+        ),
+        'data-direction': sortDirection,
+        'data-slot': 'table-sortable-column-indicator',
       });
     } else {
       indicatorElement = indicator;
@@ -420,7 +462,8 @@ const TableSortableColumnHeader = ({
   );
 };
 
-TableSortableColumnHeader.displayName = "KhulnasoftUI.Table.SortableColumnHeader";
+TableSortableColumnHeader.displayName =
+  'KhulnasoftUI.Table.SortableColumnHeader';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -1,16 +1,16 @@
-import {forwardRef} from "react";
-import {View} from "react-native";
-import type {ViewRef} from "../../helpers/internal/types";
-import {DISPLAY_NAME} from "./separator.constants";
-import {separatorClassNames} from "./separator.styles";
-import type {SeparatorProps} from "./separator.types";
+import { forwardRef } from 'react';
+import { View } from 'react-native';
+import type { ViewRef } from '../../helpers/internal/types';
+import { DISPLAY_NAME } from './separator.constants';
+import { separatorClassNames } from './separator.styles';
+import type { SeparatorProps } from './separator.types';
 
 // --------------------------------------------------
 
 const SeparatorRoot = forwardRef<ViewRef, SeparatorProps>((props, ref) => {
   const {
-    variant = "thin",
-    orientation = "horizontal",
+    variant = 'thin',
+    orientation = 'horizontal',
     thickness,
     className,
     style,
@@ -29,9 +29,9 @@ const SeparatorRoot = forwardRef<ViewRef, SeparatorProps>((props, ref) => {
    */
   const customThicknessStyle =
     thickness !== undefined
-      ? orientation === "horizontal"
-        ? {height: thickness}
-        : {width: thickness}
+      ? orientation === 'horizontal'
+        ? { height: thickness }
+        : { width: thickness }
       : undefined;
 
   return (

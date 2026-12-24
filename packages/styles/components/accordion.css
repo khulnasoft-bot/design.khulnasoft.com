@@ -28,7 +28,7 @@
   @apply transition duration-250 motion-reduce:transition-none;
 
   /* Expanded state for indicator rotation */
-  &[data-expanded="true"] {
+  &[data-expanded='true'] {
     @apply -rotate-180;
   }
 }
@@ -39,7 +39,7 @@
 }
 
 .accordion__item::after {
-  content: "";
+  content: '';
   @apply absolute start-0 bottom-0 h-px w-full rounded-xs bg-separator;
 }
 
@@ -48,7 +48,7 @@
 }
 
 /* Hide separator when hideSeparator prop is set */
-.accordion__item[data-hide-separator="true"]::after {
+.accordion__item[data-hide-separator='true']::after {
   display: none;
 }
 /* ------------------------------------ */
@@ -79,24 +79,28 @@
    * consumers who want to key their own styles off it.
    */
   @media (hover: hover) {
-    &:hover:not([aria-expanded="true"]) {
-      background-color: color-mix(in oklab, var(--foreground) 3%, transparent 90%);
+    &:hover:not([aria-expanded='true']) {
+      background-color: color-mix(
+        in oklab,
+        var(--foreground) 3%,
+        transparent 90%
+      );
     }
   }
 
   /* Pressed state */
-  &[data-pressed="true"]:not([aria-expanded="true"]) {
+  &[data-pressed='true']:not([aria-expanded='true']) {
   }
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled State */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -115,7 +119,7 @@
     opacity 200ms var(--ease-out);
   @apply motion-reduce:transition-none;
 
-  &[data-expanded="true"] {
+  &[data-expanded='true'] {
     will-change: height, opacity;
     opacity: 1;
   }
@@ -129,7 +133,7 @@
   .accordion__trigger {
     /* See the base trigger hover state for why `data-hovered` is left out here. */
     @media (hover: hover) {
-      &:hover:not([aria-expanded="true"]) {
+      &:hover:not([aria-expanded='true']) {
         @apply bg-default;
       }
     }
@@ -147,13 +151,13 @@
   }
 
   /* Special rounding for first and last items in surface variant */
-  &:first-child [data-slot="accordion-trigger"] {
+  &:first-child [data-slot='accordion-trigger'] {
     border-start-start-radius: min(32px, var(--radius-3xl));
     border-start-end-radius: min(32px, var(--radius-3xl));
   }
 
-  &:last-child:not(:has([data-slot="accordion-trigger"][aria-expanded="true"]))
-    [data-slot="accordion-trigger"] {
+  &:last-child:not(:has([data-slot='accordion-trigger'][aria-expanded='true']))
+    [data-slot='accordion-trigger'] {
     border-end-start-radius: min(32px, var(--radius-3xl));
     border-end-end-radius: min(32px, var(--radius-3xl));
   }

@@ -7,17 +7,17 @@
  * matches the installed version. The content comes from the docs site's MDX (English, React),
  * with each live demo replaced by its source code.
  */
-import path from "path";
-import { fileURLToPath } from "url";
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-import fs from "fs-extra";
+import fs from 'fs-extra';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "..");
-const docsAppDir = path.resolve(rootDir, "../../apps/docs");
-const outDir = path.join(rootDir, "docs");
+const rootDir = path.resolve(__dirname, '..');
+const docsAppDir = path.resolve(rootDir, '../../apps/docs');
+const outDir = path.join(rootDir, 'docs');
 
-const SITE_URL = "https://khulnasoft.com";
+const SITE_URL = 'https://khulnasoft.com';
 
 /** Docs-site widgets that carry no information in Markdown. */
 const WIDGET_TAGS =
@@ -25,20 +25,27 @@ const WIDGET_TAGS =
 /** Color swatches on the colors guide. Their tooltips hold the token values, so they are kept as CSS. */
 const COLOR_SECTION = /<ColorSection\w*\b[^>]*\/>/g;
 const COLOR_TOOLTIP = /\b\w*[Tt]ooltip\s*[:=]\s*\{?\s*"((?:[^"\\]|\\.)*)"/g;
-const COMPONENT_PREVIEW = /<ComponentPreview\b[^>]*?\bname\s*=\s*["']([^"']+)["'][^>]*\/>/g;
+const COMPONENT_PREVIEW =
+  /<ComponentPreview\b[^>]*?\bname\s*=\s*["']([^"']+)["'][^>]*\/>/g;
 /** Blocks that only make sense on the site, such as the "copy this prompt" button. */
 const SITE_ONLY_BLOCKS = /<CopyPrompt\b[\s\S]*?<\/CopyPrompt>\n?/g;
 /** Shiki line annotations, such as `// [!code highlight]`. */
-const CODE_ANNOTATIONS = /[ \t]*(\/\/|\/\*|#|\{\/\*)\s*\[!code[^\]]*\]\s*(\*\/\}?)?/g;
+const CODE_ANNOTATIONS =
+  /[ \t]*(\/\/|\/\*|#|\{\/\*)\s*\[!code[^\]]*\]\s*(\*\/\}?)?/g;
 const COLLAPSIBLE_CODE =
   /<CollapsibleCode\s+lang\s*=\s*["']([^"']+)["']\s+code\s*=\s*{?`([\s\S]*?)`}?\s*\/>/g;
-const CALLOUT_LABELS = { error: "Warning", info: "Note", warn: "Warning", warning: "Warning" };
+const CALLOUT_LABELS = {
+  error: 'Warning',
+  info: 'Note',
+  warn: 'Warning',
+  warning: 'Warning',
+};
 
 const titleCase = (slug) =>
   slug
-    .split("-")
+    .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+    .join(' ');
 
 /**
  * Turns a `ColorSection*` swatch into a CSS block of the declarations its tooltips show, split
@@ -51,26 +58,30 @@ function colorSectionToCss(element) {
 
   for (const match of element.matchAll(COLOR_TOOLTIP)) {
     const declaration = JSON.parse(`"${match[1]}"`)
-      .replace(/\s+/g, " ")
-      .replace(/\(\s+/g, "(")
-      .replace(/\s+\)/g, ")")
+      .replace(/\s+/g, ' ')
+      .replace(/\(\s+/g, '(')
+      .replace(/\s+\)/g, ')')
       .trim();
     const list = darkStart !== -1 && match.index > darkStart ? dark : light;
 
     if (!list.includes(declaration)) list.push(declaration);
   }
 
-  if (light.length === 0 && dark.length === 0) return "";
+  if (light.length === 0 && dark.length === 0) return '';
 
   const name = element.match(/\bname\s*=\s*["']([^"']+)["']/)?.[1];
   const lines = name ? [`/* ${name} */`] : [];
 
-  if (dark.length > 0) lines.push("/* Light */");
+  if (dark.length > 0) lines.push('/* Light */');
   lines.push(...light.map((declaration) => `${declaration};`));
   if (dark.length > 0)
-    lines.push("", "/* Dark */", ...dark.map((declaration) => `${declaration};`));
+    lines.push(
+      '',
+      '/* Dark */',
+      ...dark.map((declaration) => `${declaration};`),
+    );
 
-  return `\`\`\`css\n${lines.join("\n")}\n\`\`\``;
+  return `\`\`\`css\n${lines.join('\n')}\n\`\`\``;
 }
 
 async function walk(dir) {
@@ -81,7 +92,7 @@ async function walk(dir) {
     const fullPath = path.join(dir, entry.name);
 
     if (entry.isDirectory()) files.push(...(await walk(fullPath)));
-    else if (entry.name.endsWith(".mdx")) files.push(fullPath);
+    else if (entry.name.endsWith('.mdx')) files.push(fullPath);
   }
 
   return files.sort();
@@ -89,10 +100,15 @@ async function walk(dir) {
 
 /** Demo name → source file, read from the docs demo registry. */
 async function readDemoRegistry(demosDir) {
-  const registry = await fs.readFile(path.join(demosDir, "en/index.ts"), "utf-8");
+  const registry = await fs.readFile(
+    path.join(demosDir, 'en/index.ts'),
+    'utf-8',
+  );
   const demos = new Map();
 
-  for (const match of registry.matchAll(/"([^"]+)":\s*\{[^}]*?file:\s*"([^"]+)"/g)) {
+  for (const match of registry.matchAll(
+    /"([^"]+)":\s*\{[^}]*?file:\s*"([^"]+)"/g,
+  )) {
     demos.set(match[1], match[2]);
   }
 
@@ -107,16 +123,16 @@ function parseFrontmatter(raw) {
   const data = {};
   let parent = null;
 
-  for (const line of match[1].split("\n")) {
+  for (const line of match[1].split('\n')) {
     const pair = line.match(/^(\s*)([\w-]+):\s*(.*)$/);
 
     if (!pair) continue;
 
-    const value = pair[3].replace(/^["']|["']$/g, "");
+    const value = pair[3].replace(/^["']|["']$/g, '');
 
     if (pair[1]) {
       if (parent) data[parent][pair[2]] = value;
-    } else if (value === "") {
+    } else if (value === '') {
       parent = pair[2];
       data[parent] = {};
     } else {
@@ -132,33 +148,33 @@ function parseFrontmatter(raw) {
 async function collectPages(contentDir) {
   const pages = [];
 
-  for (const file of await walk(path.join(contentDir, "components"))) {
-    const slug = path.basename(file, ".mdx");
+  for (const file of await walk(path.join(contentDir, 'components'))) {
+    const slug = path.basename(file, '.mdx');
 
-    if (slug === "index") continue;
+    if (slug === 'index') continue;
 
-    const group = path.basename(path.dirname(file)).replace(/[()]/g, "");
+    const group = path.basename(path.dirname(file)).replace(/[()]/g, '');
 
     pages.push({
       file,
       group: titleCase(group),
-      kind: "components",
+      kind: 'components',
       slug,
       url: `/docs/react/components/${slug}`,
     });
   }
 
-  for (const file of await walk(path.join(contentDir, "getting-started"))) {
-    const slug = path.basename(file, ".mdx");
+  for (const file of await walk(path.join(contentDir, 'getting-started'))) {
+    const slug = path.basename(file, '.mdx');
 
-    if (slug === "index") continue;
+    if (slug === 'index') continue;
 
-    const group = path.basename(path.dirname(file)).replace(/[()]/g, "");
+    const group = path.basename(path.dirname(file)).replace(/[()]/g, '');
 
     pages.push({
       file,
       group: titleCase(group),
-      kind: "guides",
+      kind: 'guides',
       slug,
       url: `/docs/react/getting-started/${slug}`,
     });
@@ -174,14 +190,18 @@ function createLinkRewriter(pages, fromKind) {
 
   return (text) =>
     text.replace(/\]\((\/[^)\s]*)\)/g, (whole, href) => {
-      const [pathname, hash = ""] = href.split("#");
-      const page = byUrl.get(pathname.replace(/\.mdx?$/, "").replace(/\/+$/, ""));
-      const anchor = hash ? `#${hash}` : "";
+      const [pathname, hash = ''] = href.split('#');
+      const page = byUrl.get(
+        pathname.replace(/\.mdx?$/, '').replace(/\/+$/, ''),
+      );
+      const anchor = hash ? `#${hash}` : '';
 
       if (!page) return `](${SITE_URL}${href})`;
 
       const target =
-        page.kind === fromKind ? `./${page.slug}.md` : `../${page.kind}/${page.slug}.md`;
+        page.kind === fromKind
+          ? `./${page.slug}.md`
+          : `../${page.kind}/${page.slug}.md`;
 
       return `](${target}${anchor})`;
     });
@@ -192,7 +212,7 @@ function createLinkRewriter(pages, fromKind) {
  * quotes, and code fences are left untouched.
  */
 function toMarkdown(body, rewriteLinks) {
-  const lines = body.split("\n");
+  const lines = body.split('\n');
   const out = [];
   let fence = null;
   let tabIndent = null;
@@ -220,7 +240,8 @@ function toMarkdown(body, rewriteLinks) {
     }
 
     // A tab's own indentation is taken from its first line of content.
-    if (tabIndent === -1 && rawLine.trim() !== "") tabIndent = rawLine.match(/^ */)[0].length;
+    if (tabIndent === -1 && rawLine.trim() !== '')
+      tabIndent = rawLine.match(/^ */)[0].length;
 
     const line = dedent(rawLine);
     const trimmed = line.trim();
@@ -232,30 +253,32 @@ function toMarkdown(body, rewriteLinks) {
       continue;
     }
 
-    if (/^<Tabs\b[^>]*>$/.test(trimmed) || trimmed === "</Tabs>") continue;
+    if (/^<Tabs\b[^>]*>$/.test(trimmed) || trimmed === '</Tabs>') continue;
 
     const tab = trimmed.match(/^<Tab\s+value\s*=\s*["']([^"']+)["']\s*>$/);
 
     if (tab) {
       emit(`**${tab[1]}**`);
-      emit("");
+      emit('');
       tabIndent = -1;
       continue;
     }
 
-    if (trimmed === "</Tab>") {
+    if (trimmed === '</Tab>') {
       tabIndent = null;
-      emit("");
+      emit('');
       continue;
     }
 
     const inlineCallout = trimmed.match(/^<Callout\b([^>]*)>(.+)<\/Callout>$/);
-    const calloutOpen = inlineCallout ?? trimmed.match(/^<Callout\b([^>]*)>(.*)$/);
+    const calloutOpen =
+      inlineCallout ?? trimmed.match(/^<Callout\b([^>]*)>(.*)$/);
 
     if (calloutOpen) {
-      const type = calloutOpen[1].match(/type\s*=\s*["'](\w+)["']/)?.[1] ?? "info";
+      const type =
+        calloutOpen[1].match(/type\s*=\s*["'](\w+)["']/)?.[1] ?? 'info';
       const title = calloutOpen[1].match(/title\s*=\s*["']([^"']+)["']/)?.[1];
-      const label = `**${title ?? CALLOUT_LABELS[type] ?? "Note"}:**`;
+      const label = `**${title ?? CALLOUT_LABELS[type] ?? 'Note'}:**`;
       const rest = rewriteLinks(calloutOpen[2].trim());
 
       out.push(rest ? `> ${label} ${rest}` : `> ${label}`);
@@ -263,8 +286,8 @@ function toMarkdown(body, rewriteLinks) {
       continue;
     }
 
-    if (callout && trimmed.endsWith("</Callout>")) {
-      const rest = trimmed.slice(0, -"</Callout>".length).trim();
+    if (callout && trimmed.endsWith('</Callout>')) {
+      const rest = trimmed.slice(0, -'</Callout>'.length).trim();
 
       if (rest) emit(rewriteLinks(rest));
       callout = null;
@@ -272,16 +295,17 @@ function toMarkdown(body, rewriteLinks) {
     }
 
     // MDX module lines have no meaning outside the docs site.
-    if (!callout && /^(import|export)\s.+\sfrom\s+["'][^"']+["'];?$/.test(line)) continue;
+    if (!callout && /^(import|export)\s.+\sfrom\s+["'][^"']+["'];?$/.test(line))
+      continue;
 
     emit(rewriteLinks(callout ? trimmed : line));
   }
 
-  return out.join("\n");
+  return out.join('\n');
 }
 
 async function renderPage(page, context) {
-  const raw = await fs.readFile(page.file, "utf-8");
+  const raw = await fs.readFile(page.file, 'utf-8');
   const { body, data } = parseFrontmatter(raw);
   const blocks = [];
 
@@ -292,16 +316,16 @@ async function renderPage(page, context) {
   };
 
   let content = body
-    .replace(SITE_ONLY_BLOCKS, "")
+    .replace(SITE_ONLY_BLOCKS, '')
     .replace(COLOR_SECTION, (element) => {
       const css = colorSectionToCss(element);
 
-      return css ? hold(css) : "";
+      return css ? hold(css) : '';
     })
-    .replace(WIDGET_TAGS, "");
+    .replace(WIDGET_TAGS, '');
 
   content = content.replace(COLLAPSIBLE_CODE, (_match, lang, code) =>
-    hold(`\`\`\`${lang || "tsx"}\n${code.trim()}\n\`\`\``),
+    hold(`\`\`\`${lang || 'tsx'}\n${code.trim()}\n\`\`\``),
   );
 
   const previews = [...content.matchAll(COMPONENT_PREVIEW)];
@@ -313,7 +337,10 @@ async function renderPage(page, context) {
     if (!file || sources.has(name)) continue;
 
     try {
-      sources.set(name, (await fs.readFile(path.join(context.demosDir, file), "utf-8")).trim());
+      sources.set(
+        name,
+        (await fs.readFile(path.join(context.demosDir, file), 'utf-8')).trim(),
+      );
     } catch {
       context.missingDemos.add(name);
     }
@@ -325,7 +352,7 @@ async function renderPage(page, context) {
     if (!source) {
       context.missingDemos.add(name);
 
-      return "";
+      return '';
     }
 
     return hold(`\`\`\`tsx\n${source}\n\`\`\``);
@@ -336,11 +363,11 @@ async function renderPage(page, context) {
     /@@KHULNASOFT_BLOCK_(\d+)@@/g,
     (_match, index) => blocks[Number(index)],
   );
-  content = content.replace(CODE_ANNOTATIONS, "");
-  content = content.replace(/\n{3,}/g, "\n\n").trim();
+  content = content.replace(CODE_ANNOTATIONS, '');
+  content = content.replace(/\n{3,}/g, '\n\n').trim();
 
   const title = data.title || titleCase(page.slug);
-  const description = data.description || "";
+  const description = data.description || '';
   const facts = [`Docs: ${SITE_URL}${page.url}`];
 
   if (data.links?.source) {
@@ -349,10 +376,14 @@ async function renderPage(page, context) {
     );
   }
   if (data.links?.styles) {
-    facts.push(`Styles: \`@khulnasoft/styles/components/${data.links.styles}\``);
+    facts.push(
+      `Styles: \`@khulnasoft/styles/components/${data.links.styles}\``,
+    );
   }
   if (data.links?.rac) {
-    facts.push(`React Aria: https://react-spectrum.adobe.com/react-aria/${data.links.rac}.html`);
+    facts.push(
+      `React Aria: https://react-spectrum.adobe.com/react-aria/${data.links.rac}.html`,
+    );
   }
 
   page.title = title;
@@ -360,66 +391,74 @@ async function renderPage(page, context) {
 
   return [
     `# ${title}`,
-    "",
-    ...(description ? [`> ${description}`, ""] : []),
+    '',
+    ...(description ? [`> ${description}`, ''] : []),
     ...facts.map((fact) => `- ${fact}`),
-    "",
+    '',
     content,
-    "",
-  ].join("\n");
+    '',
+  ].join('\n');
 }
 
 function renderIndex(pages, version) {
-  const has = (kind, slug) => pages.some((page) => page.kind === kind && page.slug === slug);
+  const has = (kind, slug) =>
+    pages.some((page) => page.kind === kind && page.slug === slug);
   const route = (label, kind, slugs) => {
     const links = slugs
       .filter((slug) => has(kind, slug))
       .map((slug) => `[${slug}](${kind}/${slug}.md)`);
 
-    return links.length > 0 ? `- ${label}: ${links.join(", ")}` : null;
+    return links.length > 0 ? `- ${label}: ${links.join(', ')}` : null;
   };
 
   const lines = [
-    "# KhulnasoftUI (React)",
-    "",
+    '# KhulnasoftUI (React)',
+    '',
     `> Docs for @khulnasoft/react ${version}. These files ship inside the package, so they match the version installed in this project. Paths are relative to this file. Read the page for a component before you use it; do not rely on KhulnasoftUI v2 knowledge.`,
-    "",
-    "## Rules that always apply",
-    "",
-    "- There is no provider. Do not add `KhulnasoftUIProvider`, `framer-motion`, or `@khulnasoft/theme`.",
-    "- Components are compound: `<Card><Card.Header>…</Card.Header></Card>`, not flat props.",
+    '',
+    '## Rules that always apply',
+    '',
+    '- There is no provider. Do not add `KhulnasoftUIProvider`, `framer-motion`, or `@khulnasoft/theme`.',
+    '- Components are compound: `<Card><Card.Header>…</Card.Header></Card>`, not flat props.',
     '- Styles come from `@khulnasoft/styles`. In the app\'s CSS, `@import "tailwindcss";` goes first, then `@import "@khulnasoft/styles";`.',
-    "- Labels, descriptions, and errors are shared parts: `Label`, `Description`, `FieldError`.",
+    '- Labels, descriptions, and errors are shared parts: `Label`, `Description`, `FieldError`.',
     "- Style with Tailwind classes on `className`, or globally through the component's BEM classes and CSS variables. Never patch `node_modules`.",
-    "",
-    "## Where to go",
-    "",
-    route("Set up KhulnasoftUI in a project", "guides", ["quick-start", "frameworks", "cli"]),
-    route("Build a screen", "guides", ["composition", "styling"]),
-    route("Change colors, radius, fonts, or build a whole theme", "guides", [
-      "theming-for-agents",
-      "theming",
-      "colors",
-      "dark-mode",
+    '',
+    '## Where to go',
+    '',
+    route('Set up KhulnasoftUI in a project', 'guides', [
+      'quick-start',
+      'frameworks',
+      'cli',
     ]),
-    route("Restyle one component everywhere", "guides", ["theming-for-agents", "styling"]),
-    route("Add motion", "guides", ["animation"]),
-    route("Give a coding agent more KhulnasoftUI context", "guides", [
-      "agent-skills",
-      "mcp-server",
-      "agents-md",
-      "design-md",
-      "llms-txt",
+    route('Build a screen', 'guides', ['composition', 'styling']),
+    route('Change colors, radius, fonts, or build a whole theme', 'guides', [
+      'theming-for-agents',
+      'theming',
+      'colors',
+      'dark-mode',
     ]),
-    "- Use one component: open its page under Components below.",
-    "",
+    route('Restyle one component everywhere', 'guides', [
+      'theming-for-agents',
+      'styling',
+    ]),
+    route('Add motion', 'guides', ['animation']),
+    route('Give a coding agent more KhulnasoftUI context', 'guides', [
+      'agent-skills',
+      'mcp-server',
+      'agents-md',
+      'design-md',
+      'llms-txt',
+    ]),
+    '- Use one component: open its page under Components below.',
+    '',
   ].filter((line) => line !== null);
 
   for (const [heading, kind] of [
-    ["Components", "components"],
-    ["Guides", "guides"],
+    ['Components', 'components'],
+    ['Guides', 'guides'],
   ]) {
-    lines.push(`## ${heading}`, "");
+    lines.push(`## ${heading}`, '');
 
     const groups = new Map();
 
@@ -428,34 +467,38 @@ function renderIndex(pages, version) {
       groups.get(page.group).push(page);
     }
 
-    for (const [group, groupPages] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
-      lines.push(`### ${group}`, "");
+    for (const [group, groupPages] of [...groups].sort(([a], [b]) =>
+      a.localeCompare(b),
+    )) {
+      lines.push(`### ${group}`, '');
 
-      for (const page of groupPages.sort((a, b) => a.title.localeCompare(b.title))) {
-        const summary = page.description ? `: ${page.description}` : "";
+      for (const page of groupPages.sort((a, b) =>
+        a.title.localeCompare(b.title),
+      )) {
+        const summary = page.description ? `: ${page.description}` : '';
 
         lines.push(`- [${page.title}](${kind}/${page.slug}.md)${summary}`);
       }
 
-      lines.push("");
+      lines.push('');
     }
   }
 
   lines.push(
-    "## Not in this folder",
-    "",
+    '## Not in this folder',
+    '',
     `- Migration from v2: ${SITE_URL}/docs/react/migration`,
     `- Release notes: ${SITE_URL}/docs/react/releases`,
     `- Theme gallery and builder: ${SITE_URL}/themes`,
-    "",
+    '',
   );
 
-  return lines.join("\n");
+  return lines.join('\n');
 }
 
 async function buildDocs() {
-  const contentDir = path.join(docsAppDir, "content/docs/en/react");
-  const demosDir = path.join(docsAppDir, "src/demos");
+  const contentDir = path.join(docsAppDir, 'content/docs/en/react');
+  const demosDir = path.join(docsAppDir, 'src/demos');
 
   // The docs app is not part of this packages-only checkout. When it is absent there is no
   // source to generate from, so skip instead of failing `prepack`.
@@ -464,7 +507,7 @@ async function buildDocs() {
     return;
   }
 
-  const { version } = await fs.readJson(path.join(rootDir, "package.json"));
+  const { version } = await fs.readJson(path.join(rootDir, 'package.json'));
   const context = {
     demos: await readDemoRegistry(demosDir),
     demosDir,
@@ -487,19 +530,21 @@ async function buildDocs() {
 
   const index = renderIndex(context.pages, version);
 
-  await fs.outputFile(path.join(outDir, "llms.txt"), index);
+  await fs.outputFile(path.join(outDir, 'llms.txt'), index);
   bytes += Buffer.byteLength(index);
 
   // A missing demo would ship as a silently dropped example, so it fails the pack.
   if (context.missingDemos.size > 0) {
     throw new Error(
-      `Demos referenced by the docs have no source in ${path.join(demosDir, "en/index.ts")}: ${[
+      `Demos referenced by the docs have no source in ${path.join(demosDir, 'en/index.ts')}: ${[
         ...context.missingDemos,
-      ].join(", ")}`,
+      ].join(', ')}`,
     );
   }
 
-  const components = context.pages.filter((page) => page.kind === "components").length;
+  const components = context.pages.filter(
+    (page) => page.kind === 'components',
+  ).length;
   const guides = context.pages.length - components;
 
   console.log(
@@ -508,6 +553,6 @@ async function buildDocs() {
 }
 
 buildDocs().catch((error) => {
-  console.error("❌ Failed to build docs:", error);
+  console.error('❌ Failed to build docs:', error);
   process.exit(1);
 });

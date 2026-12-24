@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   AccordionBody,
@@ -8,7 +8,7 @@ import {
   AccordionPanel,
   AccordionRoot,
   AccordionTrigger,
-} from "./accordion";
+} from './accordion';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -56,11 +56,11 @@ export type {
   AccordionPanelProps,
   AccordionIndicatorProps,
   AccordionBodyProps,
-} from "./accordion";
+} from './accordion';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {accordionVariants} from "@khulnasoft/styles";
+export { accordionVariants } from '@khulnasoft/styles';
 
-export type {AccordionVariants} from "@khulnasoft/styles";
+export type { AccordionVariants } from '@khulnasoft/styles';

@@ -1,9 +1,9 @@
-import {createContext} from "../../helpers/internal/utils";
-import type {TextInputComponentContextValue} from "./types";
+import { createContext } from '../../helpers/internal/utils';
+import type { TextInputComponentContextValue } from './types';
 
 const [TextInputComponentProvider, useTextInputComponent] =
   createContext<TextInputComponentContextValue>({
-    name: "TextInputComponentContext",
+    name: 'TextInputComponentContext',
   });
 
-export {TextInputComponentProvider, useTextInputComponent};
+export { TextInputComponentProvider, useTextInputComponent };

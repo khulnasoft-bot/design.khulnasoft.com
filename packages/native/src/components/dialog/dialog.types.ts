@@ -1,15 +1,15 @@
-import type {ReactNode} from "react";
-import type {StyleProp, TextProps, ViewProps, ViewStyle} from "react-native";
-import type {SharedValue} from "react-native-reanimated";
+import type { ReactNode } from 'react';
+import type { StyleProp, TextProps, ViewProps, ViewStyle } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 import type {
   AnimationRootDisableAll,
   PopupDialogContentAnimation,
   PopupOverlayAnimation,
   PopupOverlayBlurViewProps,
   PopupOverlayVariant,
-} from "../../helpers/internal/types";
-import type * as DialogPrimitivesTypes from "../../primitives/dialog/dialog.types";
-import type {CloseButtonProps} from "../close-button/close-button.types";
+} from '../../helpers/internal/types';
+import type * as DialogPrimitivesTypes from '../../primitives/dialog/dialog.types';
+import type { CloseButtonProps } from '../close-button/close-button.types';
 
 /**
  * Props for the Dialog.ContentBackground sub-component.
@@ -25,7 +25,7 @@ export type DialogContentBackgroundProps = ViewProps & {
 /**
  * Dialog internal state for animation coordination
  */
-export type DialogState = "idle" | "open" | "close";
+export type DialogState = 'idle' | 'open' | 'close';
 
 /**
  * Context value for dialog animation state
@@ -118,7 +118,10 @@ export type DialogOverlayBlurViewProps = PopupOverlayBlurViewProps;
 /**
  * Dialog Overlay component props
  */
-export interface DialogOverlayProps extends Omit<DialogPrimitivesTypes.OverlayProps, "asChild"> {
+export interface DialogOverlayProps extends Omit<
+  DialogPrimitivesTypes.OverlayProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the overlay
    *
@@ -174,7 +177,10 @@ export type DialogContentAnimation = PopupDialogContentAnimation;
 /**
  * Dialog Content component props
  */
-export interface DialogContentProps extends Omit<DialogPrimitivesTypes.ContentProps, "asChild"> {
+export interface DialogContentProps extends Omit<
+  DialogPrimitivesTypes.ContentProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the content container
    *

@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ProgressBarFill,
   ProgressBarOutput,
   ProgressBarRoot,
   ProgressBarTrack,
-} from "./progress-bar";
+} from './progress-bar';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -28,7 +28,12 @@ export type ProgressBar = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ProgressBarRoot, ProgressBarOutput, ProgressBarTrack, ProgressBarFill};
+export {
+  ProgressBarRoot,
+  ProgressBarOutput,
+  ProgressBarTrack,
+  ProgressBarFill,
+};
 
 export type {
   ProgressBarRootProps,
@@ -36,11 +41,11 @@ export type {
   ProgressBarOutputProps,
   ProgressBarTrackProps,
   ProgressBarFillProps,
-} from "./progress-bar";
+} from './progress-bar';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {progressBarVariants} from "@khulnasoft/styles";
+export { progressBarVariants } from '@khulnasoft/styles';
 
-export type {ProgressBarVariants} from "@khulnasoft/styles";
+export type { ProgressBarVariants } from '@khulnasoft/styles';

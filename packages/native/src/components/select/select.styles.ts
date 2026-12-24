@@ -1,21 +1,21 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const trigger = tv({
-  base: "",
+  base: '',
   variants: {
     variant: {
-      default: "select__trigger--variant-default",
-      unstyled: "",
+      default: 'select__trigger--variant-default',
+      unstyled: '',
     },
     isDisabled: {
-      true: "select__trigger--is-disabled",
-      false: "",
+      true: 'select__trigger--is-disabled',
+      false: '',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -25,15 +25,15 @@ const trigger = tv({
  * glass blur) or custom content (gradients, images).
  */
 const triggerBackground = tv({
-  base: "select__trigger-background",
+  base: 'select__trigger-background',
 });
 
 const value = tv({
-  base: "select__value",
+  base: 'select__value',
   variants: {
     isSelected: {
-      true: "select__value--is-selected",
-      false: "select__value--is-selected-false",
+      true: 'select__value--is-selected',
+      false: 'select__value--is-selected-false',
     },
   },
 });
@@ -58,11 +58,11 @@ const value = tv({
  * set `isAnimatedStyleActive={false}` on `Select.TriggerIndicator`.
  */
 const triggerIndicator = tv({
-  base: "select__trigger-indicator",
+  base: 'select__trigger-indicator',
 });
 
 const portal = tv({
-  base: "select__portal",
+  base: 'select__portal',
 });
 
 /**
@@ -85,14 +85,14 @@ const portal = tv({
  * set `isAnimatedStyleActive={false}` on `Select.Overlay`.
  */
 const overlay = tv({
-  base: "select__overlay",
+  base: 'select__overlay',
 });
 
 /**
  * Popover content style definition
  */
 const content = tv({
-  base: "select__content",
+  base: 'select__content',
 });
 
 /**
@@ -102,7 +102,7 @@ const content = tv({
  * images).
  */
 const contentBackground = tv({
-  base: "select__content-background",
+  base: 'select__content-background',
 });
 
 /**
@@ -110,8 +110,8 @@ const contentBackground = tv({
  */
 const dialogContent = tv({
   slots: {
-    wrapper: "select__dialog-content-wrapper",
-    content: "select__dialog-content",
+    wrapper: 'select__dialog-content-wrapper',
+    content: 'select__dialog-content',
   },
 });
 
@@ -122,27 +122,27 @@ const dialogContent = tv({
  */
 
 const close = tv({
-  base: "",
+  base: '',
 });
 
 const listLabel = tv({
-  base: "select__list-label",
+  base: 'select__list-label',
 });
 
 const item = tv({
-  base: "select__item",
+  base: 'select__item',
 });
 
 const itemLabel = tv({
-  base: "select__item-label",
+  base: 'select__item-label',
 });
 
 const itemDescription = tv({
-  base: "select__item-description",
+  base: 'select__item-description',
 });
 
 const itemIndicator = tv({
-  base: "select__item-indicator",
+  base: 'select__item-indicator',
 });
 
 export const selectClassNames = combineStyles({
@@ -165,17 +165,17 @@ export const selectClassNames = combineStyles({
 
 export const selectStyleSheet = StyleSheet.create({
   contentWrapper: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     right: 0,
     bottom: 0,
     left: 0,
     // Pivot custom scale/rotate Keyframes at the top edge, where the wrapper's
     // centre was before it filled the portal.
-    transformOrigin: "top",
+    transformOrigin: 'top',
   },
   contentContainer: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });
 

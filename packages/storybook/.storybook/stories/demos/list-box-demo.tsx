@@ -1,11 +1,23 @@
-import {Pencil, SquarePlus, TrashBin} from "@gravity-ui/icons";
-import {Description, Header, Kbd, Label, ListBox, Separator, Surface} from "@khulnasoft/react";
-import React from "react";
+import { Pencil, SquarePlus, TrashBin } from '@gravity-ui/icons';
+import {
+  Description,
+  Header,
+  Kbd,
+  Label,
+  ListBox,
+  Separator,
+  Surface,
+} from '@khulnasoft/react';
+import React from 'react';
 
 export function ListBoxDemo() {
   return (
     <Surface className="w-[256px] rounded-3xl shadow-surface">
-      <ListBox aria-label="File actions" className="w-full p-2" selectionMode="none">
+      <ListBox
+        aria-label="File actions"
+        className="w-full p-2"
+        selectionMode="none"
+      >
         <ListBox.Section>
           <Header>Actions</Header>
           <ListBox.Item id="new-file" textValue="New file">
@@ -38,7 +50,11 @@ export function ListBoxDemo() {
         <Separator isDecorative />
         <ListBox.Section>
           <Header>Danger zone</Header>
-          <ListBox.Item id="delete-file" textValue="Delete file" variant="danger">
+          <ListBox.Item
+            id="delete-file"
+            textValue="Delete file"
+            variant="danger"
+          >
             <div className="flex h-8 items-start justify-center pt-px">
               <TrashBin className="size-4 shrink-0 text-danger" />
             </div>

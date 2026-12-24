@@ -2,11 +2,18 @@ import type {
   ColorPickerProps as AriaColorPickerProps,
   Color,
   ColorSpace,
-} from "react-aria-components";
+} from 'react-aria-components';
 
-import {ChevronLeft, ChevronRight, Shuffle} from "@gravity-ui/icons";
-import {Button, InputGroup, ListBox, Popover, Select, parseColor} from "@khulnasoft/react";
-import React, {useState} from "react";
+import { ChevronLeft, ChevronRight, Shuffle } from '@gravity-ui/icons';
+import {
+  Button,
+  InputGroup,
+  ListBox,
+  Popover,
+  Select,
+  parseColor,
+} from '@khulnasoft/react';
+import React, { useState } from 'react';
 import {
   ColorArea as AriaColorArea,
   ColorField as AriaColorField,
@@ -19,47 +26,47 @@ import {
   Input,
   Label,
   SliderTrack,
-} from "react-aria-components";
-import {tv} from "tailwind-variants";
+} from 'react-aria-components';
+import { tv } from 'tailwind-variants';
 
-import {cn} from "../utils/cn";
-import {composeTailwindRenderProps} from "../utils/compose-tw-render";
-import {focusRing} from "../utils/focus";
+import { cn } from '../utils/cn';
+import { composeTailwindRenderProps } from '../utils/compose-tw-render';
+import { focusRing } from '../utils/focus';
 
 /* -------------------------------------------------------------------------------------------------
  * Styles
  * -----------------------------------------------------------------------------------------------*/
 
 const colorSwatchStyles = tv({
-  base: "size-8 rounded-full border border-black/10 shadow-sm forced-colors:bg-[Canvas]",
+  base: 'size-8 rounded-full border border-black/10 shadow-sm forced-colors:bg-[Canvas]',
   extend: focusRing,
 });
 
 const colorAreaStyles = tv({
-  base: "size-full min-h-48 min-w-48 shrink-0 rounded-xl forced-colors:bg-[GrayText]",
+  base: 'size-full min-h-48 min-w-48 shrink-0 rounded-xl forced-colors:bg-[GrayText]',
 });
 
 const colorThumbStyles = tv({
-  base: "size-6 rounded-full border-[3px] border-white shadow-lg forced-colors:bg-[Canvas]!",
+  base: 'size-6 rounded-full border-[3px] border-white shadow-lg forced-colors:bg-[Canvas]!',
   extend: focusRing,
 });
 
 const colorSliderTrackStyles = tv({
-  base: "h-8 w-full rounded-full forced-colors:bg-[GrayText]",
+  base: 'h-8 w-full rounded-full forced-colors:bg-[GrayText]',
   variants: {
     orientation: {
-      horizontal: "h-8 w-full",
-      vertical: "ms-2 h-full w-8",
+      horizontal: 'h-8 w-full',
+      vertical: 'ms-2 h-full w-8',
     },
   },
 });
 
 const colorFieldStyles = tv({
-  base: "flex flex-1 flex-col gap-1",
+  base: 'flex flex-1 flex-col gap-1',
 });
 
 const colorFieldInputStyles = tv({
-  base: "h-12 w-full rounded-xl border-none bg-default px-4 text-sm text-foreground transition-all outline-none placeholder:text-muted",
+  base: 'h-12 w-full rounded-xl border-none bg-default px-4 text-sm text-foreground transition-all outline-none placeholder:text-muted',
   extend: focusRing,
 });
 
@@ -69,30 +76,30 @@ const colorFieldInputStyles = tv({
 
 const defaultSwatches = [
   // Original 8 colors
-  "hsla(26, 35%, 92%, 1)", // Light beige
-  "hsla(338, 77%, 78%, 1)", // Pink
-  "hsla(309, 23%, 55%, 1)", // Muted purple
-  "hsla(355, 85%, 66%, 1)", // Coral/red
-  "hsla(16, 100%, 67%, 1)", // Orange
-  "hsla(47, 92%, 66%, 1)", // Yellow
-  "hsla(152, 80%, 56%, 1)", // Green
-  "hsla(197, 59%, 64%, 1)", // Blue
-  "hsla(220, 13%, 18%, 1)", // Dark slate (backgrounds)
-  "hsla(220, 70%, 50%, 1)", // Royal blue
-  "hsla(210, 100%, 56%, 1)", // Bright blue
-  "hsla(180, 100%, 25%, 1)", // Teal
-  "hsla(170, 50%, 65%, 1)", // Seafoam
-  "hsla(150, 60%, 75%, 1)", // Mint green
-  "hsla(280, 60%, 60%, 1)", // Violet
-  "hsla(270, 50%, 70%, 1)", // Lavender
-  "hsla(350, 100%, 88%, 1)", // Blush
-  "hsla(10, 80%, 65%, 1)", // Tomato red
-  "hsla(30, 90%, 55%, 1)", // Dark orange
-  "hsla(45, 100%, 51%, 1)", // Gold
-  "hsla(60, 90%, 85%, 1)", // Pale yellow
-  "hsla(0, 0%, 95%, 1)", // Cloud white
-  "hsla(0, 0%, 70%, 1)", // Medium gray
-  "hsla(0, 0%, 40%, 1)", // Charcoal
+  'hsla(26, 35%, 92%, 1)', // Light beige
+  'hsla(338, 77%, 78%, 1)', // Pink
+  'hsla(309, 23%, 55%, 1)', // Muted purple
+  'hsla(355, 85%, 66%, 1)', // Coral/red
+  'hsla(16, 100%, 67%, 1)', // Orange
+  'hsla(47, 92%, 66%, 1)', // Yellow
+  'hsla(152, 80%, 56%, 1)', // Green
+  'hsla(197, 59%, 64%, 1)', // Blue
+  'hsla(220, 13%, 18%, 1)', // Dark slate (backgrounds)
+  'hsla(220, 70%, 50%, 1)', // Royal blue
+  'hsla(210, 100%, 56%, 1)', // Bright blue
+  'hsla(180, 100%, 25%, 1)', // Teal
+  'hsla(170, 50%, 65%, 1)', // Seafoam
+  'hsla(150, 60%, 75%, 1)', // Mint green
+  'hsla(280, 60%, 60%, 1)', // Violet
+  'hsla(270, 50%, 70%, 1)', // Lavender
+  'hsla(350, 100%, 88%, 1)', // Blush
+  'hsla(10, 80%, 65%, 1)', // Tomato red
+  'hsla(30, 90%, 55%, 1)', // Dark orange
+  'hsla(45, 100%, 51%, 1)', // Gold
+  'hsla(60, 90%, 85%, 1)', // Pale yellow
+  'hsla(0, 0%, 95%, 1)', // Cloud white
+  'hsla(0, 0%, 70%, 1)', // Medium gray
+  'hsla(0, 0%, 40%, 1)', // Charcoal
 ];
 
 /* -------------------------------------------------------------------------------------------------
@@ -103,12 +110,12 @@ interface ColorSwatchProps {
   className?: string;
 }
 
-function ColorSwatch({className}: ColorSwatchProps) {
+function ColorSwatch({ className }: ColorSwatchProps) {
   return (
     <AriaColorSwatch
       className={cn(colorSwatchStyles(), className)}
-      style={({color}) => ({
-        background: color.toString("css"),
+      style={({ color }) => ({
+        background: color.toString('css'),
       })}
     />
   );
@@ -120,12 +127,33 @@ function ColorSwatch({className}: ColorSwatchProps) {
 
 interface ColorAreaProps {
   colorSpace?: ColorSpace;
-  xChannel?: "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue" | "alpha";
-  yChannel?: "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue" | "alpha";
+  xChannel?:
+    | 'hue'
+    | 'saturation'
+    | 'brightness'
+    | 'lightness'
+    | 'red'
+    | 'green'
+    | 'blue'
+    | 'alpha';
+  yChannel?:
+    | 'hue'
+    | 'saturation'
+    | 'brightness'
+    | 'lightness'
+    | 'red'
+    | 'green'
+    | 'blue'
+    | 'alpha';
   className?: string;
 }
 
-function ColorArea({className, colorSpace = "hsb", xChannel, yChannel}: ColorAreaProps) {
+function ColorArea({
+  className,
+  colorSpace = 'hsb',
+  xChannel,
+  yChannel,
+}: ColorAreaProps) {
   return (
     <AriaColorArea
       className={composeTailwindRenderProps(className, colorAreaStyles())}
@@ -135,8 +163,8 @@ function ColorArea({className, colorSpace = "hsb", xChannel, yChannel}: ColorAre
     >
       <ColorThumb
         className={colorThumbStyles}
-        style={({color}) => ({
-          background: color.toString("css"),
+        style={({ color }) => ({
+          background: color.toString('css'),
         })}
       />
     </AriaColorArea>
@@ -148,9 +176,17 @@ function ColorArea({className, colorSpace = "hsb", xChannel, yChannel}: ColorAre
  * -----------------------------------------------------------------------------------------------*/
 
 interface ColorSliderProps {
-  channel: "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue" | "alpha";
+  channel:
+    | 'hue'
+    | 'saturation'
+    | 'brightness'
+    | 'lightness'
+    | 'red'
+    | 'green'
+    | 'blue'
+    | 'alpha';
   colorSpace?: ColorSpace;
-  orientation?: "horizontal" | "vertical";
+  orientation?: 'horizontal' | 'vertical';
   label?: string;
   showOutput?: boolean;
   className?: string;
@@ -160,25 +196,28 @@ function ColorSlider({
   channel,
   className,
   colorSpace,
-  orientation = "horizontal",
+  orientation = 'horizontal',
 }: ColorSliderProps) {
   return (
     <AriaColorSlider
       channel={channel}
-      className={cn("group flex w-full flex-col gap-1", className)}
+      className={cn('group flex w-full flex-col gap-1', className)}
       colorSpace={colorSpace}
       orientation={orientation}
     >
       <SliderTrack
-        className={colorSliderTrackStyles({orientation})}
-        style={({defaultStyle}) => ({
+        className={colorSliderTrackStyles({ orientation })}
+        style={({ defaultStyle }) => ({
           background: `${defaultStyle.background}`,
         })}
       >
         <ColorThumb
-          className={cn(colorThumbStyles(), orientation === "horizontal" ? "top-1/2" : "start-1/2")}
-          style={({color}) => ({
-            background: color.toString("css"),
+          className={cn(
+            colorThumbStyles(),
+            orientation === 'horizontal' ? 'top-1/2' : 'start-1/2',
+          )}
+          style={({ color }) => ({
+            background: color.toString('css'),
           })}
         />
       </SliderTrack>
@@ -192,19 +231,34 @@ function ColorSlider({
 
 interface ColorFieldProps {
   label?: string;
-  channel?: "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue" | "alpha";
+  channel?:
+    | 'hue'
+    | 'saturation'
+    | 'brightness'
+    | 'lightness'
+    | 'red'
+    | 'green'
+    | 'blue'
+    | 'alpha';
   colorSpace?: ColorSpace;
   className?: string;
 }
 
-function ColorField({channel, className, colorSpace, label}: ColorFieldProps) {
+function ColorField({
+  channel,
+  className,
+  colorSpace,
+  label,
+}: ColorFieldProps) {
   return (
     <AriaColorField
       channel={channel}
       className={cn(colorFieldStyles(), className)}
       colorSpace={colorSpace}
     >
-      {label ? <Label className="text-sm font-medium text-foreground">{label}</Label> : null}
+      {label ? (
+        <Label className="text-sm font-medium text-foreground">{label}</Label>
+      ) : null}
       <Input className={colorFieldInputStyles} />
     </AriaColorField>
   );
@@ -214,7 +268,10 @@ function ColorField({channel, className, colorSpace, label}: ColorFieldProps) {
  * ColorPicker
  * -----------------------------------------------------------------------------------------------*/
 
-export interface ColorPickerProps extends Omit<AriaColorPickerProps, "children"> {
+export interface ColorPickerProps extends Omit<
+  AriaColorPickerProps,
+  'children'
+> {
   /** Label for the trigger button */
   label?: string;
   /** Custom children for the popover content */
@@ -248,13 +305,13 @@ function chunkArray<T>(array: T[], chunkSize: number): T[][] {
 
 const handleParseColor = (color: string | Color) => {
   try {
-    if (typeof color === "string") {
+    if (typeof color === 'string') {
       return parseColor(color);
     }
 
     return color;
   } catch (error) {
-    return parseColor("#006FEE");
+    return parseColor('#006FEE');
   }
 };
 
@@ -262,7 +319,7 @@ const SWATCHES_PER_PAGE = 8;
 
 export default function ColorPicker({
   children,
-  defaultValue = "#006FEE",
+  defaultValue = '#006FEE',
   onChange,
   popoverClassName,
   showAlpha = false,
@@ -274,31 +331,40 @@ export default function ColorPicker({
   value: controlledValue,
   ...props
 }: ColorPickerProps) {
-  const [colorFormat, setColorFormat] = useState<"hex" | "hsl" | "rgb" | "hsb">("hex");
+  const [colorFormat, setColorFormat] = useState<'hex' | 'hsl' | 'rgb' | 'hsb'>(
+    'hex',
+  );
 
   // Chunk swatches into pages of 8
-  const swatchPages = React.useMemo(() => chunkArray(swatches, SWATCHES_PER_PAGE), [swatches]);
+  const swatchPages = React.useMemo(
+    () => chunkArray(swatches, SWATCHES_PER_PAGE),
+    [swatches],
+  );
   const totalPages = swatchPages.length;
 
   // Safely parse color - react-aria doesn't support OKLCH or other modern color formats
   const safeDefaultValue = React.useMemo(() => {
-    if (!defaultValue) return parseColor("#006FEE");
+    if (!defaultValue) return parseColor('#006FEE');
 
     // If it's already a Color object, return as-is
-    if (typeof defaultValue !== "string") return defaultValue;
+    if (typeof defaultValue !== 'string') return defaultValue;
 
     // Check for unsupported color formats (oklch, oklab, lab, lch, etc.)
-    const unsupportedFormats = ["oklch", "oklab", "lab(", "lch(", "color("];
+    const unsupportedFormats = ['oklch', 'oklab', 'lab(', 'lch(', 'color('];
 
-    if (unsupportedFormats.some((format) => defaultValue.toLowerCase().startsWith(format))) {
-      return parseColor("#006FEE"); // Fallback to default blue
+    if (
+      unsupportedFormats.some((format) =>
+        defaultValue.toLowerCase().startsWith(format),
+      )
+    ) {
+      return parseColor('#006FEE'); // Fallback to default blue
     }
 
     // Try to parse, fallback if it fails
     try {
       return parseColor(defaultValue);
     } catch {
-      return parseColor("#006FEE");
+      return parseColor('#006FEE');
     }
   }, [defaultValue]);
 
@@ -306,14 +372,18 @@ export default function ColorPicker({
   const [internalColor, setInternalColor] = useState<Color>(safeDefaultValue);
 
   // Use controlled value if provided, otherwise use internal state
-  const color = controlledValue ? handleParseColor(controlledValue) : internalColor;
+  const color = controlledValue
+    ? handleParseColor(controlledValue)
+    : internalColor;
 
   // Calculate initial swatch page based on current color - using lazy initializer
   const [swatchPage, setSwatchPage] = useState(() => {
     const currentColorHex =
       (controlledValue as string | undefined)?.toLowerCase() ??
-      safeDefaultValue.toString("hex").toLowerCase();
-    const swatchIndex = swatches.findIndex((s) => s.toLowerCase() === currentColorHex);
+      safeDefaultValue.toString('hex').toLowerCase();
+    const swatchIndex = swatches.findIndex(
+      (s) => s.toLowerCase() === currentColorHex,
+    );
 
     return swatchIndex !== -1 ? Math.floor(swatchIndex / SWATCHES_PER_PAGE) : 0;
   });
@@ -325,9 +395,9 @@ export default function ColorPicker({
     onChange?.(newColor);
   };
 
-  const navigateSwatches = (direction: "left" | "right") => {
+  const navigateSwatches = (direction: 'left' | 'right') => {
     setSwatchPage((prev) => {
-      if (direction === "left") {
+      if (direction === 'left') {
         return Math.max(0, prev - 1);
       }
 
@@ -343,17 +413,22 @@ export default function ColorPicker({
     const randomHue = Math.floor(Math.random() * 360);
     const randomSaturation = 50 + Math.floor(Math.random() * 50); // 50-100%
     const randomLightness = 40 + Math.floor(Math.random() * 30); // 40-70%
-    const randomColor = parseColor(`hsl(${randomHue}, ${randomSaturation}%, ${randomLightness}%)`);
+    const randomColor = parseColor(
+      `hsl(${randomHue}, ${randomSaturation}%, ${randomLightness}%)`,
+    );
 
     handleColorChange(randomColor);
   };
 
   return (
     <AriaColorPicker value={color} onChange={handleColorChange} {...props}>
-      {({color}) => (
+      {({ color }) => (
         <Popover>
           <Popover.Trigger>{trigger}</Popover.Trigger>
-          <Popover.Content className={cn("w-[248px]", popoverClassName)} placement="top">
+          <Popover.Content
+            className={cn('w-[248px]', popoverClassName)}
+            placement="top"
+          >
             <Popover.Dialog className="flex flex-col gap-2 px-2 pt-4 pb-2">
               {children ?? (
                 <>
@@ -366,7 +441,7 @@ export default function ColorPicker({
                         isDisabled={isFirstPage}
                         size="sm"
                         variant="ghost"
-                        onPress={() => navigateSwatches("left")}
+                        onPress={() => navigateSwatches('left')}
                       >
                         <ChevronLeft className="size-4" />
                       </Button>
@@ -393,7 +468,7 @@ export default function ColorPicker({
                                   >
                                     <AriaColorSwatch
                                       className="size-full cursor-pointer rounded-full"
-                                      style={{background: swatch}}
+                                      style={{ background: swatch }}
                                     />
                                   </ColorSwatchPickerItem>
                                 ))}
@@ -408,7 +483,7 @@ export default function ColorPicker({
                         isDisabled={isLastPage}
                         size="sm"
                         variant="ghost"
-                        onPress={() => navigateSwatches("right")}
+                        onPress={() => navigateSwatches('right')}
                       >
                         <ChevronRight className="size-4" />
                       </Button>
@@ -416,11 +491,19 @@ export default function ColorPicker({
                   ) : null}
 
                   {/* Color Area */}
-                  <ColorArea colorSpace="hsb" xChannel="saturation" yChannel="brightness" />
+                  <ColorArea
+                    colorSpace="hsb"
+                    xChannel="saturation"
+                    yChannel="brightness"
+                  />
 
                   {/* Hue Slider with Shuffle */}
                   <div className="flex items-center gap-2">
-                    <ColorSlider channel="hue" className="h-5 flex-1" colorSpace="hsb" />
+                    <ColorSlider
+                      channel="hue"
+                      className="h-5 flex-1"
+                      colorSpace="hsb"
+                    />
                     {showShuffle ? (
                       <Button
                         isIconOnly
@@ -451,7 +534,9 @@ export default function ColorPicker({
                           value={colorFormat}
                           onChange={(key) => {
                             if (key) {
-                              setColorFormat(key as "hex" | "hsl" | "rgb" | "hsb");
+                              setColorFormat(
+                                key as 'hex' | 'hsl' | 'rgb' | 'hsb',
+                              );
                             }
                           }}
                         >
@@ -494,4 +579,4 @@ export default function ColorPicker({
  * -----------------------------------------------------------------------------------------------*/
 
 // eslint-disable-next-line react-refresh/only-export-components
-export {ColorArea, ColorField, ColorSlider, ColorSwatch, parseColor};
+export { ColorArea, ColorField, ColorSlider, ColorSwatch, parseColor };

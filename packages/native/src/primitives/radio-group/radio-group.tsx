@@ -1,6 +1,6 @@
-import {createContext, forwardRef, useContext} from "react";
-import {Pressable, View, type GestureResponderEvent} from "react-native";
-import * as Slot from "../slot";
+import { createContext, forwardRef, useContext } from 'react';
+import { Pressable, View, type GestureResponderEvent } from 'react-native';
+import * as Slot from '../slot';
 import type {
   IndicatorProps,
   IndicatorRef,
@@ -8,13 +8,21 @@ import type {
   ItemRef,
   RootProps,
   RootRef,
-} from "./radio-group.types";
+} from './radio-group.types';
 
 const RadioGroupContext = createContext<RootProps | null>(null);
 
 const Root = forwardRef<RootRef, RootProps>(
   (
-    {asChild, value, onValueChange, isDisabled = false, isInvalid = false, variant, ...viewProps},
+    {
+      asChild,
+      value,
+      onValueChange,
+      isDisabled = false,
+      isInvalid = false,
+      variant,
+      ...viewProps
+    },
     ref,
   ) => {
     const Component = asChild ? Slot.View : View;
@@ -35,14 +43,14 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.RadioGroup.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.RadioGroup.Root';
 
 function useRadioGroupContext() {
   const context = useContext(RadioGroupContext);
 
   if (!context) {
     throw new Error(
-      "RadioGroup compound components cannot be rendered outside the RadioGroup component",
+      'RadioGroup compound components cannot be rendered outside the RadioGroup component',
     );
   }
 
@@ -53,10 +61,16 @@ function useRadioGroupContext() {
 
 const Item = forwardRef<ItemRef, ItemProps>(
   (
-    {asChild, value: itemValue, isDisabled: disabledProp = false, onPress: onPressProp, ...props},
+    {
+      asChild,
+      value: itemValue,
+      isDisabled: disabledProp = false,
+      onPress: onPressProp,
+      ...props
+    },
     ref,
   ) => {
-    const {isDisabled, value, onValueChange} = useRadioGroupContext();
+    const { isDisabled, value, onValueChange } = useRadioGroupContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (isDisabled || disabledProp) return;
@@ -83,16 +97,18 @@ const Item = forwardRef<ItemRef, ItemProps>(
   },
 );
 
-Item.displayName = "KhulnasoftUINative.Primitive.RadioGroup.Item";
+Item.displayName = 'KhulnasoftUINative.Primitive.RadioGroup.Item';
 
 // --------------------------------------------------
 
-const Indicator = forwardRef<IndicatorRef, IndicatorProps>(({asChild, ...props}, ref) => {
-  const Component = asChild ? Slot.View : View;
+const Indicator = forwardRef<IndicatorRef, IndicatorProps>(
+  ({ asChild, ...props }, ref) => {
+    const Component = asChild ? Slot.View : View;
 
-  return <Component ref={ref} role="presentation" {...props} />;
-});
+    return <Component ref={ref} role="presentation" {...props} />;
+  },
+);
 
-Indicator.displayName = "KhulnasoftUINative.Primitive.RadioGroup.Indicator";
+Indicator.displayName = 'KhulnasoftUINative.Primitive.RadioGroup.Indicator';
 
-export {Indicator, Item, Root, useRadioGroupContext};
+export { Indicator, Item, Root, useRadioGroupContext };

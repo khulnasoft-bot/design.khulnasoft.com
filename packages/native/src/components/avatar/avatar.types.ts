@@ -1,11 +1,21 @@
-import type {ImageProps, TextProps, TextStyle, ViewProps, ViewStyle} from "react-native";
-import type {AnimatedProps, EntryOrExitLayoutType, WithTimingConfig} from "react-native-reanimated";
+import type {
+  ImageProps,
+  TextProps,
+  TextStyle,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
+import type {
+  AnimatedProps,
+  EntryOrExitLayoutType,
+  WithTimingConfig,
+} from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRootDisableAll,
   AnimationValue,
   ElementSlots,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 import type {
   FallbackProps as PrimitiveFallbackProps,
   FallbackRef as PrimitiveFallbackRef,
@@ -13,24 +23,25 @@ import type {
   ImageRef as PrimitiveImageRef,
   RootProps as PrimitiveRootProps,
   RootRef as PrimitiveRootRef,
-} from "../../primitives/avatar";
-import type {AvatarFallbackSlots} from "./avatar.styles";
-import type {PersonIconProps} from "./person-icon";
+} from '../../primitives/avatar';
+import type { AvatarFallbackSlots } from './avatar.styles';
+import type { PersonIconProps } from './person-icon';
 
 /**
  * Available sizes for the Avatar component
  */
-export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarSize = 'sm' | 'md' | 'lg';
 
 /**
  * Available variants for the Avatar component
  */
-export type AvatarVariant = "default" | "soft";
+export type AvatarVariant = 'default' | 'soft';
 
 /**
  * Available color variants for the Avatar component
  */
-export type AvatarColor = "accent" | "default" | "success" | "warning" | "danger";
+export type AvatarColor =
+  'accent' | 'default' | 'success' | 'warning' | 'danger';
 
 /**
  * Props for the Avatar root component
@@ -184,7 +195,7 @@ export type AvatarFallbackAnimation = Animation<{
  */
 export interface AvatarFallbackProps extends Omit<
   AnimatedProps<PrimitiveFallbackProps>,
-  "entering"
+  'entering'
 > {
   /**
    * Delay in milliseconds before the fallback is shown

@@ -1,41 +1,41 @@
-import type {ColorChannel, ColorSpace} from "../rac";
-import type {Meta, StoryObj} from "@storybook/react";
+import type { ColorChannel, ColorSpace } from '../rac';
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
-import {parseColor} from "react-aria-components/ColorArea";
+import { Icon } from '@iconify/react';
+import React from 'react';
+import { parseColor } from 'react-aria-components/ColorArea';
 
-import {Button} from "../button";
-import {ColorArea} from "../color-area";
-import {ColorField} from "../color-field";
-import {ColorSlider} from "../color-slider";
-import {ColorSwatch} from "../color-swatch";
-import {ColorSwatchPicker} from "../color-swatch-picker";
-import {Label} from "../label";
-import {ListBox} from "../list-box";
-import {Select} from "../select";
+import { Button } from '../button';
+import { ColorArea } from '../color-area';
+import { ColorField } from '../color-field';
+import { ColorSlider } from '../color-slider';
+import { ColorSwatch } from '../color-swatch';
+import { ColorSwatchPicker } from '../color-swatch-picker';
+import { Label } from '../label';
+import { ListBox } from '../list-box';
+import { Select } from '../select';
 
-import {ColorPicker} from "./index";
+import { ColorPicker } from './index';
 
 const colorPresets = [
-  "#ef4444", // red-500
-  "#f97316", // orange-500
-  "#eab308", // yellow-500
-  "#22c55e", // green-500
-  "#06b6d4", // cyan-500
-  "#3b82f6", // blue-500
-  "#8b5cf6", // violet-500
-  "#ec4899", // pink-500
-  "#f43f5e", // rose-500
+  '#ef4444', // red-500
+  '#f97316', // orange-500
+  '#eab308', // yellow-500
+  '#22c55e', // green-500
+  '#06b6d4', // cyan-500
+  '#3b82f6', // blue-500
+  '#8b5cf6', // violet-500
+  '#ec4899', // pink-500
+  '#f43f5e', // rose-500
 ];
 
 const meta: Meta<typeof ColorPicker> = {
   component: ColorPicker,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Colors/ColorPicker",
+  tags: ['autodocs'],
+  title: 'Components/Colors/ColorPicker',
 };
 
 export default meta;
@@ -72,14 +72,18 @@ export const Default: Story = {
 
 export const Controlled: Story = {
   render: function ControlledColorPicker() {
-    const [color, setColor] = React.useState(parseColor("#325578"));
+    const [color, setColor] = React.useState(parseColor('#325578'));
 
     const shuffleColor = () => {
       const randomHue = Math.floor(Math.random() * 360);
       const randomSaturation = 50 + Math.floor(Math.random() * 50); // 50-100%
       const randomLightness = 40 + Math.floor(Math.random() * 30); // 40-70%
 
-      setColor(parseColor(`hsl(${randomHue}, ${randomSaturation}%, ${randomLightness}%)`));
+      setColor(
+        parseColor(
+          `hsl(${randomHue}, ${randomSaturation}%, ${randomLightness}%)`,
+        ),
+      );
     };
 
     return (
@@ -138,7 +142,7 @@ export const Controlled: Story = {
           </ColorPicker.Popover>
         </ColorPicker>
         <p className="w-60 text-sm text-muted">
-          Selected: <span className="font-medium">{color.toString("hex")}</span>
+          Selected: <span className="font-medium">{color.toString('hex')}</span>
         </p>
       </div>
     );
@@ -190,12 +194,12 @@ export const WithSwatches: Story = {
 
 export const WidthFields: Story = {
   render: () => {
-    const [colorSpace, setColorSpace] = React.useState<ColorSpace>("hsl");
+    const [colorSpace, setColorSpace] = React.useState<ColorSpace>('hsl');
 
     const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
-      hsl: ["hue", "saturation", "lightness"],
-      hsb: ["hue", "saturation", "brightness"],
-      rgb: ["red", "green", "blue"],
+      hsl: ['hue', 'saturation', 'lightness'],
+      hsb: ['hue', 'saturation', 'brightness'],
+      rgb: ['red', 'green', 'blue'],
     };
 
     return (
@@ -264,12 +268,12 @@ export const WidthFields: Story = {
 
 export const WithSliders: Story = {
   render: () => {
-    const [colorSpace, setColorSpace] = React.useState<ColorSpace>("hsl");
+    const [colorSpace, setColorSpace] = React.useState<ColorSpace>('hsl');
 
     const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
-      hsl: ["hue", "saturation", "lightness", "alpha"],
-      hsb: ["hue", "saturation", "brightness", "alpha"],
-      rgb: ["red", "green", "blue", "alpha"],
+      hsl: ['hue', 'saturation', 'lightness', 'alpha'],
+      hsb: ['hue', 'saturation', 'brightness', 'alpha'],
+      rgb: ['red', 'green', 'blue', 'alpha'],
     };
 
     return (
@@ -301,22 +305,24 @@ export const WithSliders: Story = {
             </Select.Popover>
           </Select>
           <div className="flex flex-col gap-2">
-            {colorChannelsByColorSpace[colorSpace].map((channel: ColorChannel) => (
-              // @ts-expect-error - TypeScript can't correlate dynamic colorSpace with channel type
-              <ColorSlider
-                key={channel}
-                aria-label={channel}
-                channel={channel}
-                className="gap-1 px-1"
-                colorSpace={colorSpace}
-              >
-                <Label>{channel}</Label>
-                <ColorSlider.Output className="text-muted" />
-                <ColorSlider.Track>
-                  <ColorSlider.Thumb />
-                </ColorSlider.Track>
-              </ColorSlider>
-            ))}
+            {colorChannelsByColorSpace[colorSpace].map(
+              (channel: ColorChannel) => (
+                // @ts-expect-error - TypeScript can't correlate dynamic colorSpace with channel type
+                <ColorSlider
+                  key={channel}
+                  aria-label={channel}
+                  channel={channel}
+                  className="gap-1 px-1"
+                  colorSpace={colorSpace}
+                >
+                  <Label>{channel}</Label>
+                  <ColorSlider.Output className="text-muted" />
+                  <ColorSlider.Track>
+                    <ColorSlider.Thumb />
+                  </ColorSlider.Track>
+                </ColorSlider>
+              ),
+            )}
           </div>
         </ColorPicker.Popover>
       </ColorPicker>

@@ -1,1 +1,1 @@
-import "./addons/theme/manager";
+import './addons/theme/manager';

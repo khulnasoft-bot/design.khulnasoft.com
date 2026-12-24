@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   PaginationContent,
@@ -11,7 +11,7 @@ import {
   PaginationPreviousIcon,
   PaginationRoot,
   PaginationSummary,
-} from "./pagination";
+} from './pagination';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -71,11 +71,11 @@ export type {
   PaginationNextProps,
   PaginationNextIconProps,
   PaginationEllipsisProps,
-} from "./pagination";
+} from './pagination';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {paginationVariants} from "@khulnasoft/styles";
+export { paginationVariants } from '@khulnasoft/styles';
 
-export type {PaginationVariants} from "@khulnasoft/styles";
+export type { PaginationVariants } from '@khulnasoft/styles';

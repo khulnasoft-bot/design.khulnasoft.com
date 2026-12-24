@@ -1,7 +1,7 @@
-import {forwardRef} from "react";
-import {Pressable, View, type GestureResponderEvent} from "react-native";
-import * as Slot from "../slot";
-import type {RootProps, RootRef, ThumbProps, ThumbRef} from "./switch.types";
+import { forwardRef } from 'react';
+import { Pressable, View, type GestureResponderEvent } from 'react-native';
+import * as Slot from '../slot';
+import type { RootProps, RootRef, ThumbProps, ThumbRef } from './switch.types';
 
 // --------------------------------------------------
 
@@ -13,7 +13,7 @@ const Root = forwardRef<RootRef, RootProps>(
       onSelectedChange,
       isDisabled,
       onPress: onPressProp,
-      "aria-valuetext": ariaValueText,
+      'aria-valuetext': ariaValueText,
       ...props
     },
     ref,
@@ -33,7 +33,7 @@ const Root = forwardRef<RootRef, RootProps>(
         aria-disabled={isDisabled}
         role="switch"
         aria-checked={isSelected}
-        aria-valuetext={ariaValueText ?? (isSelected ? "on" : "off")}
+        aria-valuetext={ariaValueText ?? (isSelected ? 'on' : 'off')}
         onPress={onPress}
         accessibilityState={{
           checked: isSelected,
@@ -46,16 +46,16 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.Switch.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Switch.Root';
 
 // --------------------------------------------------
 
-const Thumb = forwardRef<ThumbRef, ThumbProps>(({asChild, ...props}, ref) => {
+const Thumb = forwardRef<ThumbRef, ThumbProps>(({ asChild, ...props }, ref) => {
   const Component = asChild ? Slot.View : View;
 
   return <Component ref={ref} role="presentation" {...props} />;
 });
 
-Thumb.displayName = "KhulnasoftUINative.Primitive.Switch.Thumb";
+Thumb.displayName = 'KhulnasoftUINative.Primitive.Switch.Thumb';
 
-export {Root, Thumb};
+export { Root, Thumb };

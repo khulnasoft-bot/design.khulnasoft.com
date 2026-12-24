@@ -1,200 +1,224 @@
-import React, {cloneElement, forwardRef, useCallback, useMemo} from "react";
-import {Pressable, View, type GestureResponderEvent} from "react-native";
-import {hasProp} from "../../helpers/internal/utils";
+import React, { cloneElement, forwardRef, useCallback, useMemo } from 'react';
+import { Pressable, View, type GestureResponderEvent } from 'react-native';
+import { hasProp } from '../../helpers/internal/utils';
 
-import {useSharedValue} from "react-native-reanimated";
-import {AnimationSettingsProvider, FormFieldProvider} from "../../helpers/internal/contexts";
-import type {PressableRef, ViewRef} from "../../helpers/internal/types";
-import {Checkbox} from "../checkbox";
-import {Radio} from "../radio";
-import {Switch} from "../switch";
-import {useControlFieldRootAnimation} from "./control-field.animation";
-import {DISPLAY_NAME} from "./control-field.constants";
-import {ControlFieldProvider, useControlField} from "./control-field.context";
-import {controlFieldClassNames} from "./control-field.styles";
+import { useSharedValue } from 'react-native-reanimated';
+import {
+  AnimationSettingsProvider,
+  FormFieldProvider,
+} from '../../helpers/internal/contexts';
+import type { PressableRef, ViewRef } from '../../helpers/internal/types';
+import { Checkbox } from '../checkbox';
+import { Radio } from '../radio';
+import { Switch } from '../switch';
+import { useControlFieldRootAnimation } from './control-field.animation';
+import { DISPLAY_NAME } from './control-field.constants';
+import { ControlFieldProvider, useControlField } from './control-field.context';
+import { controlFieldClassNames } from './control-field.styles';
 import type {
   ControlFieldContextValue,
   ControlFieldIndicatorProps,
   ControlFieldProps,
   ControlFieldRenderProps,
-} from "./control-field.types";
+} from './control-field.types';
 
 // --------------------------------------------------
 
-const ControlField = forwardRef<PressableRef, ControlFieldProps>((props, ref) => {
-  const {
-    children,
-    className,
-    isSelected,
-    onSelectedChange,
-    isDisabled = false,
-    isInvalid = false,
-    isRequired = false,
-    onPressIn,
-    onPressOut,
-    animation,
-    ...restProps
-  } = props;
-
-  const renderProps: ControlFieldRenderProps = useMemo(
-    () => ({
+const ControlField = forwardRef<PressableRef, ControlFieldProps>(
+  (props, ref) => {
+    const {
+      children,
+      className,
       isSelected,
-      isDisabled: isDisabled ?? false,
-      isInvalid: isInvalid ?? false,
-    }),
-    [isSelected, isDisabled, isInvalid],
-  );
+      onSelectedChange,
+      isDisabled = false,
+      isInvalid = false,
+      isRequired = false,
+      onPressIn,
+      onPressOut,
+      animation,
+      ...restProps
+    } = props;
 
-  const content = typeof children === "function" ? children(renderProps) : children;
+    const renderProps: ControlFieldRenderProps = useMemo(
+      () => ({
+        isSelected,
+        isDisabled: isDisabled ?? false,
+        isInvalid: isInvalid ?? false,
+      }),
+      [isSelected, isDisabled, isInvalid],
+    );
 
-  const rootClassName = controlFieldClassNames.root({
-    className,
-  });
+    const content =
+      typeof children === 'function' ? children(renderProps) : children;
 
-  const {isAllAnimationsDisabled} = useControlFieldRootAnimation({
-    animation,
-  });
+    const rootClassName = controlFieldClassNames.root({
+      className,
+    });
 
-  const animationSettingsContextValue = useMemo(
-    () => ({
-      isAllAnimationsDisabled,
-    }),
-    [isAllAnimationsDisabled],
-  );
+    const { isAllAnimationsDisabled } = useControlFieldRootAnimation({
+      animation,
+    });
 
-  const isPressed = useSharedValue<boolean>(false);
+    const animationSettingsContextValue = useMemo(
+      () => ({
+        isAllAnimationsDisabled,
+      }),
+      [isAllAnimationsDisabled],
+    );
 
-  const handlePress = (e: GestureResponderEvent) => {
-    if (!isDisabled && onSelectedChange && isSelected !== undefined) {
-      onSelectedChange(!isSelected);
+    const isPressed = useSharedValue<boolean>(false);
 
-      if (props.onPress && typeof props.onPress === "function") {
-        props.onPress(e);
+    const handlePress = (e: GestureResponderEvent) => {
+      if (!isDisabled && onSelectedChange && isSelected !== undefined) {
+        onSelectedChange(!isSelected);
+
+        if (props.onPress && typeof props.onPress === 'function') {
+          props.onPress(e);
+        }
       }
-    }
-  };
+    };
 
-  const handlePressIn = useCallback(
-    (e: GestureResponderEvent) => {
-      isPressed.set(true);
-      if (onPressIn && typeof onPressIn === "function") {
-        onPressIn(e);
+    const handlePressIn = useCallback(
+      (e: GestureResponderEvent) => {
+        isPressed.set(true);
+        if (onPressIn && typeof onPressIn === 'function') {
+          onPressIn(e);
+        }
+      },
+      [isPressed, onPressIn],
+    );
+
+    const handlePressOut = useCallback(
+      (e: GestureResponderEvent) => {
+        isPressed.set(false);
+        if (onPressOut && typeof onPressOut === 'function') {
+          onPressOut(e);
+        }
+      },
+      [isPressed, onPressOut],
+    );
+
+    const contextValue: ControlFieldContextValue = useMemo(
+      () => ({
+        isSelected,
+        onSelectedChange,
+        isDisabled,
+        isInvalid,
+        isPressed,
+      }),
+      [isSelected, onSelectedChange, isDisabled, isInvalid, isPressed],
+    );
+
+    const formFieldContextValue = useMemo(
+      () => ({
+        isDisabled: isDisabled ?? false,
+        isInvalid: isInvalid ?? false,
+        isRequired: isRequired ?? false,
+        hasFieldPadding: false,
+      }),
+      [isDisabled, isInvalid, isRequired],
+    );
+
+    return (
+      <AnimationSettingsProvider value={animationSettingsContextValue}>
+        <FormFieldProvider value={formFieldContextValue}>
+          <ControlFieldProvider value={contextValue}>
+            <Pressable
+              ref={ref}
+              className={rootClassName}
+              onPress={handlePress}
+              onPressIn={handlePressIn}
+              onPressOut={handlePressOut}
+              disabled={isDisabled}
+              {...restProps}
+            >
+              {content}
+            </Pressable>
+          </ControlFieldProvider>
+        </FormFieldProvider>
+      </AnimationSettingsProvider>
+    );
+  },
+);
+
+// --------------------------------------------------
+
+const ControlFieldIndicator = forwardRef<ViewRef, ControlFieldIndicatorProps>(
+  (props, ref) => {
+    const { children, className, variant = 'switch', ...restProps } = props;
+    const { isSelected, onSelectedChange, isDisabled, isInvalid } =
+      useControlField();
+
+    const indicatorClassName = controlFieldClassNames.indicator({
+      className,
+    });
+
+    const enhancedChildren = useMemo(() => {
+      if (children) {
+        if (typeof children !== 'object') return children;
+
+        const child = children as React.ReactElement;
+
+        return cloneElement(child, {
+          // Only pass props from context if child doesn't already have them
+          ...(isSelected !== undefined &&
+            !hasProp(child, 'isSelected') && { isSelected }),
+          ...(onSelectedChange &&
+            !hasProp(child, 'onSelectedChange') && { onSelectedChange }),
+          ...(isDisabled !== undefined &&
+            !hasProp(child, 'isDisabled') && { isDisabled }),
+          ...(isInvalid !== undefined &&
+            !hasProp(child, 'isInvalid') && { isInvalid }),
+        });
       }
-    },
-    [isPressed, onPressIn],
-  );
 
-  const handlePressOut = useCallback(
-    (e: GestureResponderEvent) => {
-      isPressed.set(false);
-      if (onPressOut && typeof onPressOut === "function") {
-        onPressOut(e);
+      // Render default component based on variant when no children provided
+      if (variant === 'checkbox') {
+        return (
+          <Checkbox
+            isSelected={isSelected}
+            onSelectedChange={onSelectedChange}
+            isDisabled={isDisabled}
+            isInvalid={isInvalid}
+          />
+        );
       }
-    },
-    [isPressed, onPressOut],
-  );
 
-  const contextValue: ControlFieldContextValue = useMemo(
-    () => ({
+      if (variant === 'radio') {
+        return (
+          <Radio
+            isSelected={isSelected}
+            onSelectedChange={onSelectedChange}
+            isDisabled={isDisabled}
+            isInvalid={isInvalid}
+          />
+        );
+      }
+
+      return (
+        <Switch
+          isSelected={isSelected}
+          onSelectedChange={onSelectedChange}
+          isDisabled={isDisabled}
+        />
+      );
+    }, [
+      children,
+      variant,
       isSelected,
       onSelectedChange,
       isDisabled,
       isInvalid,
-      isPressed,
-    }),
-    [isSelected, onSelectedChange, isDisabled, isInvalid, isPressed],
-  );
-
-  const formFieldContextValue = useMemo(
-    () => ({
-      isDisabled: isDisabled ?? false,
-      isInvalid: isInvalid ?? false,
-      isRequired: isRequired ?? false,
-      hasFieldPadding: false,
-    }),
-    [isDisabled, isInvalid, isRequired],
-  );
-
-  return (
-    <AnimationSettingsProvider value={animationSettingsContextValue}>
-      <FormFieldProvider value={formFieldContextValue}>
-        <ControlFieldProvider value={contextValue}>
-          <Pressable
-            ref={ref}
-            className={rootClassName}
-            onPress={handlePress}
-            onPressIn={handlePressIn}
-            onPressOut={handlePressOut}
-            disabled={isDisabled}
-            {...restProps}
-          >
-            {content}
-          </Pressable>
-        </ControlFieldProvider>
-      </FormFieldProvider>
-    </AnimationSettingsProvider>
-  );
-});
-
-// --------------------------------------------------
-
-const ControlFieldIndicator = forwardRef<ViewRef, ControlFieldIndicatorProps>((props, ref) => {
-  const {children, className, variant = "switch", ...restProps} = props;
-  const {isSelected, onSelectedChange, isDisabled, isInvalid} = useControlField();
-
-  const indicatorClassName = controlFieldClassNames.indicator({
-    className,
-  });
-
-  const enhancedChildren = useMemo(() => {
-    if (children) {
-      if (typeof children !== "object") return children;
-
-      const child = children as React.ReactElement;
-
-      return cloneElement(child, {
-        // Only pass props from context if child doesn't already have them
-        ...(isSelected !== undefined && !hasProp(child, "isSelected") && {isSelected}),
-        ...(onSelectedChange && !hasProp(child, "onSelectedChange") && {onSelectedChange}),
-        ...(isDisabled !== undefined && !hasProp(child, "isDisabled") && {isDisabled}),
-        ...(isInvalid !== undefined && !hasProp(child, "isInvalid") && {isInvalid}),
-      });
-    }
-
-    // Render default component based on variant when no children provided
-    if (variant === "checkbox") {
-      return (
-        <Checkbox
-          isSelected={isSelected}
-          onSelectedChange={onSelectedChange}
-          isDisabled={isDisabled}
-          isInvalid={isInvalid}
-        />
-      );
-    }
-
-    if (variant === "radio") {
-      return (
-        <Radio
-          isSelected={isSelected}
-          onSelectedChange={onSelectedChange}
-          isDisabled={isDisabled}
-          isInvalid={isInvalid}
-        />
-      );
-    }
+    ]);
 
     return (
-      <Switch isSelected={isSelected} onSelectedChange={onSelectedChange} isDisabled={isDisabled} />
+      <View ref={ref} className={indicatorClassName} {...restProps}>
+        {enhancedChildren}
+      </View>
     );
-  }, [children, variant, isSelected, onSelectedChange, isDisabled, isInvalid]);
-
-  return (
-    <View ref={ref} className={indicatorClassName} {...restProps}>
-      {enhancedChildren}
-    </View>
-  );
-});
+  },
+);
 
 // --------------------------------------------------
 
@@ -217,5 +241,5 @@ const CompoundControlField = Object.assign(ControlField, {
   Indicator: ControlFieldIndicator,
 });
 
-export {useControlField} from "./control-field.context";
+export { useControlField } from './control-field.context';
 export default CompoundControlField;

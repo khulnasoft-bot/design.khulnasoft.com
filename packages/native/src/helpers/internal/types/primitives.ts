@@ -1,4 +1,12 @@
-import type {Image, Pressable, ScrollView, Text, TextInput, View, ViewStyle} from "react-native";
+import type {
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  ViewStyle,
+} from 'react-native';
 
 // Base utility types
 
@@ -7,7 +15,7 @@ import type {Image, Pressable, ScrollView, Text, TextInput, View, ViewStyle} fro
  * Allows components to render as different elements when asChild is true
  */
 type ComponentPropsWithAsChild<T extends React.ElementType<any>> =
-  React.ComponentPropsWithoutRef<T> & {asChild?: boolean};
+  React.ComponentPropsWithoutRef<T> & { asChild?: boolean };
 
 // Ref types
 
@@ -70,7 +78,9 @@ interface SlottableViewProps extends ComponentPropsWithAsChild<typeof View> {}
  * Pressable component props with asChild support for slot composition
  * Enables Pressable components to be used with the Slot pattern
  */
-interface SlottablePressableProps extends ComponentPropsWithAsChild<typeof Pressable> {}
+interface SlottablePressableProps extends ComponentPropsWithAsChild<
+  typeof Pressable
+> {}
 
 /**
  * Text component props with asChild support for slot composition
@@ -142,12 +152,12 @@ interface PositionedContentProps {
    * Alignment relative to the trigger element
    * @default 'start'
    */
-  align?: "start" | "center" | "end";
+  align?: 'start' | 'center' | 'end';
   /**
    * Preferred placement of the trigger element to position against
    * @default 'bottom'
    */
-  placement?: "top" | "bottom" | "left" | "right";
+  placement?: 'top' | 'bottom' | 'left' | 'right';
   /**
    * Offset from the trigger element in pixels
    * @default 0

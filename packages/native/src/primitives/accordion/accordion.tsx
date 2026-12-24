@@ -1,7 +1,7 @@
-import {createContext, forwardRef, useContext, useId} from "react";
-import {Pressable, View, type GestureResponderEvent} from "react-native";
-import {useControllableState} from "../../helpers/internal/hooks";
-import * as Slot from "../slot";
+import { createContext, forwardRef, useContext, useId } from 'react';
+import { Pressable, View, type GestureResponderEvent } from 'react-native';
+import { useControllableState } from '../../helpers/internal/hooks';
+import * as Slot from '../slot';
 import type {
   ContentProps,
   ContentRef,
@@ -16,8 +16,8 @@ import type {
   RootRef,
   TriggerProps,
   TriggerRef,
-} from "./accordion.types";
-import {isItemSelected, toStringArray} from "./accordion.utils";
+} from './accordion.types';
+import { isItemSelected, toStringArray } from './accordion.utils';
 
 const AccordionContext = createContext<RootContext | null>(null);
 
@@ -25,7 +25,7 @@ const Root = forwardRef<RootRef, RootProps>(
   (
     {
       asChild,
-      selectionMode = "single",
+      selectionMode = 'single',
       isDisabled,
       isCollapsible = true,
       value: valueProp,
@@ -35,12 +35,16 @@ const Root = forwardRef<RootRef, RootProps>(
     },
     ref,
   ) => {
-    const [value = selectionMode === "multiple" ? [] : undefined, onValueChange] =
-      useControllableState<(string | undefined) | string[]>({
-        prop: valueProp,
-        defaultProp: defaultValue,
-        onChange: onValueChangeProps as (state: string | string[] | undefined) => void,
-      });
+    const [
+      value = selectionMode === 'multiple' ? [] : undefined,
+      onValueChange,
+    ] = useControllableState<(string | undefined) | string[]>({
+      prop: valueProp,
+      defaultProp: defaultValue,
+      onChange: onValueChangeProps as (
+        state: string | string[] | undefined,
+      ) => void,
+    });
 
     const Component = asChild ? Slot.View : View;
 
@@ -60,14 +64,14 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.Accordion.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Accordion.Root';
 
 function useRootContext() {
   const context = useContext(AccordionContext);
 
   if (!context) {
     throw new Error(
-      "Accordion compound components cannot be rendered outside the Accordion component",
+      'Accordion compound components cannot be rendered outside the Accordion component',
     );
   }
 
@@ -83,34 +87,36 @@ type AccordionItemContext = ItemProps & {
 
 const AccordionItemContext = createContext<AccordionItemContext | null>(null);
 
-const Item = forwardRef<ItemRef, ItemProps>(({asChild, value, isDisabled, ...viewProps}, ref) => {
-  const {value: rootValue} = useRootContext();
-  const nativeID = useId();
+const Item = forwardRef<ItemRef, ItemProps>(
+  ({ asChild, value, isDisabled, ...viewProps }, ref) => {
+    const { value: rootValue } = useRootContext();
+    const nativeID = useId();
 
-  const Component = asChild ? Slot.View : View;
+    const Component = asChild ? Slot.View : View;
 
-  return (
-    <AccordionItemContext.Provider
-      value={{
-        value,
-        isDisabled,
-        nativeID,
-        isExpanded: isItemSelected(rootValue, value),
-      }}
-    >
-      <Component ref={ref} {...viewProps} />
-    </AccordionItemContext.Provider>
-  );
-});
+    return (
+      <AccordionItemContext.Provider
+        value={{
+          value,
+          isDisabled,
+          nativeID,
+          isExpanded: isItemSelected(rootValue, value),
+        }}
+      >
+        <Component ref={ref} {...viewProps} />
+      </AccordionItemContext.Provider>
+    );
+  },
+);
 
-Item.displayName = "KhulnasoftUINative.Primitive.Accordion.Item";
+Item.displayName = 'KhulnasoftUINative.Primitive.Accordion.Item';
 
 function useItemContext() {
   const context = useContext(AccordionItemContext);
 
   if (!context) {
     throw new Error(
-      "AccordionItem compound components cannot be rendered outside the AccordionItem component",
+      'AccordionItem compound components cannot be rendered outside the AccordionItem component',
     );
   }
 
@@ -119,28 +125,33 @@ function useItemContext() {
 
 // --------------------------------------------------
 
-const Header = forwardRef<HeaderRef, HeaderProps>(({asChild, ...props}, ref) => {
-  const {isDisabled: rootDisabled} = useRootContext();
-  const {isDisabled: itemDisabled, isExpanded} = useItemContext();
+const Header = forwardRef<HeaderRef, HeaderProps>(
+  ({ asChild, ...props }, ref) => {
+    const { isDisabled: rootDisabled } = useRootContext();
+    const { isDisabled: itemDisabled, isExpanded } = useItemContext();
 
-  const Component = asChild ? Slot.View : View;
-  return (
-    <Component
-      ref={ref}
-      role="heading"
-      aria-expanded={isExpanded}
-      aria-disabled={rootDisabled ?? itemDisabled}
-      {...props}
-    />
-  );
-});
+    const Component = asChild ? Slot.View : View;
+    return (
+      <Component
+        ref={ref}
+        role="heading"
+        aria-expanded={isExpanded}
+        aria-disabled={rootDisabled ?? itemDisabled}
+        {...props}
+      />
+    );
+  },
+);
 
-Header.displayName = "KhulnasoftUINative.Primitive.Accordion.Header";
+Header.displayName = 'KhulnasoftUINative.Primitive.Accordion.Header';
 
 // --------------------------------------------------
 
 const Trigger = forwardRef<TriggerRef, TriggerProps>(
-  ({asChild, onPress: onPressProp, isDisabled: disabledProp, ...props}, ref) => {
+  (
+    { asChild, onPress: onPressProp, isDisabled: disabledProp, ...props },
+    ref,
+  ) => {
     const {
       isDisabled: rootDisabled,
       selectionMode,
@@ -149,17 +160,26 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
       isCollapsible,
     } = useRootContext();
 
-    const {nativeID, isDisabled: itemDisabled, value, isExpanded} = useItemContext();
+    const {
+      nativeID,
+      isDisabled: itemDisabled,
+      value,
+      isExpanded,
+    } = useItemContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (rootDisabled || itemDisabled) return;
 
-      if (selectionMode === "single") {
-        const newValue = isCollapsible ? (value === rootValue ? undefined : value) : value;
+      if (selectionMode === 'single') {
+        const newValue = isCollapsible
+          ? value === rootValue
+            ? undefined
+            : value
+          : value;
         onValueChange(newValue);
       }
 
-      if (selectionMode === "multiple") {
+      if (selectionMode === 'multiple') {
         const rootToArray = toStringArray(rootValue);
         const newValue = isCollapsible
           ? rootToArray.includes(value)
@@ -194,42 +214,57 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
   },
 );
 
-Trigger.displayName = "KhulnasoftUINative.Primitive.Accordion.Trigger";
+Trigger.displayName = 'KhulnasoftUINative.Primitive.Accordion.Trigger';
 
 // --------------------------------------------------
 
-const Indicator = forwardRef<IndicatorRef, IndicatorProps>(({asChild, ...props}, ref) => {
-  const Component = asChild ? Slot.View : View;
+const Indicator = forwardRef<IndicatorRef, IndicatorProps>(
+  ({ asChild, ...props }, ref) => {
+    const Component = asChild ? Slot.View : View;
 
-  return <Component ref={ref} role="presentation" aria-hidden={true} {...props} />;
-});
+    return (
+      <Component ref={ref} role="presentation" aria-hidden={true} {...props} />
+    );
+  },
+);
 
-Indicator.displayName = "KhulnasoftUINative.Primitive.Accordion.Indicator";
+Indicator.displayName = 'KhulnasoftUINative.Primitive.Accordion.Indicator';
 
 // --------------------------------------------------
 
-const Content = forwardRef<ContentRef, ContentProps>(({asChild, forceMount, ...props}, ref) => {
-  const {selectionMode} = useRootContext();
-  const {nativeID, isExpanded} = useItemContext();
+const Content = forwardRef<ContentRef, ContentProps>(
+  ({ asChild, forceMount, ...props }, ref) => {
+    const { selectionMode } = useRootContext();
+    const { nativeID, isExpanded } = useItemContext();
 
-  if (!forceMount) {
-    if (!isExpanded) {
-      return null;
+    if (!forceMount) {
+      if (!isExpanded) {
+        return null;
+      }
     }
-  }
 
-  const Component = asChild ? Slot.View : View;
-  return (
-    <Component
-      ref={ref}
-      aria-hidden={!(forceMount || isExpanded)}
-      aria-labelledby={nativeID}
-      role={selectionMode === "single" ? "region" : "summary"}
-      {...props}
-    />
-  );
-});
+    const Component = asChild ? Slot.View : View;
+    return (
+      <Component
+        ref={ref}
+        aria-hidden={!(forceMount || isExpanded)}
+        aria-labelledby={nativeID}
+        role={selectionMode === 'single' ? 'region' : 'summary'}
+        {...props}
+      />
+    );
+  },
+);
 
-Content.displayName = "KhulnasoftUINative.Primitive.Accordion.Content";
+Content.displayName = 'KhulnasoftUINative.Primitive.Accordion.Content';
 
-export {Content, Header, Indicator, Item, Root, Trigger, useItemContext, useRootContext};
+export {
+  Content,
+  Header,
+  Indicator,
+  Item,
+  Root,
+  Trigger,
+  useItemContext,
+  useRootContext,
+};

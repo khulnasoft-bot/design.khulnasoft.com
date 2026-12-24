@@ -1,14 +1,14 @@
-import {render} from "@khulnasoft/testing/browser";
-import {page, userEvent} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { page, userEvent } from 'vitest/browser';
 
-import {Checkbox} from "@/components/checkbox";
-import {Table} from "@/components/table";
+import { Checkbox } from '@/components/checkbox';
+import { Table } from '@/components/table';
 
-import "@/styles.css";
+import '@/styles.css';
 
 const rows = [
-  {id: "1", name: "Kate"},
-  {id: "2", name: "John"},
+  { id: '1', name: 'Kate' },
+  { id: '2', name: 'John' },
 ];
 
 const selection = (label: string) => (
@@ -26,7 +26,7 @@ const fixture = () => (
     <Table.ScrollContainer>
       <Table.Content aria-label="Team" selectionMode="multiple">
         <Table.Header>
-          <Table.Column>{selection("Select all")}</Table.Column>
+          <Table.Column>{selection('Select all')}</Table.Column>
           <Table.Column isRowHeader>Member</Table.Column>
         </Table.Header>
         <Table.Body>
@@ -43,7 +43,10 @@ const fixture = () => (
 );
 
 const fieldOf = (name: string) =>
-  page.getByRole("checkbox", {name}).element().closest('[data-slot="checkbox"]')!;
+  page
+    .getByRole('checkbox', { name })
+    .element()
+    .closest('[data-slot="checkbox"]')!;
 
 const controlOf = (name: string) =>
   fieldOf(name).querySelector<HTMLElement>('[data-slot="checkbox-control"]')!;
@@ -51,37 +54,45 @@ const controlOf = (name: string) =>
 /** Running CSS transitions on a checkbox field, its descendants, and their pseudo-elements. */
 const transitionsIn = (field: Element) =>
   field
-    .getAnimations({subtree: true})
-    .filter((animation): animation is CSSTransition => animation instanceof CSSTransition)
+    .getAnimations({ subtree: true })
+    .filter(
+      (animation): animation is CSSTransition =>
+        animation instanceof CSSTransition,
+    )
     .map((transition) => {
       const effect = transition.effect as KeyframeEffect;
 
       return {
         property: transition.transitionProperty,
-        target: `${(effect.target as Element).getAttribute("data-slot")}${effect.pseudoElement ?? ""}`,
+        target: `${(effect.target as Element).getAttribute('data-slot')}${effect.pseudoElement ?? ''}`,
       };
     });
 
-describe("Table (browser)", () => {
-  describe("select-all checkbox", () => {
+describe('Table (browser)', () => {
+  describe('select-all checkbox', () => {
     // Chrome composites `background-color` transitions through a paint worklet. When the
     // compositor finishes such a transition one frame before Blink does (a 200ms transition
     // ends exactly on a 60Hz vsync), that frame is painted with the transition's start color,
     // so the header flashed back to the indeterminate fill right after fading out (HHTA-1056).
-    it("supports fading the indeterminate fill out without a background-color transition", async () => {
+    it('supports fading the indeterminate fill out without a background-color transition', async () => {
       await render(fixture());
-      const header = fieldOf("Select all");
+      const header = fieldOf('Select all');
 
-      await userEvent.click(controlOf("Select Kate"));
-      expect(header).toHaveAttribute("data-indeterminate", "true");
+      await userEvent.click(controlOf('Select Kate'));
+      expect(header).toHaveAttribute('data-indeterminate', 'true');
 
-      await userEvent.click(controlOf("Select Kate"));
-      expect(header).not.toHaveAttribute("data-indeterminate");
+      await userEvent.click(controlOf('Select Kate'));
+      expect(header).not.toHaveAttribute('data-indeterminate');
 
       const transitions = transitionsIn(header);
 
-      expect(transitions.filter(({property}) => property === "background-color")).toEqual([]);
-      expect(transitions).toContainEqual({property: "opacity", target: "checkbox-control::before"});
+      expect(
+        transitions.filter(({ property }) => property === 'background-color'),
+      ).toEqual([]);
+      expect(transitions).toContainEqual({
+        property: 'opacity',
+        target: 'checkbox-control::before',
+      });
     });
   });
 });

@@ -1,10 +1,10 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Disclosure} from "@/components/disclosure";
+import { Disclosure } from '@/components/disclosure';
 
-describe("Disclosure SSR", () => {
-  it("renders without hydration mismatch when defaultExpanded", async () => {
-    const {html} = await ssrSmoke(
+describe('Disclosure SSR', () => {
+  it('renders without hydration mismatch when defaultExpanded', async () => {
+    const { html } = await ssrSmoke(
       <Disclosure defaultExpanded data-testid="disclosure">
         <Disclosure.Heading>
           <Disclosure.Trigger>

@@ -1,8 +1,8 @@
 // Component export
-export {default as Slider, useSlider} from "./slider";
+export { default as Slider, useSlider } from './slider';
 
 // ClassNames export for external reuse
-export {sliderClassNames} from "./slider.styles";
+export { sliderClassNames } from './slider.styles';
 
 // Re-export primitive context and value types for consumer convenience
 export type {
@@ -11,7 +11,7 @@ export type {
   SliderRenderProps,
   SliderState,
   SliderValue,
-} from "../../primitives/slider/slider.types";
+} from '../../primitives/slider/slider.types';
 
 // Component-level type exports
 export type {
@@ -21,4 +21,4 @@ export type {
   SliderThumbProps,
   SliderTrackBackgroundProps,
   SliderTrackProps,
-} from "./slider.types";
+} from './slider.types';

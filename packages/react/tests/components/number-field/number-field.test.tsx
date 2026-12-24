@@ -1,19 +1,19 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {FieldError} from "@/components/field-error";
-import {Label} from "@/components/label";
-import {NumberField} from "@/components/number-field";
+import { FieldError } from '@/components/field-error';
+import { Label } from '@/components/label';
+import { NumberField } from '@/components/number-field';
 
 const stepperCompositions = [
-  ["no stepper buttons", false, false],
-  ["only a decrement button", true, false],
-  ["only an increment button", false, true],
-  ["both stepper buttons", true, true],
+  ['no stepper buttons', false, false],
+  ['only a decrement button', true, false],
+  ['only an increment button', false, true],
+  ['both stepper buttons', true, true],
 ] as const;
 
-describe("NumberField", () => {
+describe('NumberField', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
@@ -32,30 +32,38 @@ describe("NumberField", () => {
       </NumberField>,
     );
 
-  it("renders number textbox with accessible name", () => {
+  it('renders number textbox with accessible name', () => {
     renderNumber();
 
-    expect(screen.getByRole("textbox", {name: "Width"})).toBeInTheDocument();
-    expect(screen.getByRole("textbox", {name: "Width"})).toHaveAttribute(
-      "aria-roledescription",
-      "Number field",
+    expect(screen.getByRole('textbox', { name: 'Width' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Width' })).toHaveAttribute(
+      'aria-roledescription',
+      'Number field',
     );
   });
 
-  it("exposes compound data-slots and BEM block", () => {
+  it('exposes compound data-slots and BEM block', () => {
     renderNumber();
 
-    expect(document.querySelector('[data-slot="number-field"]')?.className).toEqual(
-      expect.stringContaining("number-field"),
-    );
-    expect(document.querySelector('[data-slot="number-field-group"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="number-field-input"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="number-field-increment-button"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="number-field-decrement-button"]')).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="number-field"]')?.className,
+    ).toEqual(expect.stringContaining('number-field'));
+    expect(
+      document.querySelector('[data-slot="number-field-group"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="number-field-input"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="number-field-increment-button"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="number-field-decrement-button"]'),
+    ).not.toBeNull();
   });
 
   it.each(stepperCompositions)(
-    "supports composition with %s",
+    'supports composition with %s',
     (_description, hasDecrement, hasIncrement) => {
       render(
         <NumberField defaultValue={11} name="customer-number">
@@ -68,22 +76,26 @@ describe("NumberField", () => {
         </NumberField>,
       );
 
-      const group = screen.getByTestId("number-field-group");
+      const group = screen.getByTestId('number-field-group');
 
-      expect(group.querySelector('[slot="decrement"]') !== null).toBe(hasDecrement);
-      expect(group.querySelector('[slot="increment"]') !== null).toBe(hasIncrement);
+      expect(group.querySelector('[slot="decrement"]') !== null).toBe(
+        hasDecrement,
+      );
+      expect(group.querySelector('[slot="increment"]') !== null).toBe(
+        hasIncrement,
+      );
     },
   );
 
-  it("exposes variant BEM modifier", () => {
-    renderNumber({variant: "secondary"});
+  it('exposes variant BEM modifier', () => {
+    renderNumber({ variant: 'secondary' });
 
-    expect(document.querySelector('[data-slot="number-field"]')?.className).toEqual(
-      expect.stringContaining("number-field--secondary"),
-    );
+    expect(
+      document.querySelector('[data-slot="number-field"]')?.className,
+    ).toEqual(expect.stringContaining('number-field--secondary'));
   });
 
-  it("supports typing a value and calls onChange on commit", async () => {
+  it('supports typing a value and calls onChange on commit', async () => {
     const onChange = vi.fn();
 
     render(
@@ -97,45 +109,49 @@ describe("NumberField", () => {
       </NumberField>,
     );
 
-    const input = screen.getByRole("textbox", {name: "Width"});
+    const input = screen.getByRole('textbox', { name: 'Width' });
 
     await user.clear(input);
-    await user.type(input, "42");
+    await user.type(input, '42');
     await user.tab();
     expect(onChange).toHaveBeenCalledWith(42);
   });
 
-  it("supports incrementing and decrementing via stepper buttons", async () => {
+  it('supports incrementing and decrementing via stepper buttons', async () => {
     const onChange = vi.fn();
 
-    renderNumber({defaultValue: 10, onChange});
+    renderNumber({ defaultValue: 10, onChange });
 
     await user.click(
-      document.querySelector('[data-slot="number-field-increment-button"]') as HTMLElement,
+      document.querySelector(
+        '[data-slot="number-field-increment-button"]',
+      ) as HTMLElement,
     );
     expect(onChange).toHaveBeenCalledWith(11);
 
     await user.click(
-      document.querySelector('[data-slot="number-field-decrement-button"]') as HTMLElement,
+      document.querySelector(
+        '[data-slot="number-field-decrement-button"]',
+      ) as HTMLElement,
     );
     expect(onChange).toHaveBeenCalledWith(10);
   });
 
-  it("supports ArrowUp and ArrowDown on the input", async () => {
+  it('supports ArrowUp and ArrowDown on the input', async () => {
     const onChange = vi.fn();
 
-    renderNumber({defaultValue: 5, onChange});
-    const input = screen.getByRole("textbox", {name: "Width"});
+    renderNumber({ defaultValue: 5, onChange });
+    const input = screen.getByRole('textbox', { name: 'Width' });
 
     await user.click(input);
-    await user.keyboard("{ArrowUp}");
+    await user.keyboard('{ArrowUp}');
     expect(onChange).toHaveBeenCalledWith(6);
 
-    await user.keyboard("{ArrowDown}");
+    await user.keyboard('{ArrowDown}');
     expect(onChange).toHaveBeenCalledWith(5);
   });
 
-  it("supports maxValue and invalid state", async () => {
+  it('supports maxValue and invalid state', async () => {
     const onChange = vi.fn();
 
     render(
@@ -157,45 +173,49 @@ describe("NumberField", () => {
       </NumberField>,
     );
 
-    expect(screen.getByText("Max is 10")).toBeInTheDocument();
-    expect(document.querySelector('[data-slot="number-field"]')).toHaveAttribute(
-      "data-invalid",
-      "true",
-    );
+    expect(screen.getByText('Max is 10')).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="number-field"]'),
+    ).toHaveAttribute('data-invalid', 'true');
 
     await user.click(
-      document.querySelector('[data-slot="number-field-increment-button"]') as HTMLElement,
+      document.querySelector(
+        '[data-slot="number-field-increment-button"]',
+      ) as HTMLElement,
     );
     expect(onChange).toHaveBeenCalledWith(10);
 
     onChange.mockClear();
     await user.click(
-      document.querySelector('[data-slot="number-field-increment-button"]') as HTMLElement,
+      document.querySelector(
+        '[data-slot="number-field-increment-button"]',
+      ) as HTMLElement,
     );
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("supports disabled state", async () => {
+  it('supports disabled state', async () => {
     const onChange = vi.fn();
 
-    renderNumber({isDisabled: true, onChange});
-    const input = screen.getByRole("textbox", {name: "Width"});
+    renderNumber({ isDisabled: true, onChange });
+    const input = screen.getByRole('textbox', { name: 'Width' });
 
     expect(input).toBeDisabled();
-    expect(document.querySelector('[data-slot="number-field"]')).toHaveAttribute(
-      "data-disabled",
-      "true",
-    );
+    expect(
+      document.querySelector('[data-slot="number-field"]'),
+    ).toHaveAttribute('data-disabled', 'true');
 
     await user.click(
-      document.querySelector('[data-slot="number-field-increment-button"]') as HTMLElement,
+      document.querySelector(
+        '[data-slot="number-field-increment-button"]',
+      ) as HTMLElement,
     );
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("supports focus-visible via keyboard", async () => {
+  it('supports focus-visible via keyboard', async () => {
     renderNumber();
-    const input = screen.getByRole("textbox", {name: "Width"});
+    const input = screen.getByRole('textbox', { name: 'Width' });
 
     await user.tab();
     expect(input).toHaveFocus();

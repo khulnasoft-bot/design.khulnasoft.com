@@ -2,16 +2,16 @@
  * Display names for the Popover components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.Popover.Root",
-  TRIGGER: "KhulnasoftUINative.Popover.Trigger",
-  PORTAL: "KhulnasoftUINative.Popover.Portal",
-  OVERLAY: "KhulnasoftUINative.Popover.Overlay",
-  CONTENT: "KhulnasoftUINative.Popover.Content",
-  CONTENT_BACKGROUND: "KhulnasoftUINative.Popover.ContentBackground",
-  CLOSE: "KhulnasoftUINative.Popover.Close",
-  TITLE: "KhulnasoftUINative.Popover.Title",
-  DESCRIPTION: "KhulnasoftUINative.Popover.Description",
-  ARROW: "KhulnasoftUINative.Popover.Arrow",
+  ROOT: 'KhulnasoftUINative.Popover.Root',
+  TRIGGER: 'KhulnasoftUINative.Popover.Trigger',
+  PORTAL: 'KhulnasoftUINative.Popover.Portal',
+  OVERLAY: 'KhulnasoftUINative.Popover.Overlay',
+  CONTENT: 'KhulnasoftUINative.Popover.Content',
+  CONTENT_BACKGROUND: 'KhulnasoftUINative.Popover.ContentBackground',
+  CLOSE: 'KhulnasoftUINative.Popover.Close',
+  TITLE: 'KhulnasoftUINative.Popover.Title',
+  DESCRIPTION: 'KhulnasoftUINative.Popover.Description',
+  ARROW: 'KhulnasoftUINative.Popover.Arrow',
 };
 
 /**

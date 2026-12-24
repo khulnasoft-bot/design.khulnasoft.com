@@ -1,20 +1,20 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Label} from "../label";
+import { Label } from '../label';
 
-import {Meter} from "./index";
+import { Meter } from './index';
 
 const meta: Meta<typeof Meter> = {
   argTypes: {
     color: {
-      control: "select",
-      options: ["default", "accent", "success", "warning", "danger"],
+      control: 'select',
+      options: ['default', 'accent', 'success', 'warning', 'danger'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
   },
   component: Meter,
@@ -26,10 +26,10 @@ const meta: Meta<typeof Meter> = {
     ),
   ],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Feedback/Meter",
+  tags: ['autodocs'],
+  title: 'Components/Feedback/Meter',
 };
 
 export default meta;
@@ -127,7 +127,7 @@ export const CustomValue: Story = {
   render: (args) => {
     return (
       <Meter
-        formatOptions={{style: "currency", currency: "USD"}}
+        formatOptions={{ style: 'currency', currency: 'USD' }}
         maxValue={1000}
         minValue={0}
         value={750}

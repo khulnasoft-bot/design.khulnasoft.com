@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Container style definition — wraps the background layer and the text
@@ -8,7 +8,7 @@ import {combineStyles} from "../../helpers/internal/utils";
  * a sibling behind it inside this container.
  */
 const container = tv({
-  base: "",
+  base: '',
 });
 
 /**
@@ -17,7 +17,7 @@ const container = tv({
  * (gradients, images).
  */
 const background = tv({
-  base: "input__background",
+  base: 'input__background',
 });
 
 /**
@@ -30,37 +30,38 @@ const background = tv({
  * explicitly aligned to the trailing side in RTL layouts.
  */
 const input = tv({
-  base: "input__input ios:outline ios:outline-transparent ios:focus:outline-accent android:border-[1.5px] android:border-transparent android:focus:border-accent rtl:text-right",
+  base: 'input__input ios:outline ios:outline-transparent ios:focus:outline-accent android:border-[1.5px] android:border-transparent android:focus:border-accent rtl:text-right',
   variants: {
     variant: {
-      primary: "input__input--variant-primary ios:shadow-field android:[elevation:1]",
-      secondary: "input__input--variant-secondary",
+      primary:
+        'input__input--variant-primary ios:shadow-field android:[elevation:1]',
+      secondary: 'input__input--variant-secondary',
     },
     isInvalid: {
-      true: "ios:outline-danger ios:focus:outline-danger android:border-danger android:focus:border-danger",
-      false: "",
+      true: 'ios:outline-danger ios:focus:outline-danger android:border-danger android:focus:border-danger',
+      false: '',
     },
     isDisabled: {
-      true: "disabled:opacity-disabled",
-      false: "",
+      true: 'disabled:opacity-disabled',
+      false: '',
     },
   },
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
     isInvalid: false,
     isDisabled: false,
   },
 });
 
 const placeholderTextColor = tv({
-  base: "accent-field-placeholder",
+  base: 'accent-field-placeholder',
 });
 
 const inputSelectionColor = tv({
-  base: "accent-accent",
+  base: 'accent-accent',
   variants: {
     isInvalid: {
-      true: "accent-danger",
+      true: 'accent-danger',
     },
   },
 });
@@ -75,6 +76,6 @@ export const inputClassNames = combineStyles({
 
 export const inputStyleSheet = StyleSheet.create({
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

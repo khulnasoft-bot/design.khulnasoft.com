@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ToastActionButton,
@@ -9,8 +9,8 @@ import {
   ToastProvider,
   Toast as ToastRoot,
   ToastTitle,
-} from "./toast";
-import {ToastQueue, toast, toastQueue} from "./toast-queue";
+} from './toast';
+import { ToastQueue, toast, toastQueue } from './toast-queue';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -59,19 +59,19 @@ export type {
   ToastIndicatorProps,
   ToastProps,
   ToastTitleProps,
-} from "./toast";
+} from './toast';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {toastVariants} from "@khulnasoft/styles";
+export { toastVariants } from '@khulnasoft/styles';
 
-export type {ToastVariants} from "@khulnasoft/styles";
+export type { ToastVariants } from '@khulnasoft/styles';
 
 /* -------------------------------------------------------------------------------------------------
  * Utilities
  * -----------------------------------------------------------------------------------------------*/
-export {ToastQueue, toast, toastQueue};
+export { ToastQueue, toast, toastQueue };
 
 /* -------------------------------------------------------------------------------------------------
  * Constants
@@ -82,11 +82,11 @@ export {
   DEFAULT_HOTKEY,
   DEFAULT_MAX_VISIBLE_TOAST,
   DEFAULT_TOAST_TIMEOUT,
-} from "./constants";
+} from './constants';
 
 export type {
   KhulnasoftUIToastOptions,
   ToastContentValue,
   ToastPromiseOptions,
   ToastQueueOptions,
-} from "./toast-queue";
+} from './toast-queue';

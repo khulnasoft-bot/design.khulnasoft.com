@@ -1,10 +1,13 @@
-import type {TrueSheetMethods, TrueSheetProps} from "@lodev09/react-native-true-sheet";
-import type {ReanimatedTrueSheetContextValue} from "@lodev09/react-native-true-sheet/reanimated";
-import type {ReactNode} from "react";
-import type {TextProps, ViewProps} from "react-native";
-import type {DerivedValue} from "react-native-reanimated";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import type {CloseButtonProps} from "../close-button/close-button.types";
+import type {
+  TrueSheetMethods,
+  TrueSheetProps,
+} from '@lodev09/react-native-true-sheet';
+import type { ReanimatedTrueSheetContextValue } from '@lodev09/react-native-true-sheet/reanimated';
+import type { ReactNode } from 'react';
+import type { TextProps, ViewProps } from 'react-native';
+import type { DerivedValue } from 'react-native-reanimated';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import type { CloseButtonProps } from '../close-button/close-button.types';
 
 /**
  * Imperative handle of `BottomSheet`. The sheet is opened, moved, and
@@ -33,7 +36,10 @@ export type BottomSheetRef = TrueSheetMethods;
  *
  * @see {@linkcode BottomSheetRef}
  */
-export interface BottomSheetProps extends Omit<TrueSheetProps, "children" | "onPositionChange"> {
+export interface BottomSheetProps extends Omit<
+  TrueSheetProps,
+  'children' | 'onPositionChange'
+> {
   /**
    * The sheet content, usually a `BottomSheet.Content`.
    */
@@ -45,7 +51,7 @@ export interface BottomSheetProps extends Omit<TrueSheetProps, "children" | "onP
    *
    * @default ['auto']
    */
-  detents?: TrueSheetProps["detents"];
+  detents?: TrueSheetProps['detents'];
   /**
    * Sheet color. The glass theme keeps the platform's own sheet material
    * (Liquid Glass on iOS 26+), and `background` / `backgroundBlur` leave the
@@ -54,7 +60,7 @@ export interface BottomSheetProps extends Omit<TrueSheetProps, "children" | "onP
    *
    * @default the `overlay` theme color
    */
-  backgroundColor?: TrueSheetProps["backgroundColor"];
+  backgroundColor?: TrueSheetProps['backgroundColor'];
   /**
    * Animation configuration for the sheet content
    * - `"disable-all"`: Disable all animations including children (cascades down)

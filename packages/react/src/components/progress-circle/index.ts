@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   ProgressCircleFillCircle,
   ProgressCircleRoot,
   ProgressCircleTrack,
   ProgressCircleTrackCircle,
-} from "./progress-circle";
+} from './progress-circle';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -41,11 +41,11 @@ export type {
   ProgressCircleTrackProps,
   ProgressCircleTrackCircleProps,
   ProgressCircleFillCircleProps,
-} from "./progress-circle";
+} from './progress-circle';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {progressCircleVariants} from "@khulnasoft/styles";
+export { progressCircleVariants } from '@khulnasoft/styles';
 
-export type {ProgressCircleVariants} from "@khulnasoft/styles";
+export type { ProgressCircleVariants } from '@khulnasoft/styles';

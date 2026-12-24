@@ -5,16 +5,16 @@
  */
 
 const colors = {
-  blue: "\x1b[34m",
-  cyan: "\x1b[36m",
-  green: "\x1b[32m",
-  magenta: "\x1b[35m",
-  red: "\x1b[31m",
-  reset: "\x1b[0m",
-  yellow: "\x1b[33m",
+  blue: '\x1b[34m',
+  cyan: '\x1b[36m',
+  green: '\x1b[32m',
+  magenta: '\x1b[35m',
+  red: '\x1b[31m',
+  reset: '\x1b[0m',
+  yellow: '\x1b[33m',
 } as const;
 
-type LogLevel = "info" | "success" | "warn" | "error" | "debug";
+type LogLevel = 'info' | 'success' | 'warn' | 'error' | 'debug';
 
 interface LoggerOptions {
   enabled?: boolean;
@@ -30,11 +30,11 @@ const levelColors: Record<LogLevel, string> = {
 };
 
 const levelEmojis: Record<LogLevel, string> = {
-  debug: "🔍",
-  error: "❌",
-  info: "ℹ️",
-  success: "✅",
-  warn: "⚠️",
+  debug: '🔍',
+  error: '❌',
+  info: 'ℹ️',
+  success: '✅',
+  warn: '⚠️',
 };
 
 export class Logger {
@@ -43,7 +43,7 @@ export class Logger {
 
   constructor(options: LoggerOptions = {}) {
     this.enabled = options.enabled ?? true;
-    this.prefix = options.prefix ?? "KhulnasoftUI";
+    this.prefix = options.prefix ?? 'KhulnasoftUI';
   }
 
   private formatMessage(level: LogLevel, message: string): string {
@@ -59,10 +59,10 @@ export class Logger {
     const formattedMessage = this.formatMessage(level, message);
 
     switch (level) {
-      case "error":
+      case 'error':
         console.error(formattedMessage, ...args);
         break;
-      case "warn":
+      case 'warn':
         console.warn(formattedMessage, ...args);
         break;
       default:
@@ -71,26 +71,26 @@ export class Logger {
   }
 
   info(message: string, ...args: any[]): void {
-    this.log("info", message, ...args);
+    this.log('info', message, ...args);
   }
 
   success(message: string, ...args: any[]): void {
-    this.log("success", message, ...args);
+    this.log('success', message, ...args);
   }
 
   warn(message: string, ...args: any[]): void {
-    this.log("warn", message, ...args);
+    this.log('warn', message, ...args);
   }
 
   error(message: string, ...args: any[]): void {
-    this.log("error", message, ...args);
+    this.log('error', message, ...args);
   }
 
   debug(message: string, ...args: any[]): void {
-    this.log("debug", message, ...args);
+    this.log('debug', message, ...args);
   }
 
-  divider(char: string = "=", length: number = 80): void {
+  divider(char: string = '=', length: number = 80): void {
     if (!this.enabled) return;
     console.log(char.repeat(length));
   }

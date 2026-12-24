@@ -18,13 +18,13 @@
   /* Cursor */
   cursor: var(--cursor-interactive);
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply pointer-events-none w-fit max-w-full min-w-0 select-none;
     /* Let a long unbroken word wrap inside the item instead of overflowing it */
     overflow-wrap: break-word;
   }
 
-  [data-slot="description"] {
+  [data-slot='description'] {
     @apply pointer-events-none text-wrap select-none;
   }
 
@@ -34,11 +34,11 @@
   }
 
   /* Let a wrapper around the label (e.g. label + description column) shrink so the label can wrap */
-  > :has([data-slot="label"]) {
+  > :has([data-slot='label']) {
     @apply min-w-0;
   }
 
-  [data-slot="submenu-indicator"] svg {
+  [data-slot='submenu-indicator'] svg {
     @apply size-3.5;
   }
 
@@ -52,7 +52,7 @@
 
   /* Inline-end room for the submenu chevron.
      Start padding is left to context (base `.menu-item` `px-2`, or a parent override). */
-  &[data-has-submenu="true"]:has(.menu-item__indicator--submenu) {
+  &[data-has-submenu='true']:has(.menu-item__indicator--submenu) {
     @apply pe-7;
   }
 
@@ -60,18 +60,18 @@
      React Aria always sets data-focused when it owns the item, so the native
      fallback is scoped to consumers rendering this class outside React Aria. */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Focus state */
   &:focus,
-  &[data-focus="true"] {
+  &[data-focus='true'] {
   }
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     @apply will-change-transform;
     transform: scale(0.98);
   }
@@ -79,16 +79,16 @@
   /* Hover state */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default;
     }
   }
 
   /* Selected state */
-  &[aria-checked="true"],
-  &[aria-selected="true"],
-  &[data-selected="true"] {
-    [data-slot="menu-item-indicator--checkmark"] {
+  &[aria-checked='true'],
+  &[aria-selected='true'],
+  &[data-selected='true'] {
+    [data-slot='menu-item-indicator--checkmark'] {
       /**
      * Transitions
      * CRITICAL: motion-reduce must be AFTER transition for correct override specificity
@@ -97,7 +97,7 @@
       @apply motion-reduce:transition-none;
     }
 
-    [data-slot="menu-item-indicator--dot"] {
+    [data-slot='menu-item-indicator--dot'] {
       /**
        * Selected state: visible and scaled up
        */
@@ -106,7 +106,7 @@
   }
 
   /* Disabled state */
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -124,10 +124,10 @@
   @apply transition duration-250 motion-reduce:transition-none;
 
   /* Checkmark SVG indicator */
-  [data-slot="menu-item-indicator--checkmark"] {
+  [data-slot='menu-item-indicator--checkmark'] {
     @apply size-2.5;
 
-    .menu-item[data-selection-mode="multiple"] & {
+    .menu-item[data-selection-mode='multiple'] & {
       /**
        * Transitions
        */
@@ -136,10 +136,10 @@
   }
 
   /* Dot SVG indicator */
-  [data-slot="menu-item-indicator--dot"] {
+  [data-slot='menu-item-indicator--dot'] {
     @apply size-2;
 
-    .menu-item[data-selection-mode="multiple"] & {
+    .menu-item[data-selection-mode='multiple'] & {
       /**
      * Transitions
      */
@@ -158,7 +158,7 @@
 .menu-item__indicator--submenu {
   @apply text-muted;
 
-  .menu-item[data-has-submenu="true"] & {
+  .menu-item[data-has-submenu='true'] & {
     @apply start-auto end-2;
   }
 
@@ -177,7 +177,7 @@
     @apply text-danger;
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply text-danger;
   }
 }

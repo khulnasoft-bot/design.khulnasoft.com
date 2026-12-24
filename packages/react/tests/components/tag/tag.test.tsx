@@ -1,7 +1,7 @@
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Tag} from "@/components/tag";
-import {TagGroup} from "@/components/tag-group";
+import { Tag } from '@/components/tag';
+import { TagGroup } from '@/components/tag-group';
 
 // Tag requires TagGroup/TagList ancestor.
 const renderTag = () =>
@@ -13,32 +13,36 @@ const renderTag = () =>
     </TagGroup>,
   );
 
-describe("Tag", () => {
+describe('Tag', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
     user = setupUser();
   });
 
-  it("renders with row role and accessible name", () => {
+  it('renders with row role and accessible name', () => {
     renderTag();
 
-    expect(screen.getByRole("row", {name: "News"})).toBeInTheDocument();
+    expect(screen.getByRole('row', { name: 'News' })).toBeInTheDocument();
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     renderTag();
-    const tag = screen.getByRole("row", {name: "News"});
+    const tag = screen.getByRole('row', { name: 'News' });
 
-    expect(tag).toHaveAttribute("data-slot", "tag");
-    expect(tag.className).toEqual(expect.stringContaining("tag"));
+    expect(tag).toHaveAttribute('data-slot', 'tag');
+    expect(tag.className).toEqual(expect.stringContaining('tag'));
   });
 
-  it("supports a custom RemoveButton child instead of the default", async () => {
+  it('supports a custom RemoveButton child instead of the default', async () => {
     const onRemove = vi.fn();
 
     render(
-      <TagGroup aria-label="Categories" selectionMode="single" onRemove={onRemove}>
+      <TagGroup
+        aria-label="Categories"
+        selectionMode="single"
+        onRemove={onRemove}
+      >
         <TagGroup.List>
           <Tag id="news">
             News
@@ -48,10 +52,12 @@ describe("Tag", () => {
       </TagGroup>,
     );
 
-    expect(screen.getByTestId("custom-remove")).toBeInTheDocument();
-    expect(document.querySelectorAll('[data-slot="tag-remove-button"]')).toHaveLength(1);
+    expect(screen.getByTestId('custom-remove')).toBeInTheDocument();
+    expect(
+      document.querySelectorAll('[data-slot="tag-remove-button"]'),
+    ).toHaveLength(1);
 
-    await user.click(screen.getByTestId("custom-remove"));
+    await user.click(screen.getByTestId('custom-remove'));
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
 });

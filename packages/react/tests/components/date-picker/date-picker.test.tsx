@@ -1,12 +1,18 @@
-import type {DateValue} from "@internationalized/date";
+import type { DateValue } from '@internationalized/date';
 
-import {cleanup, render, runAllTimers, screen, setupUser} from "@khulnasoft/testing/helpers";
-import {CalendarDate} from "@internationalized/date";
+import {
+  cleanup,
+  render,
+  runAllTimers,
+  screen,
+  setupUser,
+} from '@khulnasoft/testing/helpers';
+import { CalendarDate } from '@internationalized/date';
 
-import {Calendar} from "@/components/calendar";
-import {DateField} from "@/components/date-field";
-import {DatePicker} from "@/components/date-picker";
-import {Label} from "@/components/label";
+import { Calendar } from '@/components/calendar';
+import { DateField } from '@/components/date-field';
+import { DatePicker } from '@/components/date-picker';
+import { Label } from '@/components/label';
 
 const renderDatePicker = (
   props: {
@@ -25,7 +31,9 @@ const renderDatePicker = (
     >
       <Label>Date</Label>
       <DateField.Group>
-        <DateField.Input>{(segment) => <DateField.Segment segment={segment} />}</DateField.Input>
+        <DateField.Input>
+          {(segment) => <DateField.Segment segment={segment} />}
+        </DateField.Input>
         <DateField.Suffix>
           <DatePicker.Trigger aria-label="Open calendar">
             <DatePicker.TriggerIndicator />
@@ -46,7 +54,9 @@ const renderDatePicker = (
             <Calendar.GridHeader>
               {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
             </Calendar.GridHeader>
-            <Calendar.GridBody>{(date) => <Calendar.Cell date={date} />}</Calendar.GridBody>
+            <Calendar.GridBody>
+              {(date) => <Calendar.Cell date={date} />}
+            </Calendar.GridBody>
           </Calendar.Grid>
         </Calendar>
       </DatePicker.Popover>
@@ -54,12 +64,12 @@ const renderDatePicker = (
   );
 };
 
-describe("DatePicker", () => {
+describe('DatePicker', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-    user = setupUser({advanceTimers: vi.advanceTimersByTime});
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    user = setupUser({ advanceTimers: vi.advanceTimersByTime });
   });
 
   afterEach(() => {
@@ -68,33 +78,41 @@ describe("DatePicker", () => {
     vi.useRealTimers();
   });
 
-  it("exposes data-slots and BEM block", () => {
+  it('exposes data-slots and BEM block', () => {
     renderDatePicker();
 
-    const root = screen.getByTestId("date-picker");
+    const root = screen.getByTestId('date-picker');
 
-    expect(root).toHaveAttribute("data-slot", "date-picker");
-    expect(root.className).toEqual(expect.stringContaining("date-picker"));
-    expect(document.querySelector('[data-slot="date-picker-trigger"]')).not.toBeNull();
+    expect(root).toHaveAttribute('data-slot', 'date-picker');
+    expect(root.className).toEqual(expect.stringContaining('date-picker'));
+    expect(
+      document.querySelector('[data-slot="date-picker-trigger"]'),
+    ).not.toBeNull();
   });
 
-  it("supports opening and closing the calendar popover", async () => {
+  it('supports opening and closing the calendar popover', async () => {
     renderDatePicker();
 
-    await user.click(screen.getByRole("button", {name: /Open calendar/}));
+    await user.click(screen.getByRole('button', { name: /Open calendar/ }));
     runAllTimers();
 
-    expect(document.querySelector('[data-slot="date-picker-popover"]')).not.toBeNull();
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("button", {name: "Previous"})).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="date-picker-popover"]'),
+    ).not.toBeNull();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Previous' }),
+    ).toBeInTheDocument();
 
-    await user.keyboard("{Escape}");
+    await user.keyboard('{Escape}');
     runAllTimers();
 
-    expect(document.querySelector('[data-slot="date-picker-popover"]')).toBeNull();
+    expect(
+      document.querySelector('[data-slot="date-picker-popover"]'),
+    ).toBeNull();
   });
 
-  it("calls onChange when a calendar date is selected", async () => {
+  it('calls onChange when a calendar date is selected', async () => {
     const onChange = vi.fn();
 
     renderDatePicker({
@@ -102,11 +120,12 @@ describe("DatePicker", () => {
       onChange,
     });
 
-    await user.click(screen.getByRole("button", {name: /Open calendar/}));
+    await user.click(screen.getByRole('button', { name: /Open calendar/ }));
     runAllTimers();
 
-    const cell = screen.getByRole("button", {
-      name: (accessibleName) => accessibleName.includes("15") && accessibleName.includes("August"),
+    const cell = screen.getByRole('button', {
+      name: (accessibleName) =>
+        accessibleName.includes('15') && accessibleName.includes('August'),
     });
 
     await user.click(cell);

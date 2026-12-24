@@ -23,13 +23,13 @@ function parseHexColor(color: string): RgbaChannels | null {
   const hex = color.slice(1);
 
   if (hex.length === 3) {
-    const r = Number.parseInt(expandHexDigit(hex[0] ?? ""), 16);
-    const g = Number.parseInt(expandHexDigit(hex[1] ?? ""), 16);
-    const b = Number.parseInt(expandHexDigit(hex[2] ?? ""), 16);
+    const r = Number.parseInt(expandHexDigit(hex[0] ?? ''), 16);
+    const g = Number.parseInt(expandHexDigit(hex[1] ?? ''), 16);
+    const b = Number.parseInt(expandHexDigit(hex[2] ?? ''), 16);
     if ([r, g, b].some((channel) => Number.isNaN(channel))) {
       return null;
     }
-    return {r, g, b, a: 1};
+    return { r, g, b, a: 1 };
   }
 
   if (hex.length === 6 || hex.length === 8) {
@@ -40,13 +40,13 @@ function parseHexColor(color: string): RgbaChannels | null {
       return null;
     }
     if (hex.length === 6) {
-      return {r, g, b, a: 1};
+      return { r, g, b, a: 1 };
     }
     const alphaByte = Number.parseInt(hex.slice(6, 8), 16);
     if (Number.isNaN(alphaByte)) {
       return null;
     }
-    return {r, g, b, a: alphaByte / 255};
+    return { r, g, b, a: alphaByte / 255 };
   }
 
   return null;
@@ -64,16 +64,16 @@ function parseRgbColor(color: string): RgbaChannels | null {
     return null;
   }
 
-  const r = Number.parseFloat(match[1] ?? "");
-  const g = Number.parseFloat(match[2] ?? "");
-  const b = Number.parseFloat(match[3] ?? "");
+  const r = Number.parseFloat(match[1] ?? '');
+  const g = Number.parseFloat(match[2] ?? '');
+  const b = Number.parseFloat(match[3] ?? '');
   const a = match[4] === undefined ? 1 : Number.parseFloat(match[4]);
 
   if ([r, g, b, a].some((channel) => Number.isNaN(channel))) {
     return null;
   }
 
-  return {r, g, b, a};
+  return { r, g, b, a };
 }
 
 /**
@@ -81,7 +81,7 @@ function parseRgbColor(color: string): RgbaChannels | null {
  * `0.8` → 0.8). Returns `null` for invalid numbers.
  */
 function parseScaledNumber(token: string, percentScale: number): number | null {
-  const isPercent = token.endsWith("%");
+  const isPercent = token.endsWith('%');
   const numeric = Number.parseFloat(isPercent ? token.slice(0, -1) : token);
   if (Number.isNaN(numeric)) {
     return null;
@@ -107,12 +107,17 @@ function parseOklchColor(color: string): RgbaChannels | null {
   }
 
   /** Lightness: `100%` → 1; chroma percentage maps `100%` → 0.4 per spec. */
-  const lightness = parseScaledNumber(match[1] ?? "", 0.01);
-  const chroma = parseScaledNumber(match[2] ?? "", 0.004);
-  const hueDegrees = Number.parseFloat(match[3] ?? "");
+  const lightness = parseScaledNumber(match[1] ?? '', 0.01);
+  const chroma = parseScaledNumber(match[2] ?? '', 0.004);
+  const hueDegrees = Number.parseFloat(match[3] ?? '');
   const alpha = match[4] === undefined ? 1 : parseScaledNumber(match[4], 0.01);
 
-  if (lightness === null || chroma === null || Number.isNaN(hueDegrees) || alpha === null) {
+  if (
+    lightness === null ||
+    chroma === null ||
+    Number.isNaN(hueDegrees) ||
+    alpha === null
+  ) {
     return null;
   }
 
@@ -154,13 +159,13 @@ function parseColor(color: string): RgbaChannels | null {
   if (trimmed.length === 0) {
     return null;
   }
-  if (trimmed.startsWith("#")) {
+  if (trimmed.startsWith('#')) {
     return parseHexColor(trimmed);
   }
-  if (trimmed.toLowerCase().startsWith("rgb")) {
+  if (trimmed.toLowerCase().startsWith('rgb')) {
     return parseRgbColor(trimmed);
   }
-  if (trimmed.toLowerCase().startsWith("oklch")) {
+  if (trimmed.toLowerCase().startsWith('oklch')) {
     return parseOklchColor(trimmed);
   }
   return null;
@@ -173,7 +178,7 @@ function toOpaqueHex(r: number, g: number, b: number): string {
   const toByte = (channel: number): string =>
     Math.round(Math.min(255, Math.max(0, channel)))
       .toString(16)
-      .padStart(2, "0");
+      .padStart(2, '0');
   return `#${toByte(r)}${toByte(g)}${toByte(b)}`;
 }
 
@@ -183,7 +188,9 @@ function toOpaqueHex(r: number, g: number, b: number): string {
  */
 function srgbChannelToLinear(channel: number): number {
   const normalized = channel / 255;
-  return normalized <= 0.04045 ? normalized / 12.92 : Math.pow((normalized + 0.055) / 1.055, 2.4);
+  return normalized <= 0.04045
+    ? normalized / 12.92
+    : Math.pow((normalized + 0.055) / 1.055, 2.4);
 }
 
 /**
@@ -192,7 +199,9 @@ function srgbChannelToLinear(channel: number): number {
  */
 function linearChannelToSrgb(channel: number): number {
   const encoded =
-    channel <= 0.0031308 ? channel * 12.92 : 1.055 * Math.pow(channel, 1 / 2.4) - 0.055;
+    channel <= 0.0031308
+      ? channel * 12.92
+      : 1.055 * Math.pow(channel, 1 / 2.4) - 0.055;
   return encoded * 255;
 }
 
@@ -216,7 +225,10 @@ function linearChannelToSrgb(channel: number): number {
  * @param background - Opaque background color to composite onto
  * @returns Opaque hex string approximating the composited result
  */
-export function flattenColorOverBackground(color: string, background: string): string {
+export function flattenColorOverBackground(
+  color: string,
+  background: string,
+): string {
   const foreground = parseColor(color);
   const backdrop = parseColor(background);
 
@@ -226,7 +238,9 @@ export function flattenColorOverBackground(color: string, background: string): s
 
   const alpha = foreground.a;
   const compositeChannel = (fg: number, bg: number): number =>
-    linearChannelToSrgb(alpha * srgbChannelToLinear(fg) + (1 - alpha) * srgbChannelToLinear(bg));
+    linearChannelToSrgb(
+      alpha * srgbChannelToLinear(fg) + (1 - alpha) * srgbChannelToLinear(bg),
+    );
 
   return toOpaqueHex(
     compositeChannel(foreground.r, backdrop.r),

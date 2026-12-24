@@ -1,23 +1,23 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Button} from "../button";
-import {Chip} from "../chip";
-import {Description} from "../description";
-import {Dropdown} from "../dropdown";
-import {Label} from "../label";
+import { Button } from '../button';
+import { Chip } from '../chip';
+import { Description } from '../description';
+import { Dropdown } from '../dropdown';
+import { Label } from '../label';
 
-import {ButtonGroup} from "./";
+import { ButtonGroup } from './';
 
 const meta: Meta<typeof ButtonGroup> = {
   component: ButtonGroup,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Buttons/ButtonGroup",
+  tags: ['autodocs'],
+  title: 'Components/Buttons/ButtonGroup',
 };
 
 export default meta;
@@ -229,7 +229,9 @@ export const Disabled: Story = {
         </ButtonGroup>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-muted">Group disabled, but one button overrides</p>
+        <p className="text-sm text-muted">
+          Group disabled, but one button overrides
+        </p>
         <ButtonGroup isDisabled>
           <Button>First</Button>
           <Button>
@@ -320,7 +322,8 @@ export const Examples: Story = {
                 >
                   <Label>Create a merge commit</Label>
                   <Description>
-                    All commits from this branch will be added to the base branch
+                    All commits from this branch will be added to the base
+                    branch
                   </Description>
                 </Dropdown.Item>
                 <Dropdown.Item
@@ -330,8 +333,8 @@ export const Examples: Story = {
                 >
                   <Label>Squash and merge</Label>
                   <Description>
-                    The 14 commits from this branch will be combined into one commit in the base
-                    branch
+                    The 14 commits from this branch will be combined into one
+                    commit in the base branch
                   </Description>
                 </Dropdown.Item>
                 <Dropdown.Item
@@ -341,7 +344,8 @@ export const Examples: Story = {
                 >
                   <Label>Rebase and merge</Label>
                   <Description>
-                    The 14 commits from this branch will be rebased and added to the base branch
+                    The 14 commits from this branch will be rebased and added to
+                    the base branch
                   </Description>
                 </Dropdown.Item>
               </Dropdown.Menu>

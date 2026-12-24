@@ -1,12 +1,12 @@
-import type {ToastContentValue, ToastVariants} from "./index";
-import type {KhulnasoftUIToastOptions} from "./toast-queue";
-import type {Meta} from "@storybook/react";
+import type { ToastContentValue, ToastVariants } from './index';
+import type { KhulnasoftUIToastOptions } from './toast-queue';
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Button} from "../button";
-import {Modal} from "../modal";
+import { Button } from '../button';
+import { Modal } from '../modal';
 
 import {
   DEFAULT_TOAST_TIMEOUT,
@@ -17,32 +17,39 @@ import {
   ToastQueue,
   ToastTitle,
   toast,
-} from "./index";
+} from './index';
 
-type Placement = NonNullable<ToastVariants["placement"]>;
+type Placement = NonNullable<ToastVariants['placement']>;
 
-interface ToastStoryProps extends Omit<KhulnasoftUIToastOptions, "variant"> {
+interface ToastStoryProps extends Omit<KhulnasoftUIToastOptions, 'variant'> {
   placement?: Placement;
 }
 
 const meta: Meta<ToastStoryProps> = {
   argTypes: {
     placement: {
-      control: "radio",
-      options: ["top start", "top", "top end", "bottom start", "bottom", "bottom end"],
+      control: 'radio',
+      options: [
+        'top start',
+        'top',
+        'top end',
+        'bottom start',
+        'bottom',
+        'bottom end',
+      ],
     },
     timeout: {
-      control: "number",
+      control: 'number',
     },
   },
   args: {
-    placement: "bottom",
+    placement: 'bottom',
     timeout: undefined,
   },
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Feedback/Toast",
+  title: 'Components/Feedback/Toast',
 };
 
 export default meta;
@@ -57,15 +64,16 @@ const Template = () => {
           size="sm"
           variant="tertiary"
           onPress={() => {
-            const id = toast("You have been invited to join a team", {
+            const id = toast('You have been invited to join a team', {
               actionProps: {
-                children: "Dismiss",
+                children: 'Dismiss',
                 onPress: () => toast.close(id),
-                variant: "tertiary",
+                variant: 'tertiary',
               },
-              description: "Bob sent you an invitation to join KhulnasoftUI team",
+              description:
+                'Bob sent you an invitation to join KhulnasoftUI team',
               indicator: <Icon icon="gravity-ui:persons" />,
-              variant: "default",
+              variant: 'default',
             });
           }}
         >
@@ -75,9 +83,12 @@ const Template = () => {
           size="sm"
           variant="secondary"
           onPress={() => {
-            const id = toast.info("You have 2 credits left", {
-              actionProps: {children: "Upgrade", onPress: () => toast.close(id)},
-              description: "Get a paid plan for more credits",
+            const id = toast.info('You have 2 credits left', {
+              actionProps: {
+                children: 'Upgrade',
+                onPress: () => toast.close(id),
+              },
+              description: 'Get a paid plan for more credits',
             });
           }}
         >
@@ -88,13 +99,13 @@ const Template = () => {
           size="sm"
           variant="tertiary"
           onPress={() => {
-            const id = toast.success("You have upgraded your plan", {
+            const id = toast.success('You have upgraded your plan', {
               actionProps: {
-                children: "Billing",
-                className: "bg-success text-success-foreground",
+                children: 'Billing',
+                className: 'bg-success text-success-foreground',
                 onPress: () => toast.close(id),
               },
-              description: "You can continue using KhulnasoftUI Chat",
+              description: 'You can continue using KhulnasoftUI Chat',
             });
           }}
         >
@@ -105,13 +116,13 @@ const Template = () => {
           size="sm"
           variant="tertiary"
           onPress={() => {
-            const id = toast.warning("You have no credits left", {
+            const id = toast.warning('You have no credits left', {
               actionProps: {
-                children: "Upgrade",
-                className: "bg-warning text-warning-foreground",
+                children: 'Upgrade',
+                className: 'bg-warning text-warning-foreground',
                 onPress: () => toast.close(id),
               },
-              description: "Upgrade to a paid plan to continue",
+              description: 'Upgrade to a paid plan to continue',
             });
           }}
         >
@@ -121,10 +132,14 @@ const Template = () => {
           size="sm"
           variant="danger-soft"
           onPress={() => {
-            const id = toast.danger("Storage is full", {
-              actionProps: {children: "Remove", onPress: () => toast.close(id), variant: "danger"},
+            const id = toast.danger('Storage is full', {
+              actionProps: {
+                children: 'Remove',
+                onPress: () => toast.close(id),
+                variant: 'danger',
+              },
               description:
-                "Remove files to release space. Adding more text to demonstrate longer content display",
+                'Remove files to release space. Adding more text to demonstrate longer content display',
               indicator: <Icon icon="gravity-ui:hard-drive" />,
             });
           }}
@@ -141,19 +156,26 @@ export const Default = {
   render: Template,
 };
 
-const placements = ["top start", "top", "top end", "bottom start", "bottom", "bottom end"] as const;
+const placements = [
+  'top start',
+  'top',
+  'top end',
+  'bottom start',
+  'bottom',
+  'bottom end',
+] as const;
 
 // Create a separate queue for each placement
 const placementQueues = Object.fromEntries(
-  placements.map((p) => [p, new ToastQueue({maxVisibleToasts: 3})]),
+  placements.map((p) => [p, new ToastQueue({ maxVisibleToasts: 3 })]),
 ) as Record<Placement, ToastQueue>;
 
 const PlacementsTemplate = () => {
   const showToast = (placement: Placement) => {
     placementQueues[placement].add({
-      description: "Event has been created",
-      title: "Event created",
-      variant: "default",
+      description: 'Event has been created',
+      title: 'Event created',
+      variant: 'default',
     });
   };
 
@@ -170,7 +192,12 @@ const PlacementsTemplate = () => {
       ))}
       <div className="flex max-w-xs flex-wrap justify-center gap-2">
         {placements.map((p) => (
-          <Button key={p} size="sm" variant="secondary" onPress={() => showToast(p)}>
+          <Button
+            key={p}
+            size="sm"
+            variant="secondary"
+            onPress={() => showToast(p)}
+          >
             {p}
           </Button>
         ))}
@@ -200,19 +227,19 @@ const ExpandedTemplate = () => {
         variant="secondary"
         onPress={() => {
           expandedQueue.add({
-            title: "Simple message",
-            variant: "default",
+            title: 'Simple message',
+            variant: 'default',
           });
           setTimeout(() => {
             expandedQueue.add({
-              title: "Operation completed",
-              variant: "success",
+              title: 'Operation completed',
+              variant: 'success',
             });
           }, 400);
           setTimeout(() => {
             expandedQueue.add({
-              title: "New update available",
-              variant: "accent",
+              title: 'New update available',
+              variant: 'accent',
             });
           }, 800);
         }}
@@ -233,23 +260,39 @@ const SimpleToastTemplate = () => {
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
       <Toast.Provider placement="bottom" />
       <div className="flex w-full flex-wrap items-center justify-center gap-4">
-        <Button size="sm" variant="secondary" onPress={() => toast("Simple message")}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onPress={() => toast('Simple message')}
+        >
           Default
         </Button>
-        <Button size="sm" variant="secondary" onPress={() => toast.success("Operation completed")}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onPress={() => toast.success('Operation completed')}
+        >
           Success
         </Button>
-        <Button size="sm" variant="secondary" onPress={() => toast.info("New update available")}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onPress={() => toast.info('New update available')}
+        >
           Info
         </Button>
         <Button
           size="sm"
           variant="secondary"
-          onPress={() => toast.warning("Please check your settings")}
+          onPress={() => toast.warning('Please check your settings')}
         >
           Warning
         </Button>
-        <Button size="sm" variant="secondary" onPress={() => toast.danger("Something went wrong")}>
+        <Button
+          size="sm"
+          variant="secondary"
+          onPress={() => toast.danger('Something went wrong')}
+        >
           Error
         </Button>
       </div>
@@ -263,33 +306,39 @@ export const SimpleToast = {
 
 // Promise Toast - Async operations with loading/success/error states
 const PromiseToastTemplate = () => {
-  const uploadFile = (): Promise<{filename: string; size: number}> => {
+  const uploadFile = (): Promise<{ filename: string; size: number }> => {
     return new Promise((resolve) => {
-      setTimeout(() => resolve({filename: "document.pdf", size: 1024}), 2000);
+      setTimeout(() => resolve({ filename: 'document.pdf', size: 1024 }), 2000);
     });
   };
 
   const createEvent = (): Promise<never> => {
     return new Promise((_, reject) => {
-      setTimeout(() => reject(new Error("Network error. Please try again.")), 2000);
+      setTimeout(
+        () => reject(new Error('Network error. Please try again.')),
+        2000,
+      );
     });
   };
 
-  const saveData = (): Promise<{count: number}> => {
+  const saveData = (): Promise<{ count: number }> => {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         if (Math.random() > 0.5) {
-          resolve({count: 42});
+          resolve({ count: 42 });
         } else {
-          reject(new Error("Failed to save data"));
+          reject(new Error('Failed to save data'));
         }
       }, 2000);
     });
   };
 
-  const fetchUser = (): Promise<{name: string; email: string}> => {
+  const fetchUser = (): Promise<{ name: string; email: string }> => {
     return new Promise((resolve) => {
-      setTimeout(() => resolve({name: "John Doe", email: "john@example.com"}), 2000);
+      setTimeout(
+        () => resolve({ name: 'John Doe', email: 'john@example.com' }),
+        2000,
+      );
     });
   };
 
@@ -302,9 +351,10 @@ const PromiseToastTemplate = () => {
           variant="secondary"
           onPress={() => {
             toast.promise(uploadFile(), {
-              error: "Failed to upload file",
-              loading: "Uploading file...",
-              success: (data) => `File ${data.filename} uploaded (${data.size}KB)`,
+              error: 'Failed to upload file',
+              loading: 'Uploading file...',
+              success: (data) =>
+                `File ${data.filename} uploaded (${data.size}KB)`,
             });
           }}
         >
@@ -316,8 +366,8 @@ const PromiseToastTemplate = () => {
           onPress={() => {
             toast.promise(createEvent(), {
               error: (err) => err.message,
-              loading: "Creating event...",
-              success: "Event created",
+              loading: 'Creating event...',
+              success: 'Event created',
             });
           }}
         >
@@ -329,7 +379,7 @@ const PromiseToastTemplate = () => {
           onPress={() => {
             toast.promise(saveData(), {
               error: (err) => err.message,
-              loading: "Saving changes...",
+              loading: 'Saving changes...',
               success: (data) => `Saved ${data.count} items`,
             });
           }}
@@ -341,8 +391,8 @@ const PromiseToastTemplate = () => {
           variant="secondary"
           onPress={() => {
             toast.promise(fetchUser(), {
-              error: "Failed to fetch user",
-              loading: "Loading user...",
+              error: 'Failed to fetch user',
+              loading: 'Loading user...',
               success: (data) => `Welcome back, ${data.name}!`,
             });
           }}
@@ -367,7 +417,7 @@ const CustomIndicatorTemplate = () => {
         size="sm"
         variant="secondary"
         onPress={() =>
-          toast("Custom icon indicator", {
+          toast('Custom icon indicator', {
             indicator: <Icon icon="gravity-ui:star" />,
           })
         }
@@ -392,17 +442,17 @@ const LoadingStateTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() => {
-            const loadingId = toast("Uploading file...", {
-              description: "Please wait while we upload your file",
+            const loadingId = toast('Uploading file...', {
+              description: 'Please wait while we upload your file',
               isLoading: true,
               timeout: 0,
             });
 
             setTimeout(() => {
-              toast.update(loadingId, "File uploaded", {
-                description: "Your file has been uploaded successfully",
+              toast.update(loadingId, 'File uploaded', {
+                description: 'Your file has been uploaded successfully',
                 timeout: DEFAULT_TOAST_TIMEOUT,
-                variant: "success",
+                variant: 'success',
               });
             }, 3000);
           }}
@@ -413,16 +463,16 @@ const LoadingStateTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() => {
-            const loadingId = toast("Processing payment...", {
+            const loadingId = toast('Processing payment...', {
               isLoading: true,
               timeout: 0,
             });
 
             setTimeout(() => {
-              toast.update(loadingId, "Payment processed", {
-                description: "Your payment has been processed successfully",
+              toast.update(loadingId, 'Payment processed', {
+                description: 'Your payment has been processed successfully',
                 timeout: DEFAULT_TOAST_TIMEOUT,
-                variant: "success",
+                variant: 'success',
               });
             }, 2500);
           }}
@@ -433,16 +483,16 @@ const LoadingStateTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() => {
-            const loadingId = toast("Saving changes...", {
+            const loadingId = toast('Saving changes...', {
               isLoading: true,
               timeout: 0,
             });
 
             setTimeout(() => {
-              toast.update(loadingId, "Failed to save", {
-                description: "Please try again",
+              toast.update(loadingId, 'Failed to save', {
+                description: 'Please try again',
                 timeout: DEFAULT_TOAST_TIMEOUT,
-                variant: "danger",
+                variant: 'danger',
               });
             }, 2000);
           }}
@@ -460,14 +510,14 @@ export const LoadingState = {
 
 // With Callbacks - Timeout and onClose
 const WithCallbacksTemplate = () => {
-  const [closedHistory, setClosedHistory] = React.useState<Array<{message: string; time: string}>>(
-    [],
-  );
+  const [closedHistory, setClosedHistory] = React.useState<
+    Array<{ message: string; time: string }>
+  >([]);
 
   const addToHistory = (message: string) => {
     const time = new Date().toLocaleTimeString();
 
-    setClosedHistory((prev) => [{message, time}, ...prev].slice(0, 5));
+    setClosedHistory((prev) => [{ message, time }, ...prev].slice(0, 5));
   };
 
   return (
@@ -480,9 +530,9 @@ const WithCallbacksTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() =>
-            toast("File saved", {
+            toast('File saved', {
               onClose: () => {
-                addToHistory("File saved (closed after 3 seconds)");
+                addToHistory('File saved (closed after 3 seconds)');
               },
               timeout: 3000,
             })
@@ -494,9 +544,9 @@ const WithCallbacksTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() =>
-            toast("Changes saved", {
+            toast('Changes saved', {
               onClose: () => {
-                addToHistory("Changes saved (closed after 10 seconds)");
+                addToHistory('Changes saved (closed after 10 seconds)');
               },
               timeout: 10000,
             })
@@ -508,9 +558,9 @@ const WithCallbacksTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() =>
-            toast.success("Event created", {
+            toast.success('Event created', {
               onClose: () => {
-                addToHistory("Event created (closed after default timeout)");
+                addToHistory('Event created (closed after default timeout)');
               },
             })
           }
@@ -521,10 +571,10 @@ const WithCallbacksTemplate = () => {
           size="sm"
           variant="secondary"
           onPress={() =>
-            toast("Important notification", {
-              description: "This toast will stay until dismissed",
+            toast('Important notification', {
+              description: 'This toast will stay until dismissed',
               onClose: () => {
-                addToHistory("Important notification (manually closed)");
+                addToHistory('Important notification (manually closed)');
               },
               timeout: 0,
             })
@@ -551,7 +601,9 @@ const WithCallbacksTemplate = () => {
         </div>
         <div className="min-h-[120px] space-y-2 rounded-lg border border-border bg-surface p-4">
           {closedHistory.length === 0 ? (
-            <p className="text-sm text-muted">No toasts closed yet. Try closing one above!</p>
+            <p className="text-sm text-muted">
+              No toasts closed yet. Try closing one above!
+            </p>
           ) : (
             closedHistory.map((item, index) => (
               <div
@@ -573,7 +625,11 @@ const WithCallbacksTemplate = () => {
                     strokeWidth="2"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M5 13l4 4L19 7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </div>
               </div>
@@ -596,7 +652,7 @@ const CustomToastTemplate = () => {
   return (
     <div className="flex h-full max-w-xl flex-col items-center justify-center">
       <Toast.Provider placement="bottom" queue={customQueue}>
-        {({toast: toastItem}) => {
+        {({ toast: toastItem }) => {
           const content = toastItem.content as ToastContentValue;
 
           return (
@@ -607,10 +663,15 @@ const CustomToastTemplate = () => {
             >
               <ToastContent>
                 <div className="flex items-center gap-2">
-                  <ToastIndicator className="text-accent" variant={content.variant} />
+                  <ToastIndicator
+                    className="text-accent"
+                    variant={content.variant}
+                  />
                   <div className="flex flex-col pe-6">
                     {content.title ? (
-                      <ToastTitle className="text-accent">{content.title}</ToastTitle>
+                      <ToastTitle className="text-accent">
+                        {content.title}
+                      </ToastTitle>
                     ) : null}
                     {content.description ? (
                       <ToastDescription>{content.description}</ToastDescription>
@@ -628,9 +689,9 @@ const CustomToastTemplate = () => {
         variant="secondary"
         onPress={() => {
           customQueue.add({
-            description: "This uses a custom render function",
-            title: "Custom layout toast",
-            variant: "default",
+            description: 'This uses a custom render function',
+            title: 'Custom layout toast',
+            variant: 'default',
           });
         }}
       >
@@ -646,9 +707,9 @@ export const CustomToast = {
 
 // Custom Queue - Multiple queue instances
 const CustomQueueTemplate = () => {
-  const notificationQueue = new ToastQueue({maxVisibleToasts: 2});
-  const errorQueue = new ToastQueue({maxVisibleToasts: 3});
-  const successQueue = new ToastQueue({maxVisibleToasts: 1});
+  const notificationQueue = new ToastQueue({ maxVisibleToasts: 2 });
+  const errorQueue = new ToastQueue({ maxVisibleToasts: 3 });
+  const successQueue = new ToastQueue({ maxVisibleToasts: 1 });
 
   return (
     <div className="flex h-full max-w-4xl items-center justify-center gap-4">
@@ -664,9 +725,9 @@ const CustomQueueTemplate = () => {
           variant="secondary"
           onPress={() => {
             notificationQueue.add({
-              description: "You have a new message",
-              title: "New notification",
-              variant: "default",
+              description: 'You have a new message',
+              title: 'New notification',
+              variant: 'default',
             });
           }}
         >
@@ -675,16 +736,20 @@ const CustomQueueTemplate = () => {
       </div>
 
       {/* Error Queue */}
-      <Toast.Provider aria-label="Error notifications" placement="top" queue={errorQueue} />
+      <Toast.Provider
+        aria-label="Error notifications"
+        placement="top"
+        queue={errorQueue}
+      />
       <div className="flex justify-center gap-2">
         <Button
           size="sm"
           variant="danger-soft"
           onPress={() => {
             errorQueue.add({
-              description: "Failed to save changes",
-              title: "Error occurred",
-              variant: "danger",
+              description: 'Failed to save changes',
+              title: 'Error occurred',
+              variant: 'danger',
             });
           }}
         >
@@ -706,8 +771,8 @@ const CustomQueueTemplate = () => {
           onPress={() => {
             successQueue.add({
               description: `Operation ${Date.now()}`,
-              title: "Success!",
-              variant: "success",
+              title: 'Success!',
+              variant: 'success',
             });
           }}
         >
@@ -742,15 +807,18 @@ const ToastInModalTemplate = () => {
                 <Modal.Heading>Notifications</Modal.Heading>
               </Modal.Header>
               <Modal.Body>
-                <p>Trigger a toast from inside the modal to see it render above the backdrop.</p>
+                <p>
+                  Trigger a toast from inside the modal to see it render above
+                  the backdrop.
+                </p>
               </Modal.Body>
               <Modal.Footer>
                 <Button
                   className="w-full"
                   variant="secondary"
                   onPress={() =>
-                    toast.success("Settings saved", {
-                      description: "Your changes have been applied",
+                    toast.success('Settings saved', {
+                      description: 'Your changes have been applied',
                     })
                   }
                 >

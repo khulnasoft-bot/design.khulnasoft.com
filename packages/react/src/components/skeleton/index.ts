@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {SkeletonRoot} from "./skeleton";
+import { SkeletonRoot } from './skeleton';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type Skeleton = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SkeletonRoot};
+export { SkeletonRoot };
 
-export type {SkeletonRootProps, SkeletonRootProps as SkeletonProps} from "./skeleton";
+export type {
+  SkeletonRootProps,
+  SkeletonRootProps as SkeletonProps,
+} from './skeleton';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {skeletonVariants} from "@khulnasoft/styles";
+export { skeletonVariants } from '@khulnasoft/styles';
 
-export type {SkeletonVariants} from "@khulnasoft/styles";
+export type { SkeletonVariants } from '@khulnasoft/styles';

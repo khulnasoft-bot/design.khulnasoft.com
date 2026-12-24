@@ -1,3 +1,3 @@
-import {removeCache} from "./cache";
+import { removeCache } from './cache';
 
 removeCache();

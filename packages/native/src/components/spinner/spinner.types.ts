@@ -1,16 +1,24 @@
-import type {ViewProps} from "react-native";
-import type {AnimatedProps, EntryOrExitLayoutType, WithTimingConfig} from "react-native-reanimated";
-import type {Animation, AnimationRoot, AnimationValue} from "../../helpers/internal/types";
+import type { ViewProps } from 'react-native';
+import type {
+  AnimatedProps,
+  EntryOrExitLayoutType,
+  WithTimingConfig,
+} from 'react-native-reanimated';
+import type {
+  Animation,
+  AnimationRoot,
+  AnimationValue,
+} from '../../helpers/internal/types';
 
 /**
  * Base spinner size variants
  */
-export type SpinnerSize = "sm" | "md" | "lg";
+export type SpinnerSize = 'sm' | 'md' | 'lg';
 
 /**
  * Base spinner color variants
  */
-export type SpinnerColor = "default" | "success" | "warning" | "danger";
+export type SpinnerColor = 'default' | 'success' | 'warning' | 'danger';
 
 /**
  * Animation configuration for spinner root component
@@ -87,7 +95,7 @@ export type SpinnerIndicatorAnimation = Animation<{
      * Animation easing configuration
      * @default Easing.linear
      */
-    easing?: WithTimingConfig["easing"];
+    easing?: WithTimingConfig['easing'];
   }>;
 }>;
 

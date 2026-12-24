@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {FieldErrorRoot} from "./field-error";
+import { FieldErrorRoot } from './field-error';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type FieldError = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {FieldErrorRoot};
+export { FieldErrorRoot };
 
-export type {FieldErrorRootProps, FieldErrorRootProps as FieldErrorProps} from "./field-error";
+export type {
+  FieldErrorRootProps,
+  FieldErrorRootProps as FieldErrorProps,
+} from './field-error';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {fieldErrorVariants} from "@khulnasoft/styles";
+export { fieldErrorVariants } from '@khulnasoft/styles';
 
-export type {FieldErrorVariants} from "@khulnasoft/styles";
+export type { FieldErrorVariants } from '@khulnasoft/styles';

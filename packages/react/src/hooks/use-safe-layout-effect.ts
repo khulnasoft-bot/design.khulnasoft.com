@@ -1,5 +1,7 @@
-"use client";
+'use client';
 
-import {useEffect, useLayoutEffect} from "react";
+import { useEffect, useLayoutEffect } from 'react';
 
-export const useSafeLayoutEffect = globalThis?.document ? useLayoutEffect : useEffect;
+export const useSafeLayoutEffect = globalThis?.document
+  ? useLayoutEffect
+  : useEffect;

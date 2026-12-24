@@ -1,12 +1,12 @@
-import {defineConfig} from "eslint/config";
-import globals from "globals";
+import { defineConfig } from 'eslint/config';
+import globals from 'globals';
 
-import baseConfig from "./base.mjs";
+import baseConfig from './base.mjs';
 
 export default defineConfig([
   ...baseConfig,
   {
-    files: ["**/*.{js,mjs,cjs,jsx,ts,tsx}"],
+    files: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -14,7 +14,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["**/__tests__/**/*"],
+    files: ['**/__tests__/**/*'],
     languageOptions: {
       globals: {
         ...globals.jest,

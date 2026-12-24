@@ -1,13 +1,13 @@
-import type {Key} from "react-aria-components";
+import type { Key } from 'react-aria-components';
 
-import {useState} from "react";
+import { useState } from 'react';
 
-import {AlertDialog} from "@/components/alert-dialog";
-import {Button} from "@/components/button";
-import {Drawer} from "@/components/drawer";
-import {Dropdown} from "@/components/dropdown";
-import {Label} from "@/components/label";
-import {Modal} from "@/components/modal";
+import { AlertDialog } from '@/components/alert-dialog';
+import { Button } from '@/components/button';
+import { Drawer } from '@/components/drawer';
+import { Dropdown } from '@/components/dropdown';
+import { Label } from '@/components/label';
+import { Modal } from '@/components/modal';
 
 export type DropdownFixtureProps = {
   defaultOpen?: boolean;
@@ -30,7 +30,7 @@ export const NarrowViewportDropdownFixture = () => (
           >
             <circle cx="8" cy="8" r="6" />
           </svg>
-          <Label style={{minWidth: "16rem"}}>System theme</Label>
+          <Label style={{ minWidth: '16rem' }}>System theme</Label>
         </Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown.Popover>
@@ -157,7 +157,9 @@ export const DropdownToAlertDialogFixture = () => {
           <AlertDialog.Container>
             <AlertDialog.Dialog>
               <AlertDialog.Header>
-                <AlertDialog.Heading>Delete project permanently?</AlertDialog.Heading>
+                <AlertDialog.Heading>
+                  Delete project permanently?
+                </AlertDialog.Heading>
               </AlertDialog.Header>
               <AlertDialog.Body>
                 <p>This action cannot be undone.</p>

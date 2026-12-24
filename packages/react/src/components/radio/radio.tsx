@@ -1,21 +1,27 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {RadioButtonRenderProps, RadioFieldRenderProps} from "react-aria-components/RadioGroup";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type {
+  RadioButtonRenderProps,
+  RadioFieldRenderProps,
+} from 'react-aria-components/RadioGroup';
 
-import {radioVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {LabelContext} from "react-aria-components/Label";
+import { radioVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { LabelContext } from 'react-aria-components/Label';
 import {
   RadioButton as RadioButtonPrimitive,
   RadioField as RadioFieldPrimitive,
-} from "react-aria-components/RadioGroup";
+} from 'react-aria-components/RadioGroup';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
-const LABEL_SPAN_CONTEXT = {elementType: "span" as const};
+const LABEL_SPAN_CONTEXT = { elementType: 'span' as const };
 
 interface RadioContext {
   slots?: ReturnType<typeof radioVariants>;
@@ -27,12 +33,14 @@ const RadioContext = createContext<RadioContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Radio (Field) — React Aria `RadioField`.
  * -----------------------------------------------------------------------------------------------*/
-interface RadioRootProps extends ComponentPropsWithRef<typeof RadioFieldPrimitive> {
+interface RadioRootProps extends ComponentPropsWithRef<
+  typeof RadioFieldPrimitive
+> {
   /** The name of the radio button, used when submitting an HTML form. */
   name?: string;
 }
 
-const RadioRoot = ({children, className, ...props}: RadioRootProps) => {
+const RadioRoot = ({ children, className, ...props }: RadioRootProps) => {
   const slots = React.useMemo(() => radioVariants(), []);
 
   return (
@@ -42,24 +50,26 @@ const RadioRoot = ({children, className, ...props}: RadioRootProps) => {
       className={useResolvedClassName(className, slots.base())}
     >
       {(state) => (
-        <RadioContext value={{slots, state}}>
-          {typeof children === "function" ? children(state) : children}
+        <RadioContext value={{ slots, state }}>
+          {typeof children === 'function' ? children(state) : children}
         </RadioContext>
       )}
     </RadioFieldPrimitive>
   );
 };
 
-RadioRoot.displayName = "KhulnasoftUI.Radio";
+RadioRoot.displayName = 'KhulnasoftUI.Radio';
 
 /* -------------------------------------------------------------------------------------------------
  * Radio.Content — the clickable `RadioButton` label wrapping the control + `Label`.
  * Keep `Description`/`FieldError` as siblings of `Radio.Content`.
  * -----------------------------------------------------------------------------------------------*/
-interface RadioContentProps extends ComponentPropsWithRef<typeof RadioButtonPrimitive> {}
+interface RadioContentProps extends ComponentPropsWithRef<
+  typeof RadioButtonPrimitive
+> {}
 
-const RadioContent = ({children, className, ...props}: RadioContentProps) => {
-  const {slots} = use(RadioContext);
+const RadioContent = ({ children, className, ...props }: RadioContentProps) => {
+  const { slots } = use(RadioContext);
 
   return (
     <RadioButtonPrimitive
@@ -69,30 +79,31 @@ const RadioContent = ({children, className, ...props}: RadioContentProps) => {
     >
       {(state) => (
         <LabelContext value={LABEL_SPAN_CONTEXT}>
-          {typeof children === "function" ? children(state) : children}
+          {typeof children === 'function' ? children(state) : children}
         </LabelContext>
       )}
     </RadioButtonPrimitive>
   );
 };
 
-RadioContent.displayName = "KhulnasoftUI.Radio.Content";
+RadioContent.displayName = 'KhulnasoftUI.Radio.Content';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface RadioControlProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const RadioControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const RadioControl = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: RadioControlProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof RadioControlProps<E>>) => {
-  const {slots} = use(RadioContext);
+}: RadioControlProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof RadioControlProps<E>>) => {
+  const { slots } = use(RadioContext);
 
   return (
     <dom.span
@@ -105,26 +116,29 @@ const RadioControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-RadioControl.displayName = "KhulnasoftUI.Radio.Control";
+RadioControl.displayName = 'KhulnasoftUI.Radio.Control';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface RadioIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode | ((props: RadioFieldRenderProps) => ReactNode);
   className?: string;
 }
 
-const RadioIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const RadioIndicator = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: RadioIndicatorProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof RadioIndicatorProps<E>>) => {
-  const {slots, state} = use(RadioContext);
+}: RadioIndicatorProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof RadioIndicatorProps<E>>) => {
+  const { slots, state } = use(RadioContext);
 
   const content =
-    typeof children === "function" ? children(state ?? ({} as RadioFieldRenderProps)) : children;
+    typeof children === 'function'
+      ? children(state ?? ({} as RadioFieldRenderProps))
+      : children;
 
   return (
     <dom.span
@@ -138,11 +152,11 @@ const RadioIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-RadioIndicator.displayName = "KhulnasoftUI.Radio.Indicator";
+RadioIndicator.displayName = 'KhulnasoftUI.Radio.Indicator';
 
 /* ----------------------------------------------------------------------------------------------*/
 
-export {RadioRoot, RadioContent, RadioControl, RadioIndicator};
+export { RadioRoot, RadioContent, RadioControl, RadioIndicator };
 export type {
   RadioRootProps,
   RadioContentProps,

@@ -1,21 +1,21 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "tabs__root",
+  base: 'tabs__root',
 });
 
 const list = tv({
-  base: "tabs__list",
+  base: 'tabs__list',
   variants: {
     variant: {
-      primary: "tabs__list--variant-primary",
-      secondary: "tabs__list--variant-secondary",
+      primary: 'tabs__list--variant-primary',
+      secondary: 'tabs__list--variant-secondary',
     },
   },
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
   },
 });
 
@@ -25,41 +25,41 @@ const list = tv({
  * glass blur layer).
  */
 const listBackground = tv({
-  base: "tabs__list-background",
+  base: 'tabs__list-background',
 });
 
 const scrollView = tv({
-  base: "tabs__scroll-view",
+  base: 'tabs__scroll-view',
   variants: {
     variant: {
-      primary: "tabs__scroll-view--variant-primary",
-      secondary: "",
+      primary: 'tabs__scroll-view--variant-primary',
+      secondary: '',
     },
   },
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
   },
 });
 
 const scrollViewContentContainer = tv({
-  base: "tabs__scroll-view-content-container",
+  base: 'tabs__scroll-view-content-container',
   variants: {
     variant: {
-      primary: "tabs__scroll-view-content-container--variant-primary",
-      secondary: "",
+      primary: 'tabs__scroll-view-content-container--variant-primary',
+      secondary: '',
     },
   },
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
   },
 });
 
 const trigger = tv({
-  base: "tabs__trigger",
+  base: 'tabs__trigger',
   variants: {
     isDisabled: {
-      true: "disabled:element-disabled",
-      false: "",
+      true: 'disabled:element-disabled',
+      false: '',
     },
   },
   defaultVariants: {
@@ -68,11 +68,11 @@ const trigger = tv({
 });
 
 const label = tv({
-  base: "tabs__label",
+  base: 'tabs__label',
   variants: {
     isSelected: {
-      true: "tabs__label--is-selected",
-      false: "tabs__label--is-selected-false",
+      true: 'tabs__label--is-selected',
+      false: 'tabs__label--is-selected-false',
     },
   },
 });
@@ -107,26 +107,26 @@ const label = tv({
  * equivalent in the uniwind CSS parser.
  */
 const indicator = tv({
-  base: "tabs__indicator",
+  base: 'tabs__indicator',
   variants: {
     variant: {
-      primary: "tabs__indicator--variant-primary shadow-surface/25 shadow-sm",
-      secondary: "tabs__indicator--variant-secondary",
+      primary: 'tabs__indicator--variant-primary shadow-surface/25 shadow-sm',
+      secondary: 'tabs__indicator--variant-secondary',
     },
     isScrollView: {
-      true: "",
-      false: "",
+      true: '',
+      false: '',
     },
   },
   compoundVariants: [
     {
-      variant: "primary",
+      variant: 'primary',
       isScrollView: true,
-      className: "tabs__indicator--variant-primary--is-scroll-view",
+      className: 'tabs__indicator--variant-primary--is-scroll-view',
     },
   ],
   defaultVariants: {
-    variant: "primary",
+    variant: 'primary',
     isScrollView: false,
   },
 });
@@ -152,11 +152,11 @@ const indicator = tv({
  * set `isAnimatedStyleActive={false}` on `Tabs.Separator`.
  */
 const separator = tv({
-  base: "tabs__separator",
+  base: 'tabs__separator',
 });
 
 const content = tv({
-  base: "",
+  base: '',
 });
 
 export const tabsClassNames = combineStyles({
@@ -174,9 +174,9 @@ export const tabsClassNames = combineStyles({
 
 export const tabsStyleSheet = StyleSheet.create({
   listRoot: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
   triggerRoot: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import type {RefObject} from "react";
+import type { RefObject } from 'react';
 
-import {useEffect, useRef} from "react";
+import { useEffect, useRef } from 'react';
 
 export interface UseResizeObserverOptions<T extends Element> {
   /** The element to observe. */
@@ -35,17 +35,17 @@ export function useResizeObserver<T extends Element>({
 
     const handleResize = () => onResizeRef.current();
 
-    if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", handleResize);
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', handleResize);
 
-      return () => window.removeEventListener("resize", handleResize);
+      return () => window.removeEventListener('resize', handleResize);
     }
 
     const resizeObserver = new ResizeObserver((entries) => {
       if (entries.length > 0) handleResize();
     });
 
-    resizeObserver.observe(element, {box});
+    resizeObserver.observe(element, { box });
 
     return () => resizeObserver.disconnect();
   }, [ref, box]);

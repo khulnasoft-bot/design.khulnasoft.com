@@ -1,5 +1,5 @@
-import type {LayoutRectangle} from "react-native";
-import type {LayoutPosition} from "../../helpers/internal/hooks";
+import type { LayoutRectangle } from 'react-native';
+import type { LayoutPosition } from '../../helpers/internal/hooks';
 import type {
   ForceMountable,
   PositionedContentProps,
@@ -9,12 +9,12 @@ import type {
   SlottableViewProps,
   TextRef,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Select internal state
  */
-type SelectState = "idle" | "open" | "close";
+type SelectState = 'idle' | 'open' | 'close';
 
 /**
  * Select option type
@@ -31,14 +31,16 @@ type SelectOption =
  * - 'single': Only one option can be selected at a time (default)
  * - 'multiple': Multiple options can be selected simultaneously
  */
-type SelectionMode = "single" | "multiple";
+type SelectionMode = 'single' | 'multiple';
 
 /**
  * Resolves the value type based on selection mode.
  * - `'single'`  → `SelectOption`
  * - `'multiple'` → `SelectOption[]`
  */
-type SelectValueType<M extends SelectionMode> = M extends "single" ? SelectOption : SelectOption[];
+type SelectValueType<M extends SelectionMode> = M extends 'single'
+  ? SelectOption
+  : SelectOption[];
 
 /**
  * Internal wide union used by context (covers both modes).
@@ -52,7 +54,7 @@ type SelectValue = SelectOption | SelectOption[];
  * - 'full': 100% width
  * - number: Fixed width in pixels
  */
-type ContentSizing = "trigger" | "content-fit" | "full" | number;
+type ContentSizing = 'trigger' | 'content-fit' | 'full' | number;
 
 /**
  * Internal context interface for managing select state and positioning
@@ -119,7 +121,7 @@ interface IRootContext {
    * - 'dialog': Modal dialog presentation
    * @default 'popover'
    */
-  presentation: "popover" | "bottom-sheet" | "dialog";
+  presentation: 'popover' | 'bottom-sheet' | 'dialog';
 }
 
 /**
@@ -138,7 +140,7 @@ interface IRootContext {
  * <Root selectionMode="multiple" value={options} onValueChange={setOptions} />
  * ```
  */
-type RootProps<M extends SelectionMode = "single"> = SlottableViewProps & {
+type RootProps<M extends SelectionMode = 'single'> = SlottableViewProps & {
   /**
    * Whether single or multiple selection is enabled.
    * @default 'single'
@@ -186,7 +188,7 @@ type RootProps<M extends SelectionMode = "single"> = SlottableViewProps & {
    * - 'dialog': Modal dialog presentation
    * @default 'popover'
    */
-  presentation?: "popover" | "bottom-sheet" | "dialog";
+  presentation?: 'popover' | 'bottom-sheet' | 'dialog';
 };
 /**
  * Props for the Select Portal component
@@ -217,7 +219,7 @@ type OverlayProps = ForceMountable &
 /**
  * Props for the Select Trigger component
  */
-type TriggerProps = Omit<SlottablePressableProps, "disabled"> & {
+type TriggerProps = Omit<SlottablePressableProps, 'disabled'> & {
   isDisabled?: boolean;
 };
 
@@ -284,7 +286,7 @@ type ItemProps = SlottablePressableProps & {
 /**
  * Props for the Select Item Label component
  */
-type ItemLabelProps = Omit<SlottableTextProps, "children">;
+type ItemLabelProps = Omit<SlottableTextProps, 'children'>;
 
 /**
  * Props for the Select Item Indicator component

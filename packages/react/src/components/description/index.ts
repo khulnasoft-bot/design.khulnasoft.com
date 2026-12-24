@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {DescriptionRoot} from "./description";
+import { DescriptionRoot } from './description';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type Description = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {DescriptionRoot};
+export { DescriptionRoot };
 
-export type {DescriptionRootProps, DescriptionRootProps as DescriptionProps} from "./description";
+export type {
+  DescriptionRootProps,
+  DescriptionRootProps as DescriptionProps,
+} from './description';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {descriptionVariants} from "@khulnasoft/styles";
+export { descriptionVariants } from '@khulnasoft/styles';
 
-export type {DescriptionVariants} from "@khulnasoft/styles";
+export type { DescriptionVariants } from '@khulnasoft/styles';

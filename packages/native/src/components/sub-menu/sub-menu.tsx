@@ -7,31 +7,43 @@ import {
   type FC,
   type PropsWithChildren,
   type ReactNode,
-} from "react";
+} from 'react';
 import {
   StyleSheet,
   type LayoutChangeEvent,
   type PressableStateCallbackType,
   type StyleProp,
   type ViewStyle,
-} from "react-native";
-import Animated, {useAnimatedStyle, withTiming} from "react-native-reanimated";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {ChevronRightIcon, ThemeBackground} from "../../helpers/internal/components";
-import {AnimationSettingsProvider, useAnimationSettings} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {useRootContext as useMenu} from "../../primitives/menu";
-import * as SubMenuPrimitives from "../../primitives/sub-menu";
-import type * as SubMenuPrimitivesTypes from "../../primitives/sub-menu/sub-menu.types";
+} from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  withTiming,
+} from 'react-native-reanimated';
+import { useThemeColor } from '../../helpers/external/hooks';
+import {
+  ChevronRightIcon,
+  ThemeBackground,
+} from '../../helpers/internal/components';
+import {
+  AnimationSettingsProvider,
+  useAnimationSettings,
+} from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { useRootContext as useMenu } from '../../primitives/menu';
+import * as SubMenuPrimitives from '../../primitives/sub-menu';
+import type * as SubMenuPrimitivesTypes from '../../primitives/sub-menu/sub-menu.types';
 import {
   SubMenuAnimationProvider,
   useRootContentContainerAnimation,
   useSubMenuAnimation,
   useSubMenuRootAnimation,
   useSubMenuTriggerIndicatorAnimation,
-} from "./sub-menu.animation";
-import {DEFAULT_INDICATOR_ICON_SIZE, DISPLAY_NAME} from "./sub-menu.constants";
-import {subMenuClassNames, subMenuStyleSheet} from "./sub-menu.styles";
+} from './sub-menu.animation';
+import {
+  DEFAULT_INDICATOR_ICON_SIZE,
+  DISPLAY_NAME,
+} from './sub-menu.constants';
+import { subMenuClassNames, subMenuStyleSheet } from './sub-menu.styles';
 import type {
   SubMenuBackgroundProps,
   SubMenuContentProps,
@@ -39,17 +51,22 @@ import type {
   SubMenuRootProps,
   SubMenuTriggerIndicatorProps,
   SubMenuTriggerProps,
-} from "./sub-menu.types";
+} from './sub-menu.types';
 
 // --------------------------------------------------
 
-const AnimatedContent = Animated.createAnimatedComponent(SubMenuPrimitives.Content);
+const AnimatedContent = Animated.createAnimatedComponent(
+  SubMenuPrimitives.Content,
+);
 
 const useSubMenu = SubMenuPrimitives.useSubMenuContext;
 
 // --------------------------------------------------
 
-const SubMenuRoot = forwardRef<SubMenuPrimitivesTypes.RootRef, SubMenuRootProps>(
+const SubMenuRoot = forwardRef<
+  SubMenuPrimitivesTypes.RootRef,
+  SubMenuRootProps
+>(
   (
     {
       children,
@@ -63,10 +80,10 @@ const SubMenuRoot = forwardRef<SubMenuPrimitivesTypes.RootRef, SubMenuRootProps>
     },
     ref,
   ) => {
-    const {presentation} = useMenu();
+    const { presentation } = useMenu();
 
     if (__DEV__) {
-      if (presentation === "bottom-sheet") {
+      if (presentation === 'bottom-sheet') {
         throw new Error(
           'SubMenu cannot be used inside a Menu with presentation="bottom-sheet". Use presentation="popover" instead.',
         );
@@ -74,11 +91,15 @@ const SubMenuRoot = forwardRef<SubMenuPrimitivesTypes.RootRef, SubMenuRootProps>
     }
 
     const animationSettingsContext = useAnimationSettings();
-    const {isAllAnimationsDisabled, triggerHeight, contentHeight, contentPaddingTop} =
-      useSubMenuRootAnimation({animation});
+    const {
+      isAllAnimationsDisabled,
+      triggerHeight,
+      contentHeight,
+      contentPaddingTop,
+    } = useSubMenuRootAnimation({ animation });
 
     const animationContextValue = useMemo(
-      () => ({triggerHeight, contentHeight, contentPaddingTop}),
+      () => ({ triggerHeight, contentHeight, contentPaddingTop }),
       [triggerHeight, contentHeight, contentPaddingTop],
     );
 
@@ -127,10 +148,12 @@ const SubMenuRoot = forwardRef<SubMenuPrimitivesTypes.RootRef, SubMenuRootProps>
  * read differently from its sibling menu items.
  */
 const SubMenuBackground = forwardRef<ViewRef, SubMenuBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const backgroundClassName = subMenuClassNames.background({className});
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = subMenuClassNames.background({ className });
 
-    return <ThemeBackground ref={ref} className={backgroundClassName} {...props} />;
+    return (
+      <ThemeBackground ref={ref} className={backgroundClassName} {...props} />
+    );
   },
 );
 
@@ -143,14 +166,14 @@ const RootContentContainer: FC<
     className?: string;
     style?: StyleProp<ViewStyle>;
   }>
-> = ({children, animation, background, className}) => {
+> = ({ children, animation, background, className }) => {
   const [isMounted, setIsMounted] = useState(false);
-  const {isOpen, onOpenChange, nativeID} = useSubMenu();
-  const {openSubMenuId, openSubMenu, closeSubMenu} = useMenu();
-  const {rOuterContainerStyle, rInnerContentStyle, backgroundExiting} =
-    useRootContentContainerAnimation({animation});
+  const { isOpen, onOpenChange, nativeID } = useSubMenu();
+  const { openSubMenuId, openSubMenu, closeSubMenu } = useMenu();
+  const { rOuterContainerStyle, rInnerContentStyle, backgroundExiting } =
+    useRootContentContainerAnimation({ animation });
 
-  const rootClassName = subMenuClassNames.root({isOpen, className});
+  const rootClassName = subMenuClassNames.root({ isOpen, className });
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -191,14 +214,20 @@ const RootContentContainer: FC<
   const backgroundElement =
     background === undefined
       ? isOpen && (
-          <Animated.View exiting={backgroundExiting} style={StyleSheet.absoluteFill}>
+          <Animated.View
+            exiting={backgroundExiting}
+            style={StyleSheet.absoluteFill}
+          >
             <SubMenuBackground />
           </Animated.View>
         )
       : background;
 
   return (
-    <Animated.View className={isOpen ? "z-50" : "z-40"} style={rOuterContainerStyle}>
+    <Animated.View
+      className={isOpen ? 'z-50' : 'z-40'}
+      style={rOuterContainerStyle}
+    >
       {isMounted ? (
         <Animated.View className={rootClassName} style={rInnerContentStyle}>
           {backgroundElement}
@@ -213,13 +242,27 @@ const RootContentContainer: FC<
 
 // --------------------------------------------------
 
-const SubMenuTrigger = forwardRef<SubMenuPrimitivesTypes.TriggerRef, SubMenuTriggerProps>(
-  ({children, className, style, onLayout: onLayoutProp, isDisabled = false, ...props}, ref) => {
-    const {triggerHeight} = useSubMenuAnimation();
-    const {openSubMenuId} = useMenu();
+const SubMenuTrigger = forwardRef<
+  SubMenuPrimitivesTypes.TriggerRef,
+  SubMenuTriggerProps
+>(
+  (
+    {
+      children,
+      className,
+      style,
+      onLayout: onLayoutProp,
+      isDisabled = false,
+      ...props
+    },
+    ref,
+  ) => {
+    const { triggerHeight } = useSubMenuAnimation();
+    const { openSubMenuId } = useMenu();
     const subMenuContext = useSubMenu();
 
-    const isOtherSubMenuOpen = openSubMenuId !== null && openSubMenuId !== subMenuContext.nativeID;
+    const isOtherSubMenuOpen =
+      openSubMenuId !== null && openSubMenuId !== subMenuContext.nativeID;
 
     const triggerClassName = subMenuClassNames.trigger({
       className,
@@ -240,7 +283,7 @@ const SubMenuTrigger = forwardRef<SubMenuPrimitivesTypes.TriggerRef, SubMenuTrig
         ref={ref}
         className={triggerClassName}
         style={
-          typeof style === "function"
+          typeof style === 'function'
             ? (state) => [subMenuStyleSheet.borderCurve, style(state)]
             : [subMenuStyleSheet.borderCurve, style]
         }
@@ -256,36 +299,59 @@ const SubMenuTrigger = forwardRef<SubMenuPrimitivesTypes.TriggerRef, SubMenuTrig
 
 // --------------------------------------------------
 
-const SubMenuTriggerIndicator = forwardRef<ViewRef, SubMenuTriggerIndicatorProps>(
+const SubMenuTriggerIndicator = forwardRef<
+  ViewRef,
+  SubMenuTriggerIndicatorProps
+>(
   (
-    {children, className, iconProps, animation, isAnimatedStyleActive = true, style, ...restProps},
+    {
+      children,
+      className,
+      iconProps,
+      animation,
+      isAnimatedStyleActive = true,
+      style,
+      ...restProps
+    },
     ref,
   ) => {
-    const {isOpen} = useSubMenu();
+    const { isOpen } = useSubMenu();
 
-    const themeColorMuted = useThemeColor("muted");
+    const themeColorMuted = useThemeColor('muted');
 
     const indicatorClassName = subMenuClassNames.triggerIndicator({
       className,
     });
 
-    const {rContainerStyle} = useSubMenuTriggerIndicatorAnimation({
+    const { rContainerStyle } = useSubMenuTriggerIndicatorAnimation({
       animation,
       isOpen,
     });
 
-    const indicatorStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const indicatorStyle = isAnimatedStyleActive
+      ? [rContainerStyle, style]
+      : style;
 
     if (children) {
       return (
-        <Animated.View ref={ref} className={indicatorClassName} style={style} {...restProps}>
+        <Animated.View
+          ref={ref}
+          className={indicatorClassName}
+          style={style}
+          {...restProps}
+        >
           {children}
         </Animated.View>
       );
     }
 
     return (
-      <Animated.View ref={ref} className={indicatorClassName} style={indicatorStyle} {...restProps}>
+      <Animated.View
+        ref={ref}
+        className={indicatorClassName}
+        style={indicatorStyle}
+        {...restProps}
+      >
         <ChevronRightIcon
           size={iconProps?.size ?? DEFAULT_INDICATOR_ICON_SIZE}
           color={iconProps?.color ?? themeColorMuted}
@@ -297,46 +363,51 @@ const SubMenuTriggerIndicator = forwardRef<ViewRef, SubMenuTriggerIndicatorProps
 
 // --------------------------------------------------
 
-const SubMenuContent = forwardRef<SubMenuPrimitivesTypes.ContentRef, SubMenuContentProps>(
-  ({children, className, style, onLayout: onLayoutProp, ...props}, ref) => {
-    const {isOpen} = useSubMenu();
+const SubMenuContent = forwardRef<
+  SubMenuPrimitivesTypes.ContentRef,
+  SubMenuContentProps
+>(({ children, className, style, onLayout: onLayoutProp, ...props }, ref) => {
+  const { isOpen } = useSubMenu();
 
-    const contentClassName = subMenuClassNames.content({className});
+  const contentClassName = subMenuClassNames.content({ className });
 
-    const {triggerHeight, contentHeight, contentPaddingTop} = useSubMenuAnimation();
+  const { triggerHeight, contentHeight, contentPaddingTop } =
+    useSubMenuAnimation();
 
-    const rContainerStyle = useAnimatedStyle(() => ({
-      top: triggerHeight.get() + contentPaddingTop.get(),
-      opacity: withTiming(isOpen ? 1 : 0, {duration: 150}),
-    }));
+  const rContainerStyle = useAnimatedStyle(() => ({
+    top: triggerHeight.get() + contentPaddingTop.get(),
+    opacity: withTiming(isOpen ? 1 : 0, { duration: 150 }),
+  }));
 
-    const handleLayout = useCallback(
-      (event: LayoutChangeEvent) => {
-        contentHeight.value = event.nativeEvent.layout.height;
-        onLayoutProp?.(event);
-      },
-      [contentHeight, onLayoutProp],
-    );
+  const handleLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      contentHeight.value = event.nativeEvent.layout.height;
+      onLayoutProp?.(event);
+    },
+    [contentHeight, onLayoutProp],
+  );
 
-    return (
-      <AnimatedContent
-        ref={ref}
-        className={contentClassName}
-        style={
-          typeof style === "function"
-            ? (state: PressableStateCallbackType) => [rContainerStyle, style(state)]
-            : [rContainerStyle, style]
-        }
-        pointerEvents={isOpen ? "auto" : "none"}
-        onLayout={handleLayout}
-        forceMount
-        {...props}
-      >
-        {children}
-      </AnimatedContent>
-    );
-  },
-);
+  return (
+    <AnimatedContent
+      ref={ref}
+      className={contentClassName}
+      style={
+        typeof style === 'function'
+          ? (state: PressableStateCallbackType) => [
+              rContainerStyle,
+              style(state),
+            ]
+          : [rContainerStyle, style]
+      }
+      pointerEvents={isOpen ? 'auto' : 'none'}
+      onLayout={handleLayout}
+      forceMount
+      {...props}
+    >
+      {children}
+    </AnimatedContent>
+  );
+});
 
 // --------------------------------------------------
 
@@ -377,5 +448,5 @@ const SubMenu = Object.assign(SubMenuRoot, {
   Content: SubMenuContent,
 });
 
-export {useSubMenu, useSubMenuAnimation};
+export { useSubMenu, useSubMenuAnimation };
 export default SubMenu;

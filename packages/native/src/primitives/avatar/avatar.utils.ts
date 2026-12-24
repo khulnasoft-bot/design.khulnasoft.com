@@ -1,4 +1,4 @@
-import type {ImageSourcePropType} from "react-native";
+import type { ImageSourcePropType } from 'react-native';
 
 type ImageSourceArray = Extract<ImageSourcePropType, readonly unknown[]>;
 
@@ -6,7 +6,9 @@ type ImageSourceArray = Extract<ImageSourcePropType, readonly unknown[]>;
  * Narrows an image source to its array form. `Array.isArray` does not narrow
  * the readonly array used by the Strict TypeScript API (React Native 0.87+).
  */
-function isImageSourceArray(source: ImageSourcePropType): source is ImageSourceArray {
+function isImageSourceArray(
+  source: ImageSourcePropType,
+): source is ImageSourceArray {
   return Array.isArray(source);
 }
 
@@ -35,7 +37,7 @@ export function isValidSource(source?: ImageSourcePropType) {
     return false;
   }
   // Using require() for the source returns a number
-  if (typeof source === "number") {
+  if (typeof source === 'number') {
     return true;
   }
 
@@ -81,12 +83,12 @@ export function isSameSource(
   }
 
   // Both are numbers (require() statements)
-  if (typeof source1 === "number" && typeof source2 === "number") {
+  if (typeof source1 === 'number' && typeof source2 === 'number') {
     return source1 === source2;
   }
 
   // One is a number, the other is not
-  if (typeof source1 === "number" || typeof source2 === "number") {
+  if (typeof source1 === 'number' || typeof source2 === 'number') {
     return false;
   }
 

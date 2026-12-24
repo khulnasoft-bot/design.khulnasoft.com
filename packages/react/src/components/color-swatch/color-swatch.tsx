@@ -1,22 +1,33 @@
-"use client";
+'use client';
 
-import type {ColorSwatchVariants} from "@khulnasoft/styles";
-import type {CSSProperties, ComponentPropsWithRef} from "react";
+import type { ColorSwatchVariants } from '@khulnasoft/styles';
+import type { CSSProperties, ComponentPropsWithRef } from 'react';
 
-import {colorSwatchVariants} from "@khulnasoft/styles";
-import {useMemo} from "react";
-import {ColorSwatch as ColorSwatchPrimitive} from "react-aria-components/ColorSwatch";
+import { colorSwatchVariants } from '@khulnasoft/styles';
+import { useMemo } from 'react';
+import { ColorSwatch as ColorSwatchPrimitive } from 'react-aria-components/ColorSwatch';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSwatch Root
  * -----------------------------------------------------------------------------------------------*/
 interface ColorSwatchRootProps
-  extends ComponentPropsWithRef<typeof ColorSwatchPrimitive>, ColorSwatchVariants {}
+  extends
+    ComponentPropsWithRef<typeof ColorSwatchPrimitive>,
+    ColorSwatchVariants {}
 
-const ColorSwatchRoot = ({className, shape, size, style, ...props}: ColorSwatchRootProps) => {
-  const styles = useMemo(() => colorSwatchVariants({shape, size}), [shape, size]);
+const ColorSwatchRoot = ({
+  className,
+  shape,
+  size,
+  style,
+  ...props
+}: ColorSwatchRootProps) => {
+  const styles = useMemo(
+    () => colorSwatchVariants({ shape, size }),
+    [shape, size],
+  );
   const resolvedClassName = useResolvedClassName(className, styles);
 
   return (
@@ -25,10 +36,11 @@ const ColorSwatchRoot = ({className, shape, size, style, ...props}: ColorSwatchR
       className={resolvedClassName}
       data-slot="color-swatch"
       style={(renderProps) => {
-        const userStyle = typeof style === "function" ? style(renderProps) : style;
+        const userStyle =
+          typeof style === 'function' ? style(renderProps) : style;
 
         return {
-          "--color-swatch-current": renderProps.color.toString("css"),
+          '--color-swatch-current': renderProps.color.toString('css'),
           ...userStyle,
         } as CSSProperties;
       }}
@@ -36,11 +48,11 @@ const ColorSwatchRoot = ({className, shape, size, style, ...props}: ColorSwatchR
   );
 };
 
-ColorSwatchRoot.displayName = "KhulnasoftUI.ColorSwatch";
+ColorSwatchRoot.displayName = 'KhulnasoftUI.ColorSwatch';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ColorSwatchRoot};
+export { ColorSwatchRoot };
 
-export type {ColorSwatchRootProps};
+export type { ColorSwatchRootProps };

@@ -1,38 +1,42 @@
-import {render} from "@khulnasoft/testing/browser";
-import {page} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { page } from 'vitest/browser';
 
-import {Skeleton} from "@/components/skeleton";
+import { Skeleton } from '@/components/skeleton';
 
 // The shimmer lives in CSS; Vite Tailwind compiles `@/styles.css`.
-import "@/styles.css";
+import '@/styles.css';
 
-type Direction = "ltr" | "rtl";
-type Pseudo = "::after" | "::before";
+type Direction = 'ltr' | 'rtl';
+type Pseudo = '::after' | '::before';
 
 const WIDTH = 160;
 
-const ShimmerSkeleton = ({dir}: {dir: Direction}) => (
+const ShimmerSkeleton = ({ dir }: { dir: Direction }) => (
   <div dir={dir}>
     <Skeleton
       animationType="shimmer"
       className="h-4"
       data-testid="skeleton"
-      style={{width: WIDTH}}
+      style={{ width: WIDTH }}
     />
   </div>
 );
 
 // One shared shimmer on the parent passes over every child skeleton.
-const ShimmerGroup = ({dir}: {dir: Direction}) => (
+const ShimmerGroup = ({ dir }: { dir: Direction }) => (
   <div dir={dir}>
-    <Skeleton animationType="shimmer" data-testid="skeleton" style={{width: WIDTH}}>
+    <Skeleton
+      animationType="shimmer"
+      data-testid="skeleton"
+      style={{ width: WIDTH }}
+    >
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-1/2" />
     </Skeleton>
   </div>
 );
 
-const skeletonOf = () => page.getByTestId("skeleton").element() as HTMLElement;
+const skeletonOf = () => page.getByTestId('skeleton').element() as HTMLElement;
 
 /**
  * Pauses the shimmer at `progress` (0–1) of one iteration and returns the pseudo-element's
@@ -55,38 +59,42 @@ const offsetAt = (pseudo: Pseudo, progress: number) => {
   shimmer.currentTime = Math.min(progress * duration, duration - 1);
 
   const style = getComputedStyle(host, pseudo);
-  const [translateX = "0px"] = style.translate.split(" ");
-  const translate = translateX.endsWith("%")
+  const [translateX = '0px'] = style.translate.split(' ');
+  const translate = translateX.endsWith('%')
     ? (Number.parseFloat(translateX) / 100) * WIDTH
     : Number.parseFloat(translateX);
-  const transform = style.transform === "none" ? 0 : new DOMMatrix(style.transform).m41;
+  const transform =
+    style.transform === 'none' ? 0 : new DOMMatrix(style.transform).m41;
 
   return (translate + transform) / WIDTH;
 };
 
-describe("Skeleton (browser)", () => {
+describe('Skeleton (browser)', () => {
   // The shimmer enters at inline-start and leaves past inline-end, so RTL mirrors the sweep.
-  describe("shimmer direction", () => {
+  describe('shimmer direction', () => {
     it.each([
-      ["LTR", "ltr", -1, 1],
-      ["RTL", "rtl", 1, -1],
-    ] as const)("renders the shimmer toward inline-end in %s", async (_, dir, start, end) => {
-      await render(<ShimmerSkeleton dir={dir} />);
-
-      expect(offsetAt("::after", 0)).toBeCloseTo(start, 1);
-      expect(offsetAt("::after", 1)).toBeCloseTo(end, 1);
-    });
-
-    it.each([
-      ["LTR", "ltr", -1, 1],
-      ["RTL", "rtl", 1, -1],
+      ['LTR', 'ltr', -1, 1],
+      ['RTL', 'rtl', 1, -1],
     ] as const)(
-      "renders the shared group shimmer toward inline-end in %s",
+      'renders the shimmer toward inline-end in %s',
+      async (_, dir, start, end) => {
+        await render(<ShimmerSkeleton dir={dir} />);
+
+        expect(offsetAt('::after', 0)).toBeCloseTo(start, 1);
+        expect(offsetAt('::after', 1)).toBeCloseTo(end, 1);
+      },
+    );
+
+    it.each([
+      ['LTR', 'ltr', -1, 1],
+      ['RTL', 'rtl', 1, -1],
+    ] as const)(
+      'renders the shared group shimmer toward inline-end in %s',
       async (_, dir, start, end) => {
         await render(<ShimmerGroup dir={dir} />);
 
-        expect(offsetAt("::before", 0)).toBeCloseTo(start, 1);
-        expect(offsetAt("::before", 1)).toBeCloseTo(end, 1);
+        expect(offsetAt('::before', 0)).toBeCloseTo(start, 1);
+        expect(offsetAt('::before', 1)).toBeCloseTo(end, 1);
       },
     );
   });

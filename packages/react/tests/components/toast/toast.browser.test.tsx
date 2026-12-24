@@ -1,7 +1,7 @@
-import {render} from "@khulnasoft/testing/browser";
-import {page} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { page } from 'vitest/browser';
 
-import {Toast, ToastQueue} from "@/components/toast";
+import { Toast, ToastQueue } from '@/components/toast';
 
 const renderToastBrowser = () => {
   const queue = new ToastQueue();
@@ -10,7 +10,9 @@ const renderToastBrowser = () => {
     <>
       <button
         type="button"
-        onClick={() => queue.add({description: "Done", title: "Saved"}, {timeout: 0})}
+        onClick={() =>
+          queue.add({ description: 'Done', title: 'Saved' }, { timeout: 0 })
+        }
       >
         Show toast
       </button>
@@ -19,19 +21,19 @@ const renderToastBrowser = () => {
   );
 };
 
-describe("Toast (browser)", () => {
-  it("shows a toast in the region and dismisses it via Close", async () => {
+describe('Toast (browser)', () => {
+  it('shows a toast in the region and dismisses it via Close', async () => {
     await renderToastBrowser();
 
-    await page.getByRole("button", {name: "Show toast"}).click();
+    await page.getByRole('button', { name: 'Show toast' }).click();
 
-    const toast = page.getByRole("alertdialog");
+    const toast = page.getByRole('alertdialog');
 
     await expect.element(toast).toBeInTheDocument();
-    await expect.element(page.getByRole("region")).toBeInTheDocument();
-    await expect.element(page.getByText("Saved")).toBeInTheDocument();
+    await expect.element(page.getByRole('region')).toBeInTheDocument();
+    await expect.element(page.getByText('Saved')).toBeInTheDocument();
 
-    await page.getByRole("button", {name: "Close"}).click();
+    await page.getByRole('button', { name: 'Close' }).click();
 
     await expect.element(toast).not.toBeInTheDocument();
   });

@@ -1,18 +1,18 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {Label} from "@/components/label";
-import {Slider} from "@/components/slider";
+import { Label } from '@/components/label';
+import { Slider } from '@/components/slider';
 
 export function SliderIndicatorsFixture({
   marks = [0, 25, 50, 75, 100],
   ...props
-}: ComponentProps<typeof Slider> & {marks?: number[]}) {
+}: ComponentProps<typeof Slider> & { marks?: number[] }) {
   return (
     <Slider defaultValue={50} step={25} {...props}>
       <Label>Volume</Label>
       <Slider.Output />
       <Slider.Track>
-        {({state}) => (
+        {({ state }) => (
           <>
             <Slider.Steps />
             <Slider.Fill />

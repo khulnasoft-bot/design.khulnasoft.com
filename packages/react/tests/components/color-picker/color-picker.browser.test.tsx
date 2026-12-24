@@ -1,12 +1,15 @@
-import {render} from "@khulnasoft/testing/browser";
-import {page, userEvent} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { page, userEvent } from 'vitest/browser';
 
-import {ColorPicker} from "@/components/color-picker";
-import {Label} from "@/components/label";
+import { ColorPicker } from '@/components/color-picker';
+import { Label } from '@/components/label';
 
-import {animatedProperties, stretchAnimation} from "../../helpers/overlay-motion";
+import {
+  animatedProperties,
+  stretchAnimation,
+} from '../../helpers/overlay-motion';
 
-import "@/styles.css";
+import '@/styles.css';
 
 const renderColorPicker = () =>
   render(
@@ -20,39 +23,45 @@ const renderColorPicker = () =>
     </ColorPicker>,
   );
 
-describe("ColorPicker (browser)", () => {
-  it("opens with an opacity and transform only animation", async () => {
+describe('ColorPicker (browser)', () => {
+  it('opens with an opacity and transform only animation', async () => {
     stretchAnimation('.color-picker__popover[data-entering="true"]');
     await renderColorPicker();
-    await page.getByRole("button", {name: /Pick a color/}).click();
-    await expect.element(page.getByRole("dialog")).toBeInTheDocument();
+    await page.getByRole('button', { name: /Pick a color/ }).click();
+    await expect.element(page.getByRole('dialog')).toBeInTheDocument();
 
-    const popover = document.querySelector<HTMLElement>(".color-picker__popover")!;
-    const {animation, properties} = animatedProperties(popover);
+    const popover = document.querySelector<HTMLElement>(
+      '.color-picker__popover',
+    )!;
+    const { animation, properties } = animatedProperties(popover);
 
     expect(animation?.animationName).toMatch(/^khulnasoftui-overlay-enter-95/);
-    expect(properties).toEqual(["opacity", "transform"]);
+    expect(properties).toEqual(['opacity', 'transform']);
   });
 
-  it("closes with an opacity and transform animation", async () => {
+  it('closes with an opacity and transform animation', async () => {
     stretchAnimation('.color-picker__popover[data-exiting="true"]');
     await renderColorPicker();
-    await page.getByRole("button", {name: /Pick a color/}).click();
-    await expect.element(page.getByRole("dialog")).toBeInTheDocument();
+    await page.getByRole('button', { name: /Pick a color/ }).click();
+    await expect.element(page.getByRole('dialog')).toBeInTheDocument();
 
-    const openPopover = document.querySelector<HTMLElement>(".color-picker__popover")!;
+    const openPopover = document.querySelector<HTMLElement>(
+      '.color-picker__popover',
+    )!;
 
     await expect.poll(() => openPopover.getAnimations().length).toBe(0);
-    await userEvent.keyboard("{Escape}");
+    await userEvent.keyboard('{Escape}');
 
-    const popover = document.querySelector<HTMLElement>(".color-picker__popover")!;
+    const popover = document.querySelector<HTMLElement>(
+      '.color-picker__popover',
+    )!;
 
-    expect(popover).toHaveAttribute("data-exiting", "true");
+    expect(popover).toHaveAttribute('data-exiting', 'true');
 
-    const {animation, properties} = animatedProperties(popover);
+    const { animation, properties } = animatedProperties(popover);
 
-    expect(animation?.animationName).toBe("khulnasoftui-overlay-exit");
-    expect(getComputedStyle(popover).animationFillMode).toBe("none");
-    expect(properties).toEqual(["opacity", "transform"]);
+    expect(animation?.animationName).toBe('khulnasoftui-overlay-exit');
+    expect(getComputedStyle(popover).animationFillMode).toBe('none');
+    expect(properties).toEqual(['opacity', 'transform']);
   });
 });

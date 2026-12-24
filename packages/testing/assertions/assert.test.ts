@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  AssertionError,
-  assert,
-  assertDefined,
-  invariant,
-} from './assert.js';
+import { AssertionError, assert, assertDefined, invariant } from './assert.js';
 
 describe('assertions', () => {
   it('accepts valid conditions', () => {

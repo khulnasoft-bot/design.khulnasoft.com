@@ -1,24 +1,26 @@
 #!/usr/bin/env node
 /* eslint-disable no-console */
-import path from "path";
-import {fileURLToPath} from "url";
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-import fs from "fs-extra";
+import fs from 'fs-extra';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "..");
+const rootDir = path.resolve(__dirname, '..');
 
 async function addComponent(componentName) {
   if (!componentName) {
-    console.error("❌ Please provide a component name");
-    console.log("Usage: node scripts/add-component.mjs <component-name>");
+    console.error('❌ Please provide a component name');
+    console.log('Usage: node scripts/add-component.mjs <component-name>');
     process.exit(1);
   }
 
   // Convert to kebab-case if needed
-  const kebabName = componentName.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  const kebabName = componentName
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .toLowerCase();
 
-  const componentDir = path.join(rootDir, "src/components", kebabName);
+  const componentDir = path.join(rootDir, 'src/components', kebabName);
 
   if (await fs.pathExists(componentDir)) {
     console.error(`❌ Component "${kebabName}" already exists`);
@@ -125,17 +127,26 @@ export {${componentName}Variants, type ${componentName}VariantProps} from "./${k
 `;
 
   // Write files
-  await fs.writeFile(path.join(componentDir, `${kebabName}.tsx`), componentContent);
-  await fs.writeFile(path.join(componentDir, `${kebabName}.styles.ts`), stylesContent);
-  await fs.writeFile(path.join(componentDir, `${kebabName}.stories.tsx`), storiesContent);
-  await fs.writeFile(path.join(componentDir, "index.ts"), indexContent);
+  await fs.writeFile(
+    path.join(componentDir, `${kebabName}.tsx`),
+    componentContent,
+  );
+  await fs.writeFile(
+    path.join(componentDir, `${kebabName}.styles.ts`),
+    stylesContent,
+  );
+  await fs.writeFile(
+    path.join(componentDir, `${kebabName}.stories.tsx`),
+    storiesContent,
+  );
+  await fs.writeFile(path.join(componentDir, 'index.ts'), indexContent);
 
   // Update components index
-  const componentsIndexPath = path.join(rootDir, "src/components/index.ts");
-  const componentsIndex = await fs.readFile(componentsIndexPath, "utf-8");
+  const componentsIndexPath = path.join(rootDir, 'src/components/index.ts');
+  const componentsIndex = await fs.readFile(componentsIndexPath, 'utf-8');
 
   // Find the right place to insert (alphabetically)
-  const lines = componentsIndex.split("\n");
+  const lines = componentsIndex.split('\n');
   const exportLine = `export * from "./${kebabName}";`;
 
   let inserted = false;
@@ -150,7 +161,7 @@ export {${componentName}Variants, type ${componentName}VariantProps} from "./${k
 
   if (!inserted) {
     // Insert before the icons section or at the end
-    const iconsIndex = lines.findIndex((line) => line.includes("Icons"));
+    const iconsIndex = lines.findIndex((line) => line.includes('Icons'));
 
     if (iconsIndex > 0) {
       lines.splice(iconsIndex - 1, 0, exportLine);
@@ -159,26 +170,28 @@ export {${componentName}Variants, type ${componentName}VariantProps} from "./${k
     }
   }
 
-  await fs.writeFile(componentsIndexPath, lines.join("\n"));
+  await fs.writeFile(componentsIndexPath, lines.join('\n'));
 
   console.log(`✅ Component "${kebabName}" created successfully!`);
-  console.log("\n📁 Created files:");
+  console.log('\n📁 Created files:');
   console.log(`   - src/components/${kebabName}/${kebabName}.tsx`);
   console.log(`   - src/components/${kebabName}/${kebabName}.styles.ts`);
   console.log(`   - src/components/${kebabName}/${kebabName}.stories.tsx`);
   console.log(`   - src/components/${kebabName}/index.ts`);
-  console.log("\n✏️  Updated src/components/index.ts");
-  console.log("\n🎯 Next steps:");
+  console.log('\n✏️  Updated src/components/index.ts');
+  console.log('\n🎯 Next steps:');
   console.log("   1. Run 'pnpm build' to generate the export in package.json");
-  console.log("   2. The component will be available as:");
+  console.log('   2. The component will be available as:');
   console.log(`      - import { ${componentName} } from "@khulnasoft/react"`);
-  console.log(`      - import { ${componentName} } from "@khulnasoft/react/${kebabName}"`);
+  console.log(
+    `      - import { ${componentName} } from "@khulnasoft/react/${kebabName}"`,
+  );
 }
 
 // Get component name from command line
 const componentName = process.argv[2];
 
 addComponent(componentName).catch((error) => {
-  console.error("❌ Failed to create component:", error);
+  console.error('❌ Failed to create component:', error);
   process.exit(1);
 });

@@ -1,26 +1,26 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
   slots: {
-    container: "accordion__root-container",
-    separator: "accordion__root-separator",
+    container: 'accordion__root-container',
+    separator: 'accordion__root-separator',
   },
   variants: {
     variant: {
       default: {
-        container: "",
-        separator: "",
+        container: '',
+        separator: '',
       },
       surface: {
-        container: "accordion__root-container--variant-surface",
-        separator: "accordion__root-separator--variant-surface",
+        container: 'accordion__root-container--variant-surface',
+        separator: 'accordion__root-separator--variant-surface',
       },
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -30,23 +30,23 @@ const root = tv({
  * or custom content (gradients, images).
  */
 const background = tv({
-  base: "accordion__root-background",
+  base: 'accordion__root-background',
 });
 
 const item = tv({
-  base: "accordion__item",
+  base: 'accordion__item',
 });
 
 const trigger = tv({
-  base: "accordion__trigger",
+  base: 'accordion__trigger',
   variants: {
     variant: {
-      default: "",
-      surface: "accordion__trigger--variant-surface",
+      default: '',
+      surface: 'accordion__trigger--variant-surface',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -70,19 +70,19 @@ const trigger = tv({
  * set `isAnimatedStyleActive={false}` on `Accordion.Indicator`.
  */
 const indicator = tv({
-  base: "accordion__indicator",
+  base: 'accordion__indicator',
 });
 
 const content = tv({
-  base: "accordion__content",
+  base: 'accordion__content',
   variants: {
     variant: {
-      default: "",
-      surface: "accordion__content--variant-surface",
+      default: '',
+      surface: 'accordion__content--variant-surface',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -97,7 +97,7 @@ export const accordionClassNames = combineStyles({
 
 export const accordionStyleSheet = StyleSheet.create({
   root: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });
 

@@ -1,16 +1,20 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {RangeCalendarVariants} from "@khulnasoft/styles";
-import type {CalendarIdentifier} from "@internationalized/date";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {DateValue} from "react-aria-components/Calendar";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { RangeCalendarVariants } from '@khulnasoft/styles';
+import type { CalendarIdentifier } from '@internationalized/date';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { DateValue } from 'react-aria-components/Calendar';
 
-import {rangeCalendarVariants} from "@khulnasoft/styles";
-import {CalendarDate, DateFormatter, createCalendar} from "@internationalized/date";
-import React, {createContext, use} from "react";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
-import {useLocale} from "react-aria-components/I18nProvider";
+import { rangeCalendarVariants } from '@khulnasoft/styles';
+import {
+  CalendarDate,
+  DateFormatter,
+  createCalendar,
+} from '@internationalized/date';
+import React, { createContext, use } from 'react';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
+import { useLocale } from 'react-aria-components/I18nProvider';
 import {
   CalendarCell as CalendarCellPrimitive,
   CalendarGridBody as CalendarGridBodyPrimitive,
@@ -19,28 +23,31 @@ import {
   CalendarHeaderCell as CalendarHeaderCellPrimitive,
   CalendarHeading as CalendarHeadingPrimitive,
   RangeCalendar as RangeCalendarPrimitive,
-} from "react-aria-components/RangeCalendar";
-import {cx} from "tailwind-variants";
+} from 'react-aria-components/RangeCalendar';
+import { cx } from 'tailwind-variants';
 
-import {dataAttr} from "../../utils/assertion";
-import {getGregorianYearOffset} from "../../utils/calendar";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {useControlledState} from "../../utils/use-controlled-state";
-import {CalendarDayViewGridBody} from "../calendar/calendar-day-view-grid-body";
-import {CalendarDayViewGridHeader} from "../calendar/calendar-day-view-grid-header";
-import {YearPickerContext} from "../calendar-year-picker/year-picker-context";
-import {IconChevronLeft, IconChevronRight} from "../icons";
+import { dataAttr } from '../../utils/assertion';
+import { getGregorianYearOffset } from '../../utils/calendar';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { useControlledState } from '../../utils/use-controlled-state';
+import { CalendarDayViewGridBody } from '../calendar/calendar-day-view-grid-body';
+import { CalendarDayViewGridHeader } from '../calendar/calendar-day-view-grid-header';
+import { YearPickerContext } from '../calendar-year-picker/year-picker-context';
+import { IconChevronLeft, IconChevronRight } from '../icons';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Context
 | * -----------------------------------------------------------------------------------------------*/
 interface RangeCalendarDayViewContext {
   days: number;
-  firstDayOfWeek?: RangeCalendarRootProps["firstDayOfWeek"];
+  firstDayOfWeek?: RangeCalendarRootProps['firstDayOfWeek'];
   timeZone: string;
-  visibleRange: {end: DateValue; start: DateValue};
-  weekdayStyle?: "narrow" | "short" | "long";
+  visibleRange: { end: DateValue; start: DateValue };
+  weekdayStyle?: 'narrow' | 'short' | 'long';
 }
 
 interface RangeCalendarContext {
@@ -52,10 +59,10 @@ const RangeCalendarContext = createContext<RangeCalendarContext>({});
 
 interface RangeCalendarContextProviderProps {
   children: ReactNode;
-  dayViewBase?: Pick<RangeCalendarDayViewContext, "days" | "firstDayOfWeek">;
+  dayViewBase?: Pick<RangeCalendarDayViewContext, 'days' | 'firstDayOfWeek'>;
   slots: ReturnType<typeof rangeCalendarVariants>;
   timeZone: string;
-  visibleRange: {end: DateValue; start: DateValue};
+  visibleRange: { end: DateValue; start: DateValue };
 }
 
 /**
@@ -72,12 +79,18 @@ const RangeCalendarContextProvider = ({
   // React Aria rebuilds visibleRange on every render, but the start/end dates it
   // holds are stable, so keying off those keeps the value stable in day view too.
   // Outside day view this collapses to undefined, which is stable either way.
-  const {end, start} = visibleRange;
+  const { end, start } = visibleRange;
   const dayView = React.useMemo(
-    () => (dayViewBase ? {...dayViewBase, timeZone, visibleRange: {end, start}} : undefined),
+    () =>
+      dayViewBase
+        ? { ...dayViewBase, timeZone, visibleRange: { end, start } }
+        : undefined,
     [dayViewBase, timeZone, end, start],
   );
-  const value = React.useMemo<RangeCalendarContext>(() => ({dayView, slots}), [dayView, slots]);
+  const value = React.useMemo<RangeCalendarContext>(
+    () => ({ dayView, slots }),
+    [dayView, slots],
+  );
 
   return <RangeCalendarContext value={value}>{children}</RangeCalendarContext>;
 };
@@ -86,7 +99,9 @@ const RangeCalendarContextProvider = ({
 | * RangeCalendar Root
 | * -----------------------------------------------------------------------------------------------*/
 interface RangeCalendarRootProps<T extends DateValue = DateValue>
-  extends ComponentPropsWithRef<typeof RangeCalendarPrimitive<T>>, RangeCalendarVariants {
+  extends
+    ComponentPropsWithRef<typeof RangeCalendarPrimitive<T>>,
+    RangeCalendarVariants {
   isYearPickerOpen?: boolean;
   onYearPickerOpenChange?: (isYearPickerOpen: boolean) => void;
   defaultYearPickerOpen?: boolean;
@@ -107,7 +122,7 @@ function RangeCalendarRoot<T extends DateValue = DateValue>({
   const isWeekView = visibleDuration?.weeks != null;
   const isDayView = visibleDuration?.days != null;
   const visibleDays = visibleDuration?.days;
-  const {locale} = useLocale();
+  const { locale } = useLocale();
   const slots = React.useMemo(() => rangeCalendarVariants(), []);
   const calendarRef = React.useRef<HTMLDivElement>(null);
   const [isYearPickerOpen, setIsYearPickerOpen] = useControlledState(
@@ -130,22 +145,35 @@ function RangeCalendarRoot<T extends DateValue = DateValue>({
   const minValue = React.useMemo(
     () =>
       minValueProp ??
-      (new CalendarDate(calendarProp, 1900 + gregorianYearOffset, 1, 1) as unknown as T),
+      (new CalendarDate(
+        calendarProp,
+        1900 + gregorianYearOffset,
+        1,
+        1,
+      ) as unknown as T),
     [minValueProp, calendarProp, gregorianYearOffset],
   );
   const maxValue = React.useMemo(
     () =>
       maxValueProp ??
-      (new CalendarDate(calendarProp, 2099 + gregorianYearOffset, 12, 31) as unknown as T),
+      (new CalendarDate(
+        calendarProp,
+        2099 + gregorianYearOffset,
+        12,
+        31,
+      ) as unknown as T),
     [maxValueProp, calendarProp, gregorianYearOffset],
   );
   const dayViewBase = React.useMemo(
-    () => (isDayView && visibleDays != null ? {days: visibleDays, firstDayOfWeek} : undefined),
+    () =>
+      isDayView && visibleDays != null
+        ? { days: visibleDays, firstDayOfWeek }
+        : undefined,
     [isDayView, visibleDays, firstDayOfWeek],
   );
   const yearPickerContext = React.useMemo(
     () => ({
-      calendarGridSlot: "range-calendar-grid" as const,
+      calendarGridSlot: 'range-calendar-grid' as const,
       isYearPickerOpen,
       setIsYearPickerOpen,
       calendarRef,
@@ -167,8 +195,8 @@ function RangeCalendarRoot<T extends DateValue = DateValue>({
           className,
           cx(
             slots.base(),
-            isWeekView && "range-calendar--week-view",
-            isDayView && "range-calendar--day-view",
+            isWeekView && 'range-calendar--week-view',
+            isDayView && 'range-calendar--day-view',
           ),
         )}
       >
@@ -179,7 +207,7 @@ function RangeCalendarRoot<T extends DateValue = DateValue>({
             timeZone={values.state.timeZone}
             visibleRange={values.state.visibleRange}
           >
-            {typeof children === "function" ? children(values) : children}
+            {typeof children === 'function' ? children(values) : children}
           </RangeCalendarContextProvider>
         )}
       </RangeCalendarPrimitive>
@@ -187,25 +215,27 @@ function RangeCalendarRoot<T extends DateValue = DateValue>({
   );
 }
 
-RangeCalendarRoot.displayName = "KhulnasoftUI.RangeCalendar";
+RangeCalendarRoot.displayName = 'KhulnasoftUI.RangeCalendar';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Header
 | * -----------------------------------------------------------------------------------------------*/
 interface RangeCalendarHeaderProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const RangeCalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const RangeCalendarHeader = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: RangeCalendarHeaderProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof RangeCalendarHeaderProps<E>>) => {
-  const {slots} = use(RangeCalendarContext);
+  const { slots } = use(RangeCalendarContext);
 
   return (
     <dom.div
@@ -218,7 +248,7 @@ const RangeCalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div"
   );
 };
 
-RangeCalendarHeader.displayName = "KhulnasoftUI.RangeCalendar.Header";
+RangeCalendarHeader.displayName = 'KhulnasoftUI.RangeCalendar.Header';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Heading
@@ -227,8 +257,11 @@ interface RangeCalendarHeadingProps extends ComponentPropsWithRef<
   typeof CalendarHeadingPrimitive
 > {}
 
-const RangeCalendarHeading = ({className, ...props}: RangeCalendarHeadingProps) => {
-  const {slots} = use(RangeCalendarContext);
+const RangeCalendarHeading = ({
+  className,
+  ...props
+}: RangeCalendarHeadingProps) => {
+  const { slots } = use(RangeCalendarContext);
 
   return (
     <CalendarHeadingPrimitive
@@ -239,13 +272,15 @@ const RangeCalendarHeading = ({className, ...props}: RangeCalendarHeadingProps) 
   );
 };
 
-RangeCalendarHeading.displayName = "KhulnasoftUI.RangeCalendar.Heading";
+RangeCalendarHeading.displayName = 'KhulnasoftUI.RangeCalendar.Heading';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Nav Button
 | * -----------------------------------------------------------------------------------------------*/
-interface RangeCalendarNavButtonProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {
-  slot?: "previous" | "next";
+interface RangeCalendarNavButtonProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {
+  slot?: 'previous' | 'next';
 }
 
 const RangeCalendarNavButton = ({
@@ -254,7 +289,7 @@ const RangeCalendarNavButton = ({
   slot,
   ...props
 }: RangeCalendarNavButtonProps) => {
-  const {slots} = use(RangeCalendarContext);
+  const { slots } = use(RangeCalendarContext);
 
   return (
     <ButtonPrimitive
@@ -264,7 +299,7 @@ const RangeCalendarNavButton = ({
       className={useResolvedClassName(className, slots?.navButton())}
     >
       {children ||
-        (slot === "previous" ? (
+        (slot === 'previous' ? (
           <IconChevronLeft
             className={slots?.navButtonIcon()}
             data-slot="range-calendar-nav-button-icon"
@@ -279,25 +314,27 @@ const RangeCalendarNavButton = ({
   );
 };
 
-RangeCalendarNavButton.displayName = "KhulnasoftUI.RangeCalendar.NavButton";
+RangeCalendarNavButton.displayName = 'KhulnasoftUI.RangeCalendar.NavButton';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Grid
 | * -----------------------------------------------------------------------------------------------*/
-interface RangeCalendarGridProps extends ComponentPropsWithRef<typeof CalendarGridPrimitive> {}
+interface RangeCalendarGridProps extends ComponentPropsWithRef<
+  typeof CalendarGridPrimitive
+> {}
 
 const RangeCalendarGrid = ({
   children,
   className,
-  weekdayStyle = "short",
+  weekdayStyle = 'short',
   ...props
 }: RangeCalendarGridProps) => {
   const rangeCalendarContext = use(RangeCalendarContext);
-  const {dayView, slots} = rangeCalendarContext;
+  const { dayView, slots } = rangeCalendarContext;
   const contextValue = React.useMemo(
     () => ({
       ...rangeCalendarContext,
-      dayView: dayView ? {...dayView, weekdayStyle} : undefined,
+      dayView: dayView ? { ...dayView, weekdayStyle } : undefined,
     }),
     [dayView, rangeCalendarContext, weekdayStyle],
   );
@@ -316,7 +353,7 @@ const RangeCalendarGrid = ({
   );
 };
 
-RangeCalendarGrid.displayName = "KhulnasoftUI.RangeCalendar.Grid";
+RangeCalendarGrid.displayName = 'KhulnasoftUI.RangeCalendar.Grid';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Grid Header
@@ -325,10 +362,14 @@ interface RangeCalendarGridHeaderProps extends ComponentPropsWithRef<
   typeof CalendarGridHeaderPrimitive
 > {}
 
-const RangeCalendarGridHeader = ({children, className, ...props}: RangeCalendarGridHeaderProps) => {
-  const {dayView, slots} = use(RangeCalendarContext);
+const RangeCalendarGridHeader = ({
+  children,
+  className,
+  ...props
+}: RangeCalendarGridHeaderProps) => {
+  const { dayView, slots } = use(RangeCalendarContext);
 
-  if (dayView && dayView.days >= 7 && typeof children === "function") {
+  if (dayView && dayView.days >= 7 && typeof children === 'function') {
     return (
       <CalendarDayViewGridHeader
         className={composeSlotClassName(slots?.gridHeader, className)}
@@ -354,7 +395,7 @@ const RangeCalendarGridHeader = ({children, className, ...props}: RangeCalendarG
   );
 };
 
-RangeCalendarGridHeader.displayName = "KhulnasoftUI.RangeCalendar.GridHeader";
+RangeCalendarGridHeader.displayName = 'KhulnasoftUI.RangeCalendar.GridHeader';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Grid Body
@@ -363,10 +404,14 @@ interface RangeCalendarGridBodyProps extends ComponentPropsWithRef<
   typeof CalendarGridBodyPrimitive
 > {}
 
-const RangeCalendarGridBody = ({children, className, ...props}: RangeCalendarGridBodyProps) => {
-  const {dayView, slots} = use(RangeCalendarContext);
+const RangeCalendarGridBody = ({
+  children,
+  className,
+  ...props
+}: RangeCalendarGridBodyProps) => {
+  const { dayView, slots } = use(RangeCalendarContext);
 
-  if (dayView && dayView.days >= 7 && typeof children === "function") {
+  if (dayView && dayView.days >= 7 && typeof children === 'function') {
     return (
       <CalendarDayViewGridBody
         className={composeSlotClassName(slots?.gridBody, className)}
@@ -390,7 +435,7 @@ const RangeCalendarGridBody = ({children, className, ...props}: RangeCalendarGri
   );
 };
 
-RangeCalendarGridBody.displayName = "KhulnasoftUI.RangeCalendar.GridBody";
+RangeCalendarGridBody.displayName = 'KhulnasoftUI.RangeCalendar.GridBody';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Header Cell
@@ -399,8 +444,11 @@ interface RangeCalendarHeaderCellProps extends ComponentPropsWithRef<
   typeof CalendarHeaderCellPrimitive
 > {}
 
-const RangeCalendarHeaderCell = ({className, ...props}: RangeCalendarHeaderCellProps) => {
-  const {slots} = use(RangeCalendarContext);
+const RangeCalendarHeaderCell = ({
+  className,
+  ...props
+}: RangeCalendarHeaderCellProps) => {
+  const { slots } = use(RangeCalendarContext);
 
   return (
     <CalendarHeaderCellPrimitive
@@ -411,15 +459,21 @@ const RangeCalendarHeaderCell = ({className, ...props}: RangeCalendarHeaderCellP
   );
 };
 
-RangeCalendarHeaderCell.displayName = "KhulnasoftUI.RangeCalendar.HeaderCell";
+RangeCalendarHeaderCell.displayName = 'KhulnasoftUI.RangeCalendar.HeaderCell';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Cell
 | * -----------------------------------------------------------------------------------------------*/
-interface RangeCalendarCellProps extends ComponentPropsWithRef<typeof CalendarCellPrimitive> {}
+interface RangeCalendarCellProps extends ComponentPropsWithRef<
+  typeof CalendarCellPrimitive
+> {}
 
-const RangeCalendarCell = ({children, className, ...props}: RangeCalendarCellProps) => {
-  const {slots} = use(RangeCalendarContext);
+const RangeCalendarCell = ({
+  children,
+  className,
+  ...props
+}: RangeCalendarCellProps) => {
+  const { slots } = use(RangeCalendarContext);
 
   return (
     <CalendarCellPrimitive
@@ -428,11 +482,19 @@ const RangeCalendarCell = ({children, className, ...props}: RangeCalendarCellPro
       className={useResolvedClassName(className, slots?.cell())}
     >
       {(values) => {
-        const {formattedDate, isDisabled, isHovered, isPressed, isSelectionEnd, isSelectionStart} =
-          values;
+        const {
+          formattedDate,
+          isDisabled,
+          isHovered,
+          isPressed,
+          isSelectionEnd,
+          isSelectionStart,
+        } = values;
 
         const content =
-          typeof children === "function" ? children(values) : children || formattedDate;
+          typeof children === 'function'
+            ? children(values)
+            : children || formattedDate;
 
         return (
           <span
@@ -451,23 +513,28 @@ const RangeCalendarCell = ({children, className, ...props}: RangeCalendarCellPro
   );
 };
 
-RangeCalendarCell.displayName = "KhulnasoftUI.RangeCalendar.Cell";
+RangeCalendarCell.displayName = 'KhulnasoftUI.RangeCalendar.Cell';
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Cell Indicator
 | * -----------------------------------------------------------------------------------------------*/
 interface RangeCalendarCellIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
 }
 
-const RangeCalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const RangeCalendarCellIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   className,
   ...props
 }: RangeCalendarCellIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof RangeCalendarCellIndicatorProps<E>>) => {
-  const {slots} = use(RangeCalendarContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof RangeCalendarCellIndicatorProps<E>
+  >) => {
+  const { slots } = use(RangeCalendarContext);
 
   return (
     <dom.span
@@ -479,7 +546,8 @@ const RangeCalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-RangeCalendarCellIndicator.displayName = "KhulnasoftUI.RangeCalendar.CellIndicator";
+RangeCalendarCellIndicator.displayName =
+  'KhulnasoftUI.RangeCalendar.CellIndicator';
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

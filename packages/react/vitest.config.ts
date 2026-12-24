@@ -1,28 +1,28 @@
-import {dirname, join} from "node:path";
-import {fileURLToPath} from "node:url";
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import {browserConfig} from "@khulnasoft/testing/configs/browser";
-import {uiConfig} from "@khulnasoft/testing/configs/react";
-import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react";
-import {defineConfig, mergeConfig} from "vitest/config";
+import { browserConfig } from '@khulnasoft/testing/configs/browser';
+import { uiConfig } from '@khulnasoft/testing/configs/react';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig, mergeConfig } from 'vitest/config';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const srcDir = join(__dirname, "src");
+const srcDir = join(__dirname, 'src');
 
 /** Dual-project: jsdom (`*.test` / `*.ssr.test`) + Playwright (`*.browser.test`). */
 export default defineConfig({
   resolve: {
     alias: {
-      "@": srcDir,
+      '@': srcDir,
     },
   },
   test: {
     // Coverage is root-only + jsdom-only. Thresholds are CI floors, not suite depth.
     coverage: {
-      provider: "v8",
-      include: ["src/components/**/*.{ts,tsx}"],
-      exclude: ["**/index.ts", "**/*.stories.*"],
+      provider: 'v8',
+      include: ['src/components/**/*.{ts,tsx}'],
+      exclude: ['**/index.ts', '**/*.stories.*'],
       // Ratchet: kept ~1pt under the measured jsdom run so the floors actually
       // bite. Raise them again whenever coverage moves up; never lower them to
       // make a red build pass.
@@ -33,16 +33,16 @@ export default defineConfig({
         lines: 87,
       },
       reporter: [
-        "text",
-        "html",
+        'text',
+        'html',
         [
-          "json",
+          'json',
           {
-            file: "coverage-final.json",
+            file: 'coverage-final.json',
           },
         ],
       ],
-      reportsDirectory: "./coverage",
+      reportsDirectory: './coverage',
     },
     projects: [
       mergeConfig(
@@ -51,14 +51,18 @@ export default defineConfig({
           plugins: [react()],
           resolve: {
             alias: {
-              "@": srcDir,
+              '@': srcDir,
             },
           },
           test: {
-            name: "react-jsdom",
+            name: 'react-jsdom',
             passWithNoTests: false,
-            include: ["tests/**/*.{test,ssr.test}.{ts,tsx}"],
-            exclude: ["**/node_modules/**", "**/dist/**", "**/*.browser.test.{ts,tsx}"],
+            include: ['tests/**/*.{test,ssr.test}.{ts,tsx}'],
+            exclude: [
+              '**/node_modules/**',
+              '**/dist/**',
+              '**/*.browser.test.{ts,tsx}',
+            ],
           },
         }),
       ),
@@ -70,14 +74,14 @@ export default defineConfig({
           plugins: [react(), tailwindcss()],
           resolve: {
             alias: {
-              "@": srcDir,
+              '@': srcDir,
             },
           },
           test: {
-            name: "react-browser",
+            name: 'react-browser',
             passWithNoTests: false,
-            include: ["tests/**/*.browser.test.{ts,tsx}"],
-            exclude: ["**/node_modules/**", "**/dist/**"],
+            include: ['tests/**/*.browser.test.{ts,tsx}'],
+            exclude: ['**/node_modules/**', '**/dist/**'],
           },
         }),
       ),

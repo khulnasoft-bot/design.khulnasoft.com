@@ -1,65 +1,65 @@
-import {create, themes as storybookThemes} from "storybook/theming";
+import { create, themes as storybookThemes } from 'storybook/theming';
 
 // KhulnasoftUI Colors (OKLCH -> Hex approximation)
 const colors = {
-  white: "#FFFFFF",
-  black: "#000000",
+  white: '#FFFFFF',
+  black: '#000000',
   zinc: {
-    50: "#FAFAFA",
-    100: "#F4F4F5",
-    200: "#E4E4E7",
-    300: "#D4D4D8",
-    400: "#A1A1AA",
-    500: "#71717A",
-    600: "#52525B",
-    700: "#3F3F46",
-    800: "#27272A",
-    900: "#18181B",
-    950: "#09090B",
+    50: '#FAFAFA',
+    100: '#F4F4F5',
+    200: '#E4E4E7',
+    300: '#D4D4D8',
+    400: '#A1A1AA',
+    500: '#71717A',
+    600: '#52525B',
+    700: '#3F3F46',
+    800: '#27272A',
+    900: '#18181B',
+    950: '#09090B',
   },
   light: {
-    background: "#f5f5f5",
-    foreground: "#18181b",
-    border: "#E4E4E7",
+    background: '#f5f5f5',
+    foreground: '#18181b',
+    border: '#E4E4E7',
   },
   dark: {
-    background: "#060607",
-    foreground: "#fcfcfc",
-    border: "#27272A",
+    background: '#060607',
+    foreground: '#fcfcfc',
+    border: '#27272A',
   },
   accent: {
-    DEFAULT: "#006FEE",
-    foreground: "#FFFFFF",
+    DEFAULT: '#006FEE',
+    foreground: '#FFFFFF',
   },
 };
 
 const fontBase = [
-  "ui-sans-serif",
-  "system-ui",
-  "sans-serif",
+  'ui-sans-serif',
+  'system-ui',
+  'sans-serif',
   '"Apple Color Emoji"',
   '"Segoe UI Emoji"',
   '"Segoe UI Symbol"',
   '"Noto Color Emoji"',
-].join(",");
+].join(',');
 
 const fontCode = [
-  "ui-monospace",
-  "SFMono-Regular",
-  "Menlo",
-  "Monaco",
-  "Consolas",
+  'ui-monospace',
+  'SFMono-Regular',
+  'Menlo',
+  'Monaco',
+  'Consolas',
   '"Liberation Mono"',
   '"Courier New"',
-  "monospace",
-].join(",");
+  'monospace',
+].join(',');
 
 const lightTheme = create({
   ...storybookThemes.light,
-  base: "light",
+  base: 'light',
   brandTitle: `<img src="/logo-dark.svg" style="width: 120px; height: auto;" alt="khulnasoft"/>`,
   // brandUrl: "https://khulnasoft.com",
-  brandTarget: "_self",
+  brandTarget: '_self',
   // Colors
   colorPrimary: colors.accent.DEFAULT,
   colorSecondary: colors.accent.DEFAULT,
@@ -90,10 +90,10 @@ const lightTheme = create({
 
 const darkTheme = create({
   ...storybookThemes.dark,
-  base: "dark",
+  base: 'dark',
   brandTitle: `<img src="/logo-light.svg" style="width: 120px; height: auto;" alt="khulnasoft"/>`,
   // brandUrl: "https://khulnasoft.com",
-  brandTarget: "_self",
+  brandTarget: '_self',
   // Colors
   colorPrimary: colors.accent.DEFAULT,
   colorSecondary: colors.accent.DEFAULT,

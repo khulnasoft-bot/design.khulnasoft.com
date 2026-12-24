@@ -1,11 +1,11 @@
 import jscodeshift from 'jscodeshift';
 
-import {KHULNASOFTUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
+import { KHULNASOFTUI_PREFIX, NEXTUI_PREFIX } from '../../../constants/prefix';
 import {
   type StoreObject,
   getStore,
   updateAffectedFiles,
-  writeFileAndUpdateStore
+  writeFileAndUpdateStore,
 } from '../../store';
 
 /**
@@ -39,7 +39,9 @@ export function migrateImportPackageWithPaths(paths: string[]) {
   }
 }
 
-export function migrateImportPackage(parsedContent: NonNullable<StoreObject['parsedContent']>) {
+export function migrateImportPackage(
+  parsedContent: NonNullable<StoreObject['parsedContent']>,
+) {
   let dirtyFlag = false;
 
   // Find the import declaration for '@nextui-org/' start
@@ -47,7 +49,9 @@ export function migrateImportPackage(parsedContent: NonNullable<StoreObject['par
     const importValue = path.node.source.value;
 
     if (importValue && importValue.toString().includes(NEXTUI_PREFIX)) {
-      path.node.source.value = importValue.toString().replaceAll(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX);
+      path.node.source.value = importValue
+        .toString()
+        .replaceAll(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX);
       dirtyFlag = true;
     }
   });
@@ -57,8 +61,8 @@ export function migrateImportPackage(parsedContent: NonNullable<StoreObject['par
       .find(jscodeshift.CallExpression, {
         callee: {
           name: 'require',
-          type: 'Identifier'
-        }
+          type: 'Identifier',
+        },
       })
       .forEach((path) => {
         const requireArg = path.node.arguments[0];
@@ -68,7 +72,10 @@ export function migrateImportPackage(parsedContent: NonNullable<StoreObject['par
           requireArg.type === 'StringLiteral' &&
           requireArg.value.includes(NEXTUI_PREFIX)
         ) {
-          requireArg.value = requireArg.value.replaceAll(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX);
+          requireArg.value = requireArg.value.replaceAll(
+            NEXTUI_PREFIX,
+            KHULNASOFTUI_PREFIX,
+          );
           dirtyFlag = true;
         }
       });

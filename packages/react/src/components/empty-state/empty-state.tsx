@@ -1,42 +1,50 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ReactNode } from 'react';
 
-import {emptyStateVariants} from "@khulnasoft/styles";
-import React, {useMemo} from "react";
+import { emptyStateVariants } from '@khulnasoft/styles';
+import React, { useMemo } from 'react';
 
-import {dom} from "../../utils/dom";
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * EmptyState Root
  * -----------------------------------------------------------------------------------------------*/
 interface EmptyStateRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const EmptyStateRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const EmptyStateRoot = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...rest
-}: EmptyStateRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof EmptyStateRootProps<E>>) => {
-  const resolvedClassName = useMemo(() => emptyStateVariants({className}), [className]);
+}: EmptyStateRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof EmptyStateRootProps<E>>) => {
+  const resolvedClassName = useMemo(
+    () => emptyStateVariants({ className }),
+    [className],
+  );
 
   return (
-    <dom.div className={resolvedClassName} data-slot="empty-state" {...(rest as any)}>
-      {children || "No results found"}
+    <dom.div
+      className={resolvedClassName}
+      data-slot="empty-state"
+      {...(rest as any)}
+    >
+      {children || 'No results found'}
     </dom.div>
   );
 };
 
-EmptyStateRoot.displayName = "KhulnasoftUI.EmptyState";
+EmptyStateRoot.displayName = 'KhulnasoftUI.EmptyState';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {EmptyStateRoot};
+export { EmptyStateRoot };
 
-export type {EmptyStateRootProps};
+export type { EmptyStateRootProps };

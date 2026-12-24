@@ -3,11 +3,11 @@
   @apply flex gap-2;
 
   /* Orientation styles */
-  &[data-orientation="horizontal"] {
+  &[data-orientation='horizontal'] {
     @apply flex-col;
   }
 
-  &[data-orientation="vertical"] {
+  &[data-orientation='vertical'] {
     @apply flex-row;
   }
 }
@@ -20,7 +20,7 @@
 
   /* Vertical scroller fills the container height so overflow detection
      engages when the wrapper height is constrained (e.g. h-[240px]) */
-  > .tabs__list-container__scroller[data-orientation="vertical"] {
+  > .tabs__list-container__scroller[data-orientation='vertical'] {
     @apply h-full;
   }
 
@@ -48,7 +48,7 @@
   }
 
   /* Chevron position - horizontal orientation */
-  &:has([data-orientation="horizontal"]) {
+  &:has([data-orientation='horizontal']) {
     > .tabs__list-container__scroll-prev {
       @apply start-1 top-1/2 -translate-y-1/2;
     }
@@ -64,7 +64,7 @@
   }
 
   /* Chevron position - vertical orientation */
-  &:has([data-orientation="vertical"]) {
+  &:has([data-orientation='vertical']) {
     > .tabs__list-container__scroll-prev {
       @apply top-1 left-1/2 -translate-x-1/2;
     }
@@ -77,10 +77,10 @@
   /* Show chevrons only when ScrollShadow reports scrolling is possible */
   &:has(
       > :is(
-        [data-left-scroll="true"],
-        [data-left-right-scroll="true"],
-        [data-top-scroll="true"],
-        [data-top-bottom-scroll="true"]
+        [data-left-scroll='true'],
+        [data-left-right-scroll='true'],
+        [data-top-scroll='true'],
+        [data-top-bottom-scroll='true']
       )
     )
     > .tabs__list-container__scroll-prev {
@@ -89,10 +89,10 @@
 
   &:has(
       > :is(
-        [data-right-scroll="true"],
-        [data-left-right-scroll="true"],
-        [data-bottom-scroll="true"],
-        [data-top-bottom-scroll="true"]
+        [data-right-scroll='true'],
+        [data-left-right-scroll='true'],
+        [data-bottom-scroll='true'],
+        [data-top-bottom-scroll='true']
       )
     )
     > .tabs__list-container__scroll-next {
@@ -105,12 +105,12 @@
   @apply inline-flex p-1;
 
   /* Horizontal orientation - grow with content so ScrollShadow can detect overflow */
-  &[data-orientation="horizontal"] {
+  &[data-orientation='horizontal'] {
     @apply w-max min-w-full flex-row;
   }
 
   /* Vertical orientation */
-  &[data-orientation="vertical"] {
+  &[data-orientation='vertical'] {
     @apply flex-col gap-1;
 
     .tabs__tab {
@@ -138,7 +138,7 @@
   @apply motion-reduce:transition-none;
 
   /* Selected state */
-  &[data-selected="true"] {
+  &[data-selected='true'] {
     @apply text-segment-foreground;
 
     /* Hide separator on the selected tab and the one following it */
@@ -150,22 +150,24 @@
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Hover states - both approaches for compatibility */
   @media (hover: hover) {
-    &:not([data-selected="true"]):not([data-disabled="true"]):hover,
-    &[data-hovered="true"]:not([data-selected="true"]):not([data-disabled="true"]) {
+    &:not([data-selected='true']):not([data-disabled='true']):hover,
+    &[data-hovered='true']:not([data-selected='true']):not(
+        [data-disabled='true']
+      ) {
       @apply opacity-70;
     }
   }
 
   /* Focus states - comprehensive fallback */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 }
@@ -194,12 +196,12 @@
   @apply motion-reduce:transition-none;
 
   /* Horizontal tabs - vertical separator */
-  .tabs__list[data-orientation="horizontal"] & {
+  .tabs__list[data-orientation='horizontal'] & {
     @apply start-0 top-1/4 h-1/2 w-px;
   }
 
   /* Vertical tabs - horizontal separator */
-  .tabs__list[data-orientation="vertical"] & {
+  .tabs__list[data-orientation='vertical'] & {
     @apply start-[5%] top-0 h-px w-[90%];
   }
 }
@@ -209,16 +211,16 @@
   @apply w-full p-2 outline-none;
 
   /* Exiting animations */
-  &[data-exiting="true"] {
+  &[data-exiting='true'] {
     @apply absolute start-0 top-0 w-full;
   }
 
   /* Orientation spacing */
-  &[data-orientation="horizontal"] {
+  &[data-orientation='horizontal'] {
     @apply mt-4;
   }
 
-  &[data-orientation="vertical"] {
+  &[data-orientation='vertical'] {
     @apply ms-4;
   }
 }
@@ -239,7 +241,7 @@
   @apply motion-reduce:transition-none;
 
   /* Avoid capturing transient collection positions during initial hydration. */
-  &[data-animation-ready="false"] {
+  &[data-animation-ready='false'] {
     @apply transition-none;
   }
 }
@@ -269,7 +271,7 @@
       @apply rounded-none;
 
       /* Selected state - use text-foreground */
-      &[data-selected="true"] {
+      &[data-selected='true'] {
         @apply text-foreground;
       }
     }
@@ -281,7 +283,7 @@
   }
 
   /* Horizontal orientation - bottom border + bottom line indicator */
-  &[data-orientation="horizontal"] > .tabs__list-container {
+  &[data-orientation='horizontal'] > .tabs__list-container {
     @apply border-b border-border;
 
     .tabs__indicator {
@@ -290,7 +292,7 @@
   }
 
   /* Vertical orientation - left border + left line indicator */
-  &[data-orientation="vertical"] > .tabs__list-container {
+  &[data-orientation='vertical'] > .tabs__list-container {
     @apply border-s border-border;
 
     .tabs__indicator {

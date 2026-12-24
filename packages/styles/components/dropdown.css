@@ -25,24 +25,24 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Pending state */
-  &[data-pending="true"] {
+  &[data-pending='true'] {
     @apply status-pending;
   }
 
   /* Active/pressed scale; RAC keeps data-pressed while the menu is open, so skip expanded */
   &:active,
-  &[data-pressed="true"]:not([aria-expanded="true"]) {
+  &[data-pressed='true']:not([aria-expanded='true']) {
     transform: scale(0.97);
   }
 }
@@ -67,28 +67,28 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply outline-none;
   }
 
   /* Entering animations */
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation: khulnasoftui-overlay-enter-90 150ms var(--ease-smooth);
 
     /* Placement-specific translations */
-    &[data-placement="top"] {
+    &[data-placement='top'] {
       animation-name: khulnasoftui-overlay-enter-90-y;
     }
 
-    &[data-placement="bottom"] {
+    &[data-placement='bottom'] {
       animation-name: khulnasoftui-overlay-enter-90-ny;
     }
 
-    &[data-placement="left"] {
+    &[data-placement='left'] {
       animation-name: khulnasoftui-overlay-enter-90-x;
     }
 
-    &[data-placement="right"] {
+    &[data-placement='right'] {
       animation-name: khulnasoftui-overlay-enter-90-nx;
     }
   }
@@ -98,8 +98,8 @@
      the name for an exiting popover that still has `data-placement`.
      Leave the fill mode at `none`. `forwards` / `both` make WebKit skip this animation
      and jump to the last keyframe, so the menu disappears instead of closing. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement] {
     animation: khulnasoftui-overlay-exit 100ms var(--ease-smooth);
     /* Stays non-interactive while closing, even if the exit animation is interrupted. */
     @apply pointer-events-none;
@@ -113,7 +113,7 @@
    * cannot hide it again. The close animation still owns opacity while exiting.
    */
   @media (hover: none) and (pointer: coarse) {
-    &[data-placement]:not([data-exiting="true"]) {
+    &[data-placement]:not([data-exiting='true']) {
       opacity: 1 !important;
       clip: auto !important;
       clip-path: none !important;
@@ -122,29 +122,29 @@
   }
 
   /* Arrow styling */
-  & [data-slot="popover-overlay-arrow"] {
+  & [data-slot='popover-overlay-arrow'] {
     fill: var(--overlay);
   }
 
   /* Arrow rotation based on placement */
-  &[data-placement="bottom"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='bottom'] [data-slot='popover-overlay-arrow'] {
     rotate: 180deg;
   }
 
-  &[data-placement="left"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='left'] [data-slot='popover-overlay-arrow'] {
     rotate: -90deg;
   }
 
-  &[data-placement="right"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='right'] [data-slot='popover-overlay-arrow'] {
     rotate: 90deg;
   }
 
   /* Menu styles. It shrinks to the popover's max height and scrolls inside the rounded corners. */
-  [data-slot="dropdown-menu"] {
+  [data-slot='dropdown-menu'] {
     @apply min-h-0 scroll-py-1 scrollbar overflow-y-auto overscroll-contain p-1.5 outline-none;
   }
 
-  [data-slot="menu-item"] {
+  [data-slot='menu-item'] {
     @apply px-2.5;
   }
 }
@@ -153,7 +153,7 @@
   @apply relative flex w-full flex-col gap-0.5 overflow-clip p-1;
 
   /* This makes the separator take up 94% of the width and be centered */
-  [data-slot="separator"] {
+  [data-slot='separator'] {
     @apply ms-[3%] w-[94%];
   }
 }

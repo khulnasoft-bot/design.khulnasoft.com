@@ -1,6 +1,6 @@
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {useControlledState} from "@/utils/use-controlled-state";
+import { useControlledState } from '@/utils/use-controlled-state';
 
 interface ToggleProps {
   defaultValue?: boolean;
@@ -8,7 +8,7 @@ interface ToggleProps {
   value?: boolean;
 }
 
-const Toggle = ({defaultValue = false, onChange, value}: ToggleProps) => {
+const Toggle = ({ defaultValue = false, onChange, value }: ToggleProps) => {
   const [isOn, setIsOn] = useControlledState(value, defaultValue, onChange);
 
   return (
@@ -23,47 +23,47 @@ const Toggle = ({defaultValue = false, onChange, value}: ToggleProps) => {
   );
 };
 
-describe("useControlledState", () => {
-  it("supports uncontrolled state starting from the default value", async () => {
+describe('useControlledState', () => {
+  it('supports uncontrolled state starting from the default value', async () => {
     const user = setupUser();
     const onChange = vi.fn();
 
     render(<Toggle defaultValue onChange={onChange} />);
 
-    const toggle = screen.getByRole("button", {name: "Toggle"});
+    const toggle = screen.getByRole('button', { name: 'Toggle' });
 
-    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
     await user.click(toggle);
 
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
     expect(onChange).toHaveBeenLastCalledWith(false);
   });
 
-  it("supports controlled state that only changes with the value prop", async () => {
+  it('supports controlled state that only changes with the value prop', async () => {
     const user = setupUser();
     const onChange = vi.fn();
-    const {rerender} = render(<Toggle value={false} onChange={onChange} />);
+    const { rerender } = render(<Toggle value={false} onChange={onChange} />);
 
-    const toggle = screen.getByRole("button", {name: "Toggle"});
+    const toggle = screen.getByRole('button', { name: 'Toggle' });
 
     await user.click(toggle);
 
     expect(onChange).toHaveBeenLastCalledWith(true);
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
     rerender(<Toggle value onChange={onChange} />);
 
-    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it("calls onChange only when the value changes", async () => {
+  it('calls onChange only when the value changes', async () => {
     const user = setupUser();
     const onChange = vi.fn();
 
     render(<Toggle onChange={onChange} />);
 
-    const turnOn = screen.getByRole("button", {name: "Turn on"});
+    const turnOn = screen.getByRole('button', { name: 'Turn on' });
 
     await user.click(turnOn);
     await user.click(turnOn);
@@ -71,12 +71,16 @@ describe("useControlledState", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
-  it("calls onChange once for repeated calls before the next render", async () => {
+  it('calls onChange once for repeated calls before the next render', async () => {
     const user = setupUser();
     const onChange = vi.fn();
 
     const DoubleSet = () => {
-      const [isOn, setIsOn] = useControlledState<boolean>(undefined, false, onChange);
+      const [isOn, setIsOn] = useControlledState<boolean>(
+        undefined,
+        false,
+        onChange,
+      );
 
       return (
         <button
@@ -94,19 +98,19 @@ describe("useControlledState", () => {
 
     render(<DoubleSet />);
 
-    await user.click(screen.getByRole("button", {name: "Double"}));
+    await user.click(screen.getByRole('button', { name: 'Double' }));
 
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenLastCalledWith(true);
   });
 
-  it("calls onChange again when a controlled parent ignored the previous change", async () => {
+  it('calls onChange again when a controlled parent ignored the previous change', async () => {
     const user = setupUser();
     const onChange = vi.fn();
 
     render(<Toggle value={false} onChange={onChange} />);
 
-    const turnOn = screen.getByRole("button", {name: "Turn on"});
+    const turnOn = screen.getByRole('button', { name: 'Turn on' });
 
     await user.click(turnOn);
     await user.click(turnOn);

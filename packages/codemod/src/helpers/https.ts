@@ -1,13 +1,15 @@
 import retry from 'async-retry';
 import chalk from 'chalk';
-import {createSpinner} from 'nanospinner';
+import { createSpinner } from 'nanospinner';
 
-export async function fetchPackageLatestVersion(packageName: string): Promise<string> {
+export async function fetchPackageLatestVersion(
+  packageName: string,
+): Promise<string> {
   const text = `Fetching ${packageName} version`;
   const spinner = createSpinner(chalk.gray(text), {
     color: 'gray',
     frames: ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'],
-    interval: 150
+    interval: 150,
   });
 
   spinner.start();
@@ -15,11 +17,14 @@ export async function fetchPackageLatestVersion(packageName: string): Promise<st
   try {
     return await retry(
       async () => {
-        const response = await fetch(`https://registry.npmjs.org/${packageName}/latest`, {
-          headers: {
-            Accept: 'application/json'
-          }
-        });
+        const response = await fetch(
+          `https://registry.npmjs.org/${packageName}/latest`,
+          {
+            headers: {
+              Accept: 'application/json',
+            },
+          },
+        );
 
         if (!response.ok) {
           throw new Error(`Request failed with status ${response.status}`);
@@ -27,16 +32,18 @@ export async function fetchPackageLatestVersion(packageName: string): Promise<st
 
         const data = await response.json();
 
-        return (data as {version: string}).version;
+        return (data as { version: string }).version;
       },
       {
-        retries: 2
-      }
+        retries: 2,
+      },
     );
   } catch (error) {
     if (error instanceof Error) {
       if (error.message.includes('fetch failed')) {
-        throw new Error('Connection failed. Please check your network connection.');
+        throw new Error(
+          'Connection failed. Please check your network connection.',
+        );
       }
       throw error;
     }

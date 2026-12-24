@@ -1,6 +1,11 @@
 /* Arcade Theme - Chip */
 
-:is(.arcade-light, .arcade-dark, [data-theme="arcade-light"], [data-theme="arcade-dark"]) {
+:is(
+  .arcade-light,
+  .arcade-dark,
+  [data-theme='arcade-light'],
+  [data-theme='arcade-dark']
+) {
   .chip {
     @apply font-semibold;
     border: var(--arcade-outline) solid var(--border);

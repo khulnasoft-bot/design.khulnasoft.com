@@ -1,15 +1,15 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from 'react';
 
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
-import {CalendarDate} from "@internationalized/date";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
+import { CalendarDate } from '@internationalized/date';
 
-import {DateField} from "@/components/date-field";
-import {DateRangePicker} from "@/components/date-range-picker";
-import {Label} from "@/components/label";
-import {I18nProvider} from "@/components/rac";
-import {RangeCalendar} from "@/components/range-calendar";
+import { DateField } from '@/components/date-field';
+import { DateRangePicker } from '@/components/date-range-picker';
+import { Label } from '@/components/label';
+import { I18nProvider } from '@/components/rac';
+import { RangeCalendar } from '@/components/range-calendar';
 
-const wrapper = ({children}: {children: ReactNode}) => (
+const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider locale="en-US">{children}</I18nProvider>
 );
 
@@ -18,7 +18,10 @@ const DateRangePickerExample = () => (
     data-testid="date-range-picker"
     endName="endDate"
     startName="startDate"
-    value={{start: new CalendarDate(2026, 8, 1), end: new CalendarDate(2026, 8, 5)}}
+    value={{
+      start: new CalendarDate(2026, 8, 1),
+      end: new CalendarDate(2026, 8, 5),
+    }}
   >
     <Label>Trip dates</Label>
     <DateField.Group>
@@ -47,7 +50,9 @@ const DateRangePickerExample = () => (
         </RangeCalendar.Header>
         <RangeCalendar.Grid>
           <RangeCalendar.GridHeader>
-            {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+            {(day) => (
+              <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+            )}
           </RangeCalendar.GridHeader>
           <RangeCalendar.GridBody>
             {(date) => <RangeCalendar.Cell date={date} />}
@@ -58,17 +63,17 @@ const DateRangePickerExample = () => (
   </DateRangePicker>
 );
 
-describe("DateRangePicker SSR", () => {
+describe('DateRangePicker SSR', () => {
   beforeEach(() => {
-    vi.setSystemTime(new Date("2026-08-15T12:00:00Z"));
+    vi.setSystemTime(new Date('2026-08-15T12:00:00Z'));
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it("renders and hydrates the closed trigger without mismatches", async () => {
-    const {html} = await ssrSmoke(<DateRangePickerExample />, {wrapper});
+  it('renders and hydrates the closed trigger without mismatches', async () => {
+    const { html } = await ssrSmoke(<DateRangePickerExample />, { wrapper });
 
     expect(html).toContain('data-slot="date-range-picker"');
     expect(html).toContain('data-slot="date-range-picker-trigger"');

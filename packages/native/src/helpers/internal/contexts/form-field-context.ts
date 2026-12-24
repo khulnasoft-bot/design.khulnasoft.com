@@ -1,4 +1,4 @@
-import {createContext} from "../utils";
+import { createContext } from '../utils';
 
 /**
  * Combined context value for form field state and layout (shared across form field components).
@@ -29,8 +29,8 @@ export interface FormFieldContextValue {
 }
 
 const [FormFieldProvider, useFormField] = createContext<FormFieldContextValue>({
-  name: "FormFieldContext",
+  name: 'FormFieldContext',
   strict: false,
 });
 
-export {FormFieldProvider, useFormField};
+export { FormFieldProvider, useFormField };

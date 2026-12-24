@@ -4,7 +4,7 @@ import {
   isValidElement,
   type ComponentPropsWithoutRef,
   type RefAttributes,
-} from "react";
+} from 'react';
 import {
   Image as RNImage,
   Pressable as RNPressable,
@@ -13,93 +13,104 @@ import {
   type PressableProps as RNPressableProps,
   type TextProps as RNTextProps,
   type ViewProps as RNViewProps,
-} from "react-native";
-import type {ImageRef, PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import type {AnyProps, ImageSlotProps} from "./types";
-import {composeRefs, isTextChildren, mergeProps} from "./utils";
+} from 'react-native';
+import type {
+  ImageRef,
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import type { AnyProps, ImageSlotProps } from './types';
+import { composeRefs, isTextChildren, mergeProps } from './utils';
 
 // --------------------------------------------------
 
-const Pressable = forwardRef<PressableRef, RNPressableProps>((props, forwardedRef) => {
-  const {children, ...pressableSlotProps} = props;
+const Pressable = forwardRef<PressableRef, RNPressableProps>(
+  (props, forwardedRef) => {
+    const { children, ...pressableSlotProps } = props;
 
-  if (!isValidElement(children)) {
-    console.log("Slot.Pressable - Invalid asChild element", children);
-    return null;
-  }
+    if (!isValidElement(children)) {
+      console.log('Slot.Pressable - Invalid asChild element', children);
+      return null;
+    }
 
-  return cloneElement<ComponentPropsWithoutRef<typeof RNPressable> & RefAttributes<PressableRef>>(
-    isTextChildren(children) ? <></> : children,
-    {
+    return cloneElement<
+      ComponentPropsWithoutRef<typeof RNPressable> & RefAttributes<PressableRef>
+    >(isTextChildren(children) ? <></> : children, {
       ...mergeProps(pressableSlotProps, children.props as AnyProps),
-      ref: forwardedRef ? composeRefs(forwardedRef, (children as any).ref) : (children as any).ref,
-    },
-  );
-});
+      ref: forwardedRef
+        ? composeRefs(forwardedRef, (children as any).ref)
+        : (children as any).ref,
+    });
+  },
+);
 
-Pressable.displayName = "KhulnasoftUINative.Primitive.Slot.Pressable";
+Pressable.displayName = 'KhulnasoftUINative.Primitive.Slot.Pressable';
 
 // --------------------------------------------------
 
 const View = forwardRef<ViewRef, RNViewProps>((props, forwardedRef) => {
-  const {children, ...viewSlotProps} = props;
+  const { children, ...viewSlotProps } = props;
 
   if (!isValidElement(children)) {
-    console.log("Slot.View - Invalid asChild element", children);
+    console.log('Slot.View - Invalid asChild element', children);
     return null;
   }
 
-  return cloneElement<ComponentPropsWithoutRef<typeof RNView> & RefAttributes<ViewRef>>(
-    isTextChildren(children) ? <></> : children,
-    {
-      ...mergeProps(viewSlotProps, children.props as AnyProps),
-      ref: forwardedRef ? composeRefs(forwardedRef, (children as any).ref) : (children as any).ref,
-    },
-  );
+  return cloneElement<
+    ComponentPropsWithoutRef<typeof RNView> & RefAttributes<ViewRef>
+  >(isTextChildren(children) ? <></> : children, {
+    ...mergeProps(viewSlotProps, children.props as AnyProps),
+    ref: forwardedRef
+      ? composeRefs(forwardedRef, (children as any).ref)
+      : (children as any).ref,
+  });
 });
 
-View.displayName = "KhulnasoftUINative.Primitive.Slot.View";
+View.displayName = 'KhulnasoftUINative.Primitive.Slot.View';
 
 // --------------------------------------------------
 
 const Text = forwardRef<TextRef, RNTextProps>((props, forwardedRef) => {
-  const {children, ...textSlotProps} = props;
+  const { children, ...textSlotProps } = props;
 
   if (!isValidElement(children)) {
-    console.log("Slot.Text - Invalid asChild element", children);
+    console.log('Slot.Text - Invalid asChild element', children);
     return null;
   }
 
-  return cloneElement<ComponentPropsWithoutRef<typeof RNText> & RefAttributes<TextRef>>(
-    isTextChildren(children) ? <></> : children,
-    {
-      ...mergeProps(textSlotProps, children.props as AnyProps),
-      ref: forwardedRef ? composeRefs(forwardedRef, (children as any).ref) : (children as any).ref,
-    },
-  );
+  return cloneElement<
+    ComponentPropsWithoutRef<typeof RNText> & RefAttributes<TextRef>
+  >(isTextChildren(children) ? <></> : children, {
+    ...mergeProps(textSlotProps, children.props as AnyProps),
+    ref: forwardedRef
+      ? composeRefs(forwardedRef, (children as any).ref)
+      : (children as any).ref,
+  });
 });
 
-Text.displayName = "KhulnasoftUINative.Primitive.Slot.Text";
+Text.displayName = 'KhulnasoftUINative.Primitive.Slot.Text';
 
 // --------------------------------------------------
 
 const Image = forwardRef<ImageRef, ImageSlotProps>((props, forwardedRef) => {
-  const {children, ...imageSlotProps} = props;
+  const { children, ...imageSlotProps } = props;
 
   if (!isValidElement(children)) {
-    console.log("Slot.Image - Invalid asChild element", children);
+    console.log('Slot.Image - Invalid asChild element', children);
     return null;
   }
 
-  return cloneElement<ComponentPropsWithoutRef<typeof RNImage> & RefAttributes<ImageRef>>(
-    isTextChildren(children) ? <></> : children,
-    {
-      ...mergeProps(imageSlotProps, children.props as AnyProps),
-      ref: forwardedRef ? composeRefs(forwardedRef, (children as any).ref) : (children as any).ref,
-    },
-  );
+  return cloneElement<
+    ComponentPropsWithoutRef<typeof RNImage> & RefAttributes<ImageRef>
+  >(isTextChildren(children) ? <></> : children, {
+    ...mergeProps(imageSlotProps, children.props as AnyProps),
+    ref: forwardedRef
+      ? composeRefs(forwardedRef, (children as any).ref)
+      : (children as any).ref,
+  });
 });
 
-Image.displayName = "KhulnasoftUINative.Primitive.Slot.Image";
+Image.displayName = 'KhulnasoftUINative.Primitive.Slot.Image';
 
-export {Image, Pressable, Text, View};
+export { Image, Pressable, Text, View };

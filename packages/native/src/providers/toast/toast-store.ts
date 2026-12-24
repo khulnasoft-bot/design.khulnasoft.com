@@ -1,4 +1,4 @@
-import type {ToastItem} from "./types";
+import type { ToastItem } from './types';
 
 /**
  * Default time in milliseconds before a toast hides itself
@@ -40,7 +40,7 @@ export interface ToastStackState {
 /**
  * A toast item as accepted by `ToastStore.add`, before an ID is assigned
  */
-export type ToastStoreEntry = Omit<ToastItem, "id"> & {id?: string};
+export type ToastStoreEntry = Omit<ToastItem, 'id'> & { id?: string };
 
 type Listener = () => void;
 
@@ -59,9 +59,9 @@ interface ToastTimer {
  * number. `'persistent'`, `Infinity` and invalid numbers keep the toast until
  * it is hidden manually.
  */
-function hasAutoDismiss(duration: ToastItem["duration"]): duration is number {
+function hasAutoDismiss(duration: ToastItem['duration']): duration is number {
   return (
-    typeof duration === "number" &&
+    typeof duration === 'number' &&
     !Number.isNaN(duration) &&
     duration >= 0 &&
     duration !== Infinity
@@ -78,7 +78,7 @@ function hasAutoDismiss(duration: ToastItem["duration"]): duration is number {
  * breaking memoization.
  */
 export class ToastStore {
-  private snapshot: ToastStoreSnapshot = {toasts: []};
+  private snapshot: ToastStoreSnapshot = { toasts: [] };
 
   private readonly listeners = new Set<Listener>();
 
@@ -104,7 +104,9 @@ export class ToastStore {
    */
   setMaxToasts = (maxToasts: number | undefined): void => {
     this.maxToasts =
-      typeof maxToasts === "number" && Number.isFinite(maxToasts) && maxToasts >= 1
+      typeof maxToasts === 'number' &&
+      Number.isFinite(maxToasts) &&
+      maxToasts >= 1
         ? Math.floor(maxToasts)
         : undefined;
   };
@@ -144,7 +146,7 @@ export class ToastStore {
    * Builds the stack layout for the current toast list
    */
   getStack = (): ToastStackState => {
-    const {toasts} = this.snapshot;
+    const { toasts } = this.snapshot;
     const positions: Record<string, number> = {};
     toasts.forEach((toast, index) => {
       positions[toast.id] = index;
@@ -173,15 +175,18 @@ export class ToastStore {
    */
   add = (entry: ToastStoreEntry): string => {
     if (entry.id !== undefined) {
-      const existing = this.snapshot.toasts.find((toast) => String(toast.id) === String(entry.id));
+      const existing = this.snapshot.toasts.find(
+        (toast) => String(toast.id) === String(entry.id),
+      );
       if (existing) return existing.id;
     }
 
     const id = entry.id ?? `toast-${Date.now()}-${this.idCounter++}`;
-    const item: ToastItem = {...entry, id};
+    const item: ToastItem = { ...entry, id };
 
     const next = [...this.snapshot.toasts, item];
-    const overflow = this.maxToasts === undefined ? 0 : next.length - this.maxToasts;
+    const overflow =
+      this.maxToasts === undefined ? 0 : next.length - this.maxToasts;
     const dropped = overflow > 0 ? next.slice(0, overflow) : [];
 
     dropped.forEach((toast) => this.clearTimer(toast.id));
@@ -209,18 +214,20 @@ export class ToastStore {
    * - `'all'`: hides every toast
    * - ID or array of IDs: hides those toasts
    */
-  remove = (ids?: string | string[] | "all"): void => {
-    const {toasts} = this.snapshot;
+  remove = (ids?: string | string[] | 'all'): void => {
+    const { toasts } = this.snapshot;
     if (toasts.length === 0) return;
 
     let toRemove: ToastItem[];
-    if (ids === "all") {
+    if (ids === 'all') {
       toRemove = [...toasts];
     } else if (ids === undefined) {
       const front = toasts[toasts.length - 1];
       toRemove = front ? [front] : [];
     } else {
-      const idSet = new Set((Array.isArray(ids) ? ids : [ids]).map((id) => String(id)));
+      const idSet = new Set(
+        (Array.isArray(ids) ? ids : [ids]).map((id) => String(id)),
+      );
       toRemove = toasts.filter((toast) => idSet.has(String(toast.id)));
     }
 
@@ -229,7 +236,9 @@ export class ToastStore {
     toRemove.forEach((toast) => this.clearTimer(toast.id));
 
     const removedIds = new Set(toRemove.map((toast) => toast.id));
-    this.commit(ids === "all" ? [] : toasts.filter((toast) => !removedIds.has(toast.id)));
+    this.commit(
+      ids === 'all' ? [] : toasts.filter((toast) => !removedIds.has(toast.id)),
+    );
 
     toRemove.forEach((toast) => toast.onHide?.());
   };
@@ -245,7 +254,10 @@ export class ToastStore {
     if (!timer || timer.timeout === undefined) return;
     clearTimeout(timer.timeout);
     timer.timeout = undefined;
-    timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.startedAt));
+    timer.remaining = Math.max(
+      0,
+      timer.remaining - (Date.now() - timer.startedAt),
+    );
   };
 
   /**
@@ -295,7 +307,7 @@ export class ToastStore {
    * re-renders the new list.
    */
   private commit(toasts: ToastItem[]): void {
-    this.snapshot = {toasts};
+    this.snapshot = { toasts };
 
     if (this.stackListeners.size > 0) {
       const stack = this.getStack();

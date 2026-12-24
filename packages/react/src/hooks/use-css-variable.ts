@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import {useIsSSR} from "react-aria/SSRProvider";
+import * as React from 'react';
+import { useIsSSR } from 'react-aria/SSRProvider';
 
 // Cache for CSS variable values to avoid repeated DOM queries
 const cssVariableCache = new Map<string, string | undefined>();
@@ -62,7 +62,9 @@ export function useCSSVariable(
 
     try {
       const root = document.documentElement;
-      const value = getComputedStyle(root).getPropertyValue(variableName).trim() || undefined;
+      const value =
+        getComputedStyle(root).getPropertyValue(variableName).trim() ||
+        undefined;
 
       // Cache the value if caching is enabled
       if (cache) {

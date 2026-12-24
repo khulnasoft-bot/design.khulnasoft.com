@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ToggleButtonRoot} from "./toggle-button";
+import { ToggleButtonRoot } from './toggle-button';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,16 +17,16 @@ export type ToggleButton = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ToggleButtonRoot};
+export { ToggleButtonRoot };
 
 export type {
   ToggleButtonRootProps,
   ToggleButtonRootProps as ToggleButtonProps,
-} from "./toggle-button";
+} from './toggle-button';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {toggleButtonVariants} from "@khulnasoft/styles";
+export { toggleButtonVariants } from '@khulnasoft/styles';
 
-export type {ToggleButtonVariants} from "@khulnasoft/styles";
+export type { ToggleButtonVariants } from '@khulnasoft/styles';

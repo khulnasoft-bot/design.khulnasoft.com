@@ -1,13 +1,13 @@
-import type {SAFE_ANY} from '@helpers/type';
-import type {Collection} from 'jscodeshift';
+import type { SAFE_ANY } from '@helpers/type';
+import type { Collection } from 'jscodeshift';
 
-import {readFileSync, writeFileSync} from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
-import {Logger} from '@helpers/logger';
-import {basename} from 'pathe';
+import { Logger } from '@helpers/logger';
+import { basename } from 'pathe';
 
-import {createSingleProgressBar} from './bar';
-import {parseContent} from './parse';
+import { createSingleProgressBar } from './bar';
+import { parseContent } from './parse';
 
 export type StoreObject = {
   rawContent: string;
@@ -29,7 +29,7 @@ export function storePathsRawContent(paths: string[]) {
     paths.forEach((path) => {
       store[path] = {
         filePath: path,
-        rawContent: readFileSync(path, 'utf-8')
+        rawContent: readFileSync(path, 'utf-8'),
       };
     });
   } catch (error) {
@@ -41,10 +41,10 @@ export function storePathsRawContent(paths: string[]) {
 export function storeParsedContent(paths: string[]) {
   const bar = createSingleProgressBar();
 
-  bar.start(paths.length, 0, {head: 'Parsing files...'});
+  bar.start(paths.length, 0, { head: 'Parsing files...' });
 
   for (const path of paths) {
-    bar.increment(1, {name: `Parsing file: ${basename(path)}`});
+    bar.increment(1, { name: `Parsing file: ${basename(path)}` });
     store[path]!.parsedContent = parseContent(path);
   }
 
@@ -57,9 +57,13 @@ export function storeParsedContent(paths: string[]) {
  * @param key - The key of the store object
  * @returns The value of the store object
  */
-export function getStore<T extends StoreKey>(path: string, key: T): StoreObject[T] {
+export function getStore<T extends StoreKey>(
+  path: string,
+  key: T,
+): StoreObject[T] {
   if (key === 'rawContent') {
-    return (store[path]?.rawContent ?? readFileSync(path, 'utf-8')) as StoreObject[T];
+    return (store[path]?.rawContent ??
+      readFileSync(path, 'utf-8')) as StoreObject[T];
   }
   if (key === 'parsedContent') {
     return (store[path]?.parsedContent ?? parseContent(path)) as StoreObject[T];
@@ -71,12 +75,12 @@ export function getStore<T extends StoreKey>(path: string, key: T): StoreObject[
 export function updateStore<K extends ExcludeStoreKey>(
   path: string,
   key: K,
-  value: StoreObject[K]
+  value: StoreObject[K],
 ) {
   if (!store[path]) {
     store[path] = {
       filePath: path,
-      [key]: value
+      [key]: value,
     } as SAFE_ANY;
 
     return;
@@ -88,11 +92,14 @@ export function updateStore<K extends ExcludeStoreKey>(
 export function writeFileAndUpdateStore<K extends ExcludeStoreKey>(
   path: string,
   key: K,
-  parsedContent: StoreObject[K]
+  parsedContent: StoreObject[K],
 ) {
   const data: Record<ExcludeStoreKey, SAFE_ANY> = {
     parsedContent,
-    rawContent: typeof parsedContent === 'string' ? parsedContent : parsedContent?.toSource()
+    rawContent:
+      typeof parsedContent === 'string'
+        ? parsedContent
+        : parsedContent?.toSource(),
   };
   const value = data[key];
 

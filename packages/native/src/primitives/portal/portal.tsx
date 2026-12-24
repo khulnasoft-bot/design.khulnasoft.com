@@ -1,9 +1,9 @@
-import * as React from "react";
-import {useEffect, useSyncExternalStore} from "react";
-import {Platform, type ViewStyle} from "react-native";
-import type {ViewRef} from "../../helpers/internal/types";
+import * as React from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { Platform, type ViewStyle } from 'react-native';
+import type { ViewRef } from '../../helpers/internal/types';
 
-const DEFAULT_PORTAL_HOST = "KHULNASOFTUI_NATIVE_DEFAULT_HOST_NAME";
+const DEFAULT_PORTAL_HOST = 'KHULNASOFTUI_NATIVE_DEFAULT_HOST_NAME';
 
 type PortalMap = Map<string, React.ReactNode>;
 type PortalHostMap = Map<string, PortalMap>;
@@ -14,7 +14,10 @@ type PortalStore = {
 };
 
 const store: PortalStore = {
-  map: new Map<string, PortalMap>().set(DEFAULT_PORTAL_HOST, new Map<string, React.ReactNode>()),
+  map: new Map<string, PortalMap>().set(
+    DEFAULT_PORTAL_HOST,
+    new Map<string, React.ReactNode>(),
+  ),
   listeners: new Set(),
 };
 
@@ -35,7 +38,11 @@ function subscribe(cb: () => void) {
   };
 }
 
-function updatePortal(hostName: string, name: string, children: React.ReactNode) {
+function updatePortal(
+  hostName: string,
+  name: string,
+  children: React.ReactNode,
+) {
   const next = new Map(store.map);
   const portal = next.get(hostName) ?? new Map<string, React.ReactNode>();
   portal.set(name, children);
@@ -55,7 +62,7 @@ function removePortal(hostName: string, name: string) {
 
 // --------------------------------------------------
 
-export function PortalHost({name = DEFAULT_PORTAL_HOST}: {name?: string}) {
+export function PortalHost({ name = DEFAULT_PORTAL_HOST }: { name?: string }) {
   const map = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   const portalMap = map.get(name) ?? new Map<string, React.ReactNode>();
   if (portalMap.size === 0) return null;
@@ -117,7 +124,7 @@ export function useModalPortalRoot() {
   const [offset, setSideOffSet] = React.useState(0);
 
   const onLayout = React.useCallback(() => {
-    if (Platform.OS === "web") return;
+    if (Platform.OS === 'web') return;
     ref.current?.measure((_x, _y, _width, _height, _pageX, pageY) => {
       setSideOffSet(-pageY);
     });

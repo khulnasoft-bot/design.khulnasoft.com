@@ -1,62 +1,62 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Avatar root styles
  */
 const root = tv({
-  base: "avatar__root",
+  base: 'avatar__root',
   variants: {
     variant: {
-      default: "avatar__root--variant-default",
-      soft: "",
+      default: 'avatar__root--variant-default',
+      soft: '',
     },
     size: {
-      sm: "avatar__root--size-sm",
-      md: "avatar__root--size-md",
-      lg: "avatar__root--size-lg",
+      sm: 'avatar__root--size-sm',
+      md: 'avatar__root--size-md',
+      lg: 'avatar__root--size-lg',
     },
     color: {
-      accent: "",
-      default: "",
-      success: "",
-      warning: "",
-      danger: "",
+      accent: '',
+      default: '',
+      success: '',
+      warning: '',
+      danger: '',
     },
   },
   compoundVariants: [
     // Soft variant colors
     {
-      variant: "soft",
-      color: "accent",
-      className: "avatar__root--variant-soft--color-accent",
+      variant: 'soft',
+      color: 'accent',
+      className: 'avatar__root--variant-soft--color-accent',
     },
     {
-      variant: "soft",
-      color: "default",
-      className: "avatar__root--variant-soft--color-default",
+      variant: 'soft',
+      color: 'default',
+      className: 'avatar__root--variant-soft--color-default',
     },
     {
-      variant: "soft",
-      color: "success",
-      className: "avatar__root--variant-soft--color-success",
+      variant: 'soft',
+      color: 'success',
+      className: 'avatar__root--variant-soft--color-success',
     },
     {
-      variant: "soft",
-      color: "warning",
-      className: "avatar__root--variant-soft--color-warning",
+      variant: 'soft',
+      color: 'warning',
+      className: 'avatar__root--variant-soft--color-warning',
     },
     {
-      variant: "soft",
-      color: "danger",
-      className: "avatar__root--variant-soft--color-danger",
+      variant: 'soft',
+      color: 'danger',
+      className: 'avatar__root--variant-soft--color-danger',
     },
   ],
   defaultVariants: {
-    variant: "default",
-    size: "md",
-    color: "accent",
+    variant: 'default',
+    size: 'md',
+    color: 'accent',
   },
 });
 
@@ -66,7 +66,7 @@ const root = tv({
  * hosting theme-specific layers (e.g. a glass blur layer).
  */
 const background = tv({
-  base: "avatar__background",
+  base: 'avatar__background',
 });
 
 /**
@@ -89,7 +89,7 @@ const background = tv({
  * set `isAnimatedStyleActive={false}` on `Avatar.Image`.
  */
 const image = tv({
-  base: "avatar__image",
+  base: 'avatar__image',
 });
 
 /**
@@ -97,42 +97,42 @@ const image = tv({
  */
 const fallback = tv({
   slots: {
-    container: "avatar__fallback-container",
-    text: "avatar__fallback-text",
+    container: 'avatar__fallback-container',
+    text: 'avatar__fallback-text',
   },
   variants: {
     size: {
       sm: {
-        text: "avatar__fallback-text--size-sm",
+        text: 'avatar__fallback-text--size-sm',
       },
       md: {
-        text: "avatar__fallback-text--size-md",
+        text: 'avatar__fallback-text--size-md',
       },
       lg: {
-        text: "avatar__fallback-text--size-lg",
+        text: 'avatar__fallback-text--size-lg',
       },
     },
     color: {
       default: {
-        text: "avatar__fallback-text--color-default",
+        text: 'avatar__fallback-text--color-default',
       },
       accent: {
-        text: "avatar__fallback-text--color-accent",
+        text: 'avatar__fallback-text--color-accent',
       },
       success: {
-        text: "avatar__fallback-text--color-success",
+        text: 'avatar__fallback-text--color-success',
       },
       warning: {
-        text: "avatar__fallback-text--color-warning",
+        text: 'avatar__fallback-text--color-warning',
       },
       danger: {
-        text: "avatar__fallback-text--color-danger",
+        text: 'avatar__fallback-text--color-danger',
       },
     },
   },
   defaultVariants: {
-    size: "md",
-    color: "default",
+    size: 'md',
+    color: 'default',
   },
 });
 
@@ -145,7 +145,7 @@ export const avatarClassNames = combineStyles({
 
 export const avatarStyleSheet = StyleSheet.create({
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });
 

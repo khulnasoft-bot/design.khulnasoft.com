@@ -1,6 +1,12 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {AlertContent, AlertDescription, AlertIndicator, AlertRoot, AlertTitle} from "./alert";
+import {
+  AlertContent,
+  AlertDescription,
+  AlertIndicator,
+  AlertRoot,
+  AlertTitle,
+} from './alert';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -25,7 +31,13 @@ export type Alert = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {AlertRoot, AlertIndicator, AlertContent, AlertTitle, AlertDescription};
+export {
+  AlertRoot,
+  AlertIndicator,
+  AlertContent,
+  AlertTitle,
+  AlertDescription,
+};
 
 export type {
   AlertRootProps,
@@ -34,11 +46,11 @@ export type {
   AlertContentProps,
   AlertTitleProps,
   AlertDescriptionProps,
-} from "./alert";
+} from './alert';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {alertVariants} from "@khulnasoft/styles";
+export { alertVariants } from '@khulnasoft/styles';
 
-export type {AlertVariants} from "@khulnasoft/styles";
+export type { AlertVariants } from '@khulnasoft/styles';

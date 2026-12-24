@@ -1,22 +1,25 @@
-import type {Preview} from "@storybook/react";
+import type { Preview } from '@storybook/react';
 
-import {withInternationalization} from "./addons/i18n/decorator";
-import {i18nGlobalType} from "./addons/i18n/preview";
-import {DEFAULT_REACT_SCAN} from "./addons/react-scan/constants";
-import {withReactScan} from "./addons/react-scan/decorator";
-import {REACT_SCAN_GLOBAL_TYPE_ID, reactScanGlobalType} from "./addons/react-scan/preview";
-import {withReduceMotion} from "./addons/reduce-motion/decorator";
-import {reduceMotionGlobalType} from "./addons/reduce-motion/preview";
-import {withReactStrictMode} from "./addons/strict-mode/decorator";
-import {strictModeGlobalType} from "./addons/strict-mode/preview";
-import {withTheme} from "./addons/theme/decorator";
-import {themeGlobalType} from "./addons/theme/preview";
-import {DocsContainer} from "./components/docs-container";
+import { withInternationalization } from './addons/i18n/decorator';
+import { i18nGlobalType } from './addons/i18n/preview';
+import { DEFAULT_REACT_SCAN } from './addons/react-scan/constants';
+import { withReactScan } from './addons/react-scan/decorator';
+import {
+  REACT_SCAN_GLOBAL_TYPE_ID,
+  reactScanGlobalType,
+} from './addons/react-scan/preview';
+import { withReduceMotion } from './addons/reduce-motion/decorator';
+import { reduceMotionGlobalType } from './addons/reduce-motion/preview';
+import { withReactStrictMode } from './addons/strict-mode/decorator';
+import { strictModeGlobalType } from './addons/strict-mode/preview';
+import { withTheme } from './addons/theme/decorator';
+import { themeGlobalType } from './addons/theme/preview';
+import { DocsContainer } from './components/docs-container';
 
-import "./globals.css";
+import './globals.css';
 
-const parameters: Preview["parameters"] = {
-  layout: "fullscreen",
+const parameters: Preview['parameters'] = {
+  layout: 'fullscreen',
   controls: {
     matchers: {
       color: /(background|color)$/i,
@@ -25,8 +28,8 @@ const parameters: Preview["parameters"] = {
   },
   options: {
     storySort: {
-      method: "alphabetical",
-      order: ["Welcome", "Color System", "Components Demo", "Colors Demo"],
+      method: 'alphabetical',
+      order: ['Welcome', 'Color System', 'Components Demo', 'Colors Demo'],
     },
   },
   docs: {
@@ -34,7 +37,7 @@ const parameters: Preview["parameters"] = {
   },
 };
 
-const decorators: Preview["decorators"] = [
+const decorators: Preview['decorators'] = [
   withReactStrictMode,
   withTheme,
   withInternationalization,
@@ -57,7 +60,7 @@ const preview: Preview = {
   initialGlobals: {
     [REACT_SCAN_GLOBAL_TYPE_ID]: DEFAULT_REACT_SCAN,
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
 };
 
 export default preview;

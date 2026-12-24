@@ -68,13 +68,13 @@
 
 /* Remove scale transform on active/pressed state for buttons in group */
 .toggle-button-group .toggle-button:active,
-.toggle-button-group .toggle-button[data-pressed="true"] {
+.toggle-button-group .toggle-button[data-pressed='true'] {
   transform: none;
 }
 
 /* Override focus ring to use inset style so it stays within button bounds */
 .toggle-button-group .toggle-button:focus-visible:not([data-focused]),
-.toggle-button-group .toggle-button[data-focus-visible="true"] {
+.toggle-button-group .toggle-button[data-focus-visible='true'] {
   --tw-ring-offset-width: 0px;
   @apply ring-inset;
 }

@@ -1,12 +1,15 @@
-"use client";
+'use client';
 
-import type {SeparatorVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { SeparatorVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {separatorVariants} from "@khulnasoft/styles";
-import React, {useMemo} from "react";
-import {SeparatorContext, Separator as SeparatorPrimitive} from "react-aria-components/Separator";
-import {useSlottedContext} from "react-aria-components/slots";
+import { separatorVariants } from '@khulnasoft/styles';
+import React, { useMemo } from 'react';
+import {
+  SeparatorContext,
+  Separator as SeparatorPrimitive,
+} from 'react-aria-components/Separator';
+import { useSlottedContext } from 'react-aria-components/slots';
 
 /* -------------------------------------------------------------------------------------------------
  * Separator Root
@@ -27,8 +30,9 @@ const SeparatorRoot = ({
 }: SeparatorRootProps) => {
   const context = useSlottedContext(SeparatorContext, props.slot);
   const resolvedRender = render ?? context?.render;
-  const resolvedOrientation = orientation ?? context?.orientation ?? "horizontal";
-  const elementType = props.elementType ?? context?.elementType ?? "div";
+  const resolvedOrientation =
+    orientation ?? context?.orientation ?? 'horizontal';
+  const elementType = props.elementType ?? context?.elementType ?? 'div';
   const resolvedClassName = useMemo(
     () =>
       separatorVariants({
@@ -51,34 +55,35 @@ const SeparatorRoot = ({
           ? (domProps, values) => {
               const decorativeProps = {
                 ...domProps,
-                "aria-hidden": true as const,
-                "aria-orientation": undefined,
-                role: "presentation",
+                'aria-hidden': true as const,
+                'aria-orientation': undefined,
+                role: 'presentation',
               };
 
               return resolvedRender
                 ? resolvedRender(decorativeProps, values)
                 : React.createElement(
-                    elementType === "hr" && resolvedOrientation === "vertical"
-                      ? "div"
+                    elementType === 'hr' && resolvedOrientation === 'vertical'
+                      ? 'div'
                       : elementType,
                     decorativeProps,
                   );
             }
           : resolvedRender
             ? // RAC omits the role for its default `<hr>`, which a custom render may replace.
-              (domProps, values) => resolvedRender({role: "separator", ...domProps}, values)
+              (domProps, values) =>
+                resolvedRender({ role: 'separator', ...domProps }, values)
             : undefined
       }
     />
   );
 };
 
-SeparatorRoot.displayName = "KhulnasoftUI.Separator";
+SeparatorRoot.displayName = 'KhulnasoftUI.Separator';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {SeparatorRoot};
+export { SeparatorRoot };
 
-export type {SeparatorRootProps};
+export type { SeparatorRootProps };

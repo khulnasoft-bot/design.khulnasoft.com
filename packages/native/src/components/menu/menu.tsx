@@ -1,38 +1,50 @@
-import {createContext, forwardRef, useMemo} from "react";
-import type {GestureResponderEvent} from "react-native";
-import {Pressable, StyleSheet, useWindowDimensions, View} from "react-native";
-import Animated, {FadeOut} from "react-native-reanimated";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {cn} from "../../helpers/external/utils";
+import { createContext, forwardRef, useMemo } from 'react';
+import type { GestureResponderEvent } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { FadeOut } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { cn } from '../../helpers/external/utils';
 import {
   CheckIcon,
   FullWindowOverlay,
   KhulnasoftText,
   ThemeBackground,
-} from "../../helpers/internal/components";
-import {PopupSheetContent} from "../../helpers/internal/components/popup-sheet-content";
-import {AnimationSettingsProvider, useAnimationSettings} from "../../helpers/internal/contexts";
+} from '../../helpers/internal/components';
+import { PopupSheetContent } from '../../helpers/internal/components/popup-sheet-content';
+import {
+  AnimationSettingsProvider,
+  useAnimationSettings,
+} from '../../helpers/internal/contexts';
 import {
   usePopupOverlayAnimation,
   usePopupPopoverContentAnimation,
   usePopupRootAnimation,
-} from "../../helpers/internal/hooks";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import {childrenToString} from "../../helpers/internal/utils";
-import * as MenuPrimitives from "../../primitives/menu";
-import * as MenuPrimitivesTypes from "../../primitives/menu/menu.types";
-import type {BottomSheetRef} from "../bottom-sheet/bottom-sheet.types";
-import {CloseButton} from "../close-button";
-import {useSubMenu} from "../sub-menu";
+} from '../../helpers/internal/hooks';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import { childrenToString } from '../../helpers/internal/utils';
+import * as MenuPrimitives from '../../primitives/menu';
+import * as MenuPrimitivesTypes from '../../primitives/menu/menu.types';
+import type { BottomSheetRef } from '../bottom-sheet/bottom-sheet.types';
+import { CloseButton } from '../close-button';
+import { useSubMenu } from '../sub-menu';
 import {
   MenuAnimationProvider,
   useMenuAnimation,
   useMenuContentPopoverAnimation,
   useMenuItemAnimation,
-} from "./menu.animation";
-import {DEFAULT_ALIGN_OFFSET, DEFAULT_INSETS, DEFAULT_OFFSET, DISPLAY_NAME} from "./menu.constants";
-import {menuClassNames, menuStyleSheet} from "./menu.styles";
+} from './menu.animation';
+import {
+  DEFAULT_ALIGN_OFFSET,
+  DEFAULT_INSETS,
+  DEFAULT_OFFSET,
+  DISPLAY_NAME,
+} from './menu.constants';
+import { menuClassNames, menuStyleSheet } from './menu.styles';
 import type {
   MenuCloseProps,
   MenuContentBackgroundProps,
@@ -50,11 +62,15 @@ import type {
   MenuPortalProps,
   MenuRootProps,
   MenuTriggerProps,
-} from "./menu.types";
+} from './menu.types';
 
-const AnimatedOverlay = Animated.createAnimatedComponent(MenuPrimitives.Overlay);
+const AnimatedOverlay = Animated.createAnimatedComponent(
+  MenuPrimitives.Overlay,
+);
 
-const AnimatedContent = Animated.createAnimatedComponent(MenuPrimitives.Content);
+const AnimatedContent = Animated.createAnimatedComponent(
+  MenuPrimitives.Content,
+);
 
 const AnimatedItem = Animated.createAnimatedComponent(MenuPrimitives.Item);
 
@@ -74,15 +90,16 @@ const MenuRoot = forwardRef<MenuPrimitivesTypes.RootRef, MenuRootProps>(
       isOpen: isOpenProp,
       isDefaultOpen,
       onOpenChange: onOpenChangeProp,
-      presentation = "popover",
+      presentation = 'popover',
       animation,
       ...props
     },
     ref,
   ) => {
-    const {isAllAnimationsDisabled, progress, isDragging} = usePopupRootAnimation({
-      animation,
-    });
+    const { isAllAnimationsDisabled, progress, isDragging } =
+      usePopupRootAnimation({
+        animation,
+      });
 
     const animationContextValue = useMemo(
       () => ({
@@ -120,7 +137,10 @@ const MenuRoot = forwardRef<MenuPrimitivesTypes.RootRef, MenuRootProps>(
 
 // --------------------------------------------------
 
-const MenuTrigger = forwardRef<MenuPrimitivesTypes.TriggerRef, MenuTriggerProps>((props, ref) => {
+const MenuTrigger = forwardRef<
+  MenuPrimitivesTypes.TriggerRef,
+  MenuTriggerProps
+>((props, ref) => {
   return <MenuPrimitives.Trigger ref={ref} {...props} />;
 });
 
@@ -133,11 +153,11 @@ const MenuPortal = ({
   unstable_accessibilityContainerViewIsModal,
   ...props
 }: MenuPortalProps) => {
-  const {presentation} = useMenu();
+  const { presentation } = useMenu();
   const animationSettingsContext = useAnimationSettings();
   const animationContext = useMenuAnimation();
 
-  const portalClassName = menuClassNames.portal({className});
+  const portalClassName = menuClassNames.portal({ className });
 
   /**
    * The bottom sheet presents natively above everything, so it skips the
@@ -153,7 +173,7 @@ const MenuPortal = ({
     <MenuPrimitives.Portal {...props}>
       <AnimationSettingsProvider value={animationSettingsContext}>
         <MenuAnimationProvider value={animationContext}>
-          {presentation === "bottom-sheet" ? (
+          {presentation === 'bottom-sheet' ? (
             content
           ) : (
             <FullWindowOverlay
@@ -173,20 +193,28 @@ const MenuPortal = ({
 
 // --------------------------------------------------
 
-const MenuOverlay = forwardRef<MenuPrimitivesTypes.OverlayRef, MenuOverlayProps>(
-  ({className, style, animation, isAnimatedStyleActive = true, ...props}, ref) => {
-    const {isOpen, presentation} = useMenu();
+const MenuOverlay = forwardRef<
+  MenuPrimitivesTypes.OverlayRef,
+  MenuOverlayProps
+>(
+  (
+    { className, style, animation, isAnimatedStyleActive = true, ...props },
+    ref,
+  ) => {
+    const { isOpen, presentation } = useMenu();
 
-    const overlayClassName = menuClassNames.overlay({className});
+    const overlayClassName = menuClassNames.overlay({ className });
 
-    const {rContainerStyle, entering, exiting} = usePopupOverlayAnimation({
+    const { rContainerStyle, entering, exiting } = usePopupOverlayAnimation({
       animation,
     });
 
-    const overlayStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const overlayStyle = isAnimatedStyleActive
+      ? [rContainerStyle, style]
+      : style;
 
     // The bottom sheet dims the screen natively.
-    if (presentation === "bottom-sheet") {
+    if (presentation === 'bottom-sheet') {
       return null;
     }
 
@@ -201,7 +229,7 @@ const MenuOverlay = forwardRef<MenuPrimitivesTypes.OverlayRef, MenuOverlayProps>
           ref={ref}
           className={overlayClassName}
           style={overlayStyle}
-          pointerEvents={isOpen ? "auto" : "none"}
+          pointerEvents={isOpen ? 'auto' : 'none'}
           {...props}
         />
       </Animated.View>
@@ -219,22 +247,31 @@ const MenuOverlay = forwardRef<MenuPrimitivesTypes.OverlayRef, MenuOverlayProps>
  * with the container's positioning and clipping applied.
  */
 const MenuContentBackground = forwardRef<ViewRef, MenuContentBackgroundProps>(
-  ({className, ...props}, ref) => {
+  ({ className, ...props }, ref) => {
     const contentBackgroundClassName = menuClassNames.contentBackground({
       className,
     });
 
-    return <ThemeBackground ref={ref} className={contentBackgroundClassName} {...props} />;
+    return (
+      <ThemeBackground
+        ref={ref}
+        className={contentBackgroundClassName}
+        {...props}
+      />
+    );
   },
 );
 
 // --------------------------------------------------
 
-const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuContentPopoverProps>(
+const MenuContentPopover = forwardRef<
+  MenuPrimitivesTypes.ContentRef,
+  MenuContentPopoverProps
+>(
   (
     {
-      placement = "bottom",
-      align = "center",
+      placement = 'bottom',
+      align = 'center',
       avoidCollisions = true,
       offset = DEFAULT_OFFSET,
       alignOffset = DEFAULT_ALIGN_OFFSET,
@@ -247,10 +284,11 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
     },
     ref,
   ) => {
-    const {contentLayout, isSubMenuOpen, openSubMenuId, closeSubMenu} = useMenu();
+    const { contentLayout, isSubMenuOpen, openSubMenuId, closeSubMenu } =
+      useMenu();
 
     const safeAreaInsets = useSafeAreaInsets();
-    const {height: screenHeight} = useWindowDimensions();
+    const { height: screenHeight } = useWindowDimensions();
 
     const isReady = Boolean(contentLayout?.y && contentLayout.y < screenHeight);
 
@@ -266,12 +304,13 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
       className,
     });
 
-    const {isDrivenEntering, rEnteringStyle, entering, exiting} = usePopupPopoverContentAnimation({
-      placement,
-      offset,
-      animation,
-      isReady,
-    });
+    const { isDrivenEntering, rEnteringStyle, entering, exiting } =
+      usePopupPopoverContentAnimation({
+        placement,
+        offset,
+        animation,
+        isReady,
+      });
 
     const rContainerStyle = useMenuContentPopoverAnimation({
       isSubMenuOpen,
@@ -285,7 +324,9 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
      * double-blur seam under the sub-menu's own background layer.
      */
     const backgroundElement =
-      background === undefined ? !isSubMenuOpen && <MenuContentBackground /> : background;
+      background === undefined
+        ? !isSubMenuOpen && <MenuContentBackground />
+        : background;
 
     // Single-mount path: the content subtree is rendered once and animated in
     // via a shared value once it has been measured and positioned (`isReady`).
@@ -294,7 +335,7 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
     // entering style.
     if (isDrivenEntering) {
       return (
-        <MenuContentContext value={{placement}}>
+        <MenuContentContext value={{ placement }}>
           {/* The wrapper must fill the portal: Android only dispatches native
               touches to children inside their parent's bounds, so a
               zero-height wrapper breaks native scrolling in the content. */}
@@ -313,9 +354,14 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
               alignOffset={alignOffset}
               insets={insets}
               collapsable={false}
-              pointerEvents={isReady ? undefined : "none"}
+              pointerEvents={isReady ? undefined : 'none'}
               className={contentClassName}
-              style={[menuStyleSheet.borderCurve, rEnteringStyle, rContainerStyle, style]}
+              style={[
+                menuStyleSheet.borderCurve,
+                rEnteringStyle,
+                rContainerStyle,
+                style,
+              ]}
               {...props}
             >
               {backgroundElement}
@@ -340,7 +386,7 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
     // on mount, so a hidden probe measures the content before the visible node
     // mounts and plays the Keyframe.
     return (
-      <MenuContentContext value={{placement}}>
+      <MenuContentContext value={{ placement }}>
         {isReady && (
           // The `entering`/`exiting` layout animations live on a wrapper so they
           // never share transform with the `rContainerStyle` animated style on
@@ -392,7 +438,7 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
           offset={offset}
           alignOffset={alignOffset}
           insets={insets}
-          className={cn(contentClassName, "absolute opacity-0")}
+          className={cn(contentClassName, 'absolute opacity-0')}
           style={[menuStyleSheet.borderCurve, style]}
           {...props}
         >
@@ -405,7 +451,10 @@ const MenuContentPopover = forwardRef<MenuPrimitivesTypes.ContentRef, MenuConten
 
 // --------------------------------------------------
 
-const MenuContentBottomSheet = forwardRef<BottomSheetRef, MenuContentBottomSheetProps>(
+const MenuContentBottomSheet = forwardRef<
+  BottomSheetRef,
+  MenuContentBottomSheetProps
+>(
   (
     {
       children,
@@ -415,7 +464,7 @@ const MenuContentBottomSheet = forwardRef<BottomSheetRef, MenuContentBottomSheet
     },
     ref,
   ) => {
-    const {isOpen, onOpenChange} = useMenu();
+    const { isOpen, onOpenChange } = useMenu();
 
     const contentContainerClassName = menuClassNames.contentBottomSheet({
       className: contentContainerClassNameProp,
@@ -437,45 +486,46 @@ const MenuContentBottomSheet = forwardRef<BottomSheetRef, MenuContentBottomSheet
 
 // --------------------------------------------------
 
-const MenuContent = forwardRef<MenuPrimitivesTypes.ContentRef | BottomSheetRef, MenuContentProps>(
-  (props, ref) => {
-    const {presentation: contextPresentation} = useMenu();
+const MenuContent = forwardRef<
+  MenuPrimitivesTypes.ContentRef | BottomSheetRef,
+  MenuContentProps
+>((props, ref) => {
+  const { presentation: contextPresentation } = useMenu();
 
-    if (__DEV__) {
-      if (props.presentation !== contextPresentation) {
-        throw new Error(
-          `Menu.Content presentation prop ("${props.presentation}") does not match Menu.Root presentation prop ("${contextPresentation}"). They must be the same.`,
-        );
-      }
-    }
-
-    if (props.presentation === "bottom-sheet") {
-      return (
-        <MenuContentBottomSheet
-          ref={ref as React.Ref<BottomSheetRef>}
-          {...(props as MenuContentBottomSheetProps)}
-        />
+  if (__DEV__) {
+    if (props.presentation !== contextPresentation) {
+      throw new Error(
+        `Menu.Content presentation prop ("${props.presentation}") does not match Menu.Root presentation prop ("${contextPresentation}"). They must be the same.`,
       );
     }
+  }
 
+  if (props.presentation === 'bottom-sheet') {
     return (
-      <MenuContentPopover
-        ref={ref as React.Ref<MenuPrimitivesTypes.ContentRef>}
-        {...(props as MenuContentPopoverProps)}
+      <MenuContentBottomSheet
+        ref={ref as React.Ref<BottomSheetRef>}
+        {...(props as MenuContentBottomSheetProps)}
       />
     );
-  },
-);
+  }
+
+  return (
+    <MenuContentPopover
+      ref={ref as React.Ref<MenuPrimitivesTypes.ContentRef>}
+      {...(props as MenuContentPopoverProps)}
+    />
+  );
+});
 
 // --------------------------------------------------
 
 const MenuClose = forwardRef<PressableRef, MenuCloseProps>((props, ref) => {
-  const {onPress: onPressProp, ...restProps} = props;
-  const {onOpenChange} = useMenu();
+  const { onPress: onPressProp, ...restProps } = props;
+  const { onOpenChange } = useMenu();
 
   const onPress = (ev: GestureResponderEvent) => {
     onOpenChange(false);
-    if (typeof onPressProp === "function") {
+    if (typeof onPressProp === 'function') {
       onPressProp(ev);
     }
   };
@@ -485,21 +535,23 @@ const MenuClose = forwardRef<PressableRef, MenuCloseProps>((props, ref) => {
 
 // --------------------------------------------------
 
-const MenuLabel = forwardRef<TextRef, MenuLabelProps>(({className, children, ...props}, ref) => {
-  const labelClassName = menuClassNames.label({className});
+const MenuLabel = forwardRef<TextRef, MenuLabelProps>(
+  ({ className, children, ...props }, ref) => {
+    const labelClassName = menuClassNames.label({ className });
 
-  return (
-    <MenuPrimitives.Label ref={ref} className={labelClassName} {...props}>
-      {children}
-    </MenuPrimitives.Label>
-  );
-});
+    return (
+      <MenuPrimitives.Label ref={ref} className={labelClassName} {...props}>
+        {children}
+      </MenuPrimitives.Label>
+    );
+  },
+);
 
 // --------------------------------------------------
 
 const MenuGroup = forwardRef<MenuPrimitivesTypes.GroupRef, MenuGroupProps>(
-  ({className, children, ...props}, ref) => {
-    const groupClassName = menuClassNames.group({className});
+  ({ className, children, ...props }, ref) => {
+    const groupClassName = menuClassNames.group({ className });
 
     return (
       <MenuPrimitives.Group ref={ref} className={groupClassName} {...props}>
@@ -511,14 +563,17 @@ const MenuGroup = forwardRef<MenuPrimitivesTypes.GroupRef, MenuGroupProps>(
 
 // --------------------------------------------------
 
-const MenuItemComponent = forwardRef<MenuPrimitivesTypes.ItemRef, MenuItemProps>(
+const MenuItemComponent = forwardRef<
+  MenuPrimitivesTypes.ItemRef,
+  MenuItemProps
+>(
   (
     {
       children,
       className,
       style,
       isDisabled = false,
-      variant = "default",
+      variant = 'default',
       animation,
       isAnimatedStyleActive = true,
       onPressIn,
@@ -527,17 +582,18 @@ const MenuItemComponent = forwardRef<MenuPrimitivesTypes.ItemRef, MenuItemProps>
     },
     ref,
   ) => {
-    const {isSubMenuOpen} = useMenu();
+    const { isSubMenuOpen } = useMenu();
     const subMenuContext = useSubMenu();
     const isInsideSubMenu = subMenuContext !== undefined;
 
     const isOutsideSubMenuOnOpen = isSubMenuOpen && !isInsideSubMenu;
 
-    const {rItemStyle, isPressed, animationOnPressIn, animationOnPressOut} = useMenuItemAnimation({
-      animation,
-      variant,
-      isInsideSubMenu,
-    });
+    const { rItemStyle, isPressed, animationOnPressIn, animationOnPressOut } =
+      useMenuItemAnimation({
+        animation,
+        variant,
+        isInsideSubMenu,
+      });
 
     const itemClassName = menuClassNames.item({
       isDisabled,
@@ -558,7 +614,7 @@ const MenuItemComponent = forwardRef<MenuPrimitivesTypes.ItemRef, MenuItemProps>
     };
 
     const resolvedChildren =
-      typeof children === "function"
+      typeof children === 'function'
         ? children({
             isSelected,
             isDisabled,
@@ -567,7 +623,8 @@ const MenuItemComponent = forwardRef<MenuPrimitivesTypes.ItemRef, MenuItemProps>
           })
         : children;
 
-    const stringifiedChildren = typeof children !== "function" ? childrenToString(children) : null;
+    const stringifiedChildren =
+      typeof children !== 'function' ? childrenToString(children) : null;
 
     const content = stringifiedChildren ? (
       <MenuItemTitle>{stringifiedChildren}</MenuItemTitle>
@@ -599,12 +656,17 @@ const MenuItemComponent = forwardRef<MenuPrimitivesTypes.ItemRef, MenuItemProps>
 // --------------------------------------------------
 
 const MenuItemTitle = forwardRef<TextRef, MenuItemTitleProps>(
-  ({className, children, ...props}, ref) => {
-    const {variant} = useMenuItem();
-    const itemTitleClassName = menuClassNames.itemTitle({className, variant});
+  ({ className, children, ...props }, ref) => {
+    const { variant } = useMenuItem();
+    const itemTitleClassName = menuClassNames.itemTitle({ className, variant });
 
     return (
-      <KhulnasoftText ref={ref} accessibilityRole="text" className={itemTitleClassName} {...props}>
+      <KhulnasoftText
+        ref={ref}
+        accessibilityRole="text"
+        className={itemTitleClassName}
+        {...props}
+      >
         {children}
       </KhulnasoftText>
     );
@@ -614,7 +676,7 @@ const MenuItemTitle = forwardRef<TextRef, MenuItemTitleProps>(
 // --------------------------------------------------
 
 const MenuItemDescription = forwardRef<TextRef, MenuItemDescriptionProps>(
-  ({className, children, ...props}, ref) => {
+  ({ className, children, ...props }, ref) => {
     const itemDescriptionClassName = menuClassNames.itemDescription({
       className,
     });
@@ -634,19 +696,32 @@ const MenuItemDescription = forwardRef<TextRef, MenuItemDescriptionProps>(
 
 // --------------------------------------------------
 
-const MenuItemIndicator = forwardRef<MenuPrimitivesTypes.ItemIndicatorRef, MenuItemIndicatorProps>(
-  ({className, children, variant = "checkmark", iconProps, forceMount = true, ...props}, ref) => {
-    const {isSelected} = useMenuItem();
+const MenuItemIndicator = forwardRef<
+  MenuPrimitivesTypes.ItemIndicatorRef,
+  MenuItemIndicatorProps
+>(
+  (
+    {
+      className,
+      children,
+      variant = 'checkmark',
+      iconProps,
+      forceMount = true,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isSelected } = useMenuItem();
 
-    const themeColorMuted = useThemeColor("muted");
+    const themeColorMuted = useThemeColor('muted');
 
-    const iconSize = iconProps?.size ?? (variant === "dot" ? 8 : 16);
+    const iconSize = iconProps?.size ?? (variant === 'dot' ? 8 : 16);
     const iconColor = iconProps?.color ?? themeColorMuted;
 
-    const itemIndicatorClassName = menuClassNames.itemIndicator({className});
+    const itemIndicatorClassName = menuClassNames.itemIndicator({ className });
 
     const defaultContent =
-      variant === "dot" ? (
+      variant === 'dot' ? (
         <View
           style={{
             width: iconSize,
@@ -738,5 +813,5 @@ const Menu = Object.assign(MenuRoot, {
   ItemIndicator: MenuItemIndicator,
 });
 
-export {useMenu, useMenuAnimation, useMenuItem};
+export { useMenu, useMenuAnimation, useMenuItem };
 export default Menu;

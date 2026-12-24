@@ -20,18 +20,18 @@
 
   /* Focus visible state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Pending state */
-  &[data-pending="true"] {
+  &[data-pending='true'] {
     @apply status-pending;
   }
 
@@ -48,18 +48,18 @@
   @apply bg-default text-muted;
 
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
   }
 
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default-hover;
     }
   }
 
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.93);
   }
 }

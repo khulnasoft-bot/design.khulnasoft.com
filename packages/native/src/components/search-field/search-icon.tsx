@@ -1,6 +1,6 @@
-import React from "react";
-import Svg, {Path} from "react-native-svg";
-import {useThemeColor} from "../../helpers/external/hooks";
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
+import { useThemeColor } from '../../helpers/external/hooks';
 
 interface SearchIconProps {
   /** @default 16 */
@@ -12,8 +12,8 @@ interface SearchIconProps {
 /**
  * Default search magnifying glass SVG icon used by SearchField.SearchIcon.
  */
-export const SearchIcon: React.FC<SearchIconProps> = ({size = 16, color}) => {
-  const themeColorMuted = useThemeColor("muted");
+export const SearchIcon: React.FC<SearchIconProps> = ({ size = 16, color }) => {
+  const themeColorMuted = useThemeColor('muted');
 
   return (
     <Svg
@@ -34,4 +34,4 @@ export const SearchIcon: React.FC<SearchIconProps> = ({size = 16, color}) => {
   );
 };
 
-SearchIcon.displayName = "KhulnasoftUINative.SearchIcon";
+SearchIcon.displayName = 'KhulnasoftUINative.SearchIcon';

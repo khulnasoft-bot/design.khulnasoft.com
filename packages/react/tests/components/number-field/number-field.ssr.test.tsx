@@ -1,11 +1,11 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Label} from "@/components/label";
-import {NumberField} from "@/components/number-field";
+import { Label } from '@/components/label';
+import { NumberField } from '@/components/number-field';
 
-describe("NumberField SSR", () => {
-  it("renders without hydration mismatch with a default value", async () => {
-    const {html} = await ssrSmoke(
+describe('NumberField SSR', () => {
+  it('renders without hydration mismatch with a default value', async () => {
+    const { html } = await ssrSmoke(
       <NumberField defaultValue={10} minValue={0} name="width">
         <Label>Width</Label>
         <NumberField.Group>

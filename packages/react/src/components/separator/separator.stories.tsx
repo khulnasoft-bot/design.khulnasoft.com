@@ -1,22 +1,22 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Separator} from "./index";
+import { Separator } from './index';
 
 const meta: Meta<typeof Separator> = {
-  title: "Components/Layout/Separator",
+  title: 'Components/Layout/Separator',
   component: Separator,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
   argTypes: {
     isDecorative: {
-      control: "boolean",
+      control: 'boolean',
     },
     orientation: {
-      control: {type: "radio"},
-      options: ["horizontal", "vertical"],
+      control: { type: 'radio' },
+      options: ['horizontal', 'vertical'],
     },
   },
 };
@@ -29,7 +29,9 @@ export const Default: Story = {
     <div className="max-w-md">
       <div className="space-y-1">
         <h4 className="text-medium font-medium">KhulnasoftUI Components</h4>
-        <p className="text-small text-default-400">Beautiful, fast and modern React UI library.</p>
+        <p className="text-small text-default-400">
+          Beautiful, fast and modern React UI library.
+        </p>
       </div>
       <Separator className="my-4" />
       <div className="text-small flex h-5 items-center space-x-4">
@@ -71,21 +73,21 @@ export const Decorative: Story = {
 const items = [
   {
     iconUrl:
-      "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/bell-small.png",
-    subtitle: "Receive account activity updates",
-    title: "Set Up Notifications",
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/bell-small.png',
+    subtitle: 'Receive account activity updates',
+    title: 'Set Up Notifications',
   },
   {
     iconUrl:
-      "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/compass-small.png",
-    subtitle: "Connect your browser to your account",
-    title: "Set up Browser Extension",
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/compass-small.png',
+    subtitle: 'Connect your browser to your account',
+    title: 'Set up Browser Extension',
   },
   {
     iconUrl:
-      "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/mint-collective-small.png",
-    subtitle: "Create your first collectible",
-    title: "Mint Collectible",
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/mint-collective-small.png',
+    subtitle: 'Create your first collectible',
+    title: 'Mint Collectible',
   },
 ];
 

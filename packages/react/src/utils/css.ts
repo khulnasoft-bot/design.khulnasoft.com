@@ -4,8 +4,8 @@ export const parseCSSTime = (value: string | undefined): number | undefined => {
   const val = parseFloat(trimmed);
 
   if (Number.isNaN(val)) return undefined;
-  if (trimmed.endsWith("ms")) return val;
-  if (trimmed.endsWith("s")) return val * 1000;
+  if (trimmed.endsWith('ms')) return val;
+  if (trimmed.endsWith('s')) return val * 1000;
 
   return val;
 };

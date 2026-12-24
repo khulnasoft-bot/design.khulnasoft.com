@@ -1,34 +1,34 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ButtonProps} from "../button";
-import type {ButtonGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ButtonProps } from '../button';
+import type { ButtonGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {buttonGroupVariants} from "@khulnasoft/styles";
-import React, {Children, createContext, isValidElement, use} from "react";
-import {Group} from "react-aria-components/Group";
-import {useSlottedContext} from "react-aria-components/slots";
-import {ToggleButtonGroupContext as RACToggleButtonGroupContext} from "react-aria-components/ToggleButtonGroup";
+import { buttonGroupVariants } from '@khulnasoft/styles';
+import React, { Children, createContext, isValidElement, use } from 'react';
+import { Group } from 'react-aria-components/Group';
+import { useSlottedContext } from 'react-aria-components/slots';
+import { ToggleButtonGroupContext as RACToggleButtonGroupContext } from 'react-aria-components/ToggleButtonGroup';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils";
-import {dom} from "../../utils/dom";
+import { composeSlotClassName, useResolvedClassName } from '../../utils';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * ButtonGroup Context
  * -----------------------------------------------------------------------------------------------*/
 type ButtonGroupContext = {
   slots?: ReturnType<typeof buttonGroupVariants>;
-  size?: ButtonProps["size"];
-  variant?: ButtonProps["variant"];
-  isDisabled?: ButtonProps["isDisabled"];
-  fullWidth?: ButtonProps["fullWidth"];
+  size?: ButtonProps['size'];
+  variant?: ButtonProps['variant'];
+  isDisabled?: ButtonProps['isDisabled'];
+  fullWidth?: ButtonProps['fullWidth'];
 };
 
 const ButtonGroupContext = createContext<ButtonGroupContext>({});
 
 // Property name to mark direct children of ButtonGroup
-export const BUTTON_GROUP_CHILD = "__button_group_child";
+export const BUTTON_GROUP_CHILD = '__button_group_child';
 
 /* -------------------------------------------------------------------------------------------------
  * ButtonGroup Root
@@ -36,10 +36,10 @@ export const BUTTON_GROUP_CHILD = "__button_group_child";
 interface ButtonGroupRootProps
   extends
     ComponentPropsWithRef<typeof Group>,
-    Pick<ButtonProps, "size" | "variant">,
+    Pick<ButtonProps, 'size' | 'variant'>,
     ButtonGroupVariants {
   /** The orientation of the button group */
-  orientation?: "horizontal" | "vertical";
+  orientation?: 'horizontal' | 'vertical';
 }
 
 const ButtonGroupRoot = ({
@@ -53,10 +53,11 @@ const ButtonGroupRoot = ({
   ...rest
 }: ButtonGroupRootProps) => {
   const racContext = useSlottedContext(RACToggleButtonGroupContext);
-  const orientation = orientationProp ?? racContext?.orientation ?? "horizontal";
+  const orientation =
+    orientationProp ?? racContext?.orientation ?? 'horizontal';
 
   const slots = React.useMemo(
-    () => buttonGroupVariants({fullWidth, orientation}),
+    () => buttonGroupVariants({ fullWidth, orientation }),
     [fullWidth, orientation],
   );
 
@@ -77,7 +78,7 @@ const ButtonGroupRoot = ({
   );
 
   const context = React.useMemo<ButtonGroupContext>(
-    () => ({slots, size, variant, isDisabled, fullWidth}),
+    () => ({ slots, size, variant, isDisabled, fullWidth }),
     [slots, size, variant, isDisabled, fullWidth],
   );
 
@@ -95,24 +96,26 @@ const ButtonGroupRoot = ({
   );
 };
 
-ButtonGroupRoot.displayName = "KhulnasoftUI.ButtonGroup";
+ButtonGroupRoot.displayName = 'KhulnasoftUI.ButtonGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * ButtonGroup Separator
  * -----------------------------------------------------------------------------------------------*/
 interface ButtonGroupSeparatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ButtonGroupSeparator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const ButtonGroupSeparator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   className,
   ...props
 }: ButtonGroupSeparatorProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ButtonGroupSeparatorProps<E>>) => {
-  const {slots} = use(ButtonGroupContext);
+  const { slots } = use(ButtonGroupContext);
 
   return (
     <dom.span
@@ -124,11 +127,11 @@ const ButtonGroupSeparator = <E extends keyof React.JSX.IntrinsicElements = "spa
   );
 };
 
-ButtonGroupSeparator.displayName = "KhulnasoftUI.ButtonGroup.Separator";
+ButtonGroupSeparator.displayName = 'KhulnasoftUI.ButtonGroup.Separator';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ButtonGroupRoot, ButtonGroupSeparator, ButtonGroupContext};
+export { ButtonGroupRoot, ButtonGroupSeparator, ButtonGroupContext };
 
-export type {ButtonGroupRootProps, ButtonGroupSeparatorProps};
+export type { ButtonGroupRootProps, ButtonGroupSeparatorProps };

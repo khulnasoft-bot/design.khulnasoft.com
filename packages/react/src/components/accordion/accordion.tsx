@@ -1,33 +1,36 @@
-"use client";
+'use client';
 
-import type {Booleanish} from "../../utils/assertion";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {AccordionVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { Booleanish } from '../../utils/assertion';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { AccordionVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {accordionVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Button} from "react-aria-components/Button";
+import { accordionVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Button } from 'react-aria-components/Button';
 import {
   Disclosure,
   Heading as DisclosureHeading,
   DisclosurePanel,
   DisclosureStateContext,
-} from "react-aria-components/Disclosure";
-import {DisclosureGroup} from "react-aria-components/DisclosureGroup";
+} from 'react-aria-components/Disclosure';
+import { DisclosureGroup } from 'react-aria-components/DisclosureGroup';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {IconChevronDown} from "../icons";
-import {SurfaceContext} from "../surface";
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { IconChevronDown } from '../icons';
+import { SurfaceContext } from '../surface';
 
 const AccordionContext = createContext<{
   slots?: ReturnType<typeof accordionVariants>;
   hideSeparator?: boolean;
 }>({});
 
-const DEFAULT_SURFACE_CONTEXT = {variant: "default" as const};
+const DEFAULT_SURFACE_CONTEXT = { variant: 'default' as const };
 
 /* -------------------------------------------------------------------------------------------------
  * Accordion Root
@@ -44,7 +47,7 @@ const AccordionRoot = ({
   variant,
   ...props
 }: AccordionRootProps) => {
-  const slots = React.useMemo(() => accordionVariants({variant}), [variant]);
+  const slots = React.useMemo(() => accordionVariants({ variant }), [variant]);
 
   const content = (
     <DisclosureGroup
@@ -55,13 +58,18 @@ const AccordionRoot = ({
       {children}
     </DisclosureGroup>
   );
-  const contextValue = React.useMemo(() => ({slots, hideSeparator}), [slots, hideSeparator]);
+  const contextValue = React.useMemo(
+    () => ({ slots, hideSeparator }),
+    [slots, hideSeparator],
+  );
 
   return (
     <AccordionContext value={contextValue}>
-      {variant === "surface" ? (
+      {variant === 'surface' ? (
         // Allows inner components to apply "on-surface" colors for proper contrast
-        <SurfaceContext value={DEFAULT_SURFACE_CONTEXT}>{content}</SurfaceContext>
+        <SurfaceContext value={DEFAULT_SURFACE_CONTEXT}>
+          {content}
+        </SurfaceContext>
       ) : (
         content
       )}
@@ -69,20 +77,20 @@ const AccordionRoot = ({
   );
 };
 
-AccordionRoot.displayName = "KhulnasoftUI.Accordion";
+AccordionRoot.displayName = 'KhulnasoftUI.Accordion';
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionItem
  * -----------------------------------------------------------------------------------------------*/
 interface AccordionItemProps extends ComponentPropsWithRef<typeof Disclosure> {}
 
-const AccordionItem = ({className, ...props}: AccordionItemProps) => {
-  const {hideSeparator, slots} = use(AccordionContext);
+const AccordionItem = ({ className, ...props }: AccordionItemProps) => {
+  const { hideSeparator, slots } = use(AccordionContext);
 
   return (
     <Disclosure
       className={useResolvedClassName(className, slots?.item())}
-      data-hide-separator={hideSeparator ? "true" : undefined}
+      data-hide-separator={hideSeparator ? 'true' : undefined}
       data-slot="accordion-item"
       {...props}
     >
@@ -91,39 +99,41 @@ const AccordionItem = ({className, ...props}: AccordionItemProps) => {
   );
 };
 
-AccordionItem.displayName = "KhulnasoftUI.Accordion.Item";
+AccordionItem.displayName = 'KhulnasoftUI.Accordion.Item';
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionIndicator
  * -----------------------------------------------------------------------------------------------*/
 interface AccordionIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "svg",
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AccordionIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
+const AccordionIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
+>({
   children,
   className,
   ...props
 }: AccordionIndicatorProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof AccordionIndicatorProps<E>>) => {
-  const {slots} = use(AccordionContext);
-  const {isExpanded} = use(DisclosureStateContext)!;
+  const { slots } = use(AccordionContext);
+  const { isExpanded } = use(DisclosureStateContext)!;
 
   if (children && React.isValidElement(children)) {
     return React.cloneElement(
       children as React.ReactElement<{
         className?: string;
-        "data-slot"?: "accordion-indicator";
-        "data-expanded"?: Booleanish;
+        'data-slot'?: 'accordion-indicator';
+        'data-expanded'?: Booleanish;
       }>,
       {
         ...(props as any),
-        "data-expanded": dataAttr(isExpanded),
+        'data-expanded': dataAttr(isExpanded),
         className: composeSlotClassName(slots?.indicator, className),
-        "data-slot": "accordion-indicator",
+        'data-slot': 'accordion-indicator',
       },
     );
   }
@@ -138,17 +148,19 @@ const AccordionIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">
   );
 };
 
-AccordionIndicator.displayName = "KhulnasoftUI.Accordion.Indicator";
+AccordionIndicator.displayName = 'KhulnasoftUI.Accordion.Indicator';
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionHeading
  * -----------------------------------------------------------------------------------------------*/
-interface AccordionHeadingProps extends ComponentPropsWithRef<typeof DisclosureHeading> {
+interface AccordionHeadingProps extends ComponentPropsWithRef<
+  typeof DisclosureHeading
+> {
   className?: string;
 }
 
-const AccordionHeading = ({className, ...props}: AccordionHeadingProps) => {
-  const {slots} = use(AccordionContext);
+const AccordionHeading = ({ className, ...props }: AccordionHeadingProps) => {
+  const { slots } = use(AccordionContext);
 
   return (
     <DisclosureHeading
@@ -159,15 +171,15 @@ const AccordionHeading = ({className, ...props}: AccordionHeadingProps) => {
   );
 };
 
-AccordionHeading.displayName = "KhulnasoftUI.Accordion.Heading";
+AccordionHeading.displayName = 'KhulnasoftUI.Accordion.Heading';
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionTrigger
  * -----------------------------------------------------------------------------------------------*/
 interface AccordionTriggerProps extends ComponentPropsWithRef<typeof Button> {}
 
-const AccordionTrigger = ({className, ...props}: AccordionTriggerProps) => {
-  const {slots} = use(AccordionContext);
+const AccordionTrigger = ({ className, ...props }: AccordionTriggerProps) => {
+  const { slots } = use(AccordionContext);
 
   return (
     <Button
@@ -177,48 +189,65 @@ const AccordionTrigger = ({className, ...props}: AccordionTriggerProps) => {
       {...props}
     >
       {(values) => (
-        <>{typeof props.children === "function" ? props.children(values) : props.children}</>
+        <>
+          {typeof props.children === 'function'
+            ? props.children(values)
+            : props.children}
+        </>
       )}
     </Button>
   );
 };
 
-AccordionTrigger.displayName = "KhulnasoftUI.Accordion.Trigger";
+AccordionTrigger.displayName = 'KhulnasoftUI.Accordion.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionBody
  * -----------------------------------------------------------------------------------------------*/
 interface AccordionBodyProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AccordionBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const AccordionBody = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: AccordionBodyProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof AccordionBodyProps<E>>) => {
-  const {slots} = use(AccordionContext);
+}: AccordionBodyProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof AccordionBodyProps<E>>) => {
+  const { slots } = use(AccordionContext);
 
   return (
-    <dom.div className={slots?.body({})} data-slot="accordion-body" {...(props as any)}>
-      <div className={composeSlotClassName(slots?.bodyInner, className)}>{children}</div>
+    <dom.div
+      className={slots?.body({})}
+      data-slot="accordion-body"
+      {...(props as any)}
+    >
+      <div className={composeSlotClassName(slots?.bodyInner, className)}>
+        {children}
+      </div>
     </dom.div>
   );
 };
 
-AccordionBody.displayName = "KhulnasoftUI.Accordion.Body";
+AccordionBody.displayName = 'KhulnasoftUI.Accordion.Body';
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionPanel
  * -----------------------------------------------------------------------------------------------*/
-interface AccordionPanelProps extends ComponentPropsWithRef<typeof DisclosurePanel> {}
+interface AccordionPanelProps extends ComponentPropsWithRef<
+  typeof DisclosurePanel
+> {}
 
-const AccordionPanel = ({children, className, ...props}: AccordionPanelProps) => {
-  const {slots} = use(AccordionContext);
-  const {isExpanded} = use(DisclosureStateContext)!;
+const AccordionPanel = ({
+  children,
+  className,
+  ...props
+}: AccordionPanelProps) => {
+  const { slots } = use(AccordionContext);
+  const { isExpanded } = use(DisclosureStateContext)!;
 
   return (
     <DisclosurePanel
@@ -232,7 +261,7 @@ const AccordionPanel = ({children, className, ...props}: AccordionPanelProps) =>
   );
 };
 
-AccordionPanel.displayName = "KhulnasoftUI.Accordion.Panel";
+AccordionPanel.displayName = 'KhulnasoftUI.Accordion.Panel';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

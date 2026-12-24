@@ -1,38 +1,45 @@
-import type {Meta} from "@storybook/react";
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React, {useState} from "react";
+import { Icon } from '@iconify/react';
+import React, { useState } from 'react';
 
-import {Spinner} from "../spinner";
+import { Spinner } from '../spinner';
 
-import {Button, buttonVariants} from "./index";
+import { Button, buttonVariants } from './index';
 
 export default {
   argTypes: {
     isDisabled: {
-      control: "boolean",
+      control: 'boolean',
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
     variant: {
-      control: "select",
-      options: ["primary", "secondary", "tertiary", "outline", "ghost", "danger"],
+      control: 'select',
+      options: [
+        'primary',
+        'secondary',
+        'tertiary',
+        'outline',
+        'ghost',
+        'danger',
+      ],
     },
   },
   component: Button,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Buttons/Button",
+  title: 'Components/Buttons/Button',
 } as Meta<typeof Button>;
 
-const defaultArgs: Button["RootProps"] = {
-  size: "md",
+const defaultArgs: Button['RootProps'] = {
+  size: 'md',
 };
 
-const Template = ({isDisabled, size}: Button["RootProps"]) => (
+const Template = ({ isDisabled, size }: Button['RootProps']) => (
   <div className="flex gap-3">
     <Button isDisabled={isDisabled} size={size}>
       Primary
@@ -58,11 +65,15 @@ const Template = ({isDisabled, size}: Button["RootProps"]) => (
   </div>
 );
 
-const TemplateWithLinkButton = ({isIconOnly, size, variant}: Button["RootProps"]) => (
+const TemplateWithLinkButton = ({
+  isIconOnly,
+  size,
+  variant,
+}: Button['RootProps']) => (
   <div className="flex flex-col gap-3">
     <div className="flex gap-3">
       <a
-        className={buttonVariants({size, variant, isIconOnly})}
+        className={buttonVariants({ size, variant, isIconOnly })}
         href="https://www.google.com"
         rel="noopener noreferrer"
         target="_blank"
@@ -73,7 +84,7 @@ const TemplateWithLinkButton = ({isIconOnly, size, variant}: Button["RootProps"]
   </div>
 );
 
-const TemplateWithIcon = ({isDisabled, size}: Button["RootProps"]) => (
+const TemplateWithIcon = ({ isDisabled, size }: Button['RootProps']) => (
   <div className="flex gap-3">
     <Button isDisabled={isDisabled} size={size}>
       <Icon icon="gravity-ui:globe" />
@@ -98,21 +109,25 @@ const TemplateWithIcon = ({isDisabled, size}: Button["RootProps"]) => (
   </div>
 );
 
-const TemplateWithIconOnly = ({isDisabled, size, variant}: Button["RootProps"]) => (
+const TemplateWithIconOnly = ({
+  isDisabled,
+  size,
+  variant,
+}: Button['RootProps']) => (
   <div className="flex gap-3">
     <Button
       isIconOnly
       aria-label="More options"
       isDisabled={isDisabled}
       size={size}
-      variant={variant ?? "tertiary"}
+      variant={variant ?? 'tertiary'}
     >
       <Icon icon="gravity-ui:ellipsis" />
     </Button>
   </div>
 );
 
-const TemplateWithSpinner = ({size, variant}: Button["RootProps"]) => (
+const TemplateWithSpinner = ({ size, variant }: Button['RootProps']) => (
   <div className="flex gap-3">
     <Button isPending size={size} variant={variant}>
       <Spinner color="current" size="sm" />
@@ -121,7 +136,7 @@ const TemplateWithSpinner = ({size, variant}: Button["RootProps"]) => (
   </div>
 );
 
-const TemplateWithLoadingState = ({size, variant}: Button["RootProps"]) => {
+const TemplateWithLoadingState = ({ size, variant }: Button['RootProps']) => {
   const [isLoading, setLoading] = useState(false);
 
   const handlePress = () => {
@@ -132,11 +147,20 @@ const TemplateWithLoadingState = ({size, variant}: Button["RootProps"]) => {
   };
 
   return (
-    <Button isPending={isLoading} size={size} variant={variant ?? "tertiary"} onPress={handlePress}>
-      {({isPending}) => (
+    <Button
+      isPending={isLoading}
+      size={size}
+      variant={variant ?? 'tertiary'}
+      onPress={handlePress}
+    >
+      {({ isPending }) => (
         <>
-          {isPending ? <Spinner color="current" size="sm" /> : <Icon icon="gravity-ui:paperclip" />}
-          {isLoading ? "Uploading..." : "Upload File"}
+          {isPending ? (
+            <Spinner color="current" size="sm" />
+          ) : (
+            <Icon icon="gravity-ui:paperclip" />
+          )}
+          {isLoading ? 'Uploading...' : 'Upload File'}
         </>
       )}
     </Button>
@@ -178,21 +202,21 @@ const SizesTemplate = () => (
   </div>
 );
 
-const TemplateWithSocialButton = ({size, variant}: Button["RootProps"]) => (
+const TemplateWithSocialButton = ({ size, variant }: Button['RootProps']) => (
   <div className="flex w-full max-w-xs flex-col gap-3">
-    <Button size={size} variant={variant ?? "tertiary"}>
+    <Button size={size} variant={variant ?? 'tertiary'}>
       <Icon icon="devicon:google" />
       Sign in with Google
     </Button>
-    <Button size={size} variant={variant ?? "tertiary"}>
+    <Button size={size} variant={variant ?? 'tertiary'}>
       <Icon icon="mdi:github" />
       Sign in with GitHub
     </Button>
-    <Button size={size} variant={variant ?? "tertiary"}>
+    <Button size={size} variant={variant ?? 'tertiary'}>
       <Icon icon="ion:logo-apple" />
       Sign in with Apple
     </Button>
-    <Button size={size} variant={variant ?? "tertiary"}>
+    <Button size={size} variant={variant ?? 'tertiary'}>
       <Icon icon="typcn:social-linkedin" />
       Sign in with LinkedIn
     </Button>

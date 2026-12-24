@@ -1,11 +1,11 @@
-import {Easing} from "react-native-reanimated";
+import { Easing } from 'react-native-reanimated';
 
 export const DISPLAY_NAME = {
-  SWITCH_ROOT: "KhulnasoftUINative.Switch.Root",
-  SWITCH_THUMB: "KhulnasoftUINative.Switch.Thumb",
-  SWITCH_START_CONTENT: "KhulnasoftUINative.Switch.StartContent",
-  SWITCH_END_CONTENT: "KhulnasoftUINative.Switch.EndContent",
-  SWITCH_BACKGROUND: "KhulnasoftUINative.Switch.Background",
+  SWITCH_ROOT: 'KhulnasoftUINative.Switch.Root',
+  SWITCH_THUMB: 'KhulnasoftUINative.Switch.Thumb',
+  SWITCH_START_CONTENT: 'KhulnasoftUINative.Switch.StartContent',
+  SWITCH_END_CONTENT: 'KhulnasoftUINative.Switch.EndContent',
+  SWITCH_BACKGROUND: 'KhulnasoftUINative.Switch.Background',
 } as const;
 
 export const ANIMATION_DURATION = 175;

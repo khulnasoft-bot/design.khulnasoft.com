@@ -7,9 +7,9 @@
   @apply relative flex flex-wrap gap-1.5;
 }
 
-.tag-group [slot="description"],
-.tag-group [data-slot="description"],
-.tag-group [slot="errorMessage"],
-.tag-group [data-slot="error-message"] {
+.tag-group [slot='description'],
+.tag-group [data-slot='description'],
+.tag-group [slot='errorMessage'],
+.tag-group [data-slot='error-message'] {
   @apply p-1;
 }

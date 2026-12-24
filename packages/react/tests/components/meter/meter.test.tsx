@@ -1,10 +1,10 @@
-import {render, screen} from "@khulnasoft/testing/helpers";
+import { render, screen } from '@khulnasoft/testing/helpers';
 
-import {Label} from "@/components/label";
-import {Meter} from "@/components/meter";
+import { Label } from '@/components/label';
+import { Meter } from '@/components/meter';
 
-describe("Meter", () => {
-  it("renders with meter role and accessible name", () => {
+describe('Meter', () => {
+  it('renders with meter role and accessible name', () => {
     render(
       <Meter value={60}>
         <Label>Storage</Label>
@@ -15,10 +15,10 @@ describe("Meter", () => {
       </Meter>,
     );
 
-    expect(screen.getByRole("meter", {name: "Storage"})).toBeInTheDocument();
+    expect(screen.getByRole('meter', { name: 'Storage' })).toBeInTheDocument();
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     render(
       <Meter aria-label="Storage" data-testid="meter" value={50}>
         <Meter.Track>
@@ -26,13 +26,13 @@ describe("Meter", () => {
         </Meter.Track>
       </Meter>,
     );
-    const meter = screen.getByTestId("meter");
+    const meter = screen.getByTestId('meter');
 
-    expect(meter).toHaveAttribute("data-slot", "meter");
-    expect(meter.className).toEqual(expect.stringContaining("meter"));
+    expect(meter).toHaveAttribute('data-slot', 'meter');
+    expect(meter.className).toEqual(expect.stringContaining('meter'));
   });
 
-  it("exposes color BEM modifier", () => {
+  it('exposes color BEM modifier', () => {
     render(
       <Meter aria-label="Storage" color="danger" data-testid="meter" value={50}>
         <Meter.Track>
@@ -41,10 +41,12 @@ describe("Meter", () => {
       </Meter>,
     );
 
-    expect(screen.getByTestId("meter").className).toEqual(expect.stringContaining("meter--danger"));
+    expect(screen.getByTestId('meter').className).toEqual(
+      expect.stringContaining('meter--danger'),
+    );
   });
 
-  it("supports data attribute passthrough", () => {
+  it('supports data attribute passthrough', () => {
     render(
       <Meter aria-label="Storage" data-foo="bar" data-testid="meter" value={50}>
         <Meter.Track>
@@ -53,11 +55,11 @@ describe("Meter", () => {
       </Meter>,
     );
 
-    expect(screen.getByTestId("meter")).toHaveAttribute("data-foo", "bar");
+    expect(screen.getByTestId('meter')).toHaveAttribute('data-foo', 'bar');
   });
 
-  describe("composition", () => {
-    it("exposes data-slot on each sub-part", () => {
+  describe('composition', () => {
+    it('exposes data-slot on each sub-part', () => {
       render(
         <Meter aria-label="Storage" value={60}>
           <Meter.Output data-testid="output" />
@@ -67,12 +69,21 @@ describe("Meter", () => {
         </Meter>,
       );
 
-      expect(screen.getByTestId("output")).toHaveAttribute("data-slot", "meter-output");
-      expect(screen.getByTestId("track")).toHaveAttribute("data-slot", "meter-track");
-      expect(screen.getByTestId("fill")).toHaveAttribute("data-slot", "meter-fill");
+      expect(screen.getByTestId('output')).toHaveAttribute(
+        'data-slot',
+        'meter-output',
+      );
+      expect(screen.getByTestId('track')).toHaveAttribute(
+        'data-slot',
+        'meter-track',
+      );
+      expect(screen.getByTestId('fill')).toHaveAttribute(
+        'data-slot',
+        'meter-fill',
+      );
     });
 
-    it("renders the formatted value text in the output", () => {
+    it('renders the formatted value text in the output', () => {
       render(
         <Meter aria-label="Storage" value={60}>
           <Meter.Output data-testid="output" />
@@ -82,7 +93,7 @@ describe("Meter", () => {
         </Meter>,
       );
 
-      expect(screen.getByTestId("output")).toHaveTextContent("60%");
+      expect(screen.getByTestId('output')).toHaveTextContent('60%');
     });
   });
 });

@@ -1,18 +1,22 @@
-import type {DocSelection} from "./khulnasoftui-agents-md";
+import type { DocSelection } from './khulnasoftui-agents-md';
 
-import {execSync} from "node:child_process";
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 /** Root-level migration files to copy. index.mdx is not copied (used only for include resolution). */
-const MIGRATION_ROOT_FILES = ["agent-index.mdx", "hooks.mdx", "styling.mdx"] as const;
+const MIGRATION_ROOT_FILES = [
+  'agent-index.mdx',
+  'hooks.mdx',
+  'styling.mdx',
+] as const;
 
 /** (workflows) subdir name; only files whose name starts with "agent-" are copied (non-agent guides excluded). */
-const MIGRATION_WORKFLOWS_DIR = "(workflows)";
+const MIGRATION_WORKFLOWS_DIR = '(workflows)';
 
 /** Agent-focused migration guides (skills, agents-md, MCP). */
-const MIGRATION_FOR_AGENTS_DIR = "(migration-for-agents)";
+const MIGRATION_FOR_AGENTS_DIR = '(migration-for-agents)';
 
 /**
  * Locale-prefixed root for documentation content in the khulnasoftui repo.
@@ -20,7 +24,7 @@ const MIGRATION_FOR_AGENTS_DIR = "(migration-for-agents)";
  * If this path is changed upstream, update both the sparse-checkout patterns
  * and the source-dir paths below.
  */
-const DOCS_CONTENT_ROOT = "apps/docs/content/docs/en";
+const DOCS_CONTENT_ROOT = 'apps/docs/content/docs/en';
 
 const INCLUDE_TAG_REGEX = /<include>(.+?)<\/include>/g;
 
@@ -29,7 +33,12 @@ const INCLUDE_TAG_REGEX = /<include>(.+?)<\/include>/g;
  * freshly cloned `.git`, so retries are required for this to be reliable there.
  */
 function removeDir(dir: string): void {
-  fs.rmSync(dir, {force: true, maxRetries: 3, recursive: true, retryDelay: 100});
+  fs.rmSync(dir, {
+    force: true,
+    maxRetries: 3,
+    recursive: true,
+    retryDelay: 100,
+  });
 }
 
 /**
@@ -41,12 +50,12 @@ function resolveIncludeTags(
   currentFileRelativePath: string,
   sourceMigrationDir: string,
 ): string {
-  const currentDir = currentFileRelativePath.includes("/")
-    ? currentFileRelativePath.slice(0, currentFileRelativePath.lastIndexOf("/"))
-    : ".";
+  const currentDir = currentFileRelativePath.includes('/')
+    ? currentFileRelativePath.slice(0, currentFileRelativePath.lastIndexOf('/'))
+    : '.';
 
   return content.replace(INCLUDE_TAG_REGEX, (match, pathAndAnchor: string) => {
-    const hashIndex = pathAndAnchor.indexOf("#");
+    const hashIndex = pathAndAnchor.indexOf('#');
 
     if (hashIndex === -1) {
       return match;
@@ -61,14 +70,14 @@ function resolveIncludeTags(
 
     const resolvedRelative = path
       .normalize(path.join(currentDir, relativePath))
-      .replace(/\\/g, "/");
+      .replace(/\\/g, '/');
     const targetPath = path.join(sourceMigrationDir, resolvedRelative);
 
     if (!fs.existsSync(targetPath)) {
       return match;
     }
 
-    const targetContent = fs.readFileSync(targetPath, "utf-8");
+    const targetContent = fs.readFileSync(targetPath, 'utf-8');
     const sectionStart = `<section id="${anchor}">`;
     const startIdx = targetContent.indexOf(sectionStart);
 
@@ -77,7 +86,7 @@ function resolveIncludeTags(
     }
 
     const innerStart = startIdx + sectionStart.length;
-    const endIdx = targetContent.indexOf("</section>", innerStart);
+    const endIdx = targetContent.indexOf('</section>', innerStart);
 
     if (endIdx === -1) {
       return match;
@@ -93,23 +102,28 @@ export async function cloneDocsFolder(
   selection: DocSelection,
   useSsh: boolean,
 ): Promise<void> {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "khulnasoftui-agents-md-"));
+  const tempDir = fs.mkdtempSync(
+    path.join(os.tmpdir(), 'khulnasoftui-agents-md-'),
+  );
 
   // Use SSH URL if flag is set, otherwise use HTTPS
   const repoUrl = useSsh
-    ? "git@github.com:khulnasoft/design.khulnasoft.com.git"
-    : "https://github.com/khulnasoft/design.khulnasoft.com.git";
+    ? 'git@github.com:khulnasoft/design.khulnasoft.com.git'
+    : 'https://github.com/khulnasoft/design.khulnasoft.com.git';
 
   try {
     try {
-      execSync(`git clone --depth 1 --filter=blob:none --sparse --branch ${ref} ${repoUrl} .`, {
-        cwd: tempDir,
-        stdio: "pipe",
-      });
+      execSync(
+        `git clone --depth 1 --filter=blob:none --sparse --branch ${ref} ${repoUrl} .`,
+        {
+          cwd: tempDir,
+          stdio: 'pipe',
+        },
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
 
-      if (message.includes("not found") || message.includes("did not match")) {
+      if (message.includes('not found') || message.includes('did not match')) {
         throw new Error(
           `Could not find documentation for KhulnasoftUI ${ref}. This branch/tag may not exist on GitHub.`,
         );
@@ -118,36 +132,40 @@ export async function cloneDocsFolder(
     }
 
     // Build sparse-checkout patterns. For React: include full folder but exclude migration.
-    if (selection === "react") {
+    if (selection === 'react') {
       const patterns = [
         `${DOCS_CONTENT_ROOT}/react`,
         `!${DOCS_CONTENT_ROOT}/react/migration`,
-        "apps/docs/src/demos",
-      ].join("\n");
+        'apps/docs/src/demos',
+      ].join('\n');
 
-      execSync("git sparse-checkout set --no-cone --stdin", {
+      execSync('git sparse-checkout set --no-cone --stdin', {
         cwd: tempDir,
         input: patterns,
-        stdio: ["pipe", "pipe", "pipe"],
+        stdio: ['pipe', 'pipe', 'pipe'],
       });
-    } else if (selection === "native") {
+    } else if (selection === 'native') {
       execSync(`git sparse-checkout set ${DOCS_CONTENT_ROOT}/native`, {
         cwd: tempDir,
-        stdio: "pipe",
+        stdio: 'pipe',
       });
     } else {
       execSync(`git sparse-checkout set ${DOCS_CONTENT_ROOT}/react/migration`, {
         cwd: tempDir,
-        stdio: "pipe",
+        stdio: 'pipe',
       });
     }
 
     // Ensure destination directory exists (but don't remove it - preserve other libraries)
-    fs.mkdirSync(destDir, {recursive: true});
+    fs.mkdirSync(destDir, { recursive: true });
 
     // Copy docs to destination - only the selected library
-    if (selection === "react") {
-      const sourceReactDir = path.join(tempDir, ...DOCS_CONTENT_ROOT.split("/"), "react");
+    if (selection === 'react') {
+      const sourceReactDir = path.join(
+        tempDir,
+        ...DOCS_CONTENT_ROOT.split('/'),
+        'react',
+      );
 
       if (!fs.existsSync(sourceReactDir)) {
         throw new Error(
@@ -155,27 +173,31 @@ export async function cloneDocsFolder(
         );
       }
 
-      const destReactDir = path.join(destDir, "react");
+      const destReactDir = path.join(destDir, 'react');
 
       if (fs.existsSync(destReactDir)) {
         removeDir(destReactDir);
       }
-      fs.mkdirSync(destReactDir, {recursive: true});
-      fs.cpSync(sourceReactDir, destReactDir, {recursive: true});
+      fs.mkdirSync(destReactDir, { recursive: true });
+      fs.cpSync(sourceReactDir, destReactDir, { recursive: true });
 
-      const sourceDemosDir = path.join(tempDir, "apps", "docs", "src", "demos");
+      const sourceDemosDir = path.join(tempDir, 'apps', 'docs', 'src', 'demos');
 
       if (fs.existsSync(sourceDemosDir)) {
-        const destDemosDir = path.join(destDir, "react", "demos");
+        const destDemosDir = path.join(destDir, 'react', 'demos');
 
         if (fs.existsSync(destDemosDir)) {
           removeDir(destDemosDir);
         }
-        fs.mkdirSync(destDemosDir, {recursive: true});
-        fs.cpSync(sourceDemosDir, destDemosDir, {recursive: true});
+        fs.mkdirSync(destDemosDir, { recursive: true });
+        fs.cpSync(sourceDemosDir, destDemosDir, { recursive: true });
       }
-    } else if (selection === "native") {
-      const sourceNativeDir = path.join(tempDir, ...DOCS_CONTENT_ROOT.split("/"), "native");
+    } else if (selection === 'native') {
+      const sourceNativeDir = path.join(
+        tempDir,
+        ...DOCS_CONTENT_ROOT.split('/'),
+        'native',
+      );
 
       if (!fs.existsSync(sourceNativeDir)) {
         throw new Error(
@@ -183,19 +205,19 @@ export async function cloneDocsFolder(
         );
       }
 
-      const destNativeDir = path.join(destDir, "native");
+      const destNativeDir = path.join(destDir, 'native');
 
       if (fs.existsSync(destNativeDir)) {
         removeDir(destNativeDir);
       }
-      fs.mkdirSync(destNativeDir, {recursive: true});
-      fs.cpSync(sourceNativeDir, destNativeDir, {recursive: true});
+      fs.mkdirSync(destNativeDir, { recursive: true });
+      fs.cpSync(sourceNativeDir, destNativeDir, { recursive: true });
     } else {
       const sourceMigrationDir = path.join(
         tempDir,
-        ...DOCS_CONTENT_ROOT.split("/"),
-        "react",
-        "migration",
+        ...DOCS_CONTENT_ROOT.split('/'),
+        'react',
+        'migration',
       );
 
       if (!fs.existsSync(sourceMigrationDir)) {
@@ -204,12 +226,12 @@ export async function cloneDocsFolder(
         );
       }
 
-      const destMigrationDir = path.join(destDir, "migration");
+      const destMigrationDir = path.join(destDir, 'migration');
 
       if (fs.existsSync(destMigrationDir)) {
         removeDir(destMigrationDir);
       }
-      fs.mkdirSync(destMigrationDir, {recursive: true});
+      fs.mkdirSync(destMigrationDir, { recursive: true });
 
       for (const name of MIGRATION_ROOT_FILES) {
         const sourcePath = path.join(sourceMigrationDir, name);
@@ -219,15 +241,21 @@ export async function cloneDocsFolder(
         }
       }
 
-      const sourceWorkflowsDir = path.join(sourceMigrationDir, MIGRATION_WORKFLOWS_DIR);
+      const sourceWorkflowsDir = path.join(
+        sourceMigrationDir,
+        MIGRATION_WORKFLOWS_DIR,
+      );
 
       if (fs.existsSync(sourceWorkflowsDir)) {
-        const destWorkflowsDir = path.join(destMigrationDir, MIGRATION_WORKFLOWS_DIR);
+        const destWorkflowsDir = path.join(
+          destMigrationDir,
+          MIGRATION_WORKFLOWS_DIR,
+        );
 
-        fs.mkdirSync(destWorkflowsDir, {recursive: true});
+        fs.mkdirSync(destWorkflowsDir, { recursive: true });
 
         for (const name of fs.readdirSync(sourceWorkflowsDir)) {
-          if (!name.startsWith("agent-")) {
+          if (!name.startsWith('agent-')) {
             continue;
           }
 
@@ -239,29 +267,39 @@ export async function cloneDocsFolder(
             continue;
           }
 
-          const content = fs.readFileSync(sourcePath, "utf-8");
-          const resolved = resolveIncludeTags(content, relativePath, sourceMigrationDir);
+          const content = fs.readFileSync(sourcePath, 'utf-8');
+          const resolved = resolveIncludeTags(
+            content,
+            relativePath,
+            sourceMigrationDir,
+          );
 
-          fs.writeFileSync(destPath, resolved, "utf-8");
+          fs.writeFileSync(destPath, resolved, 'utf-8');
         }
       }
 
-      const sourceComponentsDir = path.join(sourceMigrationDir, "(components)");
+      const sourceComponentsDir = path.join(sourceMigrationDir, '(components)');
 
       if (fs.existsSync(sourceComponentsDir)) {
-        const destComponentsDir = path.join(destMigrationDir, "(components)");
+        const destComponentsDir = path.join(destMigrationDir, '(components)');
 
-        fs.mkdirSync(destComponentsDir, {recursive: true});
-        fs.cpSync(sourceComponentsDir, destComponentsDir, {recursive: true});
+        fs.mkdirSync(destComponentsDir, { recursive: true });
+        fs.cpSync(sourceComponentsDir, destComponentsDir, { recursive: true });
       }
 
-      const sourceForAgentsDir = path.join(sourceMigrationDir, MIGRATION_FOR_AGENTS_DIR);
+      const sourceForAgentsDir = path.join(
+        sourceMigrationDir,
+        MIGRATION_FOR_AGENTS_DIR,
+      );
 
       if (fs.existsSync(sourceForAgentsDir)) {
-        const destForAgentsDir = path.join(destMigrationDir, MIGRATION_FOR_AGENTS_DIR);
+        const destForAgentsDir = path.join(
+          destMigrationDir,
+          MIGRATION_FOR_AGENTS_DIR,
+        );
 
-        fs.mkdirSync(destForAgentsDir, {recursive: true});
-        fs.cpSync(sourceForAgentsDir, destForAgentsDir, {recursive: true});
+        fs.mkdirSync(destForAgentsDir, { recursive: true });
+        fs.cpSync(sourceForAgentsDir, destForAgentsDir, { recursive: true });
       }
     }
   } finally {

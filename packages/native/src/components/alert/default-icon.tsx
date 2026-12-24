@@ -1,12 +1,12 @@
-import React from "react";
-import Svg, {Path} from "react-native-svg";
-import type {AlertIconProps} from "./alert.types";
+import React from 'react';
+import Svg, { Path } from 'react-native-svg';
+import type { AlertIconProps } from './alert.types';
 
 /**
  * Default info circle icon for the Alert indicator.
  * Used for "default", "accent", and "danger" status values.
  */
-export const DefaultIcon: React.FC<AlertIconProps> = ({size = 20, color}) => {
+export const DefaultIcon: React.FC<AlertIconProps> = ({ size = 20, color }) => {
   return (
     <Svg
       width={size}
@@ -25,4 +25,4 @@ export const DefaultIcon: React.FC<AlertIconProps> = ({size = 20, color}) => {
   );
 };
 
-DefaultIcon.displayName = "KhulnasoftUINative.Alert.DefaultIcon";
+DefaultIcon.displayName = 'KhulnasoftUINative.Alert.DefaultIcon';

@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {SwitchGroupRoot} from "./switch-group";
+import { SwitchGroupRoot } from './switch-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,16 @@ export type SwitchGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SwitchGroupRoot};
+export { SwitchGroupRoot };
 
-export type {SwitchGroupRootProps, SwitchGroupRootProps as SwitchGroupProps} from "./switch-group";
+export type {
+  SwitchGroupRootProps,
+  SwitchGroupRootProps as SwitchGroupProps,
+} from './switch-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {switchGroupVariants} from "@khulnasoft/styles";
+export { switchGroupVariants } from '@khulnasoft/styles';
 
-export type {SwitchGroupVariants} from "@khulnasoft/styles";
+export type { SwitchGroupVariants } from '@khulnasoft/styles';

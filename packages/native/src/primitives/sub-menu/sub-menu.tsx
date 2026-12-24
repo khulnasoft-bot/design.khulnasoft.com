@@ -1,8 +1,8 @@
-import {forwardRef, useId} from "react";
-import {Pressable, View, type GestureResponderEvent} from "react-native";
-import {useControllableState} from "../../helpers/internal/hooks";
-import {createContext} from "../../helpers/internal/utils";
-import * as Slot from "../../primitives/slot";
+import { forwardRef, useId } from 'react';
+import { Pressable, View, type GestureResponderEvent } from 'react-native';
+import { useControllableState } from '../../helpers/internal/hooks';
+import { createContext } from '../../helpers/internal/utils';
+import * as Slot from '../../primitives/slot';
 import type {
   ContentProps,
   ContentRef,
@@ -11,7 +11,7 @@ import type {
   RootRef,
   TriggerProps,
   TriggerRef,
-} from "./sub-menu.types";
+} from './sub-menu.types';
 
 const [SubMenuProvider, useSubMenuContext] = createContext<ISubMenuContext>({
   strict: false,
@@ -60,10 +60,21 @@ const Root = forwardRef<RootRef, RootProps>(
 
 const Trigger = forwardRef<TriggerRef, TriggerProps>(
   (
-    {asChild, textValue, onPress: onPressProp, isDisabled: isDisabledProp = false, ...props},
+    {
+      asChild,
+      textValue,
+      onPress: onPressProp,
+      isDisabled: isDisabledProp = false,
+      ...props
+    },
     ref,
   ) => {
-    const {nativeID, isOpen, onOpenChange, isDisabled: isDisabledRoot} = useSubMenuContext();
+    const {
+      nativeID,
+      isOpen,
+      onOpenChange,
+      isDisabled: isDisabledRoot,
+    } = useSubMenuContext();
 
     const isDisabled = isDisabledProp || isDisabledRoot;
 
@@ -81,7 +92,7 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
         aria-valuetext={textValue}
         role="menuitem"
         aria-expanded={isOpen}
-        accessibilityState={{expanded: isOpen, disabled: isDisabled}}
+        accessibilityState={{ expanded: isOpen, disabled: isDisabled }}
         nativeID={nativeID}
         onPress={onPress}
         disabled={isDisabled}
@@ -95,8 +106,8 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 // --------------------------------------------------
 
 const Content = forwardRef<ContentRef, ContentProps>(
-  ({asChild = false, forceMount, ...props}, ref) => {
-    const {isOpen, nativeID} = useSubMenuContext();
+  ({ asChild = false, forceMount, ...props }, ref) => {
+    const { isOpen, nativeID } = useSubMenuContext();
 
     if (!forceMount) {
       if (!isOpen) {
@@ -106,14 +117,16 @@ const Content = forwardRef<ContentRef, ContentProps>(
 
     const Component = asChild ? Slot.Pressable : Pressable;
 
-    return <Component ref={ref} role="group" aria-labelledby={nativeID} {...props} />;
+    return (
+      <Component ref={ref} role="group" aria-labelledby={nativeID} {...props} />
+    );
   },
 );
 
 // --------------------------------------------------
 
-Root.displayName = "KhulnasoftUINative.SubMenu.Root";
-Trigger.displayName = "KhulnasoftUINative.SubMenu.Trigger";
-Content.displayName = "KhulnasoftUINative.SubMenu.Content";
+Root.displayName = 'KhulnasoftUINative.SubMenu.Root';
+Trigger.displayName = 'KhulnasoftUINative.SubMenu.Trigger';
+Content.displayName = 'KhulnasoftUINative.SubMenu.Content';
 
-export {Content, Root, Trigger, useSubMenuContext};
+export { Content, Root, Trigger, useSubMenuContext };

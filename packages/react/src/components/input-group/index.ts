@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   InputGroupInput,
@@ -6,7 +6,7 @@ import {
   InputGroupRoot,
   InputGroupSuffix,
   InputGroupTextArea,
-} from "./input-group";
+} from './input-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -31,7 +31,13 @@ export type InputGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {InputGroupInput, InputGroupPrefix, InputGroupRoot, InputGroupSuffix, InputGroupTextArea};
+export {
+  InputGroupInput,
+  InputGroupPrefix,
+  InputGroupRoot,
+  InputGroupSuffix,
+  InputGroupTextArea,
+};
 
 export type {
   InputGroupRootProps,
@@ -40,11 +46,11 @@ export type {
   InputGroupTextAreaProps,
   InputGroupPrefixProps,
   InputGroupSuffixProps,
-} from "./input-group";
+} from './input-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {inputGroupVariants} from "@khulnasoft/styles";
+export { inputGroupVariants } from '@khulnasoft/styles';
 
-export type {InputGroupVariants} from "@khulnasoft/styles";
+export type { InputGroupVariants } from '@khulnasoft/styles';

@@ -26,7 +26,7 @@
   /* Hover state */
   @media (hover: hover) {
     &:hover:not(:focus-within),
-    &[data-hovered="true"]:not([data-focus-within="true"]) {
+    &[data-hovered='true']:not([data-focus-within='true']) {
       @apply bg-field-hover;
       --color-input-group-bg: var(--color-input-group-bg-hover);
       border-color: var(--field-border-hover);
@@ -34,13 +34,13 @@
   }
 
   /* Focus within state */
-  &[data-focus-within="true"],
+  &[data-focus-within='true'],
   &:focus-within {
     @apply status-focused-field;
   }
 
   /* Invalid state */
-  &[data-invalid="true"] {
+  &[data-invalid='true'] {
     @apply status-invalid-field;
     --color-input-group-bg: var(--color-input-group-bg-focus);
     background-color: var(--color-input-group-bg);
@@ -48,8 +48,8 @@
   }
 
   /* Disabled state */
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -67,12 +67,12 @@
   }
 
   /* Remove border radius on left side when prefix is present */
-  .color-input-group:has([data-slot="color-input-group-prefix"]) & {
+  .color-input-group:has([data-slot='color-input-group-prefix']) & {
     @apply rounded-s-none ps-2;
   }
 
   /* Remove border radius on right side when suffix is present */
-  .color-input-group:has([data-slot="color-input-group-suffix"]) & {
+  .color-input-group:has([data-slot='color-input-group-suffix']) & {
     @apply rounded-e-none pe-2;
   }
 
@@ -142,27 +142,27 @@
 
   @media (hover: hover) {
     &:hover:not(:focus-within),
-    &[data-hovered="true"]:not([data-focus-within="true"]) {
+    &[data-hovered='true']:not([data-focus-within='true']) {
       --color-input-group-bg: var(--color-input-group-bg-hover);
       background-color: var(--color-input-group-bg);
     }
   }
 
   &:focus-within,
-  &[data-focus-within="true"] {
+  &[data-focus-within='true'] {
     --color-input-group-bg: var(--color-input-group-bg-focus);
     background-color: var(--color-input-group-bg);
   }
 
   /* Invalid state */
-  &[data-invalid="true"] {
+  &[data-invalid='true'] {
     @apply status-invalid-field;
     border-color: var(--color-field-border-invalid);
     --color-input-group-bg: var(--color-input-group-bg-focus);
     background-color: var(--color-input-group-bg);
   }
 
-  [data-slot="color-input-group-input"] {
+  [data-slot='color-input-group-input'] {
     @apply bg-transparent;
   }
 }

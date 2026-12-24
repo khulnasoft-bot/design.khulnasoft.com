@@ -1,7 +1,7 @@
-import type {ViewProps} from "react-native";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import type {ButtonRootProps} from "../button/button.types";
-import type {InputProps} from "../input/input.types";
+import type { ViewProps } from 'react-native';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import type { ButtonRootProps } from '../button/button.types';
+import type { InputProps } from '../input/input.types';
 
 /**
  * Context value provided by SearchField root to child components.
@@ -145,7 +145,10 @@ export interface SearchFieldSearchIconProps extends ViewProps {
  * Omits `value` and `onChangeText` because they are provided by SearchField
  * root through SearchFieldValueContext.
  */
-export interface SearchFieldInputProps extends Omit<InputProps, "value" | "onChangeText"> {}
+export interface SearchFieldInputProps extends Omit<
+  InputProps,
+  'value' | 'onChangeText'
+> {}
 
 /**
  * Props for customizing the clear button icon

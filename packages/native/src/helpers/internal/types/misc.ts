@@ -7,4 +7,4 @@ type ReactChild =
   | React.ReactPortal
   | Promise<any>;
 
-export type {ReactChild};
+export type { ReactChild };

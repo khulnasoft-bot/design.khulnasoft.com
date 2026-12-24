@@ -1,29 +1,29 @@
-import type {VariantProps} from "tailwind-variants";
+import type { VariantProps } from 'tailwind-variants';
 
-import {tv} from "tailwind-variants";
+import { tv } from 'tailwind-variants';
 
 export const avatarGroupVariants = tv({
   defaultVariants: {
     isGrid: false,
-    overlap: "clip",
+    overlap: 'clip',
   },
   slots: {
-    base: "avatar-group",
-    count: "avatar-group__count",
+    base: 'avatar-group',
+    count: 'avatar-group__count',
   },
   variants: {
     isGrid: {
       false: {},
       true: {
-        base: "avatar-group--grid",
+        base: 'avatar-group--grid',
       },
     },
     overlap: {
       clip: {
-        base: "avatar-group--clip",
+        base: 'avatar-group--clip',
       },
       ring: {
-        base: "avatar-group--ring",
+        base: 'avatar-group--ring',
       },
     },
   },

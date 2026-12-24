@@ -1,7 +1,7 @@
-import {Avatar, Card} from "@khulnasoft/react";
-import React from "react";
+import { Avatar, Card } from '@khulnasoft/react';
+import React from 'react';
 
-import {VerifiedBadgeIcon} from "./components/icons";
+import { VerifiedBadgeIcon } from './components/icons';
 
 export function XProfileDemo() {
   return (
@@ -17,10 +17,14 @@ export function XProfileDemo() {
           </Avatar>
           <div className="flex h-full flex-col items-start justify-center">
             <div className="flex items-center gap-0.5">
-              <span className="text-sm leading-4 font-semibold">KhulnasoftUI</span>
+              <span className="text-sm leading-4 font-semibold">
+                KhulnasoftUI
+              </span>
               <VerifiedBadgeIcon height={18} width={18} />
             </div>
-            <span className="text-sm tracking-tight text-muted">@khulnasoft_ui</span>
+            <span className="text-sm tracking-tight text-muted">
+              @khulnasoft_ui
+            </span>
           </div>
         </div>
       </Card.Header>

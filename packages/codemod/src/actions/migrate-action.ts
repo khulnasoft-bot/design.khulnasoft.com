@@ -1,26 +1,34 @@
-import type {Codemods} from '../types';
+import type { Codemods } from '../types';
 
 import * as p from '@clack/prompts';
-import {LOCKS} from '@helpers/detect';
-import {exec} from '@helpers/exec';
-import {Logger} from '@helpers/logger';
+import { LOCKS } from '@helpers/detect';
+import { exec } from '@helpers/exec';
+import { Logger } from '@helpers/logger';
 import chalk from 'chalk';
-import {confirmClack} from 'src/prompts/clack';
+import { confirmClack } from 'src/prompts/clack';
 
-import {EXTRA_FILES} from '../constants/prefix';
-import {lintAffectedFiles} from '../helpers/actions/lint-affected-files';
-import {migrateCssVariables} from '../helpers/actions/migrate/migrate-css-variables';
-import {migrateImportPackageWithPaths} from '../helpers/actions/migrate/migrate-import';
-import {migrateJson} from '../helpers/actions/migrate/migrate-json';
-import {migrateLeftFiles} from '../helpers/actions/migrate/migrate-left-files';
-import {migrateNextuiProvider} from '../helpers/actions/migrate/migrate-nextui-provider';
-import {migrateNpmrc} from '../helpers/actions/migrate/migrate-npmrc';
-import {migrateTailwindcss} from '../helpers/actions/migrate/migrate-tailwindcss';
-import {findFiles} from '../helpers/find-files';
-import {getOptionsValue} from '../helpers/options';
-import {affectedFiles, storeParsedContent, storePathsRawContent} from '../helpers/store';
-import {transformPaths} from '../helpers/transform';
-import {filterNextuiFiles, getCanRunCodemod, getInstallCommand} from '../helpers/utils';
+import { EXTRA_FILES } from '../constants/prefix';
+import { lintAffectedFiles } from '../helpers/actions/lint-affected-files';
+import { migrateCssVariables } from '../helpers/actions/migrate/migrate-css-variables';
+import { migrateImportPackageWithPaths } from '../helpers/actions/migrate/migrate-import';
+import { migrateJson } from '../helpers/actions/migrate/migrate-json';
+import { migrateLeftFiles } from '../helpers/actions/migrate/migrate-left-files';
+import { migrateNextuiProvider } from '../helpers/actions/migrate/migrate-nextui-provider';
+import { migrateNpmrc } from '../helpers/actions/migrate/migrate-npmrc';
+import { migrateTailwindcss } from '../helpers/actions/migrate/migrate-tailwindcss';
+import { findFiles } from '../helpers/find-files';
+import { getOptionsValue } from '../helpers/options';
+import {
+  affectedFiles,
+  storeParsedContent,
+  storePathsRawContent,
+} from '../helpers/store';
+import { transformPaths } from '../helpers/transform';
+import {
+  filterNextuiFiles,
+  getCanRunCodemod,
+  getInstallCommand,
+} from '../helpers/utils';
 
 process.on('SIGINT', () => {
   Logger.newLine();
@@ -32,14 +40,21 @@ interface MigrateActionOptions {
   codemod: Codemods;
 }
 
-export async function migrateAction(projectPaths?: string[], options = {} as MigrateActionOptions) {
-  const {codemod} = options;
+export async function migrateAction(
+  projectPaths?: string[],
+  options = {} as MigrateActionOptions,
+) {
+  const { codemod } = options;
   const transformedPaths = transformPaths(projectPaths);
-  const baseFiles = await findFiles(transformedPaths, {ext: '{js,jsx,ts,tsx,json,mjs,cjs}'});
-  const dotFiles = await findFiles(transformedPaths, {dot: true});
-  const extraFiles = dotFiles.filter((file) => EXTRA_FILES.some((extra) => file.includes(extra)));
+  const baseFiles = await findFiles(transformedPaths, {
+    ext: '{js,jsx,ts,tsx,json,mjs,cjs}',
+  });
+  const dotFiles = await findFiles(transformedPaths, { dot: true });
+  const extraFiles = dotFiles.filter((file) =>
+    EXTRA_FILES.some((extra) => file.includes(extra)),
+  );
   const files = [...baseFiles, ...extraFiles];
-  const {cmd, packageManager} = await getInstallCommand();
+  const { cmd, packageManager } = await getInstallCommand();
 
   // Store the raw content of the files
   storePathsRawContent(files);
@@ -53,12 +68,15 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   p.intro(chalk.inverse('Starting to migrate KhulnaSoft to KhulnasoftUI'));
 
   /** ======================== 1. Migrate package.json ======================== */
-  const runMigratePackageJson = getCanRunCodemod(codemod, 'package-json-package-name');
+  const runMigratePackageJson = getCanRunCodemod(
+    codemod,
+    'package-json-package-name',
+  );
 
   if (runMigratePackageJson) {
     p.log.step(`${step}. Migrating "package.json"`);
     const selectMigrate = await confirmClack({
-      message: 'Do you want to migrate package.json?'
+      message: 'Do you want to migrate package.json?',
     });
 
     if (selectMigrate) {
@@ -68,12 +86,15 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   }
 
   /** ======================== 2. Migrate import nextui to khulnasoftui ======================== */
-  const runMigrateImportNextui = getCanRunCodemod(codemod, 'import-khulnasoftui');
+  const runMigrateImportNextui = getCanRunCodemod(
+    codemod,
+    'import-khulnasoftui',
+  );
 
   if (runMigrateImportNextui) {
     p.log.step(`${step}. Migrating import "nextui" to "khulnasoftui"`);
     const selectMigrateNextui = await confirmClack({
-      message: 'Do you want to migrate import nextui to khulnasoftui?'
+      message: 'Do you want to migrate import nextui to khulnasoftui?',
     });
 
     if (selectMigrateNextui) {
@@ -86,12 +107,18 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   }
 
   /** ======================== 3. Migrate KhulnaSoftProvider to KhulnasoftUIProvider ======================== */
-  const runMigrateNextuiProvider = getCanRunCodemod(codemod, 'khulnasoftui-provider');
+  const runMigrateNextuiProvider = getCanRunCodemod(
+    codemod,
+    'khulnasoftui-provider',
+  );
 
   if (runMigrateNextuiProvider) {
-    p.log.step(`${step}. Migrating "KhulnaSoftProvider" to "KhulnasoftUIProvider"`);
+    p.log.step(
+      `${step}. Migrating "KhulnaSoftProvider" to "KhulnasoftUIProvider"`,
+    );
     const selectMigrateNextuiProvider = await confirmClack({
-      message: 'Do you want to migrate KhulnaSoftProvider to KhulnasoftUIProvider?'
+      message:
+        'Do you want to migrate KhulnaSoftProvider to KhulnasoftUIProvider?',
     });
 
     if (selectMigrateNextuiProvider) {
@@ -101,16 +128,21 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   }
 
   /** ======================== 4. Migrate tailwindcss ======================== */
-  const runMigrateTailwindcss = getCanRunCodemod(codemod, 'tailwindcss-khulnasoftui');
+  const runMigrateTailwindcss = getCanRunCodemod(
+    codemod,
+    'tailwindcss-khulnasoftui',
+  );
 
   if (runMigrateTailwindcss) {
     p.log.step(`${step}. Migrating "tailwindcss"`);
     const selectMigrateTailwindcss = await confirmClack({
-      message: 'Do you want to migrate tailwindcss?'
+      message: 'Do you want to migrate tailwindcss?',
     });
 
     if (selectMigrateTailwindcss) {
-      const tailwindcssFiles = files.filter((file) => /tailwind\.config\.[jt]s/.test(file));
+      const tailwindcssFiles = files.filter((file) =>
+        /tailwind\.config\.[jt]s/.test(file),
+      );
 
       migrateTailwindcss(tailwindcssFiles);
     }
@@ -123,7 +155,7 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   if (runMigrateCssVariables) {
     p.log.step(`${step}. Migrating "css variables"`);
     const selectMigrateCssVariables = await confirmClack({
-      message: 'Do you want to migrate css variables?'
+      message: 'Do you want to migrate css variables?',
     });
 
     if (selectMigrateCssVariables) {
@@ -141,7 +173,7 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
 
     p.log.step(`${step}. Migrating "npmrc" (Pnpm only)`);
     const selectMigrateNpmrc = await confirmClack({
-      message: 'Do you want to migrate npmrc (Pnpm only) ?'
+      message: 'Do you want to migrate npmrc (Pnpm only) ?',
     });
 
     if (selectMigrateNpmrc) {
@@ -154,16 +186,19 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   const remainingNextuiFiles = filterNextuiFiles([...affectedFiles]);
   const remainingFiles = [
     ...nextuiFiles.filter((file) => !affectedFiles.has(file)),
-    ...remainingNextuiFiles
+    ...remainingNextuiFiles,
   ].filter((file) => !Object.keys(LOCKS).some((lock) => file.includes(lock))); // Should ignore lock files
   const runCheckLeftFiles = remainingFiles.length > 0;
 
   // If user not using individual codemod, we need to ask user to replace left files
   if (runCheckLeftFiles && !codemod) {
-    p.log.step(`${step}. Remaining files with "@nextui-org" (${remainingFiles.length})`);
+    p.log.step(
+      `${step}. Remaining files with "@nextui-org" (${remainingFiles.length})`,
+    );
     p.log.info(remainingFiles.join('\n'));
     const selectMigrateLeftFiles = await confirmClack({
-      message: 'Do you want to replace all remaining instances of "@nextui-org" with "@khulnasoft"?'
+      message:
+        'Do you want to replace all remaining instances of "@nextui-org" with "@khulnasoft"?',
     });
 
     if (selectMigrateLeftFiles) {
@@ -180,7 +215,7 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   if (runFormatAffectedFiles && !format) {
     p.log.step(`${step}. Formatting affected files (Optional)`);
     const selectMigrateNpmrc = await confirmClack({
-      message: `Do you want to format affected files? (${affectedFiles.size})`
+      message: `Do you want to format affected files? (${affectedFiles.size})`,
     });
 
     if (selectMigrateNpmrc) {
@@ -197,24 +232,29 @@ export async function migrateAction(projectPaths?: string[], options = {} as Mig
   /** ======================== 9. Reinstall the dependencies ======================== */
   // if package.json is affected, we need to ask user to reinstall the dependencies
   const runReinstallDependencies = [...affectedFiles.keys()].some((file) =>
-    file.includes('package.json')
+    file.includes('package.json'),
   );
 
   if (runReinstallDependencies) {
     p.log.step(`${step}. Reinstalling the dependencies`);
     const selectReinstallDependencies = await confirmClack({
-      message: 'Do you want to reinstall the dependencies?'
+      message: 'Do you want to reinstall the dependencies?',
     });
 
     if (selectReinstallDependencies) {
       try {
         await exec(cmd);
       } catch {
-        p.log.error(`Failed to reinstall dependencies. Please run "${cmd}" manually.`);
+        p.log.error(
+          `Failed to reinstall dependencies. Please run "${cmd}" manually.`,
+        );
       }
     } else {
       // If user doesn't want to reinstall the dependencies automatically, tell them to run it manually
-      p.note(`Please reinstall the dependencies (e.g., "pnpm install")`, 'Next steps');
+      p.note(
+        `Please reinstall the dependencies (e.g., "pnpm install")`,
+        'Next steps',
+      );
     }
     step++;
   }

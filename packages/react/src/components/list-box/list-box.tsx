@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import type {ListBoxVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { ListBoxVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {listboxVariants} from "@khulnasoft/styles";
-import React from "react";
-import {ListBox as ListBoxPrimitive} from "react-aria-components/ListBox";
+import { listboxVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { ListBox as ListBoxPrimitive } from 'react-aria-components/ListBox';
 
-import {useResolvedClassName} from "../../utils";
+import { useResolvedClassName } from '../../utils';
 
 /* -------------------------------------------------------------------------------------------------
  * ListBox Root
@@ -17,8 +17,12 @@ interface ListBoxRootProps<T extends object>
   className?: string;
 }
 
-function ListBoxRoot<T extends object>({className, variant, ...props}: ListBoxRootProps<T>) {
-  const styles = React.useMemo(() => listboxVariants({variant}), [variant]);
+function ListBoxRoot<T extends object>({
+  className,
+  variant,
+  ...props
+}: ListBoxRootProps<T>) {
+  const styles = React.useMemo(() => listboxVariants({ variant }), [variant]);
 
   return (
     <ListBoxPrimitive
@@ -29,11 +33,11 @@ function ListBoxRoot<T extends object>({className, variant, ...props}: ListBoxRo
   );
 }
 
-ListBoxRoot.displayName = "KhulnasoftUI.ListBox";
+ListBoxRoot.displayName = 'KhulnasoftUI.ListBox';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ListBoxRoot};
+export { ListBoxRoot };
 
-export type {ListBoxRootProps};
+export type { ListBoxRootProps };

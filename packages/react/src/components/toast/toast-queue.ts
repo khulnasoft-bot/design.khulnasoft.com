@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import type {ButtonProps} from "../button";
-import type {ReactNode} from "react";
+import type { ButtonProps } from '../button';
+import type { ReactNode } from 'react';
 import type {
   ToastOptions as RACToastOptions,
   UNSTABLE_ToastQueue as ToastQueuePrimitiveType,
-} from "react-aria-components/Toast";
+} from 'react-aria-components/Toast';
 
-import {UNSTABLE_ToastQueue as ToastQueuePrimitive} from "react-aria-components/Toast";
+import { UNSTABLE_ToastQueue as ToastQueuePrimitive } from 'react-aria-components/Toast';
 
 import {
   DEFAULT_EXIT_DURATION,
   DEFAULT_RAC_MAX_VISIBLE_TOAST,
   DEFAULT_TOAST_TIMEOUT,
-} from "./constants";
+} from './constants';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Queue Options
@@ -38,7 +38,8 @@ export interface ToastQueueOptions {
  * Toast Queue
  * --------------------------------------------------------------------------------------------- */
 // The underlying react-stately queue passed to ToastRegion (not the KhulnasoftUI wrapper).
-export type StatelyToastQueue<T extends object = ToastContentValue> = ToastQueuePrimitiveType<T>;
+export type StatelyToastQueue<T extends object = ToastContentValue> =
+  ToastQueuePrimitiveType<T>;
 
 // Runtime shape of react-stately's unexported Timer. Neither resume() nor reset() guards against an already-running timeout, which guardTimer() compensates for.
 type StatelyTimer = {
@@ -50,7 +51,7 @@ type StatelyTimer = {
 
 // Monotonic clock: Date.now() can jump on wall-clock adjustments.
 const now: () => number =
-  typeof performance !== "undefined" && typeof performance.now === "function"
+  typeof performance !== 'undefined' && typeof performance.now === 'function'
     ? () => performance.now()
     : () => Date.now();
 
@@ -112,7 +113,10 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
   private isBatchingExits = false;
 
   constructor(
-    options: {maxVisibleToasts?: number; wrapUpdate?: (fn: () => void) => void},
+    options: {
+      maxVisibleToasts?: number;
+      wrapUpdate?: (fn: () => void) => void;
+    },
     exitDuration: number = DEFAULT_EXIT_DURATION,
   ) {
     super(options);
@@ -140,11 +144,11 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
   }
 
   override pauseAll(): void {
-    this.suspendTimers("external");
+    this.suspendTimers('external');
   }
 
   override resumeAll(): void {
-    this.resumeTimers("external");
+    this.resumeTimers('external');
   }
 
   // React Aria starts timers itself (useToast calls timer.reset on mount).
@@ -178,7 +182,8 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
 
   override add(content: T, options?: RACToastOptions): string {
     const key = super.add(content, options);
-    const timer = this.visibleToasts.find((t) => t.key === key)?.timer as StatelyTimer | undefined;
+    const timer = this.visibleToasts.find((t) => t.key === key)?.timer as
+      StatelyTimer | undefined;
 
     if (timer) {
       this.guardTimer(timer);
@@ -192,7 +197,7 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
   updateToast(
     key: string,
     content: T,
-    options?: {onClose?: () => void; timeout?: number},
+    options?: { onClose?: () => void; timeout?: number },
   ): boolean {
     if (this.exitTimers.has(key)) {
       return false;
@@ -206,7 +211,7 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
 
     queuedToast.content = content;
 
-    if (options && "onClose" in options) {
+    if (options && 'onClose' in options) {
       queuedToast.onClose = options.onClose;
     }
 
@@ -216,7 +221,10 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
       queuedToast.timeout = options.timeout;
 
       if (options.timeout > 0) {
-        const timer = new ManagedToastTimer(() => this.close(key), options.timeout);
+        const timer = new ManagedToastTimer(
+          () => this.close(key),
+          options.timeout,
+        );
 
         this.guardTimer(timer);
         // Stately's Timer type is unexported and nominally typed.
@@ -227,18 +235,19 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
     }
 
     // React reads the queue through useSyncExternalStore, so a mutation alone would not re-render. updateVisibleToasts is TypeScript-private but a plain method at runtime; stately has no "update" action.
-    const notify = (this as unknown as {updateVisibleToasts?: unknown}).updateVisibleToasts;
+    const notify = (this as unknown as { updateVisibleToasts?: unknown })
+      .updateVisibleToasts;
 
-    if (typeof notify === "function") {
-      (notify as (action: "add") => void).call(this, "add");
+    if (typeof notify === 'function') {
+      (notify as (action: 'add') => void).call(this, 'add');
     } else {
       // Unstable API drifted. Best effort: a fresh exiting snapshot still re-renders the provider, which re-renders the mutated content.
       if (!ExitAwareToastQueue.didWarnMissingNotify) {
         ExitAwareToastQueue.didWarnMissingNotify = true;
         // eslint-disable-next-line no-console
         console.warn(
-          "[KhulnasoftUI Toast] react-stately no longer exposes updateVisibleToasts; " +
-            "toast updates fall back to a partial re-render.",
+          '[KhulnasoftUI Toast] react-stately no longer exposes updateVisibleToasts; ' +
+            'toast updates fall back to a partial re-render.',
         );
       }
 
@@ -277,8 +286,8 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
 
     const canAnimate =
       this.exitDuration > 0 &&
-      typeof window !== "undefined" &&
-      !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+      typeof window !== 'undefined' &&
+      !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
     if (!canAnimate) {
       super.close(key);
@@ -346,7 +355,7 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
   }
 }
 
-export type {ExitAwareToastQueue};
+export type { ExitAwareToastQueue };
 export const isExitAwareToastQueue = <T extends object>(
   queue: ToastQueuePrimitiveType<T>,
 ): queue is ExitAwareToastQueue<T> => queue instanceof ExitAwareToastQueue;
@@ -382,7 +391,11 @@ export class ToastQueue<T extends object = ToastContentValue> {
   }
 
   // Updates a toast in place, preserving its stack position. timeout restarts the countdown (0 keeps it open); omit it to keep the current countdown. Returns false if the toast no longer exists.
-  update(key: string, content: T, options?: {onClose?: () => void; timeout?: number}): boolean {
+  update(
+    key: string,
+    content: T,
+    options?: { onClose?: () => void; timeout?: number },
+  ): boolean {
     return this.queue.updateToast(key, content, options);
   }
 
@@ -428,7 +441,7 @@ export interface ToastContentValue {
   indicator?: ReactNode | undefined;
   title?: ReactNode | undefined;
   description?: ReactNode | undefined;
-  variant?: "default" | "accent" | "success" | "warning" | "danger" | undefined;
+  variant?: 'default' | 'accent' | 'success' | 'warning' | 'danger' | undefined;
   actionProps?: ButtonProps | undefined;
   // Shows a spinner in place of the indicator.
   isLoading?: boolean | undefined;
@@ -438,7 +451,7 @@ export interface KhulnasoftUIToastOptions {
   description?: ReactNode;
   // null hides the indicator.
   indicator?: ReactNode;
-  variant?: ToastContentValue["variant"];
+  variant?: ToastContentValue['variant'];
   actionProps?: ButtonProps;
   // Shows a spinner in place of the indicator.
   isLoading?: boolean;
@@ -465,7 +478,7 @@ function createToastFunction(queue: ToastQueue<ToastContentValue>) {
     title: message,
     description: options?.description,
     indicator: options?.indicator,
-    variant: options?.variant || "default",
+    variant: options?.variant || 'default',
     actionProps: options?.actionProps,
     isLoading: options?.isLoading,
   });
@@ -480,46 +493,56 @@ function createToastFunction(queue: ToastQueue<ToastContentValue>) {
   // only forward keys that were actually passed, rather than resolving defaults the
   // way createAddOptions does.
   const createUpdateOptions = (options?: KhulnasoftUIToastOptions) => ({
-    ...(options && "timeout" in options ? {timeout: options.timeout} : null),
-    ...(options && "onClose" in options ? {onClose: options.onClose} : null),
+    ...(options && 'timeout' in options ? { timeout: options.timeout } : null),
+    ...(options && 'onClose' in options ? { onClose: options.onClose } : null),
   });
 
-  const toastFn = (message: ReactNode, options?: KhulnasoftUIToastOptions): string => {
-    return queue.add(createContent(message, options), createAddOptions(options));
+  const toastFn = (
+    message: ReactNode,
+    options?: KhulnasoftUIToastOptions,
+  ): string => {
+    return queue.add(
+      createContent(message, options),
+      createAddOptions(options),
+    );
   };
 
   toastFn.success = (
     message: ReactNode,
-    options?: Omit<KhulnasoftUIToastOptions, "variant">,
+    options?: Omit<KhulnasoftUIToastOptions, 'variant'>,
   ): string => {
-    return toastFn(message, {...options, variant: "success"});
+    return toastFn(message, { ...options, variant: 'success' });
   };
 
   toastFn.danger = (
     message: ReactNode,
-    options?: Omit<KhulnasoftUIToastOptions, "variant">,
+    options?: Omit<KhulnasoftUIToastOptions, 'variant'>,
   ): string => {
-    return toastFn(message, {...options, variant: "danger"});
+    return toastFn(message, { ...options, variant: 'danger' });
   };
 
   // Maps to the accent variant.
   toastFn.info = (
     message: ReactNode,
-    options?: Omit<KhulnasoftUIToastOptions, "variant">,
+    options?: Omit<KhulnasoftUIToastOptions, 'variant'>,
   ): string => {
-    return toastFn(message, {...options, variant: "accent"});
+    return toastFn(message, { ...options, variant: 'accent' });
   };
 
   toastFn.warning = (
     message: ReactNode,
-    options?: Omit<KhulnasoftUIToastOptions, "variant">,
+    options?: Omit<KhulnasoftUIToastOptions, 'variant'>,
   ): string => {
-    return toastFn(message, {...options, variant: "warning"});
+    return toastFn(message, { ...options, variant: 'warning' });
   };
 
   // Updates a toast in place (same key, same stack position); falls back to a new toast when the id no longer exists.
   // Omitting timeout keeps the existing countdown; omitting onClose keeps the existing handler.
-  toastFn.update = (id: string, message: ReactNode, options?: KhulnasoftUIToastOptions): string => {
+  toastFn.update = (
+    id: string,
+    message: ReactNode,
+    options?: KhulnasoftUIToastOptions,
+  ): string => {
     const content = createContent(message, options);
 
     if (queue.update(id, content, createUpdateOptions(options))) {
@@ -531,33 +554,41 @@ function createToastFunction(queue: ToastQueue<ToastContentValue>) {
   };
 
   // Shows a loading toast that settles in place when the promise resolves or rejects; the auto-dismiss countdown starts at that point.
-  toastFn.promise = <T,>(
+  toastFn.promise = <T>(
     promise: Promise<T> | (() => Promise<T>),
     options: ToastPromiseOptions<T>,
   ): string => {
-    const promiseFn = typeof promise === "function" ? promise() : promise;
-    const loadingId = queue.add(createContent(options.loading, {isLoading: true}), {timeout: 0});
+    const promiseFn = typeof promise === 'function' ? promise() : promise;
+    const loadingId = queue.add(
+      createContent(options.loading, { isLoading: true }),
+      { timeout: 0 },
+    );
 
     promiseFn
       .then((data) => {
         const message =
-          typeof options.success === "function" ? options.success(data) : options.success;
+          typeof options.success === 'function'
+            ? options.success(data)
+            : options.success;
 
         // The loading toast was added persistent, so settling has to start the
         // countdown explicitly now that an omitted timeout is inherited.
         return toastFn.update(loadingId, message, {
           isLoading: false,
           timeout: DEFAULT_TOAST_TIMEOUT,
-          variant: "success",
+          variant: 'success',
         });
       })
       .catch((error: Error) => {
-        const message = typeof options.error === "function" ? options.error(error) : options.error;
+        const message =
+          typeof options.error === 'function'
+            ? options.error(error)
+            : options.error;
 
         return toastFn.update(loadingId, message, {
           isLoading: false,
           timeout: DEFAULT_TOAST_TIMEOUT,
-          variant: "danger",
+          variant: 'danger',
         });
       });
 
@@ -577,4 +608,4 @@ const toastQueue = new ToastQueue<ToastContentValue>();
 
 // Global helper bound to the default queue used by <Toast.Provider>.
 export const toast = createToastFunction(toastQueue);
-export {toastQueue};
+export { toastQueue };

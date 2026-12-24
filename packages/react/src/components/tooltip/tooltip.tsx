@@ -1,25 +1,31 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {TooltipVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { TooltipVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {tooltipVariants} from "@khulnasoft/styles";
-import React, {createContext, use, useRef} from "react";
-import {mergeProps} from "react-aria/mergeProps";
-import {useFocusable} from "react-aria/useFocusable";
+import { tooltipVariants } from '@khulnasoft/styles';
+import React, { createContext, use, useRef } from 'react';
+import { mergeProps } from 'react-aria/mergeProps';
+import { useFocusable } from 'react-aria/useFocusable';
 import {
   OverlayArrow,
   Tooltip as TooltipPrimitive,
   TooltipTrigger as TooltipTriggerPrimitive,
   TooltipTriggerStateContext,
-} from "react-aria-components/Tooltip";
+} from 'react-aria-components/Tooltip';
 
-import {useCSSVariable} from "../../hooks/use-css-variable";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {parseCSSTime} from "../../utils/css";
-import {dom} from "../../utils/dom";
-import {resolveOverlayOpen, useOverlayExitHold} from "../../utils/use-overlay-exit-hold";
+import { useCSSVariable } from '../../hooks/use-css-variable';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { parseCSSTime } from '../../utils/css';
+import { dom } from '../../utils/dom';
+import {
+  resolveOverlayOpen,
+  useOverlayExitHold,
+} from '../../utils/use-overlay-exit-hold';
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Context
@@ -41,13 +47,18 @@ type TooltipAnimationScopeProps = {
 // React Aria sets `shouldSkipAnimation` while its global warmup timer is active, which makes
 // `Tooltip` drop `data-entering` / `data-exiting` when one tooltip replaces another. KhulnasoftUI drives
 // both phases from CSS keyframes, so the flag is cleared for descendants to keep the fade on swap.
-const TooltipAnimationScope = ({children, shouldSkipAnimation}: TooltipAnimationScopeProps) => {
+const TooltipAnimationScope = ({
+  children,
+  shouldSkipAnimation,
+}: TooltipAnimationScopeProps) => {
   const state = use(TooltipTriggerStateContext);
 
   if (!state || shouldSkipAnimation) return children;
 
   return (
-    <TooltipTriggerStateContext value={{...state, shouldSkipAnimation: false}}>
+    <TooltipTriggerStateContext
+      value={{ ...state, shouldSkipAnimation: false }}
+    >
       {children}
     </TooltipTriggerStateContext>
   );
@@ -56,7 +67,9 @@ const TooltipAnimationScope = ({children, shouldSkipAnimation}: TooltipAnimation
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Root
  * -----------------------------------------------------------------------------------------------*/
-type TooltipRootProps = ComponentPropsWithRef<typeof TooltipTriggerPrimitive> & {
+type TooltipRootProps = ComponentPropsWithRef<
+  typeof TooltipTriggerPrimitive
+> & {
   /**
    * Whether to let React Aria skip the enter and exit animations while its global warmup timer is
    * active, i.e. when moving quickly from one tooltip to another.
@@ -75,12 +88,12 @@ const TooltipRoot = ({
 }: TooltipRootProps) => {
   const slots = React.useMemo(() => tooltipVariants(), []);
 
-  const cssDelay = useCSSVariable("--tooltip-delay");
-  const cssCloseDelay = useCSSVariable("--tooltip-close-delay");
+  const cssDelay = useCSSVariable('--tooltip-delay');
+  const cssCloseDelay = useCSSVariable('--tooltip-close-delay');
 
   const resolvedDelay = delay ?? parseCSSTime(cssDelay);
   const resolvedCloseDelay = closeDelay ?? parseCSSTime(cssCloseDelay);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <TooltipContext value={contextValue}>
@@ -98,13 +111,15 @@ const TooltipRoot = ({
   );
 };
 
-TooltipRoot.displayName = "KhulnasoftUI.Tooltip";
+TooltipRoot.displayName = 'KhulnasoftUI.Tooltip';
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Content
  * -----------------------------------------------------------------------------------------------*/
 interface TooltipContentProps
-  extends Omit<ComponentPropsWithRef<typeof TooltipPrimitive>, "children">, TooltipVariants {
+  extends
+    Omit<ComponentPropsWithRef<typeof TooltipPrimitive>, 'children'>,
+    TooltipVariants {
   showArrow?: boolean;
   children: React.ReactNode;
 }
@@ -120,14 +135,14 @@ const TooltipContent = ({
   showArrow = false,
   ...props
 }: TooltipContentProps) => {
-  const {slots} = use(TooltipContext);
+  const { slots } = use(TooltipContext);
   const offset = offsetProp ? offsetProp : showArrow ? 7 : 3;
   const state = use(TooltipTriggerStateContext);
   // KhulnasoftUI clears React Aria's warmup skip unless the caller opts in, so the hold
   // follows that flag and does not force a close animation the caller turned off.
-  const {isExiting, ref: overlayRef} = useOverlayExitHold(
+  const { isExiting, ref: overlayRef } = useOverlayExitHold(
     resolveOverlayOpen(isOpen, defaultOpen, state),
-    {enabled: !state?.shouldSkipAnimation, ref},
+    { enabled: !state?.shouldSkipAnimation, ref },
   );
 
   return (
@@ -145,16 +160,19 @@ const TooltipContent = ({
   );
 };
 
-TooltipContent.displayName = "KhulnasoftUI.Tooltip.Content";
+TooltipContent.displayName = 'KhulnasoftUI.Tooltip.Content';
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Arrow
  * -----------------------------------------------------------------------------------------------*/
-type TooltipArrowProps = Omit<ComponentPropsWithRef<typeof OverlayArrow>, "children"> & {
+type TooltipArrowProps = Omit<
+  ComponentPropsWithRef<typeof OverlayArrow>,
+  'children'
+> & {
   children?: React.ReactNode;
 };
 
-const TooltipArrow = ({children, className, ...props}: TooltipArrowProps) => {
+const TooltipArrow = ({ children, className, ...props }: TooltipArrowProps) => {
   const defaultArrow = (
     <svg
       data-slot="overlay-arrow"
@@ -172,10 +190,10 @@ const TooltipArrow = ({children, className, ...props}: TooltipArrowProps) => {
     ? React.cloneElement(
         children as React.ReactElement<{
           className?: string;
-          "data-slot"?: "overlay-arrow";
+          'data-slot'?: 'overlay-arrow';
         }>,
         {
-          "data-slot": "overlay-arrow",
+          'data-slot': 'overlay-arrow',
         },
       )
     : defaultArrow;
@@ -187,24 +205,25 @@ const TooltipArrow = ({children, className, ...props}: TooltipArrowProps) => {
   );
 };
 
-TooltipArrow.displayName = "KhulnasoftUI.Tooltip.Arrow";
+TooltipArrow.displayName = 'KhulnasoftUI.Tooltip.Arrow';
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Trigger
  * -----------------------------------------------------------------------------------------------*/
 interface TooltipTriggerProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const TooltipTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const TooltipTrigger = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: TooltipTriggerProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof TooltipTriggerProps<E>>) => {
-  const {slots} = use(TooltipContext);
+}: TooltipTriggerProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof TooltipTriggerProps<E>>) => {
+  const { slots } = use(TooltipContext);
   const triggerRef = useRef<HTMLElement | null>(null);
   // Use the `useFocusable` hook directly rather than the `<Focusable>` wrapper component.
   // Both consume the FocusableContext provided by TooltipTriggerPrimitive's internal
@@ -214,7 +233,10 @@ const TooltipTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   // ancestor chain for `inert`. When the Tooltip mounts inside an inert subtree (e.g. behind
   // an open Drawer/Modal), that check produces a false-positive warning:
   // "<Focusable> child must be focusable. Please ensure the tabIndex prop is passed through."
-  const {focusableProps} = useFocusable({}, triggerRef as React.RefObject<HTMLElement>);
+  const { focusableProps } = useFocusable(
+    {},
+    triggerRef as React.RefObject<HTMLElement>,
+  );
 
   return (
     <dom.div
@@ -229,11 +251,16 @@ const TooltipTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-TooltipTrigger.displayName = "KhulnasoftUI.Tooltip.Trigger";
+TooltipTrigger.displayName = 'KhulnasoftUI.Tooltip.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow};
+export { TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow };
 
-export type {TooltipRootProps, TooltipArrowProps, TooltipContentProps, TooltipTriggerProps};
+export type {
+  TooltipRootProps,
+  TooltipArrowProps,
+  TooltipContentProps,
+  TooltipTriggerProps,
+};

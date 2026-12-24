@@ -1,6 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {InputOTPGroup, InputOTPRoot, InputOTPSeparator, InputOTPSlot} from "./input-otp";
+import {
+  InputOTPGroup,
+  InputOTPRoot,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from './input-otp';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +28,7 @@ export type InputOTP = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {InputOTPRoot, InputOTPGroup, InputOTPSlot, InputOTPSeparator};
+export { InputOTPRoot, InputOTPGroup, InputOTPSlot, InputOTPSeparator };
 
 export type {
   InputOTPRootProps,
@@ -31,18 +36,18 @@ export type {
   InputOTPGroupProps,
   InputOTPSlotProps,
   InputOTPSeparatorProps,
-} from "./input-otp";
+} from './input-otp';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {inputOTPVariants} from "@khulnasoft/styles";
+export { inputOTPVariants } from '@khulnasoft/styles';
 
-export type {InputOTPVariants} from "@khulnasoft/styles";
+export type { InputOTPVariants } from '@khulnasoft/styles';
 
 //  ===================================
 // Regular Expressions
 //  ===================================
-export const REGEXP_ONLY_DIGITS = "^\\d+$";
-export const REGEXP_ONLY_CHARS = "^[a-zA-Z]+$";
-export const REGEXP_ONLY_DIGITS_AND_CHARS = "^[a-zA-Z0-9]+$";
+export const REGEXP_ONLY_DIGITS = '^\\d+$';
+export const REGEXP_ONLY_CHARS = '^[a-zA-Z]+$';
+export const REGEXP_ONLY_DIGITS_AND_CHARS = '^[a-zA-Z0-9]+$';

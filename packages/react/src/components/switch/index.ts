@@ -1,6 +1,12 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {SwitchContent, SwitchControl, SwitchIcon, SwitchRoot, SwitchThumb} from "./switch";
+import {
+  SwitchContent,
+  SwitchControl,
+  SwitchIcon,
+  SwitchRoot,
+  SwitchThumb,
+} from './switch';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -25,7 +31,7 @@ export type Switch = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SwitchContent, SwitchControl, SwitchIcon, SwitchRoot, SwitchThumb};
+export { SwitchContent, SwitchControl, SwitchIcon, SwitchRoot, SwitchThumb };
 
 export type {
   SwitchRootProps,
@@ -38,11 +44,11 @@ export type {
   SwitchButtonRenderProps,
   /** @deprecated Use {@link SwitchFieldRenderProps} for the root render prop, or {@link SwitchButtonRenderProps} for control. */
   SwitchFieldRenderProps as SwitchRenderProps,
-} from "./switch";
+} from './switch';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {switchVariants} from "@khulnasoft/styles";
+export { switchVariants } from '@khulnasoft/styles';
 
-export type {SwitchVariants} from "@khulnasoft/styles";
+export type { SwitchVariants } from '@khulnasoft/styles';

@@ -1,16 +1,19 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ProgressCircleVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {ProgressBarRenderProps} from "react-aria-components/ProgressBar";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ProgressCircleVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ProgressBarRenderProps } from 'react-aria-components/ProgressBar';
 
-import {progressCircleVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {ProgressBar as ProgressBarPrimitive} from "react-aria-components/ProgressBar";
+import { progressCircleVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { ProgressBar as ProgressBarPrimitive } from 'react-aria-components/ProgressBar';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressCircle Constants
@@ -34,7 +37,9 @@ const ProgressCircleContext = createContext<ProgressCircleContext>({});
  * ProgressCircle Root
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressCircleRootProps
-  extends ComponentPropsWithRef<typeof ProgressBarPrimitive>, ProgressCircleVariants {}
+  extends
+    ComponentPropsWithRef<typeof ProgressBarPrimitive>,
+    ProgressCircleVariants {}
 
 const ProgressCircleRoot = ({
   children,
@@ -43,7 +48,10 @@ const ProgressCircleRoot = ({
   size,
   ...props
 }: ProgressCircleRootProps) => {
-  const slots = React.useMemo(() => progressCircleVariants({color, size}), [color, size]);
+  const slots = React.useMemo(
+    () => progressCircleVariants({ color, size }),
+    [color, size],
+  );
 
   return (
     <ProgressBarPrimitive
@@ -52,33 +60,35 @@ const ProgressCircleRoot = ({
       className={useResolvedClassName(className, slots.base())}
     >
       {(values) => (
-        <ProgressCircleContext value={{slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <ProgressCircleContext value={{ slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </ProgressCircleContext>
       )}
     </ProgressBarPrimitive>
   );
 };
 
-ProgressCircleRoot.displayName = "KhulnasoftUI.ProgressCircle";
+ProgressCircleRoot.displayName = 'KhulnasoftUI.ProgressCircle';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressCircle Track
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressCircleTrackProps<
-  E extends keyof React.JSX.IntrinsicElements = "svg",
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ProgressCircleTrack = <E extends keyof React.JSX.IntrinsicElements = "svg">({
+const ProgressCircleTrack = <
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
+>({
   children,
   className,
   ...props
 }: ProgressCircleTrackProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof ProgressCircleTrackProps<E>>) => {
-  const {slots} = use(ProgressCircleContext);
+  const { slots } = use(ProgressCircleContext);
 
   return (
     <dom.svg
@@ -93,24 +103,29 @@ const ProgressCircleTrack = <E extends keyof React.JSX.IntrinsicElements = "svg"
   );
 };
 
-ProgressCircleTrack.displayName = "KhulnasoftUI.ProgressCircle.Track";
+ProgressCircleTrack.displayName = 'KhulnasoftUI.ProgressCircle.Track';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressCircle TrackCircle
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressCircleTrackCircleProps<
-  E extends keyof React.JSX.IntrinsicElements = "circle",
+  E extends keyof React.JSX.IntrinsicElements = 'circle',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ProgressCircleTrackCircle = <E extends keyof React.JSX.IntrinsicElements = "circle">({
+const ProgressCircleTrackCircle = <
+  E extends keyof React.JSX.IntrinsicElements = 'circle',
+>({
   className,
   ...props
 }: ProgressCircleTrackCircleProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof ProgressCircleTrackCircleProps<E>>) => {
-  const {slots} = use(ProgressCircleContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof ProgressCircleTrackCircleProps<E>
+  >) => {
+  const { slots } = use(ProgressCircleContext);
 
   return (
     <dom.circle
@@ -125,24 +140,30 @@ const ProgressCircleTrackCircle = <E extends keyof React.JSX.IntrinsicElements =
   );
 };
 
-ProgressCircleTrackCircle.displayName = "KhulnasoftUI.ProgressCircle.TrackCircle";
+ProgressCircleTrackCircle.displayName =
+  'KhulnasoftUI.ProgressCircle.TrackCircle';
 
 /* -------------------------------------------------------------------------------------------------
  * ProgressCircle FillCircle
  * -----------------------------------------------------------------------------------------------*/
 interface ProgressCircleFillCircleProps<
-  E extends keyof React.JSX.IntrinsicElements = "circle",
+  E extends keyof React.JSX.IntrinsicElements = 'circle',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ProgressCircleFillCircle = <E extends keyof React.JSX.IntrinsicElements = "circle">({
+const ProgressCircleFillCircle = <
+  E extends keyof React.JSX.IntrinsicElements = 'circle',
+>({
   className,
   ...props
 }: ProgressCircleFillCircleProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof ProgressCircleFillCircleProps<E>>) => {
-  const {slots, state} = use(ProgressCircleContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof ProgressCircleFillCircleProps<E>
+  >) => {
+  const { slots, state } = use(ProgressCircleContext);
   const percentage = state?.percentage ?? 0;
   const isIndeterminate = state?.isIndeterminate ?? false;
   const strokeDashoffset = CIRCUMFERENCE - (percentage / 100) * CIRCUMFERENCE;
@@ -155,7 +176,9 @@ const ProgressCircleFillCircle = <E extends keyof React.JSX.IntrinsicElements = 
       data-slot="progress-circle-fill-circle"
       r={RADIUS}
       strokeDasharray={CIRCUMFERENCE}
-      strokeDashoffset={isIndeterminate ? CIRCUMFERENCE * 0.75 : strokeDashoffset}
+      strokeDashoffset={
+        isIndeterminate ? CIRCUMFERENCE * 0.75 : strokeDashoffset
+      }
       strokeLinecap="round"
       strokeWidth={STROKE_WIDTH}
       transform={`rotate(-90 ${CENTER} ${CENTER})`}
@@ -164,7 +187,7 @@ const ProgressCircleFillCircle = <E extends keyof React.JSX.IntrinsicElements = 
   );
 };
 
-ProgressCircleFillCircle.displayName = "KhulnasoftUI.ProgressCircle.FillCircle";
+ProgressCircleFillCircle.displayName = 'KhulnasoftUI.ProgressCircle.FillCircle';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -1,47 +1,48 @@
-import type {BadgeProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { BadgeProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Avatar} from "../avatar";
-import {Separator} from "../separator";
+import { Avatar } from '../avatar';
+import { Separator } from '../separator';
 
-import {Badge} from "./index";
+import { Badge } from './index';
 
 export default {
   argTypes: {
     color: {
-      control: "select",
-      options: ["default", "accent", "success", "warning", "danger"],
+      control: 'select',
+      options: ['default', 'accent', 'success', 'warning', 'danger'],
     },
     placement: {
-      control: "select",
-      options: ["top-right", "top-left", "bottom-right", "bottom-left"],
+      control: 'select',
+      options: ['top-right', 'top-left', 'bottom-right', 'bottom-left'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
     variant: {
-      control: "select",
-      options: ["primary", "secondary", "soft"],
+      control: 'select',
+      options: ['primary', 'secondary', 'soft'],
     },
   },
   component: Badge,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Data Display/Badge",
+  title: 'Components/Data Display/Badge',
 } as Meta<typeof Badge>;
 
-const AVATAR_URL = "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
+const AVATAR_URL =
+  'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg';
 
 const defaultArgs: BadgeProps = {
-  color: "accent",
-  placement: "top-right",
-  size: "sm",
-  variant: "primary",
+  color: 'accent',
+  placement: 'top-right',
+  size: 'sm',
+  variant: 'primary',
 };
 
 const Template = (props: BadgeProps) => (
@@ -92,7 +93,7 @@ const SizesTemplate = (props: BadgeProps) => (
 );
 
 const ColorsTemplate = (props: BadgeProps) => {
-  const colors = ["accent", "default", "success", "warning", "danger"] as const;
+  const colors = ['accent', 'default', 'success', 'warning', 'danger'] as const;
 
   return (
     <div className="flex items-center gap-8">
@@ -161,7 +162,12 @@ const WithContentTemplate = (props: BadgeProps) => (
 );
 
 const PlacementsTemplate = () => {
-  const placements = ["top-right", "top-left", "bottom-right", "bottom-left"] as const;
+  const placements = [
+    'top-right',
+    'top-left',
+    'bottom-right',
+    'bottom-left',
+  ] as const;
 
   return (
     <div className="flex items-center gap-8">
@@ -181,15 +187,17 @@ const PlacementsTemplate = () => {
 };
 
 const VariantsTemplate = () => {
-  const variants = ["primary", "secondary", "soft"] as const;
-  const colors = ["accent", "default", "success", "warning", "danger"] as const;
+  const variants = ['primary', 'secondary', 'soft'] as const;
+  const colors = ['accent', 'default', 'success', 'warning', 'danger'] as const;
 
   return (
     <div className="flex flex-col gap-8">
       {variants.map((variant, index) => (
         <React.Fragment key={variant}>
           <div className="flex flex-col gap-4">
-            <h3 className="text-sm font-semibold text-muted capitalize">{variant}</h3>
+            <h3 className="text-sm font-semibold text-muted capitalize">
+              {variant}
+            </h3>
             <div className="flex items-center gap-8">
               {colors.map((color) => (
                 <div key={color} className="flex flex-col items-center gap-2">
@@ -214,7 +222,7 @@ const VariantsTemplate = () => {
 };
 
 const DotBadgeTemplate = () => {
-  const colors = ["accent", "success", "warning", "danger"] as const;
+  const colors = ['accent', 'success', 'warning', 'danger'] as const;
 
   return (
     <div className="flex flex-col gap-8">

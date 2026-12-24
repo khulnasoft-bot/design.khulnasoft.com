@@ -1,4 +1,11 @@
-import React, {forwardRef, useContext, useEffect, useId, useLayoutEffect, useState} from "react";
+import React, {
+  forwardRef,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useState,
+} from 'react';
 import {
   BackHandler,
   Pressable,
@@ -7,16 +14,16 @@ import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
   type LayoutRectangle,
-} from "react-native";
+} from 'react-native';
 import {
   useAugmentedRef,
   useControllableState,
   useRelativePosition,
   useWebContentLayoutSync,
   type LayoutPosition,
-} from "../../helpers/internal/hooks";
-import {Portal as PrimitivePortal} from "../portal";
-import * as Slot from "../slot";
+} from '../../helpers/internal/hooks';
+import { Portal as PrimitivePortal } from '../portal';
+import * as Slot from '../slot';
 import type {
   CloseProps,
   CloseRef,
@@ -30,14 +37,16 @@ import type {
   RootRef,
   TriggerProps,
   TriggerRef,
-} from "./popover.types";
+} from './popover.types';
 
 const RootContext = React.createContext<IRootContext | null>(null);
 
 const useRootContext = () => {
   const context = useContext(RootContext);
   if (!context) {
-    throw new Error("Popover compound components cannot be rendered outside the Popover component");
+    throw new Error(
+      'Popover compound components cannot be rendered outside the Popover component',
+    );
   }
   return context;
 };
@@ -50,7 +59,7 @@ const Root = forwardRef<RootRef, RootProps>(
       isDefaultOpen,
       onOpenChange: onOpenChangeProp,
       isDisabled,
-      presentation = "popover",
+      presentation = 'popover',
       ...viewProps
     },
     ref,
@@ -60,8 +69,11 @@ const Root = forwardRef<RootRef, RootProps>(
       defaultProp: isDefaultOpen,
       onChange: onOpenChangeProp,
     });
-    const [triggerPosition, setTriggerPosition] = useState<LayoutPosition | null>(null);
-    const [contentLayout, setContentLayout] = useState<LayoutRectangle | null>(null);
+    const [triggerPosition, setTriggerPosition] =
+      useState<LayoutPosition | null>(null);
+    const [contentLayout, setContentLayout] = useState<LayoutRectangle | null>(
+      null,
+    );
 
     const nativeID = useId();
 
@@ -90,7 +102,7 @@ const Root = forwardRef<RootRef, RootProps>(
 // --------------------------------------------------
 
 const Trigger = forwardRef<TriggerRef, TriggerProps>(
-  ({asChild, onPress: onPressProp, isDisabled = false, ...props}, ref) => {
+  ({ asChild, onPress: onPressProp, isDisabled = false, ...props }, ref) => {
     const {
       onOpenChange,
       isOpen,
@@ -103,15 +115,17 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
     } = useRootContext();
 
     const isDisabledValue = isDisabled ?? isDisabledRoot ?? undefined;
-    const {width: windowWidth, height: windowHeight} = useWindowDimensions();
+    const { width: windowWidth, height: windowHeight } = useWindowDimensions();
 
     const augmentedRef = useAugmentedRef({
       ref,
       methods: {
         open: () => {
-          augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-            setTriggerPosition({width, pageX, pageY: pageY, height});
-          });
+          augmentedRef.current?.measure(
+            (_x, _y, width, height, pageX, pageY) => {
+              setTriggerPosition({ width, pageX, pageY: pageY, height });
+            },
+          );
           onOpenChange(true);
         },
         close: () => {
@@ -125,23 +139,32 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
     // A centered ancestor can move without changing the trigger's local layout.
     useLayoutEffect(() => {
-      if (!isOpen || presentation !== "popover") return;
+      if (!isOpen || presentation !== 'popover') return;
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, height, pageX, pageY});
+        setTriggerPosition({ width, height, pageX, pageY });
       });
-    }, [isOpen, presentation, windowWidth, windowHeight, augmentedRef, setTriggerPosition]);
+    }, [
+      isOpen,
+      presentation,
+      windowWidth,
+      windowHeight,
+      augmentedRef,
+      setTriggerPosition,
+    ]);
 
     // Open popover on mount if isDefaultOpen is true
     useEffect(() => {
       if ((isDefaultOpen || isOpen) && !triggerPosition) {
         // Use setTimeout to ensure the component is mounted and can be measured
         const timeoutId = setTimeout(() => {
-          augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-            setTriggerPosition({width, pageX, pageY: pageY, height});
-            if (isDefaultOpen) {
-              onOpenChange(true);
-            }
-          });
+          augmentedRef.current?.measure(
+            (_x, _y, width, height, pageX, pageY) => {
+              setTriggerPosition({ width, pageX, pageY: pageY, height });
+              if (isDefaultOpen) {
+                onOpenChange(true);
+              }
+            },
+          );
         }, 0);
         return () => clearTimeout(timeoutId);
       }
@@ -151,7 +174,7 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
     function onPress(ev: GestureResponderEvent) {
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, pageX, pageY, height});
+        setTriggerPosition({ width, pageX, pageY, height });
       });
       onOpenChange(!isOpen);
       onPressProp?.(ev);
@@ -177,10 +200,10 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 /**
  * @warning when using a custom `<PortalHost />`, you might have to adjust the Content's offset to account for nav elements like headers.
  */
-function Portal({forceMount, hostName, children}: PortalProps) {
+function Portal({ forceMount, hostName, children }: PortalProps) {
   const value = useRootContext();
 
-  const isBottomSheet = value.presentation === "bottom-sheet";
+  const isBottomSheet = value.presentation === 'bottom-sheet';
 
   if (!value.triggerPosition && !isBottomSheet) {
     return null;
@@ -202,8 +225,18 @@ function Portal({forceMount, hostName, children}: PortalProps) {
 // --------------------------------------------------
 
 const Overlay = forwardRef<OverlayRef, OverlayProps>(
-  ({asChild, forceMount, onPress: OnPressProp, closeOnPress = true, ...props}, ref) => {
-    const {isOpen, onOpenChange, setTriggerPosition, setContentLayout} = useRootContext();
+  (
+    {
+      asChild,
+      forceMount,
+      onPress: OnPressProp,
+      closeOnPress = true,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isOpen, onOpenChange, setTriggerPosition, setContentLayout } =
+      useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (closeOnPress) {
@@ -236,8 +269,8 @@ const Content = forwardRef<ContentRef, ContentProps>(
     {
       asChild = false,
       forceMount,
-      align = "start",
-      placement = "bottom",
+      align = 'start',
+      placement = 'bottom',
       offset = 0,
       alignOffset = 0,
       avoidCollisions = true,
@@ -245,7 +278,7 @@ const Content = forwardRef<ContentRef, ContentProps>(
       insets,
       style,
       disablePositioningStyle,
-      width = "content-fit",
+      width = 'content-fit',
       ...props
     },
     ref,
@@ -261,12 +294,15 @@ const Content = forwardRef<ContentRef, ContentProps>(
     } = useRootContext();
 
     useEffect(() => {
-      const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-        onOpenChange(false);
-        setTriggerPosition(null);
-        setContentLayout(null);
-        return true;
-      });
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => {
+          onOpenChange(false);
+          setTriggerPosition(null);
+          setContentLayout(null);
+          return true;
+        },
+      );
 
       return () => {
         setContentLayout(null);
@@ -295,12 +331,12 @@ const Content = forwardRef<ContentRef, ContentProps>(
     });
 
     // Calculate content width based on width prop
-    const widthStyle: {width?: number | `${number}%`} = {};
-    if (width === "trigger" && triggerPosition) {
+    const widthStyle: { width?: number | `${number}%` } = {};
+    if (width === 'trigger' && triggerPosition) {
       widthStyle.width = triggerPosition.width;
-    } else if (width === "full") {
-      widthStyle.width = "100%";
-    } else if (typeof width === "number") {
+    } else if (width === 'full') {
+      widthStyle.width = '100%';
+    } else if (typeof width === 'number') {
       widthStyle.width = width;
     }
     // 'content-fit' is default - no explicit width set
@@ -335,8 +371,9 @@ const Content = forwardRef<ContentRef, ContentProps>(
 // --------------------------------------------------
 
 const Close = forwardRef<CloseRef, CloseProps>(
-  ({asChild, onPress: onPressProp, disabled = false, ...props}, ref) => {
-    const {onOpenChange, setContentLayout, setTriggerPosition} = useRootContext();
+  ({ asChild, onPress: onPressProp, disabled = false, ...props }, ref) => {
+    const { onOpenChange, setContentLayout, setTriggerPosition } =
+      useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (disabled) return;
@@ -363,10 +400,10 @@ const Close = forwardRef<CloseRef, CloseProps>(
 
 // --------------------------------------------------
 
-Root.displayName = "KhulnasoftUINative.Popover.Root";
-Trigger.displayName = "KhulnasoftUINative.Popover.Trigger";
-Overlay.displayName = "KhulnasoftUINative.Popover.Overlay";
-Content.displayName = "KhulnasoftUINative.Popover.Content";
-Close.displayName = "KhulnasoftUINative.Popover.Close";
+Root.displayName = 'KhulnasoftUINative.Popover.Root';
+Trigger.displayName = 'KhulnasoftUINative.Popover.Trigger';
+Overlay.displayName = 'KhulnasoftUINative.Popover.Overlay';
+Content.displayName = 'KhulnasoftUINative.Popover.Content';
+Close.displayName = 'KhulnasoftUINative.Popover.Close';
 
-export {Close, Content, Overlay, Portal, Root, Trigger, useRootContext};
+export { Close, Content, Overlay, Portal, Root, Trigger, useRootContext };

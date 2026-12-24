@@ -1,9 +1,9 @@
-import {render, screen} from "@khulnasoft/testing/helpers";
+import { render, screen } from '@khulnasoft/testing/helpers';
 
-import {Fieldset} from "@/components/fieldset";
+import { Fieldset } from '@/components/fieldset';
 
-describe("Fieldset", () => {
-  it("renders composed legend and fields", () => {
+describe('Fieldset', () => {
+  it('renders composed legend and fields', () => {
     render(
       <Fieldset>
         <Fieldset.Legend>Profile</Fieldset.Legend>
@@ -16,41 +16,44 @@ describe("Fieldset", () => {
       </Fieldset>,
     );
 
-    expect(screen.getByText("Profile")).toBeInTheDocument();
-    expect(screen.getByText("Name field")).toBeInTheDocument();
-    expect(screen.getByRole("button", {name: "Save"})).toBeInTheDocument();
+    expect(screen.getByText('Profile')).toBeInTheDocument();
+    expect(screen.getByText('Name field')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     render(<Fieldset data-testid="fieldset">Content</Fieldset>);
-    const fieldset = screen.getByTestId("fieldset");
+    const fieldset = screen.getByTestId('fieldset');
 
-    expect(fieldset).toHaveAttribute("data-slot", "fieldset");
-    expect(fieldset.className).toEqual(expect.stringContaining("fieldset"));
+    expect(fieldset).toHaveAttribute('data-slot', 'fieldset');
+    expect(fieldset.className).toEqual(expect.stringContaining('fieldset'));
   });
 
-  it("supports data attribute passthrough", () => {
+  it('supports data attribute passthrough', () => {
     render(
       <Fieldset data-foo="bar" data-testid="fieldset">
         Content
       </Fieldset>,
     );
 
-    expect(screen.getByTestId("fieldset")).toHaveAttribute("data-foo", "bar");
+    expect(screen.getByTestId('fieldset')).toHaveAttribute('data-foo', 'bar');
   });
 
-  it("exposes data-disabled from native disabled state", () => {
+  it('exposes data-disabled from native disabled state', () => {
     render(
       <Fieldset disabled data-testid="fieldset">
         Content
       </Fieldset>,
     );
 
-    expect(screen.getByTestId("fieldset")).toHaveAttribute("data-disabled", "true");
+    expect(screen.getByTestId('fieldset')).toHaveAttribute(
+      'data-disabled',
+      'true',
+    );
   });
 
-  describe("composition", () => {
-    it("exposes data-slot on each sub-part", () => {
+  describe('composition', () => {
+    it('exposes data-slot on each sub-part', () => {
       render(
         <Fieldset>
           <Fieldset.Legend data-testid="legend">Profile</Fieldset.Legend>
@@ -59,9 +62,18 @@ describe("Fieldset", () => {
         </Fieldset>,
       );
 
-      expect(screen.getByTestId("legend")).toHaveAttribute("data-slot", "fieldset-legend");
-      expect(screen.getByTestId("group")).toHaveAttribute("data-slot", "fieldset-field-group");
-      expect(screen.getByTestId("actions")).toHaveAttribute("data-slot", "fieldset-actions");
+      expect(screen.getByTestId('legend')).toHaveAttribute(
+        'data-slot',
+        'fieldset-legend',
+      );
+      expect(screen.getByTestId('group')).toHaveAttribute(
+        'data-slot',
+        'fieldset-field-group',
+      );
+      expect(screen.getByTestId('actions')).toHaveAttribute(
+        'data-slot',
+        'fieldset-actions',
+      );
     });
   });
 });

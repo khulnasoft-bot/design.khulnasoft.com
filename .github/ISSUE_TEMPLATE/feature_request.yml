@@ -1,6 +1,6 @@
 name: Feature request
 description: Suggest an enhancement or new capability for Khulnasoft UI
-title: "[Feature]: "
+title: '[Feature]: '
 labels:
   - kind/feature
 body:
@@ -15,11 +15,11 @@ body:
       label: Package
       description: Which package would this affect?
       options:
-        - "@khulnasoft/react"
-        - "@khulnasoft/styles"
-        - "@khulnasoft/storybook"
-        - "@khulnasoft/testing"
-        - "@khulnasoft/standard"
+        - '@khulnasoft/react'
+        - '@khulnasoft/styles'
+        - '@khulnasoft/storybook'
+        - '@khulnasoft/testing'
+        - '@khulnasoft/standard'
         - Repository-wide
         - Other
     validations:

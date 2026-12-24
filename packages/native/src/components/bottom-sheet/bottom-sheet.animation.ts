@@ -1,10 +1,14 @@
-import type {ReanimatedTrueSheetContextValue} from "@lodev09/react-native-true-sheet/reanimated";
-import {Extrapolation, interpolate, useDerivedValue} from "react-native-reanimated";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import TrueSheetReanimatedPackage from "../../optional/true-sheet-reanimated";
-import {MISSING_PACKAGE_ERROR} from "./bottom-sheet.constants";
-import type {UseBottomSheetAnimationReturn} from "./bottom-sheet.types";
+import type { ReanimatedTrueSheetContextValue } from '@lodev09/react-native-true-sheet/reanimated';
+import {
+  Extrapolation,
+  interpolate,
+  useDerivedValue,
+} from 'react-native-reanimated';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import TrueSheetReanimatedPackage from '../../optional/true-sheet-reanimated';
+import { MISSING_PACKAGE_ERROR } from './bottom-sheet.constants';
+import type { UseBottomSheetAnimationReturn } from './bottom-sheet.types';
 
 /**
  * Animation hook for BottomSheet root component. Resolves the `disable-all`
@@ -13,7 +17,7 @@ import type {UseBottomSheetAnimationReturn} from "./bottom-sheet.types";
 export function useBottomSheetRootAnimation(options: {
   animation: AnimationRootDisableAll | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -25,7 +29,8 @@ export function useBottomSheetRootAnimation(options: {
 // --------------------------------------------------
 
 function useTrueSheetValues(): ReanimatedTrueSheetContextValue {
-  const useReanimatedTrueSheet = TrueSheetReanimatedPackage?.useReanimatedTrueSheet;
+  const useReanimatedTrueSheet =
+    TrueSheetReanimatedPackage?.useReanimatedTrueSheet;
 
   if (!useReanimatedTrueSheet) {
     throw new Error(MISSING_PACKAGE_ERROR);
@@ -50,11 +55,11 @@ function useTrueSheetValues(): ReanimatedTrueSheetContextValue {
  */
 export function useBottomSheetAnimation(): UseBottomSheetAnimationReturn {
   const trueSheetValues = useTrueSheetValues();
-  const {animatedIndex} = trueSheetValues;
+  const { animatedIndex } = trueSheetValues;
 
   const progress = useDerivedValue(() =>
     interpolate(animatedIndex.get(), [-1, 0], [0, 1], Extrapolation.CLAMP),
   );
 
-  return {...trueSheetValues, progress};
+  return { ...trueSheetValues, progress };
 }

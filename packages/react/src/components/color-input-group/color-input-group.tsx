@@ -1,17 +1,20 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ColorInputGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {InputProps as InputPrimitiveProps} from "react-aria-components/Input";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ColorInputGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { InputProps as InputPrimitiveProps } from 'react-aria-components/Input';
 
-import {colorInputGroupVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Group as GroupPrimitive} from "react-aria-components/Group";
-import {Input as InputPrimitive} from "react-aria-components/Input";
+import { colorInputGroupVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Group as GroupPrimitive } from 'react-aria-components/Group';
+import { Input as InputPrimitive } from 'react-aria-components/Input';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Context
@@ -26,7 +29,9 @@ const ColorInputGroupContext = createContext<ColorInputGroupContext>({});
  * ColorInputGroup Root
  * -----------------------------------------------------------------------------------------------*/
 interface ColorInputGroupRootProps
-  extends ComponentPropsWithRef<typeof GroupPrimitive>, ColorInputGroupVariants {}
+  extends
+    ComponentPropsWithRef<typeof GroupPrimitive>,
+    ColorInputGroupVariants {}
 
 const ColorInputGroupRoot = ({
   children,
@@ -36,10 +41,10 @@ const ColorInputGroupRoot = ({
   ...props
 }: ColorInputGroupRootProps) => {
   const slots = React.useMemo(
-    () => colorInputGroupVariants({fullWidth, variant}),
+    () => colorInputGroupVariants({ fullWidth, variant }),
     [fullWidth, variant],
   );
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <ColorInputGroupContext value={contextValue}>
@@ -54,25 +59,30 @@ const ColorInputGroupRoot = ({
   );
 };
 
-ColorInputGroupRoot.displayName = "KhulnasoftUI.ColorInputGroup";
+ColorInputGroupRoot.displayName = 'KhulnasoftUI.ColorInputGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Prefix
  * -----------------------------------------------------------------------------------------------*/
 interface ColorInputGroupPrefixProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ColorInputGroupPrefix = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ColorInputGroupPrefix = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: ColorInputGroupPrefixProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof ColorInputGroupPrefixProps<E>>) => {
-  const {slots} = use(ColorInputGroupContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof ColorInputGroupPrefixProps<E>
+  >) => {
+  const { slots } = use(ColorInputGroupContext);
 
   return (
     <dom.div
@@ -85,7 +95,7 @@ const ColorInputGroupPrefix = <E extends keyof React.JSX.IntrinsicElements = "di
   );
 };
 
-ColorInputGroupPrefix.displayName = "KhulnasoftUI.ColorInputGroup.Prefix";
+ColorInputGroupPrefix.displayName = 'KhulnasoftUI.ColorInputGroup.Prefix';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Input
@@ -94,8 +104,11 @@ interface ColorInputGroupInputProps extends InputPrimitiveProps {
   className?: string;
 }
 
-const ColorInputGroupInput = ({className, ...props}: ColorInputGroupInputProps) => {
-  const {slots} = use(ColorInputGroupContext);
+const ColorInputGroupInput = ({
+  className,
+  ...props
+}: ColorInputGroupInputProps) => {
+  const { slots } = use(ColorInputGroupContext);
 
   return (
     <InputPrimitive
@@ -106,25 +119,30 @@ const ColorInputGroupInput = ({className, ...props}: ColorInputGroupInputProps) 
   );
 };
 
-ColorInputGroupInput.displayName = "KhulnasoftUI.ColorInputGroup.Input";
+ColorInputGroupInput.displayName = 'KhulnasoftUI.ColorInputGroup.Input';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Suffix
  * -----------------------------------------------------------------------------------------------*/
 interface ColorInputGroupSuffixProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ColorInputGroupSuffix = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ColorInputGroupSuffix = <
+  E extends keyof React.JSX.IntrinsicElements = 'div',
+>({
   children,
   className,
   ...props
 }: ColorInputGroupSuffixProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof ColorInputGroupSuffixProps<E>>) => {
-  const {slots} = use(ColorInputGroupContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof ColorInputGroupSuffixProps<E>
+  >) => {
+  const { slots } = use(ColorInputGroupContext);
 
   return (
     <dom.div
@@ -137,12 +155,17 @@ const ColorInputGroupSuffix = <E extends keyof React.JSX.IntrinsicElements = "di
   );
 };
 
-ColorInputGroupSuffix.displayName = "KhulnasoftUI.ColorInputGroup.Suffix";
+ColorInputGroupSuffix.displayName = 'KhulnasoftUI.ColorInputGroup.Suffix';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ColorInputGroupRoot, ColorInputGroupInput, ColorInputGroupPrefix, ColorInputGroupSuffix};
+export {
+  ColorInputGroupRoot,
+  ColorInputGroupInput,
+  ColorInputGroupPrefix,
+  ColorInputGroupSuffix,
+};
 
 export type {
   ColorInputGroupRootProps,

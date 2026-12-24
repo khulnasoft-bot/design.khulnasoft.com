@@ -1,13 +1,13 @@
-import {readFileSync, realpathSync} from "node:fs";
-import {createRequire} from "node:module";
-import {join, resolve} from "node:path";
+import { readFileSync, realpathSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
 
 interface InstalledPackage {
   packagePath: string;
   manifest: {
     version: string;
     peerDependencies?: Record<string, string>;
-    peerDependenciesMeta?: Record<string, {optional?: boolean}>;
+    peerDependenciesMeta?: Record<string, { optional?: boolean }>;
   };
 }
 
@@ -24,11 +24,14 @@ export function getInstalledPackage(
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
 
-    if (code !== "MODULE_NOT_FOUND" && code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") {
+    if (
+      code !== 'MODULE_NOT_FOUND' &&
+      code !== 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+    ) {
       throw error;
     }
     candidates = (require.resolve.paths(name) ?? []).map((directory) =>
-      join(directory, name, "package.json"),
+      join(directory, name, 'package.json'),
     );
   }
 
@@ -36,13 +39,15 @@ export function getInstalledPackage(
     try {
       // Resolve symlinks so peers are looked up from the consumer's actual installation (e.g. pnpm).
       const packagePath = realpathSync(candidate);
-      const manifest: InstalledPackage["manifest"] = JSON.parse(readFileSync(packagePath, "utf-8"));
+      const manifest: InstalledPackage['manifest'] = JSON.parse(
+        readFileSync(packagePath, 'utf-8'),
+      );
 
-      return {manifest, packagePath};
+      return { manifest, packagePath };
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code;
 
-      if (code !== "ENOENT" && code !== "ENOTDIR") {
+      if (code !== 'ENOENT' && code !== 'ENOTDIR') {
         throw error;
       }
     }

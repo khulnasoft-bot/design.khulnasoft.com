@@ -2,12 +2,12 @@
  * Display names for Slider components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUI.Slider.Root",
-  OUTPUT: "KhulnasoftUI.Slider.Output",
-  TRACK: "KhulnasoftUI.Slider.Track",
-  TRACK_BACKGROUND: "KhulnasoftUI.Slider.TrackBackground",
-  FILL: "KhulnasoftUI.Slider.Fill",
-  THUMB: "KhulnasoftUI.Slider.Thumb",
+  ROOT: 'KhulnasoftUI.Slider.Root',
+  OUTPUT: 'KhulnasoftUI.Slider.Output',
+  TRACK: 'KhulnasoftUI.Slider.Track',
+  TRACK_BACKGROUND: 'KhulnasoftUI.Slider.TrackBackground',
+  FILL: 'KhulnasoftUI.Slider.Fill',
+  THUMB: 'KhulnasoftUI.Slider.Thumb',
 };
 
 /**

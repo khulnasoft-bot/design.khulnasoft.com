@@ -1,28 +1,28 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Button} from "../button";
-import {ButtonGroup} from "../button-group";
-import {Separator} from "../separator";
-import {ToggleButton} from "../toggle-button";
-import {ToggleButtonGroup} from "../toggle-button-group";
+import { Button } from '../button';
+import { ButtonGroup } from '../button-group';
+import { Separator } from '../separator';
+import { ToggleButton } from '../toggle-button';
+import { ToggleButtonGroup } from '../toggle-button-group';
 
-import {Toolbar} from "./index";
+import { Toolbar } from './index';
 
 const meta: Meta<typeof Toolbar> = {
   argTypes: {
     orientation: {
-      control: "select",
-      options: ["horizontal", "vertical"],
+      control: 'select',
+      options: ['horizontal', 'vertical'],
     },
   },
   component: Toolbar,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Layout/Toolbar",
+  title: 'Components/Layout/Toolbar',
 };
 
 export default meta;

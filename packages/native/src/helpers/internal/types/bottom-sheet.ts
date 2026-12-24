@@ -1,4 +1,4 @@
-import type {BottomSheetProps} from "../../../components/bottom-sheet/bottom-sheet.types";
+import type { BottomSheetProps } from '../../../components/bottom-sheet/bottom-sheet.types';
 
 /**
  * Base props for the `presentation="bottom-sheet"` content of Popover,
@@ -12,7 +12,7 @@ import type {BottomSheetProps} from "../../../components/bottom-sheet/bottom-she
  */
 export interface BaseBottomSheetContentProps extends Omit<
   BottomSheetProps,
-  "name" | "presentation"
+  'name' | 'presentation'
 > {
   /**
    * Additional CSS class for the sheet's content container

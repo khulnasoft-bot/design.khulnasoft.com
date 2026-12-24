@@ -1,24 +1,24 @@
-"use client";
+'use client';
 
-import type {ImgHTMLAttributes} from "react";
+import type { ImgHTMLAttributes } from 'react';
 
-import {useState} from "react";
+import { useState } from 'react';
 
-import {useIsomorphicLayoutEffect} from "../hooks/use-isomorphic-layout-effect";
+import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 
 type ImageProps = ImgHTMLAttributes<HTMLImageElement>;
 
-export type ImageLoadingStatus = "idle" | "loading" | "loaded" | "error";
+export type ImageLoadingStatus = 'idle' | 'loading' | 'loaded' | 'error';
 
 export interface UseImageLoadingStatusOptions {
-  crossOrigin?: ImageProps["crossOrigin"];
-  referrerPolicy?: ImageProps["referrerPolicy"];
+  crossOrigin?: ImageProps['crossOrigin'];
+  referrerPolicy?: ImageProps['referrerPolicy'];
 }
 
 const getImageLoadingStatus = (image: HTMLImageElement): ImageLoadingStatus => {
-  if (!image.complete) return "loading";
+  if (!image.complete) return 'loading';
 
-  return image.naturalWidth > 0 ? "loaded" : "error";
+  return image.naturalWidth > 0 ? 'loaded' : 'error';
 };
 
 /**
@@ -26,31 +26,31 @@ const getImageLoadingStatus = (image: HTMLImageElement): ImageLoadingStatus => {
  * mounted only once it can paint. Stays `"idle"` on the server.
  */
 export function useImageLoadingStatus(
-  src: ImageProps["src"],
-  {crossOrigin, referrerPolicy}: UseImageLoadingStatusOptions = {},
+  src: ImageProps['src'],
+  { crossOrigin, referrerPolicy }: UseImageLoadingStatusOptions = {},
 ): ImageLoadingStatus {
-  const [status, setStatus] = useState<ImageLoadingStatus>("idle");
+  const [status, setStatus] = useState<ImageLoadingStatus>('idle');
 
   useIsomorphicLayoutEffect(() => {
     if (!src) {
-      setStatus("error");
+      setStatus('error');
 
       return;
     }
 
     // Only URL strings can be preloaded; anything else React resolves itself.
-    if (typeof src !== "string") {
-      setStatus("loaded");
+    if (typeof src !== 'string') {
+      setStatus('loaded');
 
       return;
     }
 
     const image = new window.Image();
     const handleLoad = () => setStatus(getImageLoadingStatus(image));
-    const handleError = () => setStatus("error");
+    const handleError = () => setStatus('error');
 
-    image.addEventListener("load", handleLoad);
-    image.addEventListener("error", handleError);
+    image.addEventListener('load', handleLoad);
+    image.addEventListener('error', handleError);
 
     if (referrerPolicy) {
       image.referrerPolicy = referrerPolicy;
@@ -61,9 +61,9 @@ export function useImageLoadingStatus(
     setStatus(getImageLoadingStatus(image));
 
     return () => {
-      image.removeEventListener("load", handleLoad);
-      image.removeEventListener("error", handleError);
-      setStatus("idle");
+      image.removeEventListener('load', handleLoad);
+      image.removeEventListener('error', handleError);
+      setStatus('idle');
     };
   }, [src, crossOrigin, referrerPolicy]);
 

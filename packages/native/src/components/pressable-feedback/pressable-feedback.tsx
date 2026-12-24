@@ -1,189 +1,216 @@
-import {forwardRef, useCallback, useMemo} from "react";
+import { forwardRef, useCallback, useMemo } from 'react';
 
-import {Pressable, View, type GestureResponderEvent, type LayoutChangeEvent} from "react-native";
+import {
+  Pressable,
+  View,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+} from 'react-native';
 
-import Animated from "react-native-reanimated";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {PressableRef, ViewRef} from "../../helpers/internal/types";
-import * as Slot from "../../primitives/slot";
+import Animated from 'react-native-reanimated';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { PressableRef, ViewRef } from '../../helpers/internal/types';
+import * as Slot from '../../primitives/slot';
 import {
   PressableFeedbackRootAnimationProvider,
   usePressableFeedbackHighlightAnimation,
   usePressableFeedbackRippleAnimation,
   usePressableFeedbackRootAnimation,
   usePressableFeedbackScaleAnimation,
-} from "./pressable-feedback.animation";
-import {DISPLAY_NAME} from "./pressable-feedback.constants";
+} from './pressable-feedback.animation';
+import { DISPLAY_NAME } from './pressable-feedback.constants';
 import {
   pressableFeedbackClassNames,
   pressableFeedbackStyleSheet,
-} from "./pressable-feedback.styles";
+} from './pressable-feedback.styles';
 import type {
   PressableFeedbackHighlightProps,
   PressableFeedbackProps,
   PressableFeedbackRippleProps,
   PressableFeedbackScaleProps,
-} from "./pressable-feedback.types";
+} from './pressable-feedback.types';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const AnimatedSlotPressable = Animated.createAnimatedComponent(Slot.Pressable);
 
 // --------------------------------------------------
 
-const PressableFeedback = forwardRef<PressableRef, PressableFeedbackProps>((props, ref) => {
-  const {
-    isDisabled = false,
-    isAnimatedStyleActive = true,
-    className,
-    style,
-    animation,
-    children,
-    onLayout,
-    onPressIn,
-    onPressOut,
-    asChild = false,
-    ...restProps
-  } = props;
+const PressableFeedback = forwardRef<PressableRef, PressableFeedbackProps>(
+  (props, ref) => {
+    const {
+      isDisabled = false,
+      isAnimatedStyleActive = true,
+      className,
+      style,
+      animation,
+      children,
+      onLayout,
+      onPressIn,
+      onPressOut,
+      asChild = false,
+      ...restProps
+    } = props;
 
-  // Annotated so JSX resolves a single call signature for the union.
-  const RootComponent: typeof AnimatedPressable = asChild
-    ? AnimatedSlotPressable
-    : AnimatedPressable;
+    // Annotated so JSX resolves a single call signature for the union.
+    const RootComponent: typeof AnimatedPressable = asChild
+      ? AnimatedSlotPressable
+      : AnimatedPressable;
 
-  const {
-    isPressed,
-    containerWidth,
-    containerHeight,
-    isAllAnimationsDisabled,
-    animationOnPressIn,
-    animationOnPressOut,
-    rScaleStyle,
-  } = usePressableFeedbackRootAnimation({
-    animation,
-  });
-
-  const rootClassName = pressableFeedbackClassNames.root({className});
-
-  const rootStyle = isAnimatedStyleActive
-    ? [pressableFeedbackStyleSheet.root, rScaleStyle, style]
-    : [pressableFeedbackStyleSheet.root, style];
-
-  const handleLayout = useCallback(
-    (event: LayoutChangeEvent) => {
-      containerWidth.set(event.nativeEvent.layout.width);
-      containerHeight.set(event.nativeEvent.layout.height);
-      if (onLayout && typeof onLayout === "function") {
-        onLayout(event);
-      }
-    },
-    [containerWidth, containerHeight, onLayout],
-  );
-
-  const handlePressIn = useCallback(
-    (event: GestureResponderEvent) => {
-      animationOnPressIn();
-      if (onPressIn && typeof onPressIn === "function") {
-        onPressIn(event);
-      }
-    },
-    [animationOnPressIn, onPressIn],
-  );
-
-  const handlePressOut = useCallback(
-    (event: GestureResponderEvent) => {
-      animationOnPressOut();
-      if (onPressOut && typeof onPressOut === "function") {
-        onPressOut(event);
-      }
-    },
-    [animationOnPressOut, onPressOut],
-  );
-
-  const animationContextValue = useMemo(
-    () => ({
+    const {
       isPressed,
       containerWidth,
       containerHeight,
-    }),
-    [isPressed, containerWidth, containerHeight],
-  );
-
-  const animationSettingsContextValue = useMemo(
-    () => ({
       isAllAnimationsDisabled,
-    }),
-    [isAllAnimationsDisabled],
-  );
-
-  return (
-    <AnimationSettingsProvider value={animationSettingsContextValue}>
-      <PressableFeedbackRootAnimationProvider value={animationContextValue}>
-        <RootComponent
-          ref={ref}
-          disabled={isDisabled}
-          className={rootClassName}
-          style={rootStyle}
-          onLayout={handleLayout}
-          onPressIn={handlePressIn}
-          onPressOut={handlePressOut}
-          {...restProps}
-        >
-          {children}
-        </RootComponent>
-      </PressableFeedbackRootAnimationProvider>
-    </AnimationSettingsProvider>
-  );
-});
-
-// --------------------------------------------------
-
-const PressableFeedbackScale = forwardRef<ViewRef, PressableFeedbackScaleProps>((props, ref) => {
-  const {animation, isAnimatedStyleActive = true, style, children, ...restProps} = props;
-
-  const {rContainerStyle} = usePressableFeedbackScaleAnimation({
-    animation,
-  });
-
-  const scaleStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
-
-  return (
-    <Animated.View ref={ref} style={scaleStyle} {...restProps}>
-      {children}
-    </Animated.View>
-  );
-});
-
-// --------------------------------------------------
-
-const PressableFeedbackHighlight = forwardRef<ViewRef, PressableFeedbackHighlightProps>(
-  (props, ref) => {
-    const {animation, className, isAnimatedStyleActive = true, style, ...restProps} = props;
-
-    const {rContainerStyle} = usePressableFeedbackHighlightAnimation({
+      animationOnPressIn,
+      animationOnPressOut,
+      rScaleStyle,
+    } = usePressableFeedbackRootAnimation({
       animation,
     });
 
-    const highlightClassName = pressableFeedbackClassNames.highlight({
-      className,
-    });
+    const rootClassName = pressableFeedbackClassNames.root({ className });
 
-    const highlightStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const rootStyle = isAnimatedStyleActive
+      ? [pressableFeedbackStyleSheet.root, rScaleStyle, style]
+      : [pressableFeedbackStyleSheet.root, style];
+
+    const handleLayout = useCallback(
+      (event: LayoutChangeEvent) => {
+        containerWidth.set(event.nativeEvent.layout.width);
+        containerHeight.set(event.nativeEvent.layout.height);
+        if (onLayout && typeof onLayout === 'function') {
+          onLayout(event);
+        }
+      },
+      [containerWidth, containerHeight, onLayout],
+    );
+
+    const handlePressIn = useCallback(
+      (event: GestureResponderEvent) => {
+        animationOnPressIn();
+        if (onPressIn && typeof onPressIn === 'function') {
+          onPressIn(event);
+        }
+      },
+      [animationOnPressIn, onPressIn],
+    );
+
+    const handlePressOut = useCallback(
+      (event: GestureResponderEvent) => {
+        animationOnPressOut();
+        if (onPressOut && typeof onPressOut === 'function') {
+          onPressOut(event);
+        }
+      },
+      [animationOnPressOut, onPressOut],
+    );
+
+    const animationContextValue = useMemo(
+      () => ({
+        isPressed,
+        containerWidth,
+        containerHeight,
+      }),
+      [isPressed, containerWidth, containerHeight],
+    );
+
+    const animationSettingsContextValue = useMemo(
+      () => ({
+        isAllAnimationsDisabled,
+      }),
+      [isAllAnimationsDisabled],
+    );
 
     return (
-      <Animated.View
-        ref={ref}
-        pointerEvents="none"
-        className={highlightClassName}
-        style={highlightStyle}
-        {...restProps}
-      />
+      <AnimationSettingsProvider value={animationSettingsContextValue}>
+        <PressableFeedbackRootAnimationProvider value={animationContextValue}>
+          <RootComponent
+            ref={ref}
+            disabled={isDisabled}
+            className={rootClassName}
+            style={rootStyle}
+            onLayout={handleLayout}
+            onPressIn={handlePressIn}
+            onPressOut={handlePressOut}
+            {...restProps}
+          >
+            {children}
+          </RootComponent>
+        </PressableFeedbackRootAnimationProvider>
+      </AnimationSettingsProvider>
     );
   },
 );
 
 // --------------------------------------------------
 
-const PressableFeedbackRipple = forwardRef<ViewRef, PressableFeedbackRippleProps>((props, ref) => {
+const PressableFeedbackScale = forwardRef<ViewRef, PressableFeedbackScaleProps>(
+  (props, ref) => {
+    const {
+      animation,
+      isAnimatedStyleActive = true,
+      style,
+      children,
+      ...restProps
+    } = props;
+
+    const { rContainerStyle } = usePressableFeedbackScaleAnimation({
+      animation,
+    });
+
+    const scaleStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+
+    return (
+      <Animated.View ref={ref} style={scaleStyle} {...restProps}>
+        {children}
+      </Animated.View>
+    );
+  },
+);
+
+// --------------------------------------------------
+
+const PressableFeedbackHighlight = forwardRef<
+  ViewRef,
+  PressableFeedbackHighlightProps
+>((props, ref) => {
+  const {
+    animation,
+    className,
+    isAnimatedStyleActive = true,
+    style,
+    ...restProps
+  } = props;
+
+  const { rContainerStyle } = usePressableFeedbackHighlightAnimation({
+    animation,
+  });
+
+  const highlightClassName = pressableFeedbackClassNames.highlight({
+    className,
+  });
+
+  const highlightStyle = isAnimatedStyleActive
+    ? [rContainerStyle, style]
+    : style;
+
+  return (
+    <Animated.View
+      ref={ref}
+      pointerEvents="none"
+      className={highlightClassName}
+      style={highlightStyle}
+      {...restProps}
+    />
+  );
+});
+
+// --------------------------------------------------
+
+const PressableFeedbackRipple = forwardRef<
+  ViewRef,
+  PressableFeedbackRippleProps
+>((props, ref) => {
   const {
     animation,
     className,
@@ -197,19 +224,28 @@ const PressableFeedbackRipple = forwardRef<ViewRef, PressableFeedbackRippleProps
     ...restProps
   } = props;
 
-  const {rLayer0Style, rLayer1Style, backgroundColor, animationOnTouchEnd, animationOnTouchStart} =
-    usePressableFeedbackRippleAnimation({animation});
+  const {
+    rLayer0Style,
+    rLayer1Style,
+    backgroundColor,
+    animationOnTouchEnd,
+    animationOnTouchStart,
+  } = usePressableFeedbackRippleAnimation({ animation });
 
-  const {container, ripple} = pressableFeedbackClassNames.ripple();
+  const { container, ripple } = pressableFeedbackClassNames.ripple();
 
   const containerClassName = container({
     className: [className, classNames?.container],
   });
-  const rippleClassName = ripple({className: classNames?.ripple});
+  const rippleClassName = ripple({ className: classNames?.ripple });
 
-  const layer0Style = isAnimatedStyleActive ? [rLayer0Style, styles?.ripple] : styles?.ripple;
+  const layer0Style = isAnimatedStyleActive
+    ? [rLayer0Style, styles?.ripple]
+    : styles?.ripple;
 
-  const layer1Style = isAnimatedStyleActive ? [rLayer1Style, styles?.ripple] : styles?.ripple;
+  const layer1Style = isAnimatedStyleActive
+    ? [rLayer1Style, styles?.ripple]
+    : styles?.ripple;
 
   const gradientStyle = useMemo(
     () => ({

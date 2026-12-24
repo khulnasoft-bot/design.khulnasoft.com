@@ -1,24 +1,24 @@
-import type {ColorAreaRootProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { ColorAreaRootProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {ColorSwatch} from "../color-swatch";
-import {parseColor} from "../rac";
+import { ColorSwatch } from '../color-swatch';
+import { parseColor } from '../rac';
 
-import {ColorArea} from "./index";
+import { ColorArea } from './index';
 
 export default {
   argTypes: {
     showDots: {
-      control: "boolean",
+      control: 'boolean',
     },
   },
   component: ColorArea,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Colors/ColorArea",
+  title: 'Components/Colors/ColorArea',
 } as Meta<typeof ColorArea>;
 
 const defaultArgs: ColorAreaRootProps = {
@@ -42,7 +42,7 @@ const WithDotsTemplate = (props: ColorAreaRootProps) => (
 );
 
 const ControlledTemplate = (_props: ColorAreaRootProps) => {
-  const [color, setColor] = React.useState(parseColor("hsl(50, 100%, 50%)"));
+  const [color, setColor] = React.useState(parseColor('hsl(50, 100%, 50%)'));
 
   return (
     <div className="flex w-full flex-col gap-4">
@@ -50,7 +50,8 @@ const ControlledTemplate = (_props: ColorAreaRootProps) => {
         <ColorArea.Thumb />
       </ColorArea>
       <p className="w-full min-w-[300px] text-sm text-muted">
-        Current color: <span className="font-medium">{color.toString("hsl")}</span>
+        Current color:{' '}
+        <span className="font-medium">{color.toString('hsl')}</span>
       </p>
     </div>
   );
@@ -59,20 +60,30 @@ const ControlledTemplate = (_props: ColorAreaRootProps) => {
 const ColorChannelsTemplate = (_props: ColorAreaRootProps) => (
   <div className="flex flex-col gap-8">
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium text-muted">HSB: Saturation vs Brightness (default)</p>
+      <p className="text-sm font-medium text-muted">
+        HSB: Saturation vs Brightness (default)
+      </p>
       <ColorArea defaultValue="hsl(30, 100%, 50%)">
         <ColorArea.Thumb />
       </ColorArea>
     </div>
     <div className="flex flex-col gap-2">
       <p className="text-sm font-medium text-muted">RGB: Red vs Green</p>
-      <ColorArea defaultValue="rgb(255, 100, 50)" xChannel="red" yChannel="green">
+      <ColorArea
+        defaultValue="rgb(255, 100, 50)"
+        xChannel="red"
+        yChannel="green"
+      >
         <ColorArea.Thumb />
       </ColorArea>
     </div>
     <div className="flex flex-col gap-2">
       <p className="text-sm font-medium text-muted">RGB: Blue vs Green</p>
-      <ColorArea defaultValue="rgb(50, 100, 255)" xChannel="blue" yChannel="green">
+      <ColorArea
+        defaultValue="rgb(50, 100, 255)"
+        xChannel="blue"
+        yChannel="green"
+      >
         <ColorArea.Thumb />
       </ColorArea>
     </div>
@@ -88,7 +99,7 @@ const DisabledTemplate = (_props: ColorAreaRootProps) => (
 );
 
 const WithColorPreviewTemplate = (_props: ColorAreaRootProps) => {
-  const [color, setColor] = React.useState(parseColor("hsl(200, 100%, 50%)"));
+  const [color, setColor] = React.useState(parseColor('hsl(200, 100%, 50%)'));
 
   return (
     <div className="flex min-w-[300px] flex-col gap-4">
@@ -96,10 +107,10 @@ const WithColorPreviewTemplate = (_props: ColorAreaRootProps) => {
         <ColorArea.Thumb />
       </ColorArea>
       <div className="flex items-center gap-3">
-        <ColorSwatch color={color.toString("css")} size="lg" />
+        <ColorSwatch color={color.toString('css')} size="lg" />
         <div className="flex flex-col gap-0.5">
-          <span className="text-sm font-medium">{color.toString("hsl")}</span>
-          <span className="text-xs text-muted">{color.toString("hex")}</span>
+          <span className="text-sm font-medium">{color.toString('hsl')}</span>
+          <span className="text-xs text-muted">{color.toString('hex')}</span>
         </div>
       </div>
     </div>

@@ -1,10 +1,10 @@
-import {Easing, FadeIn, FadeOut} from "react-native-reanimated";
+import { Easing, FadeIn, FadeOut } from 'react-native-reanimated';
 
 /**
  * Display names for the FieldError component parts
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.FieldError",
+  ROOT: 'KhulnasoftUINative.FieldError',
 };
 
 /**
@@ -26,6 +26,6 @@ export const ENTERING_ANIMATION_CONFIG =
 /**
  * Default exiting animation configuration
  */
-export const EXITING_ANIMATION_CONFIG = FadeOut.duration(ANIMATION_DURATION / 1.5).easing(
-  ANIMATION_EASING,
-);
+export const EXITING_ANIMATION_CONFIG = FadeOut.duration(
+  ANIMATION_DURATION / 1.5,
+).easing(ANIMATION_EASING);

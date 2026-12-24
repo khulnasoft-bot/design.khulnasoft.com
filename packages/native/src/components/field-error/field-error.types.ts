@@ -1,7 +1,14 @@
-import type {TextProps, TextStyle, ViewProps, ViewStyle} from "react-native";
-import type {AnimatedProps, EntryOrExitLayoutType} from "react-native-reanimated";
-import type {AnimationRoot, AnimationValue, ElementSlots} from "../../helpers/internal/types";
-import type {FieldErrorSlots} from "./field-error.styles";
+import type { TextProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
+import type {
+  AnimatedProps,
+  EntryOrExitLayoutType,
+} from 'react-native-reanimated';
+import type {
+  AnimationRoot,
+  AnimationValue,
+  ElementSlots,
+} from '../../helpers/internal/types';
+import type { FieldErrorSlots } from './field-error.styles';
 
 /**
  * Animation configuration for FieldError root component
@@ -26,7 +33,7 @@ export type FieldErrorRootAnimation = AnimationRoot<{
  */
 export interface FieldErrorRootProps extends Omit<
   AnimatedProps<ViewProps>,
-  "entering" | "exiting"
+  'entering' | 'exiting'
 > {
   /**
    * The content of the error field

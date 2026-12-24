@@ -1,5 +1,5 @@
-import type {ViewProps} from "react-native";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
+import type { ViewProps } from 'react-native';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
 
 /**
  * Props for the TextField component

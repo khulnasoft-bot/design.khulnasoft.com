@@ -1,12 +1,12 @@
-import type {Agent} from "./detect";
-import type {PascalCase, SAFE_ANY} from "./type";
+import type { Agent } from './detect';
+import type { PascalCase, SAFE_ANY } from './type';
 
-import chalk from "chalk";
-import {compareVersions} from "compare-versions";
+import chalk from 'chalk';
+import { compareVersions } from 'compare-versions';
 
-import {VERSION_MODE_GLOBAL_REGEX, VERSION_MODE_REGEX} from "./constants";
-import {Logger} from "./logger";
-import {colorMatchRegex} from "./output-info";
+import { VERSION_MODE_GLOBAL_REGEX, VERSION_MODE_REGEX } from './constants';
+import { Logger } from './logger';
+import { colorMatchRegex } from './output-info';
 
 export function getCommandDescAndLog(log: string, desc: string) {
   Logger.gradient(log);
@@ -26,9 +26,9 @@ export function getCommandDescAndLog(log: string, desc: string) {
  */
 export function PasCalCase<T extends string>(str: T): PascalCase<T> {
   return str
-    .split("-")
+    .split('-')
     .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
-    .join("") as PascalCase<T>;
+    .join('') as PascalCase<T>;
 }
 
 export function getColorVersion(currentVersion: string, latestVersion: string) {
@@ -47,51 +47,54 @@ export function getColorVersion(currentVersion: string, latestVersion: string) {
 }
 
 export function isMajorUpdate(currentVersion: string, latestVersion: string) {
-  const currentVersionArr = currentVersion.split(".");
-  const latestVersionArr = latestVersion.split(".");
+  const currentVersionArr = currentVersion.split('.');
+  const latestVersionArr = latestVersion.split('.');
 
   if (currentVersionArr[0] !== latestVersionArr[0]) {
-    return chalk.redBright(latestVersionArr.join("."));
+    return chalk.redBright(latestVersionArr.join('.'));
   }
 
-  return "";
+  return '';
 }
 
 export function isMinorUpdate(currentVersion: string, latestVersion: string) {
-  const currentVersionArr = currentVersion.split(".");
-  const latestVersionArr = latestVersion.split(".");
+  const currentVersionArr = currentVersion.split('.');
+  const latestVersionArr = latestVersion.split('.');
 
   if (currentVersionArr[1] !== latestVersionArr[1]) {
-    return `${chalk.white(latestVersionArr[0])}${chalk.white(".")}${chalk.cyanBright(
-      latestVersionArr.slice(1).join("."),
+    return `${chalk.white(latestVersionArr[0])}${chalk.white('.')}${chalk.cyanBright(
+      latestVersionArr.slice(1).join('.'),
     )}`;
   }
 
-  return "";
+  return '';
 }
 
 export function isPatchUpdate(currentVersion: string, latestVersion: string) {
-  const currentVersionArr = currentVersion.split(".");
-  const latestVersionArr = latestVersion.split(".");
+  const currentVersionArr = currentVersion.split('.');
+  const latestVersionArr = latestVersion.split('.');
 
   if (currentVersionArr[2] !== latestVersionArr[2]) {
-    return `${chalk.white(latestVersionArr.slice(0, 2).join("."))}${chalk.white(
-      ".",
-    )}${chalk.greenBright(latestVersionArr.slice(2).join("."))}`;
+    return `${chalk.white(latestVersionArr.slice(0, 2).join('.'))}${chalk.white(
+      '.',
+    )}${chalk.greenBright(latestVersionArr.slice(2).join('.'))}`;
   }
 
-  return "";
+  return '';
 }
 
-export function getVersionAndMode(allDependencies: Record<string, SAFE_ANY>, packageName: string) {
+export function getVersionAndMode(
+  allDependencies: Record<string, SAFE_ANY>,
+  packageName: string,
+) {
   const spec = allDependencies[packageName];
 
-  if (typeof spec !== "string") {
-    return {currentVersion: "", versionMode: ""};
+  if (typeof spec !== 'string') {
+    return { currentVersion: '', versionMode: '' };
   }
 
-  const currentVersion = spec.replace(VERSION_MODE_GLOBAL_REGEX, "");
-  const versionMode = spec.match(VERSION_MODE_REGEX)?.[1] || "";
+  const currentVersion = spec.replace(VERSION_MODE_GLOBAL_REGEX, '');
+  const versionMode = spec.match(VERSION_MODE_REGEX)?.[1] || '';
 
   return {
     currentVersion,
@@ -105,7 +108,7 @@ export function getVersionAndMode(allDependencies: Record<string, SAFE_ANY>, pac
  * expected runtime condition rather than a bug worth crashing over.
  */
 export function safeJsonParse<T>(raw: unknown, fallback: T): T {
-  if (typeof raw !== "string" || !raw.trim()) {
+  if (typeof raw !== 'string' || !raw.trim()) {
     return fallback;
   }
 
@@ -116,27 +119,29 @@ export function safeJsonParse<T>(raw: unknown, fallback: T): T {
   }
 }
 
-export function getPackageManagerInfo<T extends Agent = Agent>(packageManager: T) {
+export function getPackageManagerInfo<T extends Agent = Agent>(
+  packageManager: T,
+) {
   const packageManagerInfo = {
     bun: {
-      install: "add",
-      remove: "remove",
-      run: "run",
+      install: 'add',
+      remove: 'remove',
+      run: 'run',
     },
     npm: {
-      install: "install",
-      remove: "uninstall",
-      run: "run",
+      install: 'install',
+      remove: 'uninstall',
+      run: 'run',
     },
     pnpm: {
-      install: "add",
-      remove: "remove",
-      run: "run",
+      install: 'add',
+      remove: 'remove',
+      run: 'run',
     },
     yarn: {
-      install: "add",
-      remove: "remove",
-      run: "run",
+      install: 'add',
+      remove: 'remove',
+      run: 'run',
     },
   } as const;
 
@@ -156,22 +161,26 @@ export function getPackageManagerInfo<T extends Agent = Agent>(packageManager: T
  * transformPeerVersion('>=11.5.6 || >=12.0.0', true) // '12.0.0'
  * ```
  */
-export function transformPeerVersion(version: string, isLatest = false): string {
-  const ranges = version.split("||").map((r) => r.trim());
+export function transformPeerVersion(
+  version: string,
+  isLatest = false,
+): string {
+  const ranges = version.split('||').map((r) => r.trim());
   const result = ranges
-    .map((range) => range.replace(/^[<=>^~]+\s*/, "").trim())
+    .map((range) => range.replace(/^[<=>^~]+\s*/, '').trim())
     .sort((a, b) => (isLatest ? compareVersions(b, a) : compareVersions(a, b)));
 
   return result[0] ?? version;
 }
 
 export function fillAnsiLength(str: string, length: number) {
-  const stripStr = str.replace(colorMatchRegex, "");
-  const fillSpace = length - stripStr.length > 0 ? " ".repeat(length - stripStr.length) : "";
+  const stripStr = str.replace(colorMatchRegex, '');
+  const fillSpace =
+    length - stripStr.length > 0 ? ' '.repeat(length - stripStr.length) : '';
 
   return `${str}${fillSpace}`;
 }
 
 export function strip(str: string) {
-  return str.replace(colorMatchRegex, "");
+  return str.replace(colorMatchRegex, '');
 }

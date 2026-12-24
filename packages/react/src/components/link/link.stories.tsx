@@ -1,23 +1,23 @@
-import type {LinkProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { LinkProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {buttonVariants} from "../button/index";
-import {ExternalLinkIcon} from "../icons";
+import { buttonVariants } from '../button/index';
+import { ExternalLinkIcon } from '../icons';
 
-import {Link} from "./index";
+import { Link } from './index';
 
 export default {
   argTypes: {},
   component: Link,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Navigation/Link",
+  title: 'Components/Navigation/Link',
 } as Meta<typeof Link>;
 
-const DefaultTemplate = (_props: Link["RootProps"]) => (
+const DefaultTemplate = (_props: Link['RootProps']) => (
   <div className="flex items-center gap-4">
     <Link href="#">
       Call to action
@@ -32,9 +32,9 @@ const DefaultTemplate = (_props: Link["RootProps"]) => (
       rel="noopener noreferrer"
       target="_blank"
       className={buttonVariants({
-        className: "gap-0 px-3 py-0.5 no-underline",
-        size: "md",
-        variant: "tertiary",
+        className: 'gap-0 px-3 py-0.5 no-underline',
+        size: 'md',
+        variant: 'tertiary',
       })}
     >
       KhulnasoftUI
@@ -43,7 +43,7 @@ const DefaultTemplate = (_props: Link["RootProps"]) => (
   </div>
 );
 
-const CustomIconTemplate = (_props: Link["RootProps"]) => (
+const CustomIconTemplate = (_props: Link['RootProps']) => (
   <div className="flex items-center gap-4">
     <Link href="#">
       External Link
@@ -62,7 +62,7 @@ const CustomIconTemplate = (_props: Link["RootProps"]) => (
   </div>
 );
 
-const IconPlacementTemplate = (_props: Link["RootProps"]) => (
+const IconPlacementTemplate = (_props: Link['RootProps']) => (
   <div className="flex flex-col gap-4">
     <Link href="#">
       Icon at end (default)

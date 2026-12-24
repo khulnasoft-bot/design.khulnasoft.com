@@ -1,4 +1,4 @@
-import * as React from "react";
+import * as React from 'react';
 
 export interface CreateContextOptions {
   /**
@@ -16,7 +16,11 @@ export interface CreateContextOptions {
   name?: string;
 }
 
-export type CreateContextReturn<T> = [React.Provider<T>, () => T, React.Context<T>];
+export type CreateContextReturn<T> = [
+  React.Provider<T>,
+  () => T,
+  React.Context<T>,
+];
 
 /**
  * Creates a named context, provider, and hook.
@@ -26,7 +30,7 @@ export type CreateContextReturn<T> = [React.Provider<T>, () => T, React.Context<
 export function createContext<ContextType>(options: CreateContextOptions = {}) {
   const {
     strict = true,
-    errorMessage = "useContext: `context` is undefined. Seems you forgot to wrap component within the Provider",
+    errorMessage = 'useContext: `context` is undefined. Seems you forgot to wrap component within the Provider',
     name,
   } = options;
 
@@ -40,7 +44,7 @@ export function createContext<ContextType>(options: CreateContextOptions = {}) {
     if (!context && strict) {
       const error = new Error(errorMessage);
 
-      error.name = "ContextError";
+      error.name = 'ContextError';
       Error.captureStackTrace?.(error, useContext);
       throw error;
     }
@@ -48,5 +52,9 @@ export function createContext<ContextType>(options: CreateContextOptions = {}) {
     return context;
   }
 
-  return [Context.Provider, useContext, Context] as CreateContextReturn<ContextType>;
+  return [
+    Context.Provider,
+    useContext,
+    Context,
+  ] as CreateContextReturn<ContextType>;
 }

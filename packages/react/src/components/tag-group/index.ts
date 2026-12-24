@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {TagGroupContext, TagGroupList, TagGroupRoot} from "./tag-group";
+import { TagGroupContext, TagGroupList, TagGroupRoot } from './tag-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,17 +19,17 @@ export type TagGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TagGroupRoot, TagGroupList, TagGroupContext};
+export { TagGroupRoot, TagGroupList, TagGroupContext };
 
 export type {
   TagGroupRootProps,
   TagGroupRootProps as TagGroupProps,
   TagGroupListProps,
-} from "./tag-group";
+} from './tag-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {tagGroupVariants} from "@khulnasoft/styles";
+export { tagGroupVariants } from '@khulnasoft/styles';
 
-export type {TagGroupVariants} from "@khulnasoft/styles";
+export type { TagGroupVariants } from '@khulnasoft/styles';

@@ -1,5 +1,8 @@
-export {default as BottomSheet, useBottomSheetAnimation} from "./bottom-sheet";
-export {bottomSheetClassNames} from "./bottom-sheet.styles";
+export {
+  default as BottomSheet,
+  useBottomSheetAnimation,
+} from './bottom-sheet';
+export { bottomSheetClassNames } from './bottom-sheet.styles';
 export type {
   BottomSheetBodyProps,
   BottomSheetCloseProps,
@@ -11,4 +14,4 @@ export type {
   BottomSheetRef,
   BottomSheetTitleProps,
   UseBottomSheetAnimationReturn,
-} from "./bottom-sheet.types";
+} from './bottom-sheet.types';

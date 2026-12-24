@@ -4,7 +4,7 @@ import type {
   LayoutAnimationFunction,
   WithSpringConfig,
   WithTimingConfig,
-} from "react-native-reanimated";
+} from 'react-native-reanimated';
 
 /**
  * Universal animation prop type
@@ -13,10 +13,11 @@ import type {
  * - `object`: Custom animation configuration
  *   - Can include `state?: 'disabled' | boolean | undefined` to disable animations while customizing properties
  */
-export type Animation<TConfig extends Record<string, any> = Record<string, any>> =
-  boolean | "disabled" | (TConfig & {state?: "disabled" | boolean});
+export type Animation<
+  TConfig extends Record<string, any> = Record<string, any>,
+> = boolean | 'disabled' | (TConfig & { state?: 'disabled' | boolean });
 
-export type AnimationDisabled = "disabled" | false;
+export type AnimationDisabled = 'disabled' | false;
 
 /**
  * Root-level animation prop type with cascading control
@@ -26,25 +27,35 @@ export type AnimationDisabled = "disabled" | false;
  * - `object`: Custom animation configuration
  *   - Can include `state?: 'disabled' | 'disable-all' | boolean` to disable animations while customizing properties
  */
-export type AnimationRoot<TConfig extends Record<string, any> = Record<string, any>> =
-  boolean | "disabled" | "disable-all" | (TConfig & {state?: "disabled" | "disable-all" | boolean});
+export type AnimationRoot<
+  TConfig extends Record<string, any> = Record<string, any>,
+> =
+  | boolean
+  | 'disabled'
+  | 'disable-all'
+  | (TConfig & { state?: 'disabled' | 'disable-all' | boolean });
 
-export type AnimationRootDisableAll = Extract<AnimationRoot, "disable-all">;
+export type AnimationRootDisableAll = Extract<AnimationRoot, 'disable-all'>;
 
 /**
  * Animation value that can be a custom config
  * Used for granular animation control within a component
  */
-export type AnimationValue<TConfig extends Record<string, any> = Record<string, any>> = TConfig;
+export type AnimationValue<
+  TConfig extends Record<string, any> = Record<string, any>,
+> = TConfig;
 
 export type LayoutTransition =
-  BaseAnimationBuilder | LayoutAnimationFunction | typeof BaseAnimationBuilder | undefined;
+  | BaseAnimationBuilder
+  | LayoutAnimationFunction
+  | typeof BaseAnimationBuilder
+  | undefined;
 
 /**
  * Spring animation configuration
  */
 export interface SpringAnimationConfig {
-  type: "spring";
+  type: 'spring';
   config?: WithSpringConfig;
 }
 
@@ -52,7 +63,7 @@ export interface SpringAnimationConfig {
  * Timing animation configuration
  */
 export interface TimingAnimationConfig {
-  type: "timing";
+  type: 'timing';
   config?: WithTimingConfig;
 }
 

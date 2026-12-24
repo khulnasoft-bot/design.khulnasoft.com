@@ -1,21 +1,23 @@
-"use client";
+'use client';
 
-import type {DateFieldVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {DateValue} from "react-aria-components/Calendar";
+import type { DateFieldVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { DateValue } from 'react-aria-components/Calendar';
 
-import {dateFieldVariants} from "@khulnasoft/styles";
-import React from "react";
-import {DateField as DateFieldPrimitive} from "react-aria-components/DateField";
+import { dateFieldVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { DateField as DateFieldPrimitive } from 'react-aria-components/DateField';
 
-import {dataAttr} from "../../utils/assertion";
-import {useResolvedClassName} from "../../utils/compose";
+import { dataAttr } from '../../utils/assertion';
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * DateField Root
  * -----------------------------------------------------------------------------------------------*/
 interface DateFieldRootProps<T extends DateValue>
-  extends ComponentPropsWithRef<typeof DateFieldPrimitive<T>>, DateFieldVariants {}
+  extends
+    ComponentPropsWithRef<typeof DateFieldPrimitive<T>>,
+    DateFieldVariants {}
 
 function DateFieldRoot<T extends DateValue>({
   children,
@@ -23,7 +25,10 @@ function DateFieldRoot<T extends DateValue>({
   fullWidth,
   ...props
 }: DateFieldRootProps<T>) {
-  const styles = React.useMemo(() => dateFieldVariants({fullWidth}), [fullWidth]);
+  const styles = React.useMemo(
+    () => dateFieldVariants({ fullWidth }),
+    [fullWidth],
+  );
 
   return (
     <DateFieldPrimitive
@@ -37,11 +42,11 @@ function DateFieldRoot<T extends DateValue>({
   );
 }
 
-DateFieldRoot.displayName = "KhulnasoftUI.DateField";
+DateFieldRoot.displayName = 'KhulnasoftUI.DateField';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {DateFieldRoot};
+export { DateFieldRoot };
 
-export type {DateFieldRootProps};
+export type { DateFieldRootProps };

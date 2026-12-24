@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {TagRemoveButton, TagRoot} from "./tag";
+import { TagRemoveButton, TagRoot } from './tag';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,13 +19,13 @@ export type Tag = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TagRoot, TagRemoveButton};
+export { TagRoot, TagRemoveButton };
 
-export type {TagRootProps, TagRemoveButtonProps} from "./tag";
+export type { TagRootProps, TagRemoveButtonProps } from './tag';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {tagVariants} from "@khulnasoft/styles";
+export { tagVariants } from '@khulnasoft/styles';
 
-export type {TagVariants} from "@khulnasoft/styles";
+export type { TagVariants } from '@khulnasoft/styles';

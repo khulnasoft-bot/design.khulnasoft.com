@@ -1,10 +1,10 @@
-import {Easing, FadeIn, FadeOut} from "react-native-reanimated";
+import { Easing, FadeIn, FadeOut } from 'react-native-reanimated';
 
 /**
  * Display names for Description components
  */
 export const DISPLAY_NAME = {
-  DESCRIPTION: "KhulnasoftUINative.Description",
+  DESCRIPTION: 'KhulnasoftUINative.Description',
 } as const;
 
 /**

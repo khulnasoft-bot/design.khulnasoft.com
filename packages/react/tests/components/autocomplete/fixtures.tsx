@@ -1,19 +1,19 @@
-import type {Key} from "react-aria-components";
+import type { Key } from 'react-aria-components';
 
-import {useState} from "react";
-import {useFilter} from "react-aria-components/Autocomplete";
+import { useState } from 'react';
+import { useFilter } from 'react-aria-components/Autocomplete';
 
-import {Autocomplete} from "@/components/autocomplete";
-import {Label} from "@/components/label";
-import {ListBox} from "@/components/list-box";
-import {SearchField} from "@/components/search-field";
-import {Tag} from "@/components/tag";
-import {TagGroup} from "@/components/tag-group";
+import { Autocomplete } from '@/components/autocomplete';
+import { Label } from '@/components/label';
+import { ListBox } from '@/components/list-box';
+import { SearchField } from '@/components/search-field';
+import { Tag } from '@/components/tag';
+import { TagGroup } from '@/components/tag-group';
 
 const animals = [
-  {id: "cat", name: "Cat"},
-  {id: "dog", name: "Dog"},
-  {id: "panda", name: "Panda"},
+  { id: 'cat', name: 'Cat' },
+  { id: 'dog', name: 'Dog' },
+  { id: 'panda', name: 'Panda' },
 ];
 
 export type AutocompleteMultipleFixtureProps = {
@@ -22,9 +22,15 @@ export type AutocompleteMultipleFixtureProps = {
 };
 
 /** Multiple selection, where the selected items render as tags inside the trigger. */
-export const AutocompleteMultipleFixture = (props: AutocompleteMultipleFixtureProps = {}) => {
-  const {contains} = useFilter({sensitivity: "base"});
-  const [selectedKeys, setSelectedKeys] = useState<Key[]>(["cat", "dog", "panda"]);
+export const AutocompleteMultipleFixture = (
+  props: AutocompleteMultipleFixtureProps = {},
+) => {
+  const { contains } = useFilter({ sensitivity: 'base' });
+  const [selectedKeys, setSelectedKeys] = useState<Key[]>([
+    'cat',
+    'dog',
+    'panda',
+  ]);
 
   const onRemove = (keys: Set<Key>) => {
     props.onRemove?.(keys);
@@ -43,16 +49,22 @@ export const AutocompleteMultipleFixture = (props: AutocompleteMultipleFixturePr
       <Label>Favorite Animals</Label>
       <Autocomplete.Trigger>
         <Autocomplete.Value>
-          {({defaultChildren, isPlaceholder, state}) => {
+          {({ defaultChildren, isPlaceholder, state }) => {
             if (isPlaceholder || state.selectedItems.length === 0) {
               return defaultChildren;
             }
 
             return (
-              <TagGroup aria-label="Selected animals" size="sm" onRemove={onRemove}>
+              <TagGroup
+                aria-label="Selected animals"
+                size="sm"
+                onRemove={onRemove}
+              >
                 <TagGroup.List>
                   {state.selectedItems.map((selectedItem) => {
-                    const item = animals.find((animal) => animal.id === selectedItem.key);
+                    const item = animals.find(
+                      (animal) => animal.id === selectedItem.key,
+                    );
 
                     if (!item) return null;
 
@@ -71,7 +83,12 @@ export const AutocompleteMultipleFixture = (props: AutocompleteMultipleFixturePr
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField autoFocus aria-label="Search animals" name="search" variant="secondary">
+          <SearchField
+            autoFocus
+            aria-label="Search animals"
+            name="search"
+            variant="secondary"
+          >
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search animals..." />

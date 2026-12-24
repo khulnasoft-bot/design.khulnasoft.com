@@ -9,13 +9,13 @@
 /* Fade sizes for the scroll-driven variant below. They stay at 0px whenever the scroll
    timeline is inactive, which is exactly the state of a container without overflow. */
 @property --scroll-shadow-start-fade {
-  syntax: "<length>";
+  syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
 
 @property --scroll-shadow-end-fade {
-  syntax: "<length>";
+  syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
@@ -58,12 +58,14 @@
      of it. Splitting the box between the two layers instead leaves the device pixel on the
      boundary partly covered by each at fractional pixel ratios, which paints a faint line. */
   &:where(
-    [data-top-scroll="true"],
-    [data-bottom-scroll="true"],
-    [data-top-bottom-scroll="true"],
-    [data-scroll-shadow-mode="auto"]
+    [data-top-scroll='true'],
+    [data-bottom-scroll='true'],
+    [data-top-bottom-scroll='true'],
+    [data-scroll-shadow-mode='auto']
   ) {
-    mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
+    mask-image:
+      linear-gradient(var(--scroll-linear-gradient)),
+      linear-gradient(#000, #000);
     mask-position:
       left top,
       right top;
@@ -71,7 +73,9 @@
     mask-size:
       100% 100%,
       var(--scroll-shadow-scrollbar-size) 100%;
-    -webkit-mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
+    -webkit-mask-image:
+      linear-gradient(var(--scroll-linear-gradient)),
+      linear-gradient(#000, #000);
     -webkit-mask-position:
       left top,
       right top;
@@ -81,15 +85,17 @@
       var(--scroll-shadow-scrollbar-size) 100%;
   }
 
-  &[data-top-scroll="true"] {
-    --scroll-linear-gradient: 0deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+  &[data-top-scroll='true'] {
+    --scroll-linear-gradient:
+      0deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
   }
 
-  &[data-bottom-scroll="true"] {
-    --scroll-linear-gradient: 180deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+  &[data-bottom-scroll='true'] {
+    --scroll-linear-gradient:
+      180deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
   }
 
-  &[data-top-bottom-scroll="true"] {
+  &[data-top-bottom-scroll='true'] {
     --scroll-linear-gradient:
       #000, #000, transparent 0, #000 var(--scroll-shadow-size),
       #000 calc(100% - var(--scroll-shadow-size)), transparent;
@@ -99,12 +105,14 @@
 /* Variant: Fade - Horizontal */
 .scroll-shadow--fade.scroll-shadow--horizontal {
   &:where(
-    [data-left-scroll="true"],
-    [data-right-scroll="true"],
-    [data-left-right-scroll="true"],
-    [data-scroll-shadow-mode="auto"]
+    [data-left-scroll='true'],
+    [data-right-scroll='true'],
+    [data-left-right-scroll='true'],
+    [data-scroll-shadow-mode='auto']
   ) {
-    mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
+    mask-image:
+      linear-gradient(var(--scroll-linear-gradient)),
+      linear-gradient(#000, #000);
     mask-position:
       left top,
       left bottom;
@@ -112,7 +120,9 @@
     mask-size:
       100% 100%,
       100% var(--scroll-shadow-scrollbar-size);
-    -webkit-mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
+    -webkit-mask-image:
+      linear-gradient(var(--scroll-linear-gradient)),
+      linear-gradient(#000, #000);
     -webkit-mask-position:
       left top,
       left bottom;
@@ -124,23 +134,27 @@
 
   /* `left`/`right` data attributes are logical (before/end of scroll). In RTL the
      start edge is on the right, so the physical fade direction must be swapped. */
-  &[data-left-scroll="true"] {
-    --scroll-linear-gradient: 270deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+  &[data-left-scroll='true'] {
+    --scroll-linear-gradient:
+      270deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
 
     &:dir(rtl) {
-      --scroll-linear-gradient: 90deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+      --scroll-linear-gradient:
+        90deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
     }
   }
 
-  &[data-right-scroll="true"] {
-    --scroll-linear-gradient: 90deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+  &[data-right-scroll='true'] {
+    --scroll-linear-gradient:
+      90deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
 
     &:dir(rtl) {
-      --scroll-linear-gradient: 270deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
+      --scroll-linear-gradient:
+        270deg, #000 calc(100% - var(--scroll-shadow-size)), transparent;
     }
   }
 
-  &[data-left-right-scroll="true"] {
+  &[data-left-right-scroll='true'] {
     --scroll-linear-gradient:
       to right, #000, #000, transparent 0, #000 var(--scroll-shadow-size),
       #000 calc(100% - var(--scroll-shadow-size)), transparent;
@@ -169,26 +183,27 @@
 @supports (animation-timeline: scroll(self)) {
   /* `.scroll-shadow` is repeated so these rules outrank the attribute-driven gradients
      above on specificity rather than on source order, which a re-ordering could break. */
-  .scroll-shadow.scroll-shadow--fade[data-scroll-shadow-mode="auto"] {
+  .scroll-shadow.scroll-shadow--fade[data-scroll-shadow-mode='auto'] {
     animation:
       scroll-shadow-start-fade linear both,
       scroll-shadow-end-fade linear both;
     animation-range:
-      var(--scroll-shadow-offset) calc(var(--scroll-shadow-offset) + var(--scroll-shadow-size)),
+      var(--scroll-shadow-offset)
+        calc(var(--scroll-shadow-offset) + var(--scroll-shadow-size)),
       calc(100% - var(--scroll-shadow-size) - var(--scroll-shadow-offset))
         calc(100% - var(--scroll-shadow-offset));
   }
 
   /* The orientation rules also outrank the `animation` shorthand above, which resets
      `animation-timeline` to `auto`, so the timeline survives regardless of order. */
-  .scroll-shadow.scroll-shadow--fade.scroll-shadow--vertical[data-scroll-shadow-mode="auto"] {
+  .scroll-shadow.scroll-shadow--fade.scroll-shadow--vertical[data-scroll-shadow-mode='auto'] {
     animation-timeline: scroll(self block), scroll(self block);
     --scroll-linear-gradient:
       180deg, transparent 0, #000 var(--scroll-shadow-start-fade),
       #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
   }
 
-  .scroll-shadow.scroll-shadow--fade.scroll-shadow--horizontal[data-scroll-shadow-mode="auto"] {
+  .scroll-shadow.scroll-shadow--fade.scroll-shadow--horizontal[data-scroll-shadow-mode='auto'] {
     animation-timeline: scroll(self inline), scroll(self inline);
     --scroll-linear-gradient:
       90deg, transparent 0, #000 var(--scroll-shadow-start-fade),
@@ -207,8 +222,8 @@
      of falling back to 0px. Once the hook has measured no overflow, drop the animation so
      both fades return to their 0px initial value. First paint carries no state attributes,
      so it stays measurement-free. */
-  .scroll-shadow.scroll-shadow--fade.scroll-shadow--vertical[data-scroll-shadow-mode="auto"][data-top-scroll="false"][data-bottom-scroll="false"],
-  .scroll-shadow.scroll-shadow--fade.scroll-shadow--horizontal[data-scroll-shadow-mode="auto"][data-left-scroll="false"][data-right-scroll="false"] {
+  .scroll-shadow.scroll-shadow--fade.scroll-shadow--vertical[data-scroll-shadow-mode='auto'][data-top-scroll='false'][data-bottom-scroll='false'],
+  .scroll-shadow.scroll-shadow--fade.scroll-shadow--horizontal[data-scroll-shadow-mode='auto'][data-left-scroll='false'][data-right-scroll='false'] {
     animation: none;
   }
 }

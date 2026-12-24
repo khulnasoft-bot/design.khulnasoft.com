@@ -1,5 +1,5 @@
-import {Tabs} from "@khulnasoft/react";
-import React from "react";
+import { Tabs } from '@khulnasoft/react';
+import React from 'react';
 
 export function TabsDemo1() {
   return (

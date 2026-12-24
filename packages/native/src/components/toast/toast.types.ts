@@ -1,17 +1,20 @@
-import type {ViewProps} from "react-native";
-import type {SharedValue} from "react-native-reanimated";
-import type {ViewRef} from "../../helpers/internal/types";
-import type * as ToastPrimitive from "../../primitives/toast";
-import type {ToastStackState} from "../../providers/toast/toast-store";
+import type { ViewProps } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
+import type { ViewRef } from '../../helpers/internal/types';
+import type * as ToastPrimitive from '../../primitives/toast';
+import type { ToastStackState } from '../../providers/toast/toast-store';
 import type {
   ToastComponentProps,
   ToastShowOptions,
   ToastTimerControls,
-} from "../../providers/toast/types";
-import type {ButtonRootProps, ButtonRootPropsScaleHighlight} from "../button/button.types";
-import type {ToastBaseConfig, ToastVariant} from "./toast.base-types";
+} from '../../providers/toast/types';
+import type {
+  ButtonRootProps,
+  ButtonRootPropsScaleHighlight,
+} from '../button/button.types';
+import type { ToastBaseConfig, ToastVariant } from './toast.base-types';
 
-export type * from "./toast.base-types";
+export type * from './toast.base-types';
 
 /**
  * Props for the Toast.Background sub-component.
@@ -28,7 +31,10 @@ export type ToastBackgroundProps = ViewProps & {
  * Props for the Toast.Root component
  */
 export interface ToastRootProps
-  extends ToastPrimitive.RootProps, ToastBaseConfig, Omit<ToastComponentProps, "id"> {
+  extends
+    ToastPrimitive.RootProps,
+    ToastBaseConfig,
+    Omit<ToastComponentProps, 'id'> {
   /**
    * Additional CSS class for the toast container
    *
@@ -114,7 +120,10 @@ export interface ToastDescriptionProps extends ToastPrimitive.DescriptionProps {
 /**
  * Props for the Toast.Action component
  */
-export type ToastActionProps = Omit<ButtonRootPropsScaleHighlight, "feedbackVariant">;
+export type ToastActionProps = Omit<
+  ButtonRootPropsScaleHighlight,
+  'feedbackVariant'
+>;
 
 /**
  * Props for the Toast.Close component
@@ -140,7 +149,7 @@ export interface ToastContextValue {
   /**
    * Function to hide the toast
    */
-  hide?: (ids?: string | string[] | "all") => void;
+  hide?: (ids?: string | string[] | 'all') => void;
   /**
    * ID of the toast
    */
@@ -158,16 +167,16 @@ export type ToastRootRef = ViewRef;
  */
 export type UseToastRootAnimationOptions = Pick<
   ToastRootProps,
-  | "animation"
-  | "index"
-  | "total"
-  | "heights"
-  | "placement"
-  | "hide"
-  | "isSwipeable"
-  | "maxVisibleToasts"
+  | 'animation'
+  | 'index'
+  | 'total'
+  | 'heights'
+  | 'placement'
+  | 'hide'
+  | 'isSwipeable'
+  | 'maxVisibleToasts'
 > &
-  Pick<ToastComponentProps, "id"> & {
+  Pick<ToastComponentProps, 'id'> & {
     /**
      * Stack layout from the provider. When set, the live position, count
      * and front toast come from it on the UI thread instead of the `index`
@@ -200,20 +209,20 @@ export interface DefaultToastProps extends ToastComponentProps {
    * Visual variant of the toast
    * @default 'default'
    */
-  variant?: ToastRootProps["variant"];
+  variant?: ToastRootProps['variant'];
   /**
    * Placement of the toast
    * @default 'top'
    */
-  placement?: ToastRootProps["placement"];
+  placement?: ToastRootProps['placement'];
   /**
    * Animation configuration for toast
    */
-  animation?: ToastRootProps["animation"];
+  animation?: ToastRootProps['animation'];
   /**
    * Whether the toast can be swiped to dismiss and dragged with rubber effect
    */
-  isSwipeable?: ToastRootProps["isSwipeable"];
+  isSwipeable?: ToastRootProps['isSwipeable'];
   /**
    * Label text for the toast
    */
@@ -232,7 +241,7 @@ export interface DefaultToastProps extends ToastComponentProps {
    */
   onActionPress?: (helpers: {
     show: (options: string | ToastShowOptions) => string;
-    hide: (ids?: string | string[] | "all") => void;
+    hide: (ids?: string | string[] | 'all') => void;
   }) => void;
   /**
    * Icon element to display in the toast

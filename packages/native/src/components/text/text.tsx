@@ -1,23 +1,23 @@
-import {forwardRef} from "react";
-import {KhulnasoftText} from "../../helpers/internal/components";
-import type {TextRef} from "../../helpers/internal/types";
-import {DISPLAY_NAME, DYNAMIC_TYPE_RAMP} from "./text.constants";
-import {styleSheet, textClassNames} from "./text.styles";
+import { forwardRef } from 'react';
+import { KhulnasoftText } from '../../helpers/internal/components';
+import type { TextRef } from '../../helpers/internal/types';
+import { DISPLAY_NAME, DYNAMIC_TYPE_RAMP } from './text.constants';
+import { styleSheet, textClassNames } from './text.styles';
 import type {
   TextCodeProps,
   TextHeadingProps,
   TextParagraphProps,
   TextRootProps,
-} from "./text.types";
+} from './text.types';
 
 // --------------------------------------------------
 
 const TextRoot = forwardRef<TextRef, TextRootProps>((props, ref) => {
   const {
     children,
-    type = "body",
-    align = "start",
-    color = "default",
+    type = 'body',
+    align = 'start',
+    color = 'default',
     weight,
     truncate = false,
     numberOfLines,
@@ -35,7 +35,7 @@ const TextRoot = forwardRef<TextRef, TextRootProps>((props, ref) => {
   });
 
   const resolvedNumberOfLines = numberOfLines ?? (truncate ? 1 : undefined);
-  const resolvedStyle = type === "code" ? [styleSheet.code, style] : style;
+  const resolvedStyle = type === 'code' ? [styleSheet.code, style] : style;
 
   return (
     <KhulnasoftText
@@ -54,8 +54,8 @@ const TextRoot = forwardRef<TextRef, TextRootProps>((props, ref) => {
 
 const TextHeading = forwardRef<TextRef, TextHeadingProps>((props, ref) => {
   const {
-    type = "h1",
-    accessibilityRole = "header",
+    type = 'h1',
+    accessibilityRole = 'header',
     dynamicTypeRamp = DYNAMIC_TYPE_RAMP[type],
     ...restProps
   } = props;
@@ -73,8 +73,19 @@ const TextHeading = forwardRef<TextRef, TextHeadingProps>((props, ref) => {
 // --------------------------------------------------
 
 const TextParagraph = forwardRef<TextRef, TextParagraphProps>((props, ref) => {
-  const {type = "body", dynamicTypeRamp = DYNAMIC_TYPE_RAMP[type], ...restProps} = props;
-  return <TextRoot ref={ref} type={type} dynamicTypeRamp={dynamicTypeRamp} {...restProps} />;
+  const {
+    type = 'body',
+    dynamicTypeRamp = DYNAMIC_TYPE_RAMP[type],
+    ...restProps
+  } = props;
+  return (
+    <TextRoot
+      ref={ref}
+      type={type}
+      dynamicTypeRamp={dynamicTypeRamp}
+      {...restProps}
+    />
+  );
 });
 
 // --------------------------------------------------

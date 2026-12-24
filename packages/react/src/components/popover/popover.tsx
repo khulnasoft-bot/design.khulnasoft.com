@@ -1,29 +1,32 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {PopoverVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { PopoverVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {popoverVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { popoverVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   Dialog as DialogPrimitive,
   Heading as HeadingPrimitive,
   DialogTrigger as PopoverTriggerPrimitive,
-} from "react-aria-components/Dialog";
+} from 'react-aria-components/Dialog';
 import {
   OverlayArrow,
   Popover as PopoverPrimitive,
   Pressable as PressablePrimitive,
   PopoverContext as RACPopoverContext,
-} from "react-aria-components/Popover";
-import {useSlottedContext} from "react-aria-components/slots";
+} from 'react-aria-components/Popover';
+import { useSlottedContext } from 'react-aria-components/slots';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
-import {SurfaceContext} from "../surface";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { usePopoverExitHold } from '../../utils/use-popover-exit-hold';
+import { SurfaceContext } from '../surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Context
@@ -34,7 +37,9 @@ type PopoverContext = {
 
 const PopoverContext = createContext<PopoverContext>({});
 
-const DEFAULT_SURFACE_CONTEXT = {variant: "default" as SurfaceVariants["variant"]};
+const DEFAULT_SURFACE_CONTEXT = {
+  variant: 'default' as SurfaceVariants['variant'],
+};
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Root
@@ -46,7 +51,7 @@ const PopoverRoot = ({
   ...props
 }: ComponentPropsWithRef<typeof PopoverTriggerPrimitive>) => {
   const slots = React.useMemo(() => popoverVariants(), []);
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <PopoverContext value={contextValue}>
@@ -57,13 +62,15 @@ const PopoverRoot = ({
   );
 };
 
-PopoverRoot.displayName = "KhulnasoftUI.Popover";
+PopoverRoot.displayName = 'KhulnasoftUI.Popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Content
  * -----------------------------------------------------------------------------------------------*/
 interface PopoverContentProps
-  extends Omit<ComponentPropsWithRef<typeof PopoverPrimitive>, "children">, PopoverVariants {
+  extends
+    Omit<ComponentPropsWithRef<typeof PopoverPrimitive>, 'children'>,
+    PopoverVariants {
   children: React.ReactNode;
 }
 
@@ -77,11 +84,14 @@ const PopoverContent = ({
   render,
   ...props
 }: PopoverContentProps) => {
-  const {slots} = use(PopoverContext);
+  const { slots } = use(PopoverContext);
   const racContext = useSlottedContext(RACPopoverContext, props.slot);
   const resolvedRender = render ?? racContext?.render;
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
-  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
+  const { isExiting, ref: overlayRef } = usePopoverExitHold(
+    { ...props, defaultOpen, isOpen },
+    { ref },
+  );
 
   return (
     <PopoverContext value={contextValue}>
@@ -100,8 +110,10 @@ const PopoverContent = ({
             // When a child Dialog owns the semantics, RAC leaves this container generic.
             const popoverProps = {
               ...domProps,
-              "aria-label": domProps.role ? domProps["aria-label"] : undefined,
-              "aria-labelledby": domProps.role ? domProps["aria-labelledby"] : undefined,
+              'aria-label': domProps.role ? domProps['aria-label'] : undefined,
+              'aria-labelledby': domProps.role
+                ? domProps['aria-labelledby']
+                : undefined,
             };
 
             return <div {...popoverProps} />;
@@ -114,16 +126,19 @@ const PopoverContent = ({
   );
 };
 
-PopoverContent.displayName = "KhulnasoftUI.Popover.Content";
+PopoverContent.displayName = 'KhulnasoftUI.Popover.Content';
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Arrow
  * -----------------------------------------------------------------------------------------------*/
-type PopoverArrowProps = Omit<ComponentPropsWithRef<typeof OverlayArrow>, "children"> & {
+type PopoverArrowProps = Omit<
+  ComponentPropsWithRef<typeof OverlayArrow>,
+  'children'
+> & {
   children?: React.ReactNode;
 };
 
-const PopoverArrow = ({children, className, ...props}: PopoverArrowProps) => {
+const PopoverArrow = ({ children, className, ...props }: PopoverArrowProps) => {
   const defaultArrow = (
     <svg
       data-slot="popover-overlay-arrow"
@@ -141,32 +156,43 @@ const PopoverArrow = ({children, className, ...props}: PopoverArrowProps) => {
     ? React.cloneElement(
         children as React.ReactElement<{
           className?: string;
-          "data-slot"?: "popover-overlay-arrow";
+          'data-slot'?: 'popover-overlay-arrow';
         }>,
         {
-          "data-slot": "popover-overlay-arrow",
+          'data-slot': 'popover-overlay-arrow',
         },
       )
     : defaultArrow;
 
   return (
-    <OverlayArrow data-slot="popover-overlay-arrow-group" {...props} className={className}>
+    <OverlayArrow
+      data-slot="popover-overlay-arrow-group"
+      {...props}
+      className={className}
+    >
       {arrow}
     </OverlayArrow>
   );
 };
 
-PopoverArrow.displayName = "KhulnasoftUI.Popover.Arrow";
+PopoverArrow.displayName = 'KhulnasoftUI.Popover.Arrow';
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Dialog
  * -----------------------------------------------------------------------------------------------*/
-type PopoverDialogProps = Omit<ComponentPropsWithRef<typeof DialogPrimitive>, "children"> & {
+type PopoverDialogProps = Omit<
+  ComponentPropsWithRef<typeof DialogPrimitive>,
+  'children'
+> & {
   children: React.ReactNode;
 };
 
-const PopoverDialog = ({children, className, ...props}: PopoverDialogProps) => {
-  const {slots} = use(PopoverContext);
+const PopoverDialog = ({
+  children,
+  className,
+  ...props
+}: PopoverDialogProps) => {
+  const { slots } = use(PopoverContext);
 
   return (
     <DialogPrimitive
@@ -179,24 +205,25 @@ const PopoverDialog = ({children, className, ...props}: PopoverDialogProps) => {
   );
 };
 
-PopoverDialog.displayName = "KhulnasoftUI.Popover.Dialog";
+PopoverDialog.displayName = 'KhulnasoftUI.Popover.Dialog';
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Trigger
  * -----------------------------------------------------------------------------------------------*/
 interface PopoverTriggerProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const PopoverTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const PopoverTrigger = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: PopoverTriggerProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof PopoverTriggerProps<E>>) => {
-  const {slots} = use(PopoverContext);
+}: PopoverTriggerProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof PopoverTriggerProps<E>>) => {
+  const { slots } = use(PopoverContext);
 
   return (
     <PressablePrimitive>
@@ -212,15 +239,19 @@ const PopoverTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-PopoverTrigger.displayName = "KhulnasoftUI.Popover.Trigger";
+PopoverTrigger.displayName = 'KhulnasoftUI.Popover.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Heading
  * -----------------------------------------------------------------------------------------------*/
 type PopoverHeadingProps = ComponentPropsWithRef<typeof HeadingPrimitive> & {};
 
-const PopoverHeading = ({children, className, ...props}: PopoverHeadingProps) => {
-  const {slots} = use(PopoverContext);
+const PopoverHeading = ({
+  children,
+  className,
+  ...props
+}: PopoverHeadingProps) => {
+  const { slots } = use(PopoverContext);
 
   return (
     <HeadingPrimitive
@@ -233,12 +264,19 @@ const PopoverHeading = ({children, className, ...props}: PopoverHeadingProps) =>
   );
 };
 
-PopoverHeading.displayName = "KhulnasoftUI.Popover.Heading";
+PopoverHeading.displayName = 'KhulnasoftUI.Popover.Heading';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {PopoverRoot, PopoverTrigger, PopoverDialog, PopoverArrow, PopoverContent, PopoverHeading};
+export {
+  PopoverRoot,
+  PopoverTrigger,
+  PopoverDialog,
+  PopoverArrow,
+  PopoverContent,
+  PopoverHeading,
+};
 
 export type {
   PopoverRootProps,

@@ -1,8 +1,16 @@
-import type {ReactNode} from "react";
-import type {ViewProps} from "react-native";
-import type {EntryOrExitLayoutType, SharedValue, WithSpringConfig} from "react-native-reanimated";
-import type {Animation, AnimationRoot, AnimationValue} from "../../helpers/internal/types";
-import type * as SubMenuPrimitivesTypes from "../../primitives/sub-menu/sub-menu.types";
+import type { ReactNode } from 'react';
+import type { ViewProps } from 'react-native';
+import type {
+  EntryOrExitLayoutType,
+  SharedValue,
+  WithSpringConfig,
+} from 'react-native-reanimated';
+import type {
+  Animation,
+  AnimationRoot,
+  AnimationValue,
+} from '../../helpers/internal/types';
+import type * as SubMenuPrimitivesTypes from '../../primitives/sub-menu/sub-menu.types';
 
 /**
  * Props for the SubMenu.Background sub-component.
@@ -96,7 +104,8 @@ export interface SubMenuRootProps extends SubMenuPrimitivesTypes.RootProps {
  * Props for the SubMenu Trigger component.
  * Renders as a styled menu item with a chevron indicator.
  */
-export interface SubMenuTriggerProps extends SubMenuPrimitivesTypes.TriggerProps {
+export interface SubMenuTriggerProps
+  extends SubMenuPrimitivesTypes.TriggerProps {
   /** Additional CSS class for the trigger */
   className?: string;
   /** The trigger content (title, icons, etc.) */
@@ -187,7 +196,7 @@ export interface SubMenuTriggerIndicatorProps extends ViewProps {
  */
 export interface SubMenuContentProps extends Omit<
   SubMenuPrimitivesTypes.ContentProps,
-  "forceMount"
+  'forceMount'
 > {
   /** Additional CSS class for the content container */
   className?: string;
@@ -213,4 +222,4 @@ export type {
   ContentRef as SubMenuContentRef,
   RootRef as SubMenuRootRef,
   TriggerRef as SubMenuTriggerRef,
-} from "../../primitives/sub-menu/sub-menu.types";
+} from '../../primitives/sub-menu/sub-menu.types';

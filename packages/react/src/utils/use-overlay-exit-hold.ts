@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type {Ref, RefCallback} from "react";
+import type { Ref, RefCallback } from 'react';
 
-import {useCallback, useLayoutEffect, useRef, useState} from "react";
-import {mergeRefs} from "react-aria/mergeRefs";
-import {flushSync} from "react-dom";
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { mergeRefs } from 'react-aria/mergeRefs';
+import { flushSync } from 'react-dom';
 
 const EXITING_SELECTOR = '[data-exiting="true"]';
 
@@ -19,14 +19,14 @@ type ExitHoldOptions<T extends HTMLElement> = {
 
 const animationDurationMs = (element: Element) => {
   const durations = getComputedStyle(element)
-    .animationDuration.split(",")
+    .animationDuration.split(',')
     .map((part) => {
       const value = part.trim();
       const amount = Number.parseFloat(value);
 
       if (Number.isNaN(amount)) return 0;
 
-      return value.endsWith("ms") ? amount : amount * 1000;
+      return value.endsWith('ms') ? amount : amount * 1000;
     });
 
   return Math.max(0, ...durations);
@@ -34,11 +34,11 @@ const animationDurationMs = (element: Element) => {
 
 const hasAnimationName = (element: Element) =>
   getComputedStyle(element)
-    .animationName.split(",")
+    .animationName.split(',')
     .some((name) => {
-      const value = name.trim().replaceAll('"', "");
+      const value = name.trim().replaceAll('"', '');
 
-      return value !== "" && value !== "none";
+      return value !== '' && value !== 'none';
     });
 
 /** The overlay and its exiting parts, e.g. a modal backdrop and its container. */
@@ -58,20 +58,30 @@ const exitAnimationDuration = (element: HTMLElement) =>
 
 const isExitingTarget = (element: HTMLElement, target: unknown) =>
   target instanceof Element &&
-  (target === element || (element.contains(target) && target.matches(EXITING_SELECTOR)));
+  (target === element ||
+    (element.contains(target) && target.matches(EXITING_SELECTOR)));
 
 const runningExitAnimations = (element: HTMLElement) => {
-  if (typeof element.getAnimations !== "function" || typeof CSSAnimation === "undefined") {
+  if (
+    typeof element.getAnimations !== 'function' ||
+    typeof CSSAnimation === 'undefined'
+  ) {
     return [];
   }
 
-  return element.getAnimations({subtree: true}).filter((animation): animation is CSSAnimation => {
-    return (
-      animation instanceof CSSAnimation &&
-      isExitingTarget(element, (animation.effect as KeyframeEffect | null)?.target) &&
-      (animation.playState === "running" || String(animation.playState) === "pending")
-    );
-  });
+  return element
+    .getAnimations({ subtree: true })
+    .filter((animation): animation is CSSAnimation => {
+      return (
+        animation instanceof CSSAnimation &&
+        isExitingTarget(
+          element,
+          (animation.effect as KeyframeEffect | null)?.target,
+        ) &&
+        (animation.playState === 'running' ||
+          String(animation.playState) === 'pending')
+      );
+    });
 };
 
 /**
@@ -85,10 +95,12 @@ const runningExitAnimations = (element: HTMLElement) => {
  */
 export const useOverlayExitHold = <T extends HTMLElement>(
   isOpen: boolean | undefined,
-  {enabled = true, prepare, ref: forwardedRef}: ExitHoldOptions<T> = {},
+  { enabled = true, prepare, ref: forwardedRef }: ExitHoldOptions<T> = {},
 ) => {
   const elementRef = useRef<T | null>(null);
-  const pinnedOpacity = useRef(new Map<HTMLElement, {value: string; priority: string}>());
+  const pinnedOpacity = useRef(
+    new Map<HTMLElement, { value: string; priority: string }>(),
+  );
   const [isExiting, setIsExiting] = useState(false);
   const [prevOpen, setPrevOpen] = useState(isOpen);
 
@@ -105,7 +117,8 @@ export const useOverlayExitHold = <T extends HTMLElement>(
 
   const ref = useCallback<RefCallback<T>>(
     // With multiple refs, mergeRefs always returns a callback, including its cleanup.
-    (node: T | null) => (mergeRefs(elementRef, forwardedRef) as RefCallback<T>)(node),
+    (node: T | null) =>
+      (mergeRefs(elementRef, forwardedRef) as RefCallback<T>)(node),
     [forwardedRef],
   );
 
@@ -122,10 +135,10 @@ export const useOverlayExitHold = <T extends HTMLElement>(
 
     // A caller can retain the DOM with isExiting after our hold ends. Restore
     // those nodes before reopening, without overwriting a new consumer style.
-    for (const [node, {priority, value}] of pinnedOpacity.current) {
-      if (node.style.opacity === "0") {
-        if (value) node.style.setProperty("opacity", value, priority);
-        else node.style.removeProperty("opacity");
+    for (const [node, { priority, value }] of pinnedOpacity.current) {
+      if (node.style.opacity === '0') {
+        if (value) node.style.setProperty('opacity', value, priority);
+        else node.style.removeProperty('opacity');
       }
     }
     pinnedOpacity.current.clear();
@@ -153,10 +166,10 @@ export const useOverlayExitHold = <T extends HTMLElement>(
 
       for (const node of exitingElements(element)) {
         pinnedOpacity.current.set(node, {
-          priority: node.style.getPropertyPriority("opacity"),
+          priority: node.style.getPropertyPriority('opacity'),
           value: node.style.opacity,
         });
-        node.style.opacity = "0";
+        node.style.opacity = '0';
       }
 
       flushSync(endExit);
@@ -203,8 +216,8 @@ export const useOverlayExitHold = <T extends HTMLElement>(
       finishBeforePaint();
     };
 
-    element.addEventListener("animationend", onAnimationDone);
-    element.addEventListener("animationcancel", onAnimationDone);
+    element.addEventListener('animationend', onAnimationDone);
+    element.addEventListener('animationcancel', onAnimationDone);
     const timeout = window.setTimeout(finishBeforePaint, duration + 50);
     const frame = window.requestAnimationFrame(() => {
       const next = runningExitAnimations(element);
@@ -217,21 +230,21 @@ export const useOverlayExitHold = <T extends HTMLElement>(
 
     return () => {
       settled = true;
-      element.removeEventListener("animationend", onAnimationDone);
-      element.removeEventListener("animationcancel", onAnimationDone);
+      element.removeEventListener('animationend', onAnimationDone);
+      element.removeEventListener('animationcancel', onAnimationDone);
       window.clearTimeout(timeout);
       window.cancelAnimationFrame(frame);
     };
   }, [endExit, exiting, prepare]);
 
-  return {isExiting: exiting, ref};
+  return { isExiting: exiting, ref };
 };
 
 /** Same open-state choice as React Aria: local `isOpen` wins, otherwise the trigger state. */
 export const resolveOverlayOpen = (
   isOpen: boolean | undefined,
   defaultOpen: boolean | undefined,
-  state: {isOpen: boolean} | null,
+  state: { isOpen: boolean } | null,
 ) => {
   if (isOpen != null || defaultOpen != null || !state) return isOpen;
 

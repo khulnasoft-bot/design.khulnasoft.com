@@ -16,7 +16,7 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
 
   /* Disabled state */
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -28,10 +28,14 @@
 .color-area--show-dots {
   /* Dot pattern overlay using radial gradient */
   &::after {
-    content: "";
+    content: '';
     @apply pointer-events-none absolute inset-0 rounded-[inherit];
 
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.2) 1px,
+      transparent 1px
+    );
     background-size: 8px 8px;
   }
 }
@@ -64,17 +68,17 @@
   @apply motion-reduce:transition-none;
 
   /* Focus state */
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Dragging state */
-  &[data-dragging="true"] {
+  &[data-dragging='true'] {
     @apply size-5;
   }
 
   /* Disabled state */
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
   }
 }

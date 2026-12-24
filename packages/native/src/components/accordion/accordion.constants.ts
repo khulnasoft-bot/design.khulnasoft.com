@@ -1,16 +1,21 @@
-import {Easing, FadeIn, FadeOut, LinearTransition} from "react-native-reanimated";
+import {
+  Easing,
+  FadeIn,
+  FadeOut,
+  LinearTransition,
+} from 'react-native-reanimated';
 
 /**
  * Display names for Accordion components
  */
 export const DISPLAY_NAME = {
-  ROOT: "KhulnasoftUINative.Accordion.Root",
-  BACKGROUND: "KhulnasoftUINative.Accordion.Background",
-  ITEM: "KhulnasoftUINative.Accordion.Item",
-  TRIGGER: "KhulnasoftUINative.Accordion.Trigger",
-  INDICATOR: "KhulnasoftUINative.Accordion.Indicator",
-  CONTENT: "KhulnasoftUINative.Accordion.Content",
-  CHEVRON_DOWN_ICON: "KhulnasoftUINative.Accordion.ChevronDownIcon",
+  ROOT: 'KhulnasoftUINative.Accordion.Root',
+  BACKGROUND: 'KhulnasoftUINative.Accordion.Background',
+  ITEM: 'KhulnasoftUINative.Accordion.Item',
+  TRIGGER: 'KhulnasoftUINative.Accordion.Trigger',
+  INDICATOR: 'KhulnasoftUINative.Accordion.Indicator',
+  CONTENT: 'KhulnasoftUINative.Accordion.Content',
+  CHEVRON_DOWN_ICON: 'KhulnasoftUINative.Accordion.ChevronDownIcon',
 } as const;
 
 /**
@@ -38,9 +43,13 @@ export const INDICATOR_SPRING_CONFIG = {
 /**
  * Default entering animation for accordion content
  */
-export const DEFAULT_CONTENT_ENTERING = FadeIn.duration(200).easing(Easing.out(Easing.ease));
+export const DEFAULT_CONTENT_ENTERING = FadeIn.duration(200).easing(
+  Easing.out(Easing.ease),
+);
 
 /**
  * Default exiting animation for accordion content
  */
-export const DEFAULT_CONTENT_EXITING = FadeOut.duration(200).easing(Easing.in(Easing.ease));
+export const DEFAULT_CONTENT_EXITING = FadeOut.duration(200).easing(
+  Easing.in(Easing.ease),
+);

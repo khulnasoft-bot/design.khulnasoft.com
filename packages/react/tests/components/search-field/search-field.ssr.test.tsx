@@ -1,11 +1,11 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Label} from "@/components/label";
-import {SearchField} from "@/components/search-field";
+import { Label } from '@/components/label';
+import { SearchField } from '@/components/search-field';
 
-describe("SearchField SSR", () => {
-  it("renders without hydration mismatch with a default value", async () => {
-    const {html} = await ssrSmoke(
+describe('SearchField SSR', () => {
+  it('renders without hydration mismatch with a default value', async () => {
+    const { html } = await ssrSmoke(
       <SearchField defaultValue="hero" name="search">
         <Label>Search</Label>
         <SearchField.Group>

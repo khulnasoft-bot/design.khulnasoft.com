@@ -1,4 +1,4 @@
-import {useCSSVariable} from "uniwind";
+import { useCSSVariable } from 'uniwind';
 
 /**
  * Unique brand symbol used to prevent accidental array destructuring of a
@@ -36,72 +36,72 @@ export type ThemeColorValue = string & {
  * Ordered to match the order in src/styles/theme.css
  */
 const THEME_COLORS = [
-  "background",
-  "foreground",
-  "surface",
-  "surface-foreground",
-  "surface-hover",
-  "surface-secondary",
-  "surface-secondary-foreground",
-  "surface-tertiary",
-  "surface-tertiary-foreground",
-  "overlay",
-  "overlay-foreground",
-  "backdrop",
-  "muted",
-  "accent",
-  "accent-foreground",
-  "segment",
-  "segment-foreground",
-  "border",
-  "separator",
-  "focus",
-  "link",
-  "default",
-  "default-foreground",
-  "success",
-  "success-foreground",
-  "warning",
-  "warning-foreground",
-  "danger",
-  "danger-foreground",
-  "field",
-  "field-foreground",
-  "field-placeholder",
-  "field-border",
-  "background-secondary",
-  "background-tertiary",
-  "background-inverse",
-  "default-hover",
-  "accent-hover",
-  "success-hover",
-  "warning-hover",
-  "danger-hover",
-  "field-hover",
-  "field-focus",
-  "field-border-hover",
-  "field-border-focus",
-  "default-soft",
-  "default-soft-foreground",
-  "default-soft-hover",
-  "fill",
-  "fill-hover",
-  "accent-soft",
-  "accent-soft-foreground",
-  "accent-soft-hover",
-  "danger-soft",
-  "danger-soft-foreground",
-  "danger-soft-hover",
-  "warning-soft",
-  "warning-soft-foreground",
-  "warning-soft-hover",
-  "success-soft",
-  "success-soft-foreground",
-  "success-soft-hover",
-  "separator-secondary",
-  "separator-tertiary",
-  "border-secondary",
-  "border-tertiary",
+  'background',
+  'foreground',
+  'surface',
+  'surface-foreground',
+  'surface-hover',
+  'surface-secondary',
+  'surface-secondary-foreground',
+  'surface-tertiary',
+  'surface-tertiary-foreground',
+  'overlay',
+  'overlay-foreground',
+  'backdrop',
+  'muted',
+  'accent',
+  'accent-foreground',
+  'segment',
+  'segment-foreground',
+  'border',
+  'separator',
+  'focus',
+  'link',
+  'default',
+  'default-foreground',
+  'success',
+  'success-foreground',
+  'warning',
+  'warning-foreground',
+  'danger',
+  'danger-foreground',
+  'field',
+  'field-foreground',
+  'field-placeholder',
+  'field-border',
+  'background-secondary',
+  'background-tertiary',
+  'background-inverse',
+  'default-hover',
+  'accent-hover',
+  'success-hover',
+  'warning-hover',
+  'danger-hover',
+  'field-hover',
+  'field-focus',
+  'field-border-hover',
+  'field-border-focus',
+  'default-soft',
+  'default-soft-foreground',
+  'default-soft-hover',
+  'fill',
+  'fill-hover',
+  'accent-soft',
+  'accent-soft-foreground',
+  'accent-soft-hover',
+  'danger-soft',
+  'danger-soft-foreground',
+  'danger-soft-hover',
+  'warning-soft',
+  'warning-soft-foreground',
+  'warning-soft-hover',
+  'success-soft',
+  'success-soft-foreground',
+  'success-soft-hover',
+  'separator-secondary',
+  'separator-tertiary',
+  'border-secondary',
+  'border-tertiary',
 ] as const;
 
 /**
@@ -112,9 +112,10 @@ export type ThemeColor = (typeof THEME_COLORS)[number];
 /**
  * Helper type to create a tuple of strings with the same length as the input array
  */
-type CreateStringTuple<N extends number, TAcc extends string[] = []> = TAcc["length"] extends N
-  ? TAcc
-  : CreateStringTuple<N, [...TAcc, string]>;
+type CreateStringTuple<
+  N extends number,
+  TAcc extends string[] = [],
+> = TAcc['length'] extends N ? TAcc : CreateStringTuple<N, [...TAcc, string]>;
 
 /**
  * Hook to retrieve theme color values from CSS variables.
@@ -134,9 +135,11 @@ type CreateStringTuple<N extends number, TAcc extends string[] = []> = TAcc["len
 export function useThemeColor(themeColor: ThemeColor): ThemeColorValue;
 export function useThemeColor<T extends readonly [ThemeColor, ...ThemeColor[]]>(
   themeColor: T,
-): CreateStringTuple<T["length"]>;
+): CreateStringTuple<T['length']>;
 export function useThemeColor(themeColor: ThemeColor[]): string[];
-export function useThemeColor(themeColor: ThemeColor | ThemeColor[]): ThemeColorValue | string[] {
+export function useThemeColor(
+  themeColor: ThemeColor | ThemeColor[],
+): ThemeColorValue | string[] {
   const isArray = Array.isArray(themeColor);
   const cssVariables = isArray
     ? themeColor.map((color) => `--color-${color}`)
@@ -145,13 +148,13 @@ export function useThemeColor(themeColor: ThemeColor | ThemeColor[]): ThemeColor
   const resolvedColors = useCSSVariable(cssVariables);
 
   const processedColors: string[] = resolvedColors.map((color) => {
-    if (typeof color === "string") {
+    if (typeof color === 'string') {
       return color;
     }
-    if (typeof color === "number") {
+    if (typeof color === 'number') {
       return String(color);
     }
-    return "invalid";
+    return 'invalid';
   });
 
   if (isArray) {
@@ -159,5 +162,5 @@ export function useThemeColor(themeColor: ThemeColor | ThemeColor[]): ThemeColor
   }
 
   /** `cssVariables` always contains one entry when `isArray` is false, so index 0 is always defined. */
-  return (processedColors[0] ?? "invalid") as ThemeColorValue;
+  return (processedColors[0] ?? 'invalid') as ThemeColorValue;
 }

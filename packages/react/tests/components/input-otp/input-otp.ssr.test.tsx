@@ -1,10 +1,10 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {InputOTP} from "@/components/input-otp";
+import { InputOTP } from '@/components/input-otp';
 
-describe("InputOTP SSR", () => {
-  it("renders without hydration mismatch with grouped slots", async () => {
-    const {html} = await ssrSmoke(
+describe('InputOTP SSR', () => {
+  it('renders without hydration mismatch with grouped slots', async () => {
+    const { html } = await ssrSmoke(
       <InputOTP maxLength={6}>
         <InputOTP.Group>
           <InputOTP.Slot index={0} />

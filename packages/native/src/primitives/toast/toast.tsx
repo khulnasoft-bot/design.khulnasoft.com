@@ -1,6 +1,11 @@
-import {createContext, forwardRef, useContext, useId} from "react";
-import {Pressable, Text, View, type GestureResponderEvent} from "react-native";
-import * as Slot from "../slot";
+import { createContext, forwardRef, useContext, useId } from 'react';
+import {
+  Pressable,
+  Text,
+  View,
+  type GestureResponderEvent,
+} from 'react-native';
+import * as Slot from '../slot';
 import type {
   ActionProps,
   ActionRef,
@@ -13,65 +18,79 @@ import type {
   RootRef,
   TitleProps,
   TitleRef,
-} from "./toast.types";
+} from './toast.types';
 
 const ToastContext = createContext<RootContext | null>(null);
 
-const Root = forwardRef<RootRef, RootProps>(({asChild, id, ...viewProps}, ref) => {
-  const generatedId = useId();
-  const nativeID = id || generatedId;
+const Root = forwardRef<RootRef, RootProps>(
+  ({ asChild, id, ...viewProps }, ref) => {
+    const generatedId = useId();
+    const nativeID = id || generatedId;
 
-  const Component = asChild ? Slot.View : View;
-  return (
-    <ToastContext.Provider
-      value={{
-        nativeID,
-      }}
-    >
-      <Component
-        ref={ref}
-        role="status"
-        aria-live="polite"
-        aria-atomic={true}
-        nativeID={nativeID}
-        {...viewProps}
-      />
-    </ToastContext.Provider>
-  );
-});
+    const Component = asChild ? Slot.View : View;
+    return (
+      <ToastContext.Provider
+        value={{
+          nativeID,
+        }}
+      >
+        <Component
+          ref={ref}
+          role="status"
+          aria-live="polite"
+          aria-atomic={true}
+          nativeID={nativeID}
+          {...viewProps}
+        />
+      </ToastContext.Provider>
+    );
+  },
+);
 
 function useRootContext() {
   const context = useContext(ToastContext);
   if (!context) {
-    throw new Error("Toast compound components cannot be rendered outside the Toast component");
+    throw new Error(
+      'Toast compound components cannot be rendered outside the Toast component',
+    );
   }
   return context;
 }
 
-Root.displayName = "KhulnasoftUINative.Primitive.Toast.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Toast.Root';
 
 // --------------------------------------------------
 
 const Title = forwardRef<TitleRef, TitleProps>((props, ref) => {
-  const {nativeID} = useRootContext();
-  return <Text ref={ref} role="heading" aria-level={3} nativeID={`${nativeID}_label`} {...props} />;
+  const { nativeID } = useRootContext();
+  return (
+    <Text
+      ref={ref}
+      role="heading"
+      aria-level={3}
+      nativeID={`${nativeID}_label`}
+      {...props}
+    />
+  );
 });
 
-Title.displayName = "KhulnasoftUINative.Primitive.Toast.Title";
+Title.displayName = 'KhulnasoftUINative.Primitive.Toast.Title';
 
 // --------------------------------------------------
 
-const Description = forwardRef<DescriptionRef, DescriptionProps>((props, ref) => {
-  const {nativeID} = useRootContext();
-  return <Text ref={ref} nativeID={`${nativeID}_desc`} {...props} />;
-});
+const Description = forwardRef<DescriptionRef, DescriptionProps>(
+  (props, ref) => {
+    const { nativeID } = useRootContext();
+    return <Text ref={ref} nativeID={`${nativeID}_desc`} {...props} />;
+  },
+);
 
-Description.displayName = "KhulnasoftUINative.Primitive.Toast.Description";
+Description.displayName = 'KhulnasoftUINative.Primitive.Toast.Description';
 
 // --------------------------------------------------
 
 const Action = forwardRef<ActionRef, ActionProps>(
-  ({asChild, altText, disabled = false, ...props}, ref) => {
+  ({ asChild, altText, disabled = false, ...props }, ref) => {
     const Component = asChild ? Slot.Pressable : Pressable;
     return (
       <Component
@@ -86,12 +105,12 @@ const Action = forwardRef<ActionRef, ActionProps>(
   },
 );
 
-Action.displayName = "KhulnasoftUINative.Primitive.Toast.Action";
+Action.displayName = 'KhulnasoftUINative.Primitive.Toast.Action';
 
 // --------------------------------------------------
 
 const Close = forwardRef<CloseRef, CloseProps>(
-  ({asChild, disabled = false, onPress: onPressProp, ...props}, ref) => {
+  ({ asChild, disabled = false, onPress: onPressProp, ...props }, ref) => {
     function onPress(ev: GestureResponderEvent) {
       if (disabled) return;
       onPressProp?.(ev);
@@ -112,8 +131,8 @@ const Close = forwardRef<CloseRef, CloseProps>(
   },
 );
 
-Close.displayName = "KhulnasoftUINative.Primitive.Toast.Close";
+Close.displayName = 'KhulnasoftUINative.Primitive.Toast.Close';
 
 // --------------------------------------------------
 
-export {Action, Close, Description, Root, Title, useRootContext};
+export { Action, Close, Description, Root, Title, useRootContext };

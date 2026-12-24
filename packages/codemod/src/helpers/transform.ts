@@ -1,4 +1,4 @@
-import {resolver} from '../constants/path';
+import { resolver } from '../constants/path';
 
 /**
  * Transforms the paths to the correct format

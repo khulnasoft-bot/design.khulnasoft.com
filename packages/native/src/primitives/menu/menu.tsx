@@ -8,7 +8,7 @@ import React, {
   useLayoutEffect,
   useMemo,
   useState,
-} from "react";
+} from 'react';
 import {
   BackHandler,
   Pressable,
@@ -18,16 +18,16 @@ import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
   type LayoutRectangle,
-} from "react-native";
+} from 'react-native';
 import {
   useAugmentedRef,
   useControllableState,
   useRelativePosition,
   useWebContentLayoutSync,
   type LayoutPosition,
-} from "../../helpers/internal/hooks";
-import {Portal as PrimitivePortal} from "../portal";
-import * as Slot from "../slot";
+} from '../../helpers/internal/hooks';
+import { Portal as PrimitivePortal } from '../portal';
+import * as Slot from '../slot';
 import type {
   CloseProps,
   CloseRef,
@@ -56,14 +56,16 @@ import type {
   RootRef,
   TriggerProps,
   TriggerRef,
-} from "./menu.types";
+} from './menu.types';
 
 const RootContext = React.createContext<IRootContext | null>(null);
 
 const useRootContext = () => {
   const context = useContext(RootContext);
   if (!context) {
-    throw new Error("Menu compound components cannot be rendered outside the Menu component");
+    throw new Error(
+      'Menu compound components cannot be rendered outside the Menu component',
+    );
   }
   return context;
 };
@@ -76,7 +78,7 @@ const Root = forwardRef<RootRef, RootProps>(
       isDefaultOpen,
       onOpenChange: onOpenChangeProp,
       isDisabled,
-      presentation = "popover",
+      presentation = 'popover',
       ...viewProps
     },
     ref,
@@ -86,8 +88,11 @@ const Root = forwardRef<RootRef, RootProps>(
       defaultProp: isDefaultOpen,
       onChange: onOpenChangeProp,
     });
-    const [triggerPosition, setTriggerPosition] = useState<LayoutPosition | null>(null);
-    const [contentLayout, setContentLayout] = useState<LayoutRectangle | null>(null);
+    const [triggerPosition, setTriggerPosition] =
+      useState<LayoutPosition | null>(null);
+    const [contentLayout, setContentLayout] = useState<LayoutRectangle | null>(
+      null,
+    );
     const [openSubMenuId, setOpenSubMenuId] = useState<string | null>(null);
     const isSubMenuOpen = openSubMenuId !== null;
 
@@ -130,7 +135,7 @@ const Root = forwardRef<RootRef, RootProps>(
 // --------------------------------------------------
 
 const Trigger = forwardRef<TriggerRef, TriggerProps>(
-  ({asChild, onPress: onPressProp, isDisabled = false, ...props}, ref) => {
+  ({ asChild, onPress: onPressProp, isDisabled = false, ...props }, ref) => {
     const {
       onOpenChange,
       isOpen,
@@ -142,7 +147,7 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
       presentation,
     } = useRootContext();
 
-    const {width: windowWidth, height: windowHeight} = useWindowDimensions();
+    const { width: windowWidth, height: windowHeight } = useWindowDimensions();
 
     const isDisabledValue = isDisabled ?? isDisabledRoot ?? undefined;
 
@@ -150,9 +155,11 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
       ref,
       methods: {
         open: () => {
-          augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-            setTriggerPosition({width, pageX, pageY: pageY, height});
-          });
+          augmentedRef.current?.measure(
+            (_x, _y, width, height, pageX, pageY) => {
+              setTriggerPosition({ width, pageX, pageY: pageY, height });
+            },
+          );
           onOpenChange(true);
         },
         close: () => {
@@ -166,23 +173,32 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
     // A centered ancestor can move without changing the trigger's local layout.
     useLayoutEffect(() => {
-      if (!isOpen || presentation !== "popover") return;
+      if (!isOpen || presentation !== 'popover') return;
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, height, pageX, pageY});
+        setTriggerPosition({ width, height, pageX, pageY });
       });
-    }, [isOpen, presentation, windowWidth, windowHeight, augmentedRef, setTriggerPosition]);
+    }, [
+      isOpen,
+      presentation,
+      windowWidth,
+      windowHeight,
+      augmentedRef,
+      setTriggerPosition,
+    ]);
 
     // Open menu on mount if isDefaultOpen is true
     useEffect(() => {
       if ((isDefaultOpen || isOpen) && !triggerPosition) {
         // Use setTimeout to ensure the component is mounted and can be measured
         const timeoutId = setTimeout(() => {
-          augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-            setTriggerPosition({width, pageX, pageY: pageY, height});
-            if (isDefaultOpen) {
-              onOpenChange(true);
-            }
-          });
+          augmentedRef.current?.measure(
+            (_x, _y, width, height, pageX, pageY) => {
+              setTriggerPosition({ width, pageX, pageY: pageY, height });
+              if (isDefaultOpen) {
+                onOpenChange(true);
+              }
+            },
+          );
         }, 0);
         return () => clearTimeout(timeoutId);
       }
@@ -192,7 +208,7 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
     function onPress(ev: GestureResponderEvent) {
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, pageX, pageY, height});
+        setTriggerPosition({ width, pageX, pageY, height });
       });
       onOpenChange(!isOpen);
       onPressProp?.(ev);
@@ -218,10 +234,10 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 /**
  * @warning when using a custom `<PortalHost />`, you might have to adjust the Content's offset to account for nav elements like headers.
  */
-function Portal({forceMount, hostName, children}: PortalProps) {
+function Portal({ forceMount, hostName, children }: PortalProps) {
   const value = useRootContext();
 
-  const isBottomSheet = value.presentation === "bottom-sheet";
+  const isBottomSheet = value.presentation === 'bottom-sheet';
 
   if (!value.triggerPosition && !isBottomSheet) {
     return null;
@@ -243,8 +259,18 @@ function Portal({forceMount, hostName, children}: PortalProps) {
 // --------------------------------------------------
 
 const Overlay = forwardRef<OverlayRef, OverlayProps>(
-  ({asChild, forceMount, onPress: OnPressProp, closeOnPress = true, ...props}, ref) => {
-    const {isOpen, onOpenChange, setTriggerPosition, setContentLayout} = useRootContext();
+  (
+    {
+      asChild,
+      forceMount,
+      onPress: OnPressProp,
+      closeOnPress = true,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isOpen, onOpenChange, setTriggerPosition, setContentLayout } =
+      useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (closeOnPress) {
@@ -277,8 +303,8 @@ const Content = forwardRef<ContentRef, ContentProps>(
     {
       asChild = false,
       forceMount,
-      align = "start",
-      placement = "bottom",
+      align = 'start',
+      placement = 'bottom',
       offset = 0,
       alignOffset = 0,
       avoidCollisions = true,
@@ -286,7 +312,7 @@ const Content = forwardRef<ContentRef, ContentProps>(
       insets,
       style,
       disablePositioningStyle,
-      width = "content-fit",
+      width = 'content-fit',
       ...props
     },
     ref,
@@ -302,12 +328,15 @@ const Content = forwardRef<ContentRef, ContentProps>(
     } = useRootContext();
 
     useEffect(() => {
-      const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-        onOpenChange(false);
-        setTriggerPosition(null);
-        setContentLayout(null);
-        return true;
-      });
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => {
+          onOpenChange(false);
+          setTriggerPosition(null);
+          setContentLayout(null);
+          return true;
+        },
+      );
 
       return () => {
         setContentLayout(null);
@@ -336,12 +365,12 @@ const Content = forwardRef<ContentRef, ContentProps>(
     });
 
     // Calculate content width based on width prop
-    const widthStyle: {width?: number | `${number}%`} = {};
-    if (width === "trigger" && triggerPosition) {
+    const widthStyle: { width?: number | `${number}%` } = {};
+    if (width === 'trigger' && triggerPosition) {
       widthStyle.width = triggerPosition.width;
-    } else if (width === "full") {
-      widthStyle.width = "100%";
-    } else if (typeof width === "number") {
+    } else if (width === 'full') {
+      widthStyle.width = '100%';
+    } else if (typeof width === 'number') {
       widthStyle.width = width;
     }
     // 'content-fit' is default - no explicit width set
@@ -376,8 +405,9 @@ const Content = forwardRef<ContentRef, ContentProps>(
 // --------------------------------------------------
 
 const Close = forwardRef<CloseRef, CloseProps>(
-  ({asChild, onPress: onPressProp, disabled = false, ...props}, ref) => {
-    const {onOpenChange, setContentLayout, setTriggerPosition} = useRootContext();
+  ({ asChild, onPress: onPressProp, disabled = false, ...props }, ref) => {
+    const { onOpenChange, setContentLayout, setTriggerPosition } =
+      useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (disabled) return;
@@ -418,7 +448,9 @@ function useGroupContext() {
   const context = useContext(GroupContext);
 
   if (!context) {
-    throw new Error("Menu.Group compound components cannot be rendered outside Menu.Group");
+    throw new Error(
+      'Menu.Group compound components cannot be rendered outside Menu.Group',
+    );
   }
 
   return context;
@@ -448,7 +480,9 @@ function useItemContext() {
   const context = useContext(ItemContext);
 
   if (!context) {
-    throw new Error("Menu.Item compound components cannot be rendered outside Menu.Item");
+    throw new Error(
+      'Menu.Item compound components cannot be rendered outside Menu.Item',
+    );
   }
 
   return context;
@@ -462,7 +496,7 @@ const Group = forwardRef<GroupRef, GroupProps>(
   (
     {
       asChild,
-      selectionMode = "none",
+      selectionMode = 'none',
       selectedKeys: selectedKeysProp,
       defaultSelectedKeys,
       onSelectionChange: onSelectionChangeProp,
@@ -476,16 +510,20 @@ const Group = forwardRef<GroupRef, GroupProps>(
   ) => {
     const isControlled = selectedKeysProp !== undefined;
 
-    const [internalSelectedKeys, setInternalSelectedKeys] = useState<Set<MenuKey>>(
-      () => new Set(defaultSelectedKeys ?? []),
-    );
+    const [internalSelectedKeys, setInternalSelectedKeys] = useState<
+      Set<MenuKey>
+    >(() => new Set(defaultSelectedKeys ?? []));
 
     const selectedKeys = useMemo(
-      () => (isControlled ? new Set(selectedKeysProp ?? []) : internalSelectedKeys),
+      () =>
+        isControlled ? new Set(selectedKeysProp ?? []) : internalSelectedKeys,
       [isControlled, selectedKeysProp, internalSelectedKeys],
     );
 
-    const disabledKeys = useMemo(() => new Set(disabledKeysProp ?? []), [disabledKeysProp]);
+    const disabledKeys = useMemo(
+      () => new Set(disabledKeysProp ?? []),
+      [disabledKeysProp],
+    );
 
     const onSelectionChange = useCallback(
       (keys: Set<MenuKey>) => {
@@ -542,18 +580,21 @@ const Item = forwardRef<ItemRef, ItemProps>(
       isSelected: isSelectedProp,
       onSelectedChange,
       onPress: onPressProp,
-      variant = "default",
+      variant = 'default',
       ...props
     },
     ref,
   ) => {
-    const {onOpenChange, setTriggerPosition, setContentLayout} = useRootContext();
+    const { onOpenChange, setTriggerPosition, setContentLayout } =
+      useRootContext();
 
     const groupContext = useOptionalGroupContext();
     const isInsideGroup = groupContext !== null;
 
     if (isInsideGroup && itemId === undefined) {
-      throw new Error("Menu.Item requires an `id` prop when used inside Menu.Group");
+      throw new Error(
+        'Menu.Item requires an `id` prop when used inside Menu.Group',
+      );
     }
 
     // -- Resolve disabled state --
@@ -570,16 +611,20 @@ const Item = forwardRef<ItemRef, ItemProps>(
 
     // -- Resolve shouldCloseOnSelect --
     // Priority: item prop > group prop > selectionMode default
-    const defaultCloseOnSelect = isInsideGroup ? groupContext.selectionMode !== "multiple" : true;
+    const defaultCloseOnSelect = isInsideGroup
+      ? groupContext.selectionMode !== 'multiple'
+      : true;
 
     const effectiveCloseOnSelect = isInsideGroup
-      ? (shouldCloseOnSelectProp ?? groupContext.shouldCloseOnSelect ?? defaultCloseOnSelect)
+      ? (shouldCloseOnSelectProp ??
+        groupContext.shouldCloseOnSelect ??
+        defaultCloseOnSelect)
       : (shouldCloseOnSelectProp ?? true);
 
     // -- Resolve ARIA role --
     // RN's Role type only supports "menuitem"; selection semantics are
     // conveyed via aria-checked and accessibilityState.checked instead.
-    const role = "menuitem" as const;
+    const role = 'menuitem' as const;
 
     const closeMenu = useCallback(() => {
       onOpenChange(false);
@@ -592,14 +637,17 @@ const Item = forwardRef<ItemRef, ItemProps>(
         if (effectiveDisabled) return;
 
         if (isInsideGroup && itemId !== undefined) {
-          const {selectionMode, selectedKeys, onSelectionChange} = groupContext;
+          const { selectionMode, selectedKeys, onSelectionChange } =
+            groupContext;
 
-          if (selectionMode === "single") {
+          if (selectionMode === 'single') {
             if (isSelected && groupContext.disallowEmptySelection) return;
 
-            const newKeys = isSelected ? new Set<MenuKey>() : new Set<MenuKey>([itemId]);
+            const newKeys = isSelected
+              ? new Set<MenuKey>()
+              : new Set<MenuKey>([itemId]);
             onSelectionChange(newKeys);
-          } else if (selectionMode === "multiple") {
+          } else if (selectionMode === 'multiple') {
             const newKeys = new Set(selectedKeys);
             if (isSelected) {
               newKeys.delete(itemId);
@@ -643,7 +691,7 @@ const Item = forwardRef<ItemRef, ItemProps>(
     );
 
     const isCheckable = isInsideGroup
-      ? groupContext.selectionMode !== "none"
+      ? groupContext.selectionMode !== 'none'
       : isSelectedProp !== undefined || onSelectedChange !== undefined;
 
     const Component = asChild ? Slot.Pressable : Pressable;
@@ -658,7 +706,7 @@ const Item = forwardRef<ItemRef, ItemProps>(
           disabled={effectiveDisabled}
           accessibilityState={{
             disabled: effectiveDisabled,
-            ...(isCheckable ? {checked: isSelected} : {}),
+            ...(isCheckable ? { checked: isSelected } : {}),
           }}
           onPress={onPress}
           {...props}
@@ -672,20 +720,22 @@ const Item = forwardRef<ItemRef, ItemProps>(
 // ItemTitle
 // --------------------------------------------------
 
-const ItemTitle = forwardRef<ItemTitleRef, ItemTitleProps>(({asChild, ...props}, ref) => {
-  useItemContext();
+const ItemTitle = forwardRef<ItemTitleRef, ItemTitleProps>(
+  ({ asChild, ...props }, ref) => {
+    useItemContext();
 
-  const Component = asChild ? Slot.Text : Text;
+    const Component = asChild ? Slot.Text : Text;
 
-  return <Component ref={ref} {...props} />;
-});
+    return <Component ref={ref} {...props} />;
+  },
+);
 
 // --------------------------------------------------
 // ItemDescription
 // --------------------------------------------------
 
 const ItemDescription = forwardRef<ItemDescriptionRef, ItemDescriptionProps>(
-  ({asChild, ...props}, ref) => {
+  ({ asChild, ...props }, ref) => {
     useItemContext();
 
     const Component = asChild ? Slot.Text : Text;
@@ -699,8 +749,8 @@ const ItemDescription = forwardRef<ItemDescriptionRef, ItemDescriptionProps>(
 // --------------------------------------------------
 
 const ItemIndicator = forwardRef<ItemIndicatorRef, ItemIndicatorProps>(
-  ({asChild, forceMount, ...props}, ref) => {
-    const {isSelected} = useItemContext();
+  ({ asChild, forceMount, ...props }, ref) => {
+    const { isSelected } = useItemContext();
 
     if (!forceMount && !isSelected) {
       return null;
@@ -708,7 +758,14 @@ const ItemIndicator = forwardRef<ItemIndicatorRef, ItemIndicatorProps>(
 
     const Component = asChild ? Slot.View : View;
 
-    return <Component ref={ref} role="presentation" aria-hidden={!isSelected} {...props} />;
+    return (
+      <Component
+        ref={ref}
+        role="presentation"
+        aria-hidden={!isSelected}
+        {...props}
+      />
+    );
   },
 );
 
@@ -716,7 +773,7 @@ const ItemIndicator = forwardRef<ItemIndicatorRef, ItemIndicatorProps>(
 // Label
 // --------------------------------------------------
 
-const Label = forwardRef<LabelRef, LabelProps>(({asChild, ...props}, ref) => {
+const Label = forwardRef<LabelRef, LabelProps>(({ asChild, ...props }, ref) => {
   const Component = asChild ? Slot.Text : Text;
 
   return <Component ref={ref} accessibilityRole="header" {...props} />;
@@ -724,17 +781,17 @@ const Label = forwardRef<LabelRef, LabelProps>(({asChild, ...props}, ref) => {
 
 // --------------------------------------------------
 
-Root.displayName = "KhulnasoftUINative.Menu.Root";
-Trigger.displayName = "KhulnasoftUINative.Menu.Trigger";
-Overlay.displayName = "KhulnasoftUINative.Menu.Overlay";
-Content.displayName = "KhulnasoftUINative.Menu.Content";
-Close.displayName = "KhulnasoftUINative.Menu.Close";
-Group.displayName = "KhulnasoftUINative.Menu.Group";
-Item.displayName = "KhulnasoftUINative.Menu.Item";
-ItemTitle.displayName = "KhulnasoftUINative.Menu.ItemTitle";
-ItemDescription.displayName = "KhulnasoftUINative.Menu.ItemDescription";
-ItemIndicator.displayName = "KhulnasoftUINative.Menu.ItemIndicator";
-Label.displayName = "KhulnasoftUINative.Menu.Label";
+Root.displayName = 'KhulnasoftUINative.Menu.Root';
+Trigger.displayName = 'KhulnasoftUINative.Menu.Trigger';
+Overlay.displayName = 'KhulnasoftUINative.Menu.Overlay';
+Content.displayName = 'KhulnasoftUINative.Menu.Content';
+Close.displayName = 'KhulnasoftUINative.Menu.Close';
+Group.displayName = 'KhulnasoftUINative.Menu.Group';
+Item.displayName = 'KhulnasoftUINative.Menu.Item';
+ItemTitle.displayName = 'KhulnasoftUINative.Menu.ItemTitle';
+ItemDescription.displayName = 'KhulnasoftUINative.Menu.ItemDescription';
+ItemIndicator.displayName = 'KhulnasoftUINative.Menu.ItemIndicator';
+Label.displayName = 'KhulnasoftUINative.Menu.Label';
 
 export {
   Close,

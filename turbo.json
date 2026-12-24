@@ -22,7 +22,12 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "lib/**", "storybook-static/**", "bundle-sizes.json"]
+      "outputs": [
+        "dist/**",
+        "lib/**",
+        "storybook-static/**",
+        "bundle-sizes.json"
+      ]
     },
     "start": {
       "dependsOn": ["^build"],

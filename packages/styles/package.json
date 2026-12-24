@@ -2,7 +2,6 @@
   "name": "@khulnasoft/styles",
   "version": "1.0.0",
   "description": "KhulnasoftUI core styles and Tailwind plugin",
-  "author": "KhulnaSoft <support@khulnasoft.com>",
   "homepage": "https://khulnasoft.com",
   "repository": {
     "type": "git",
@@ -10,10 +9,11 @@
     "directory": "packages/styles"
   },
   "license": "Apache-2.0",
+  "author": "KhulnaSoft <support@khulnasoft.com>",
+  "sideEffects": [
+    "*.css"
+  ],
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "style": "./index.css",
   "exports": {
     ".": {
       "style": "./index.css",
@@ -40,27 +40,23 @@
     "./variants": "./variants/index.css",
     "./package.json": "./package.json"
   },
-  "sideEffects": [
-    "*.css"
-  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./index.css",
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
     "build": "node scripts/build.mjs --tsc",
-    "dev": "rollup -c rollup.config.mjs --watch",
-    "measure-size": "node scripts/measure-bundle-size.mjs",
     "clean": "rm -rf dist .turbo tsconfig.tsbuildinfo",
+    "dev": "rollup -c rollup.config.mjs --watch",
     "lint": "eslint . --max-warnings=0",
+    "measure-size": "node scripts/measure-bundle-size.mjs",
     "prepack": "clean-package",
     "postpack": "clean-package restore",
-    "typecheck": "tsc --noEmit",
-    "test": "node -e \"process.exit(0)\""
-  },
-  "clean-package": "./clean-package.config.json",
-  "publishConfig": {
-    "access": "public"
+    "test": "node -e \"process.exit(0)\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "tailwind-variants": "4.1.0",
@@ -77,5 +73,9 @@
   },
   "peerDependencies": {
     "tailwindcss": ">=4.0.0"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "clean-package": "./clean-package.config.json"
 }

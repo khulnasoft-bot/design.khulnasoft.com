@@ -1,11 +1,11 @@
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const prefix = tv({
-  base: "input-group__prefix",
+  base: 'input-group__prefix',
   variants: {
     isDisabled: {
-      true: "input-group__prefix--is-disabled",
+      true: 'input-group__prefix--is-disabled',
     },
   },
   defaultVariants: {
@@ -14,10 +14,10 @@ const prefix = tv({
 });
 
 const suffix = tv({
-  base: "input-group__suffix",
+  base: 'input-group__suffix',
   variants: {
     isDisabled: {
-      true: "input-group__suffix--is-disabled",
+      true: 'input-group__suffix--is-disabled',
     },
   },
   defaultVariants: {

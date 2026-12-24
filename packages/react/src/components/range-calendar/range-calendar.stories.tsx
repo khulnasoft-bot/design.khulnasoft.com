@@ -1,5 +1,5 @@
-import type {CalendarDate, DateValue} from "@internationalized/date";
-import type {Meta, StoryObj} from "@storybook/react";
+import type { CalendarDate, DateValue } from '@internationalized/date';
+import type { Meta, StoryObj } from '@storybook/react';
 
 import {
   getLocalTimeZone,
@@ -9,40 +9,40 @@ import {
   startOfMonth,
   startOfWeek,
   today,
-} from "@internationalized/date";
-import React, {useState} from "react";
-import {I18nProvider, useLocale} from "react-aria-components/I18nProvider";
+} from '@internationalized/date';
+import React, { useState } from 'react';
+import { I18nProvider, useLocale } from 'react-aria-components/I18nProvider';
 
-import {Button} from "../button";
-import {ButtonGroup} from "../button-group";
-import {Description} from "../description";
-import {Label} from "../label";
-import {ListBox} from "../list-box";
-import {Select} from "../select";
+import { Button } from '../button';
+import { ButtonGroup } from '../button-group';
+import { Description } from '../description';
+import { Label } from '../label';
+import { ListBox } from '../list-box';
+import { Select } from '../select';
 
-import {RangeCalendar} from "./index";
+import { RangeCalendar } from './index';
 
 const meta: Meta<typeof RangeCalendar> = {
   argTypes: {
     allowsNonContiguousRanges: {
-      control: "boolean",
+      control: 'boolean',
     },
     isDisabled: {
-      control: "boolean",
+      control: 'boolean',
     },
     isReadOnly: {
-      control: "boolean",
+      control: 'boolean',
     },
     weeksInMonth: {
-      control: {type: "number", min: 4, max: 6, step: 1},
+      control: { type: 'number', min: 4, max: 6, step: 1 },
     },
   },
   component: RangeCalendar,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Date and Time/RangeCalendar",
+  tags: ['autodocs'],
+  title: 'Components/Date and Time/RangeCalendar',
 };
 
 export default meta;
@@ -57,7 +57,7 @@ type DateRange = {
  * Helper component to render a basic range calendar structure
  * -----------------------------------------------------------------------------------------------*/
 const RangeCalendarTemplate = (
-  props: Omit<React.ComponentProps<typeof RangeCalendar>, "children">,
+  props: Omit<React.ComponentProps<typeof RangeCalendar>, 'children'>,
 ) => (
   <RangeCalendar {...props}>
     <RangeCalendar.Header>
@@ -80,7 +80,7 @@ const RangeCalendarTemplate = (
  * Helper component to render a range calendar with year picker
  * -----------------------------------------------------------------------------------------------*/
 const RangeCalendarTemplateWithYearPicker = (
-  props: Omit<React.ComponentProps<typeof RangeCalendar>, "children">,
+  props: Omit<React.ComponentProps<typeof RangeCalendar>, 'children'>,
 ) => (
   <RangeCalendar {...props}>
     <RangeCalendar.Header>
@@ -101,7 +101,7 @@ const RangeCalendarTemplateWithYearPicker = (
     </RangeCalendar.Grid>
     <RangeCalendar.YearPickerGrid>
       <RangeCalendar.YearPickerGridBody>
-        {({year}) => <RangeCalendar.YearPickerCell year={year} />}
+        {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
       </RangeCalendar.YearPickerGridBody>
     </RangeCalendar.YearPickerGrid>
   </RangeCalendar>
@@ -115,7 +115,9 @@ export const Default: Story = {
 };
 
 export const WithYearPicker: Story = {
-  render: (args) => <RangeCalendarTemplateWithYearPicker {...args} aria-label="Trip dates" />,
+  render: (args) => (
+    <RangeCalendarTemplateWithYearPicker {...args} aria-label="Trip dates" />
+  ),
 };
 
 export const DefaultValue: Story = {
@@ -123,7 +125,10 @@ export const DefaultValue: Story = {
     <RangeCalendarTemplate
       {...args}
       aria-label="Trip dates"
-      defaultValue={{end: parseDate("2025-02-12"), start: parseDate("2025-02-03")}}
+      defaultValue={{
+        end: parseDate('2025-02-12'),
+        start: parseDate('2025-02-03'),
+      }}
     />
   ),
 };
@@ -131,8 +136,10 @@ export const DefaultValue: Story = {
 export const Controlled: Story = {
   render: (args) => {
     const [value, setValue] = useState<DateRange | null>(null);
-    const [focusedDate, setFocusedDate] = useState<DateValue>(parseDate("2025-12-25"));
-    const {locale} = useLocale();
+    const [focusedDate, setFocusedDate] = useState<DateValue>(
+      parseDate('2025-12-25'),
+    );
+    const { locale } = useLocale();
 
     return (
       <div className="flex flex-col items-center gap-4">
@@ -141,7 +148,7 @@ export const Controlled: Story = {
             onPress={() => {
               const start = today(getLocalTimeZone());
 
-              setValue({end: start.add({days: 6}), start});
+              setValue({ end: start.add({ days: 6 }), start });
               setFocusedDate(start);
             }}
           >
@@ -149,9 +156,15 @@ export const Controlled: Story = {
           </Button>
           <Button
             onPress={() => {
-              const nextWeekStart = startOfWeek(today(getLocalTimeZone()).add({weeks: 1}), locale);
+              const nextWeekStart = startOfWeek(
+                today(getLocalTimeZone()).add({ weeks: 1 }),
+                locale,
+              );
 
-              setValue({end: nextWeekStart.add({days: 6}), start: nextWeekStart});
+              setValue({
+                end: nextWeekStart.add({ days: 6 }),
+                start: nextWeekStart,
+              });
               setFocusedDate(nextWeekStart);
             }}
           >
@@ -159,9 +172,14 @@ export const Controlled: Story = {
           </Button>
           <Button
             onPress={() => {
-              const nextMonthStart = startOfMonth(today(getLocalTimeZone()).add({months: 1}));
+              const nextMonthStart = startOfMonth(
+                today(getLocalTimeZone()).add({ months: 1 }),
+              );
 
-              setValue({end: nextMonthStart.add({days: 9}), start: nextMonthStart});
+              setValue({
+                end: nextMonthStart.add({ days: 9 }),
+                start: nextMonthStart,
+              });
               setFocusedDate(nextMonthStart);
             }}
           >
@@ -177,8 +195,10 @@ export const Controlled: Story = {
           onFocusChange={setFocusedDate}
         />
         <Description className="text-center">
-          Selected range:{" "}
-          {value ? `${value.start.toString()} -> ${value.end.toString()}` : "(none)"}
+          Selected range:{' '}
+          {value
+            ? `${value.start.toString()} -> ${value.end.toString()}`
+            : '(none)'}
         </Description>
         <div className="flex gap-2">
           <Button
@@ -187,7 +207,7 @@ export const Controlled: Story = {
             onPress={() => {
               const start = today(getLocalTimeZone());
 
-              setValue({end: start.add({days: 6}), start});
+              setValue({ end: start.add({ days: 6 }), start });
               setFocusedDate(start);
             }}
           >
@@ -197,9 +217,9 @@ export const Controlled: Story = {
             size="sm"
             variant="secondary"
             onPress={() => {
-              const start = parseDate("2025-12-20");
+              const start = parseDate('2025-12-20');
 
-              setValue({end: parseDate("2025-12-31"), start});
+              setValue({ end: parseDate('2025-12-31'), start });
               setFocusedDate(start);
             }}
           >
@@ -218,14 +238,17 @@ export const MinMaxDates: Story = {
   render: (args) => {
     const now = today(getLocalTimeZone());
     const minDate = now;
-    const maxDate = now.add({months: 3});
+    const maxDate = now.add({ months: 3 });
 
     return (
       <div className="flex flex-col items-center gap-4">
         <RangeCalendar
           {...args}
           aria-label="Trip dates"
-          defaultValue={{end: now.add({days: 5}), start: now.add({days: 2})}}
+          defaultValue={{
+            end: now.add({ days: 5 }),
+            start: now.add({ days: 2 }),
+          }}
           maxValue={maxDate}
           minValue={minDate}
         >
@@ -239,7 +262,9 @@ export const MinMaxDates: Story = {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -247,7 +272,7 @@ export const MinMaxDates: Story = {
           </RangeCalendar.Grid>
           <RangeCalendar.YearPickerGrid>
             <RangeCalendar.YearPickerGridBody>
-              {({year}) => <RangeCalendar.YearPickerCell year={year} />}
+              {({ year }) => <RangeCalendar.YearPickerCell year={year} />}
             </RangeCalendar.YearPickerGridBody>
           </RangeCalendar.YearPickerGrid>
         </RangeCalendar>
@@ -263,8 +288,8 @@ export const UnavailableDates: Story = {
   render: (args) => {
     const now = today(getLocalTimeZone());
     const blockedRanges = [
-      [now.add({days: 2}), now.add({days: 5})],
-      [now.add({days: 12}), now.add({days: 13})],
+      [now.add({ days: 2 }), now.add({ days: 5 })],
+      [now.add({ days: 12 }), now.add({ days: 13 })],
     ] as const;
 
     const isDateUnavailable = (date: DateValue) => {
@@ -278,10 +303,15 @@ export const UnavailableDates: Story = {
         <RangeCalendarTemplate
           {...args}
           aria-label="Trip dates"
-          defaultValue={{end: now.add({days: 9}), start: now.add({days: 6})}}
+          defaultValue={{
+            end: now.add({ days: 9 }),
+            start: now.add({ days: 6 }),
+          }}
           isDateUnavailable={isDateUnavailable}
         />
-        <Description className="text-center">Some days are unavailable</Description>
+        <Description className="text-center">
+          Some days are unavailable
+        </Description>
       </div>
     );
   },
@@ -290,7 +320,11 @@ export const UnavailableDates: Story = {
 export const WeeksInMonth: Story = {
   render: (args) => (
     <div className="flex flex-col items-center gap-4">
-      <RangeCalendarTemplate {...args} aria-label="Trip dates" weeksInMonth={6} />
+      <RangeCalendarTemplate
+        {...args}
+        aria-label="Trip dates"
+        weeksInMonth={6}
+      />
       <Description className="text-center">
         Fixed to 6 weeks per month to avoid layout shift
       </Description>
@@ -302,7 +336,10 @@ export const AnchorUnavailableDates: Story = {
   render: (args) => {
     const now = today(getLocalTimeZone());
 
-    const isDateUnavailable = (date: DateValue, anchorDate: CalendarDate | null) => {
+    const isDateUnavailable = (
+      date: DateValue,
+      anchorDate: CalendarDate | null,
+    ) => {
       return anchorDate != null && Math.abs(date.compare(anchorDate)) > 7;
     };
 
@@ -326,8 +363,8 @@ export const AllowsNonContiguousRanges: Story = {
   render: (args) => {
     const now = today(getLocalTimeZone());
     const blockedRanges = [
-      [now.add({days: 2}), now.add({days: 5})],
-      [now.add({days: 12}), now.add({days: 13})],
+      [now.add({ days: 2 }), now.add({ days: 5 })],
+      [now.add({ days: 12 }), now.add({ days: 13 })],
     ] as const;
 
     const isDateUnavailable = (date: DateValue) => {
@@ -342,7 +379,10 @@ export const AllowsNonContiguousRanges: Story = {
           {...args}
           allowsNonContiguousRanges
           aria-label="Trip dates"
-          defaultValue={{end: now.add({days: 9}), start: now.add({days: 1})}}
+          defaultValue={{
+            end: now.add({ days: 9 }),
+            start: now.add({ days: 1 }),
+          }}
           isDateUnavailable={isDateUnavailable}
         />
         <Description className="text-center">
@@ -361,11 +401,13 @@ export const Disabled: Story = {
         isDisabled
         aria-label="Trip dates"
         defaultValue={{
-          end: today(getLocalTimeZone()).add({days: 4}),
+          end: today(getLocalTimeZone()).add({ days: 4 }),
           start: today(getLocalTimeZone()),
         }}
       />
-      <Description className="text-center">Range calendar is disabled</Description>
+      <Description className="text-center">
+        Range calendar is disabled
+      </Description>
     </div>
   ),
 };
@@ -378,11 +420,13 @@ export const ReadOnly: Story = {
         isReadOnly
         aria-label="Trip dates"
         defaultValue={{
-          end: today(getLocalTimeZone()).add({days: 4}),
+          end: today(getLocalTimeZone()).add({ days: 4 }),
           start: today(getLocalTimeZone()),
         }}
       />
-      <Description className="text-center">Range calendar is read-only</Description>
+      <Description className="text-center">
+        Range calendar is read-only
+      </Description>
     </div>
   ),
 };
@@ -391,8 +435,8 @@ export const Invalid: Story = {
   render: (args) => {
     const now = today(getLocalTimeZone());
     const [value, setValue] = useState<DateRange>({
-      end: now.add({days: 14}),
-      start: now.add({days: 6}),
+      end: now.add({ days: 14 }),
+      start: now.add({ days: 6 }),
     });
     const isInvalid = value.end.compare(value.start) > 7;
 
@@ -408,7 +452,9 @@ export const Invalid: Story = {
         {isInvalid ? (
           <p className="text-sm text-danger">Maximum stay duration is 1 week</p>
         ) : (
-          <Description className="text-center">Select a stay of up to 7 days</Description>
+          <Description className="text-center">
+            Select a stay of up to 7 days
+          </Description>
         )}
       </div>
     );
@@ -417,7 +463,9 @@ export const Invalid: Story = {
 
 export const FocusedValue: Story = {
   render: (args) => {
-    const [focusedDate, setFocusedDate] = useState<DateValue>(parseDate("2025-06-15"));
+    const [focusedDate, setFocusedDate] = useState<DateValue>(
+      parseDate('2025-06-15'),
+    );
 
     return (
       <div className="flex flex-col items-center gap-4">
@@ -427,26 +475,28 @@ export const FocusedValue: Story = {
           focusedValue={focusedDate}
           onFocusChange={setFocusedDate}
         />
-        <Description className="text-center">Focused: {focusedDate.toString()}</Description>
+        <Description className="text-center">
+          Focused: {focusedDate.toString()}
+        </Description>
         <div className="flex flex-wrap justify-center gap-2">
           <Button
             size="sm"
             variant="secondary"
-            onPress={() => setFocusedDate(parseDate("2025-01-01"))}
+            onPress={() => setFocusedDate(parseDate('2025-01-01'))}
           >
             Go to Jan
           </Button>
           <Button
             size="sm"
             variant="secondary"
-            onPress={() => setFocusedDate(parseDate("2025-06-15"))}
+            onPress={() => setFocusedDate(parseDate('2025-06-15'))}
           >
             Go to Jun
           </Button>
           <Button
             size="sm"
             variant="secondary"
-            onPress={() => setFocusedDate(parseDate("2025-12-25"))}
+            onPress={() => setFocusedDate(parseDate('2025-12-25'))}
           >
             Go to Christmas
           </Button>
@@ -474,10 +524,11 @@ export const WithIndicators: Story = {
         <RangeCalendar.GridBody>
           {(date) => (
             <RangeCalendar.Cell date={date}>
-              {({formattedDate}) => (
+              {({ formattedDate }) => (
                 <>
                   {formattedDate}
-                  {(isToday(date, getLocalTimeZone()) || datesWithEvents.includes(date.day)) && (
+                  {(isToday(date, getLocalTimeZone()) ||
+                    datesWithEvents.includes(date.day)) && (
                     <RangeCalendar.CellIndicator />
                   )}
                 </>
@@ -496,7 +547,7 @@ export const MultipleMonths: Story = {
       {...args}
       aria-label="Trip dates"
       className="@container-normal w-full max-w-none overflow-x-auto"
-      visibleDuration={{months: 2}}
+      visibleDuration={{ months: 2 }}
     >
       <div className="mx-auto flex w-max gap-8">
         <div className="w-64">
@@ -507,7 +558,9 @@ export const MultipleMonths: Story = {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -517,12 +570,17 @@ export const MultipleMonths: Story = {
         <div className="w-64">
           <RangeCalendar.Header>
             <div className="size-6" />
-            <RangeCalendar.Heading className="flex-none" offset={{months: 1}} />
+            <RangeCalendar.Heading
+              className="flex-none"
+              offset={{ months: 1 }}
+            />
             <RangeCalendar.NavButton slot="next" />
           </RangeCalendar.Header>
-          <RangeCalendar.Grid offset={{months: 1}}>
+          <RangeCalendar.Grid offset={{ months: 1 }}>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -540,7 +598,7 @@ export const ThreeMonths: Story = {
       {...args}
       aria-label="Vacation planning"
       className="@container-normal w-auto overflow-x-auto"
-      visibleDuration={{months: 3}}
+      visibleDuration={{ months: 3 }}
     >
       <div className="flex w-max gap-7">
         <div className="w-64">
@@ -551,7 +609,9 @@ export const ThreeMonths: Story = {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -561,12 +621,14 @@ export const ThreeMonths: Story = {
         <div className="w-64">
           <RangeCalendar.Header>
             <div className="size-6" />
-            <RangeCalendar.Heading offset={{months: 1}} />
+            <RangeCalendar.Heading offset={{ months: 1 }} />
             <div className="size-6" />
           </RangeCalendar.Header>
-          <RangeCalendar.Grid offset={{months: 1}}>
+          <RangeCalendar.Grid offset={{ months: 1 }}>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -576,12 +638,14 @@ export const ThreeMonths: Story = {
         <div className="w-64">
           <RangeCalendar.Header>
             <div className="size-6" />
-            <RangeCalendar.Heading offset={{months: 2}} />
+            <RangeCalendar.Heading offset={{ months: 2 }} />
             <RangeCalendar.NavButton slot="next" />
           </RangeCalendar.Header>
-          <RangeCalendar.Grid offset={{months: 2}}>
+          <RangeCalendar.Grid offset={{ months: 2 }}>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -594,13 +658,13 @@ export const ThreeMonths: Story = {
 };
 
 const dayViewOptions = [
-  {id: "1", name: "1 day"},
-  {id: "5", name: "5 days"},
-  {id: "7", name: "7 days"},
-  {id: "8", name: "8 days"},
-  {id: "10", name: "10 days"},
-  {id: "14", name: "14 days"},
-  {id: "21", name: "21 days"},
+  { id: '1', name: '1 day' },
+  { id: '5', name: '5 days' },
+  { id: '7', name: '7 days' },
+  { id: '8', name: '8 days' },
+  { id: '10', name: '10 days' },
+  { id: '14', name: '14 days' },
+  { id: '21', name: '21 days' },
 ] as const;
 
 export const DayView: Story = {
@@ -622,7 +686,11 @@ export const DayView: Story = {
           <Select.Popover>
             <ListBox>
               {dayViewOptions.map((option) => (
-                <ListBox.Item key={option.id} id={option.id} textValue={option.name}>
+                <ListBox.Item
+                  key={option.id}
+                  id={option.id}
+                  textValue={option.name}
+                >
                   {option.name}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -631,7 +699,12 @@ export const DayView: Story = {
           </Select.Popover>
         </Select>
 
-        <RangeCalendar key={days} {...args} aria-label="Trip dates" visibleDuration={{days}}>
+        <RangeCalendar
+          key={days}
+          {...args}
+          aria-label="Trip dates"
+          visibleDuration={{ days }}
+        >
           <RangeCalendar.Header>
             <RangeCalendar.Heading />
             <RangeCalendar.NavButton slot="previous" />
@@ -639,7 +712,9 @@ export const DayView: Story = {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -652,13 +727,13 @@ export const DayView: Story = {
 };
 
 const weekViewOptions = [
-  {id: "1", name: "1 week"},
-  {id: "2", name: "2 weeks"},
-  {id: "3", name: "3 weeks"},
-  {id: "4", name: "4 weeks"},
-  {id: "5", name: "5 weeks"},
-  {id: "6", name: "6 weeks"},
-  {id: "8", name: "8 weeks"},
+  { id: '1', name: '1 week' },
+  { id: '2', name: '2 weeks' },
+  { id: '3', name: '3 weeks' },
+  { id: '4', name: '4 weeks' },
+  { id: '5', name: '5 weeks' },
+  { id: '6', name: '6 weeks' },
+  { id: '8', name: '8 weeks' },
 ] as const;
 
 export const WeekView: Story = {
@@ -680,7 +755,11 @@ export const WeekView: Story = {
           <Select.Popover>
             <ListBox>
               {weekViewOptions.map((option) => (
-                <ListBox.Item key={option.id} id={option.id} textValue={option.name}>
+                <ListBox.Item
+                  key={option.id}
+                  id={option.id}
+                  textValue={option.name}
+                >
                   {option.name}
                   <ListBox.ItemIndicator />
                 </ListBox.Item>
@@ -689,7 +768,12 @@ export const WeekView: Story = {
           </Select.Popover>
         </Select>
 
-        <RangeCalendar key={weeks} {...args} aria-label="Trip dates" visibleDuration={{weeks}}>
+        <RangeCalendar
+          key={weeks}
+          {...args}
+          aria-label="Trip dates"
+          visibleDuration={{ weeks }}
+        >
           <RangeCalendar.Header>
             <RangeCalendar.Heading />
             <RangeCalendar.NavButton slot="previous" />
@@ -697,7 +781,9 @@ export const WeekView: Story = {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => <RangeCalendar.Cell date={date} />}
@@ -716,7 +802,7 @@ export const InternationalCalendar: Story = {
         {...args}
         aria-label="Trip dates"
         defaultValue={{
-          end: today(getLocalTimeZone()).add({days: 7}),
+          end: today(getLocalTimeZone()).add({ days: 7 }),
           start: today(getLocalTimeZone()),
         }}
       />
@@ -727,7 +813,7 @@ export const InternationalCalendar: Story = {
 export const BookingCalendar: Story = {
   render: (args) => {
     const [selectedRange, setSelectedRange] = useState<DateRange | null>(null);
-    const {locale} = useLocale();
+    const { locale } = useLocale();
 
     // Simulated blocked dates
     const blockedDates = [5, 6, 12, 13, 14, 20];
@@ -754,17 +840,21 @@ export const BookingCalendar: Story = {
           </RangeCalendar.Header>
           <RangeCalendar.Grid>
             <RangeCalendar.GridHeader>
-              {(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+              {(day) => (
+                <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>
+              )}
             </RangeCalendar.GridHeader>
             <RangeCalendar.GridBody>
               {(date) => (
                 <RangeCalendar.Cell date={date}>
-                  {({formattedDate, isUnavailable}) => (
+                  {({ formattedDate, isUnavailable }) => (
                     <>
                       {formattedDate}
                       {!isUnavailable &&
                         !isWeekend(date, locale) &&
-                        blockedDates.includes(date.day) && <RangeCalendar.CellIndicator />}
+                        blockedDates.includes(date.day) && (
+                          <RangeCalendar.CellIndicator />
+                        )}
                     </>
                   )}
                 </RangeCalendar.Cell>
@@ -778,12 +868,14 @@ export const BookingCalendar: Story = {
               <span className="size-2 rounded-full bg-muted" /> Blocked dates
             </span>
             <span className="flex items-center gap-1">
-              <span className="size-2 rounded-full bg-default" /> Weekend/Unavailable
+              <span className="size-2 rounded-full bg-default" />{' '}
+              Weekend/Unavailable
             </span>
           </div>
           {selectedRange ? (
             <Button size="sm" variant="primary">
-              Book {selectedRange.start.toString()} -&gt; {selectedRange.end.toString()}
+              Book {selectedRange.start.toString()} -&gt;{' '}
+              {selectedRange.end.toString()}
             </Button>
           ) : null}
         </div>

@@ -1,9 +1,9 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ListBoxItem, ListBoxItemIndicator} from "../list-box-item";
-import {ListBoxSection} from "../list-box-section";
+import { ListBoxItem, ListBoxItemIndicator } from '../list-box-item';
+import { ListBoxSection } from '../list-box-section';
 
-import {ListBoxRoot} from "./list-box";
+import { ListBoxRoot } from './list-box';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -25,13 +25,16 @@ export type ListBox = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ListBoxRoot};
+export { ListBoxRoot };
 
-export type {ListBoxRootProps, ListBoxRootProps as ListBoxProps} from "./list-box";
+export type {
+  ListBoxRootProps,
+  ListBoxRootProps as ListBoxProps,
+} from './list-box';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {listboxVariants} from "@khulnasoft/styles";
+export { listboxVariants } from '@khulnasoft/styles';
 
-export type {ListBoxVariants} from "@khulnasoft/styles";
+export type { ListBoxVariants } from '@khulnasoft/styles';

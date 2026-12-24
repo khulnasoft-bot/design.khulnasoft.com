@@ -54,12 +54,12 @@
   :root,
   .light,
   .default,
-  [data-theme="light"],
-  [data-theme="default"],
+  [data-theme='light'],
+  [data-theme='default'],
   :host(.light),
   :host(.default),
-  :host([data-theme="light"]),
-  :host([data-theme="default"]) {
+  :host([data-theme='light']),
+  :host([data-theme='default']) {
     color-scheme: light;
 
     /* == Light Theme Variables == */
@@ -120,17 +120,49 @@
     --backdrop: rgba(0, 0, 0, 0.5);
 
     /* Calculated Colors */
-    --surface-hover: color-mix(in oklab, var(--surface) 92%, var(--surface-foreground) 8%);
+    --surface-hover: color-mix(
+      in oklab,
+      var(--surface) 92%,
+      var(--surface-foreground) 8%
+    );
 
-    --background-secondary: color-mix(in oklab, var(--background) 96%, var(--foreground) 4%);
-    --background-tertiary: color-mix(in oklab, var(--background) 92%, var(--foreground) 8%);
+    --background-secondary: color-mix(
+      in oklab,
+      var(--background) 96%,
+      var(--foreground) 4%
+    );
+    --background-tertiary: color-mix(
+      in oklab,
+      var(--background) 92%,
+      var(--foreground) 8%
+    );
     --background-inverse: var(--foreground);
 
-    --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
-    --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
-    --success-hover: color-mix(in oklab, var(--success) 90%, var(--success-foreground) 10%);
-    --warning-hover: color-mix(in oklab, var(--warning) 90%, var(--warning-foreground) 10%);
-    --danger-hover: color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%);
+    --default-hover: color-mix(
+      in oklab,
+      var(--default) 96%,
+      var(--default-foreground) 4%
+    );
+    --accent-hover: color-mix(
+      in oklab,
+      var(--accent) 90%,
+      var(--accent-foreground) 10%
+    );
+    --success-hover: color-mix(
+      in oklab,
+      var(--success) 90%,
+      var(--success-foreground) 10%
+    );
+    --warning-hover: color-mix(
+      in oklab,
+      var(--warning) 90%,
+      var(--warning-foreground) 10%
+    );
+    --danger-hover: color-mix(
+      in oklab,
+      var(--danger) 90%,
+      var(--danger-foreground) 10%
+    );
 
     --field-hover: color-mix(
       in oklab,
@@ -161,41 +193,75 @@
     --fill-hover: color-mix(in oklab, var(--foreground) 7%, transparent);
 
     --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
-    --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
+    --accent-soft-foreground: color-mix(
+      in oklab,
+      var(--accent) 70%,
+      var(--foreground) 30%
+    );
     --accent-soft-hover: color-mix(in oklab, var(--accent) 20%, transparent);
 
     --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
-    --danger-soft-foreground: color-mix(in oklab, var(--danger) 70%, var(--foreground) 40%);
+    --danger-soft-foreground: color-mix(
+      in oklab,
+      var(--danger) 70%,
+      var(--foreground) 40%
+    );
     --danger-soft-hover: color-mix(in oklab, var(--danger) 20%, transparent);
 
     --warning-soft: color-mix(in oklab, var(--warning) 15%, transparent);
-    --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 70%);
+    --warning-soft-foreground: color-mix(
+      in oklab,
+      var(--warning) 80%,
+      var(--foreground) 70%
+    );
     --warning-soft-hover: color-mix(in oklab, var(--warning) 20%, transparent);
 
     --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
-    --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 60%);
+    --success-soft-foreground: color-mix(
+      in oklab,
+      var(--success) 80%,
+      var(--foreground) 60%
+    );
     --success-soft-hover: color-mix(in oklab, var(--success) 20%, transparent);
 
-    --separator-secondary: color-mix(in oklab, var(--surface) 85%, var(--surface-foreground) 15%);
-    --separator-tertiary: color-mix(in oklab, var(--surface) 81%, var(--surface-foreground) 19%);
+    --separator-secondary: color-mix(
+      in oklab,
+      var(--surface) 85%,
+      var(--surface-foreground) 15%
+    );
+    --separator-tertiary: color-mix(
+      in oklab,
+      var(--surface) 81%,
+      var(--surface-foreground) 19%
+    );
 
-    --border-secondary: color-mix(in oklab, var(--surface) 78%, var(--surface-foreground) 22%);
-    --border-tertiary: color-mix(in oklab, var(--surface) 66%, var(--surface-foreground) 34%);
+    --border-secondary: color-mix(
+      in oklab,
+      var(--surface) 78%,
+      var(--surface-foreground) 22%
+    );
+    --border-tertiary: color-mix(
+      in oklab,
+      var(--surface) 66%,
+      var(--surface-foreground) 34%
+    );
 
     /* Shadows */
     /* Surface and field: a 1px ring draws the edge, a 1px drop adds a little lift */
-    --surface-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --surface-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
     /* Overlay shadow */
     --overlay-shadow:
       0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03),
       0 14px 28px 0 rgba(0, 0, 0, 0.08);
-    --field-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --field-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
   }
 
   .dark,
-  [data-theme="dark"],
+  [data-theme='dark'],
   :host(.dark),
-  :host([data-theme="dark"]) {
+  :host([data-theme='dark']) {
     color-scheme: dark;
     /* == Dark Theme Variables == */
 
@@ -256,22 +322,56 @@
 
     /* Shadows */
     /* Surface and field: a light 1px ring draws the edge on a dark page, a dark drop adds lift */
-    --surface-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    --surface-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
     --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.3) inset;
-    --field-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    --field-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
 
     /* Calculated Colors */
-    --surface-hover: color-mix(in oklab, var(--surface) 92%, var(--surface-foreground) 8%);
+    --surface-hover: color-mix(
+      in oklab,
+      var(--surface) 92%,
+      var(--surface-foreground) 8%
+    );
 
-    --background-secondary: color-mix(in oklab, var(--background) 96%, var(--foreground) 4%);
-    --background-tertiary: color-mix(in oklab, var(--background) 92%, var(--foreground) 8%);
+    --background-secondary: color-mix(
+      in oklab,
+      var(--background) 96%,
+      var(--foreground) 4%
+    );
+    --background-tertiary: color-mix(
+      in oklab,
+      var(--background) 92%,
+      var(--foreground) 8%
+    );
     --background-inverse: var(--foreground);
 
-    --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
-    --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
-    --success-hover: color-mix(in oklab, var(--success) 90%, var(--success-foreground) 10%);
-    --warning-hover: color-mix(in oklab, var(--warning) 90%, var(--warning-foreground) 10%);
-    --danger-hover: color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%);
+    --default-hover: color-mix(
+      in oklab,
+      var(--default) 96%,
+      var(--default-foreground) 4%
+    );
+    --accent-hover: color-mix(
+      in oklab,
+      var(--accent) 90%,
+      var(--accent-foreground) 10%
+    );
+    --success-hover: color-mix(
+      in oklab,
+      var(--success) 90%,
+      var(--success-foreground) 10%
+    );
+    --warning-hover: color-mix(
+      in oklab,
+      var(--warning) 90%,
+      var(--warning-foreground) 10%
+    );
+    --danger-hover: color-mix(
+      in oklab,
+      var(--danger) 90%,
+      var(--danger-foreground) 10%
+    );
 
     --field-hover: color-mix(
       in oklab,
@@ -299,41 +399,105 @@
     --fill-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
 
     --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
-    --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, var(--foreground) 30%);
+    --accent-soft-foreground: color-mix(
+      in oklab,
+      var(--accent) 80%,
+      var(--foreground) 30%
+    );
     --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
 
     --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
-    --danger-soft-foreground: color-mix(in oklab, var(--danger) 80%, var(--foreground) 30%);
+    --danger-soft-foreground: color-mix(
+      in oklab,
+      var(--danger) 80%,
+      var(--foreground) 30%
+    );
     --danger-soft-hover: color-mix(in oklab, var(--danger) 20%, transparent);
 
     --warning-soft: color-mix(in oklab, var(--warning) 12%, transparent);
-    --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 30%);
+    --warning-soft-foreground: color-mix(
+      in oklab,
+      var(--warning) 80%,
+      var(--foreground) 30%
+    );
     --warning-soft-hover: color-mix(in oklab, var(--warning) 16%, transparent);
 
     --success-soft: color-mix(in oklab, var(--success) 12%, transparent);
-    --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 30%);
+    --success-soft-foreground: color-mix(
+      in oklab,
+      var(--success) 80%,
+      var(--foreground) 30%
+    );
     --success-soft-hover: color-mix(in oklab, var(--success) 16%, transparent);
 
-    --separator-secondary: color-mix(in oklab, var(--surface) 85%, var(--surface-foreground) 15%);
-    --separator-tertiary: color-mix(in oklab, var(--surface) 81%, var(--surface-foreground) 19%);
+    --separator-secondary: color-mix(
+      in oklab,
+      var(--surface) 85%,
+      var(--surface-foreground) 15%
+    );
+    --separator-tertiary: color-mix(
+      in oklab,
+      var(--surface) 81%,
+      var(--surface-foreground) 19%
+    );
 
-    --border-secondary: color-mix(in oklab, var(--surface) 78%, var(--surface-foreground) 22%);
-    --border-tertiary: color-mix(in oklab, var(--surface) 66%, var(--surface-foreground) 34%);
+    --border-secondary: color-mix(
+      in oklab,
+      var(--surface) 78%,
+      var(--surface-foreground) 22%
+    );
+    --border-tertiary: color-mix(
+      in oklab,
+      var(--surface) 66%,
+      var(--surface-foreground) 34%
+    );
   }
 
   /* Vibrant palette - more saturated soft foregrounds, less contrast */
-  [data-vibrant-palette="true"]:not(.dark):not([data-theme="dark"]) {
-    --accent-soft-foreground: color-mix(in oklab, var(--accent) 92%, var(--foreground) 8%);
-    --danger-soft-foreground: color-mix(in oklab, var(--danger) 92%, var(--foreground) 8%);
-    --warning-soft-foreground: color-mix(in oklab, var(--warning) 92%, var(--foreground) 8%);
-    --success-soft-foreground: color-mix(in oklab, var(--success) 92%, var(--foreground) 8%);
+  [data-vibrant-palette='true']:not(.dark):not([data-theme='dark']) {
+    --accent-soft-foreground: color-mix(
+      in oklab,
+      var(--accent) 92%,
+      var(--foreground) 8%
+    );
+    --danger-soft-foreground: color-mix(
+      in oklab,
+      var(--danger) 92%,
+      var(--foreground) 8%
+    );
+    --warning-soft-foreground: color-mix(
+      in oklab,
+      var(--warning) 92%,
+      var(--foreground) 8%
+    );
+    --success-soft-foreground: color-mix(
+      in oklab,
+      var(--success) 92%,
+      var(--foreground) 8%
+    );
   }
 
-  [data-vibrant-palette="true"].dark,
-  [data-vibrant-palette="true"][data-theme="dark"] {
-    --accent-soft-foreground: color-mix(in oklab, var(--accent) 92%, var(--foreground) 8%);
-    --danger-soft-foreground: color-mix(in oklab, var(--danger) 92%, var(--foreground) 8%);
-    --warning-soft-foreground: color-mix(in oklab, var(--warning) 92%, var(--foreground) 8%);
-    --success-soft-foreground: color-mix(in oklab, var(--success) 92%, var(--foreground) 8%);
+  [data-vibrant-palette='true'].dark,
+  [data-vibrant-palette='true'][data-theme='dark'] {
+    --accent-soft-foreground: color-mix(
+      in oklab,
+      var(--accent) 92%,
+      var(--foreground) 8%
+    );
+    --danger-soft-foreground: color-mix(
+      in oklab,
+      var(--danger) 92%,
+      var(--foreground) 8%
+    );
+    --warning-soft-foreground: color-mix(
+      in oklab,
+      var(--warning) 92%,
+      var(--foreground) 8%
+    );
+    --success-soft-foreground: color-mix(
+      in oklab,
+      var(--success) 92%,
+      var(--foreground) 8%
+    );
   }
 }

@@ -1,8 +1,17 @@
-import {createContext, forwardRef, useContext} from "react";
-import {type GestureResponderEvent, Pressable, View} from "react-native";
-import type {PressableRef, SlottablePressableProps} from "../../helpers/internal/types";
-import * as Slot from "../slot";
-import type {IndicatorProps, IndicatorRef, RootContext, RootProps, RootRef} from "./radio.types";
+import { createContext, forwardRef, useContext } from 'react';
+import { type GestureResponderEvent, Pressable, View } from 'react-native';
+import type {
+  PressableRef,
+  SlottablePressableProps,
+} from '../../helpers/internal/types';
+import * as Slot from '../slot';
+import type {
+  IndicatorProps,
+  IndicatorRef,
+  RootContext,
+  RootProps,
+  RootRef,
+} from './radio.types';
 
 const RadioContext = createContext<RootContext | null>(null);
 
@@ -40,7 +49,7 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.Radio.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.Radio.Root';
 
 /**
  * Hook to access radio context values within compound components.
@@ -49,7 +58,9 @@ Root.displayName = "KhulnasoftUINative.Primitive.Radio.Root";
 function useRadioContext() {
   const context = useContext(RadioContext);
   if (!context) {
-    throw new Error("Radio compound components cannot be rendered outside the Radio component");
+    throw new Error(
+      'Radio compound components cannot be rendered outside the Radio component',
+    );
   }
   return context;
 }
@@ -60,8 +71,9 @@ function useRadioContext() {
  * Internal Trigger component that handles press events and accessibility.
  */
 const Trigger = forwardRef<PressableRef, SlottablePressableProps>(
-  ({asChild, onPress: onPressProp, ...props}, ref) => {
-    const {isDisabled, isSelected, onSelectedChange, nativeID} = useRadioContext();
+  ({ asChild, onPress: onPressProp, ...props }, ref) => {
+    const { isDisabled, isSelected, onSelectedChange, nativeID } =
+      useRadioContext();
 
     /** Handle press by toggling selected state when not disabled */
     function onPress(ev: GestureResponderEvent) {
@@ -91,7 +103,7 @@ const Trigger = forwardRef<PressableRef, SlottablePressableProps>(
   },
 );
 
-Trigger.displayName = "KhulnasoftUINative.Primitive.Radio.Trigger";
+Trigger.displayName = 'KhulnasoftUINative.Primitive.Radio.Trigger';
 
 // --------------------------------------------------
 
@@ -99,21 +111,23 @@ Trigger.displayName = "KhulnasoftUINative.Primitive.Radio.Trigger";
  * Radio Indicator primitive component.
  * Renders a visual indicator for the radio selection state.
  */
-const Indicator = forwardRef<IndicatorRef, IndicatorProps>(({asChild, ...props}, ref) => {
-  const {isSelected, isDisabled} = useRadioContext();
+const Indicator = forwardRef<IndicatorRef, IndicatorProps>(
+  ({ asChild, ...props }, ref) => {
+    const { isSelected, isDisabled } = useRadioContext();
 
-  const Component = asChild ? Slot.View : View;
-  return (
-    <Component
-      ref={ref}
-      aria-disabled={isDisabled}
-      aria-hidden={!isSelected}
-      role="presentation"
-      {...props}
-    />
-  );
-});
+    const Component = asChild ? Slot.View : View;
+    return (
+      <Component
+        ref={ref}
+        aria-disabled={isDisabled}
+        aria-hidden={!isSelected}
+        role="presentation"
+        {...props}
+      />
+    );
+  },
+);
 
-Indicator.displayName = "KhulnasoftUINative.Primitive.Radio.Indicator";
+Indicator.displayName = 'KhulnasoftUINative.Primitive.Radio.Indicator';
 
-export {Indicator, Root, useRadioContext};
+export { Indicator, Root, useRadioContext };

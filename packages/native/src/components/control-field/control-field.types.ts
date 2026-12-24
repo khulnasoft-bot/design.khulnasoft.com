@@ -1,21 +1,22 @@
-import type {PressableProps, ViewProps} from "react-native";
-import type {SharedValue} from "react-native-reanimated";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
+import type { PressableProps, ViewProps } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
 
 /**
  * Render function props for control field children
  */
 export type ControlFieldRenderProps = Pick<
   ControlFieldProps,
-  "isSelected" | "isDisabled" | "isInvalid"
+  'isSelected' | 'isDisabled' | 'isInvalid'
 >;
 
 /**
  * ControlField component props
  */
-export interface ControlFieldProps extends Omit<PressableProps, "children"> {
+export interface ControlFieldProps extends Omit<PressableProps, 'children'> {
   /** Content to render inside the form control, or a render function */
-  children?: React.ReactNode | ((props: ControlFieldRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: ControlFieldRenderProps) => React.ReactNode);
 
   /** Custom class name for the root element */
   className?: string;
@@ -50,7 +51,7 @@ export interface ControlFieldIndicatorProps extends ViewProps {
   className?: string;
 
   /** Variant of the control to render when no children provided @default 'switch' */
-  variant?: "checkbox" | "radio" | "switch";
+  variant?: 'checkbox' | 'radio' | 'switch';
 }
 
 /**
@@ -58,7 +59,7 @@ export interface ControlFieldIndicatorProps extends ViewProps {
  */
 export interface ControlFieldContextValue extends Pick<
   ControlFieldProps,
-  "isSelected" | "onSelectedChange" | "isDisabled" | "isInvalid"
+  'isSelected' | 'onSelectedChange' | 'isDisabled' | 'isInvalid'
 > {
   isPressed: SharedValue<boolean>;
 }

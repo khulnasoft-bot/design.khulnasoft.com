@@ -1,17 +1,20 @@
-import {render} from "@khulnasoft/testing/browser";
-import {page, userEvent} from "vitest/browser";
+import { render } from '@khulnasoft/testing/browser';
+import { page, userEvent } from 'vitest/browser';
 
-import {Button} from "@/components/button";
-import {Tooltip} from "@/components/tooltip";
+import { Button } from '@/components/button';
+import { Tooltip } from '@/components/tooltip';
 
-import {animatedProperties, stretchAnimation} from "../../helpers/overlay-motion";
+import {
+  animatedProperties,
+  stretchAnimation,
+} from '../../helpers/overlay-motion';
 
-import "@/styles.css";
+import '@/styles.css';
 
-describe("Tooltip (browser)", () => {
-  it("keeps words together when wrapping a sentence", async () => {
+describe('Tooltip (browser)', () => {
+  it('keeps words together when wrapping a sentence', async () => {
     const sentence =
-      "Choose which settings to include before starting synchronization on your other devices.";
+      'Choose which settings to include before starting synchronization on your other devices.';
 
     await render(
       <Tooltip isOpen>
@@ -22,8 +25,8 @@ describe("Tooltip (browser)", () => {
       </Tooltip>,
     );
 
-    const tooltip = page.getByRole("tooltip").element();
-    const text = tooltip.querySelector("p")!.firstChild!;
+    const tooltip = page.getByRole('tooltip').element();
+    const text = tooltip.querySelector('p')!.firstChild!;
     const range = document.createRange();
 
     await expect.poll(() => tooltip.getAnimations().length).toBe(0);
@@ -37,15 +40,15 @@ describe("Tooltip (browser)", () => {
     }
   });
 
-  it("wraps an unbroken string within the tooltip", async () => {
+  it('wraps an unbroken string within the tooltip', async () => {
     await render(
       <Tooltip isOpen>
         <Button>Identifier</Button>
-        <Tooltip.Content>{"x".repeat(128)}</Tooltip.Content>
+        <Tooltip.Content>{'x'.repeat(128)}</Tooltip.Content>
       </Tooltip>,
     );
 
-    const tooltip = page.getByRole("tooltip").element();
+    const tooltip = page.getByRole('tooltip').element();
     const range = document.createRange();
 
     range.selectNodeContents(tooltip);
@@ -53,7 +56,7 @@ describe("Tooltip (browser)", () => {
     expect(tooltip.scrollWidth).toBeLessThanOrEqual(tooltip.clientWidth);
   });
 
-  it("shows content when open and dismisses with Escape", async () => {
+  it('shows content when open and dismisses with Escape', async () => {
     await render(
       <Tooltip defaultOpen delay={0}>
         <Button>Hover me</Button>
@@ -61,17 +64,17 @@ describe("Tooltip (browser)", () => {
       </Tooltip>,
     );
 
-    const tooltip = page.getByRole("tooltip");
+    const tooltip = page.getByRole('tooltip');
 
     await expect.element(tooltip).toBeInTheDocument();
-    await expect.element(tooltip).toHaveTextContent("Hover tip");
+    await expect.element(tooltip).toHaveTextContent('Hover tip');
 
-    await userEvent.keyboard("{Escape}");
+    await userEvent.keyboard('{Escape}');
 
     await expect.element(tooltip).not.toBeInTheDocument();
   });
 
-  it("opens with an opacity and transform only animation", async () => {
+  it('opens with an opacity and transform only animation', async () => {
     stretchAnimation('.tooltip[data-entering="true"]');
 
     await render(
@@ -81,17 +84,17 @@ describe("Tooltip (browser)", () => {
       </Tooltip>,
     );
 
-    page.getByRole("button", {name: "Hover me"}).element().focus();
-    await expect.element(page.getByRole("tooltip")).toBeInTheDocument();
+    page.getByRole('button', { name: 'Hover me' }).element().focus();
+    await expect.element(page.getByRole('tooltip')).toBeInTheDocument();
 
-    const tooltip = document.querySelector<HTMLElement>(".tooltip")!;
-    const {animation, properties} = animatedProperties(tooltip);
+    const tooltip = document.querySelector<HTMLElement>('.tooltip')!;
+    const { animation, properties } = animatedProperties(tooltip);
 
     expect(animation?.animationName).toMatch(/^khulnasoftui-overlay-enter-90/);
-    expect(properties).toEqual(["opacity", "transform"]);
+    expect(properties).toEqual(['opacity', 'transform']);
   });
 
-  it("closes with an opacity and transform animation", async () => {
+  it('closes with an opacity and transform animation', async () => {
     stretchAnimation('.tooltip[data-exiting="true"]');
 
     await render(
@@ -101,22 +104,22 @@ describe("Tooltip (browser)", () => {
       </Tooltip>,
     );
 
-    page.getByRole("button", {name: "Hover me"}).element().focus();
-    await expect.element(page.getByRole("tooltip")).toBeInTheDocument();
+    page.getByRole('button', { name: 'Hover me' }).element().focus();
+    await expect.element(page.getByRole('tooltip')).toBeInTheDocument();
 
-    const openTooltip = document.querySelector<HTMLElement>(".tooltip")!;
+    const openTooltip = document.querySelector<HTMLElement>('.tooltip')!;
 
     await expect.poll(() => openTooltip.getAnimations().length).toBe(0);
-    await userEvent.keyboard("{Escape}");
+    await userEvent.keyboard('{Escape}');
 
-    const tooltip = document.querySelector<HTMLElement>(".tooltip")!;
+    const tooltip = document.querySelector<HTMLElement>('.tooltip')!;
 
-    expect(tooltip).toHaveAttribute("data-exiting", "true");
+    expect(tooltip).toHaveAttribute('data-exiting', 'true');
 
-    const {animation, properties} = animatedProperties(tooltip);
+    const { animation, properties } = animatedProperties(tooltip);
 
-    expect(animation?.animationName).toBe("khulnasoftui-overlay-exit");
-    expect(getComputedStyle(tooltip).animationFillMode).toBe("none");
-    expect(properties).toEqual(["opacity", "transform"]);
+    expect(animation?.animationName).toBe('khulnasoftui-overlay-exit');
+    expect(getComputedStyle(tooltip).animationFillMode).toBe('none');
+    expect(properties).toEqual(['opacity', 'transform']);
   });
 });

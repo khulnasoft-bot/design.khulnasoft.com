@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import { useEffect } from 'react';
 import {
   Easing,
   Keyframe,
@@ -7,15 +7,18 @@ import {
   useSharedValue,
   withTiming,
   type EntryOrExitLayoutType,
-} from "react-native-reanimated";
-import {useAnimationSettings} from "../contexts/animation-settings-context";
-import type {PopupPopoverContentAnimation} from "../types/animation";
-import {getAnimationState, getIsAnimationDisabledValue} from "../utils/animation";
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../contexts/animation-settings-context';
+import type { PopupPopoverContentAnimation } from '../types/animation';
+import {
+  getAnimationState,
+  getIsAnimationDisabledValue,
+} from '../utils/animation';
 
 /**
  * Placement options for popover/select content
  */
-export type PopoverContentPlacement = "top" | "bottom" | "left" | "right";
+export type PopoverContentPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 /**
  * Duration (ms) of the shared-value driven entering transition.
@@ -65,54 +68,54 @@ function getDefaultExitingAnimation(
   const translateDistance = Math.min(offset, 12);
 
   switch (placement) {
-    case "top":
+    case 'top':
       // Content exits downward (translateY: 0 -> translateDistance)
       return new Keyframe({
         0: {
-          transform: [{translateY: 0}],
+          transform: [{ translateY: 0 }],
           opacity: 1,
         },
         100: {
-          transform: [{translateY: translateDistance}],
+          transform: [{ translateY: translateDistance }],
           opacity: 0,
           easing: Easing.out(Easing.ease),
         },
       }).duration(150);
-    case "bottom":
+    case 'bottom':
       // Content exits upward (translateY: 0 -> -translateDistance)
       return new Keyframe({
         0: {
-          transform: [{translateY: 0}],
+          transform: [{ translateY: 0 }],
           opacity: 1,
         },
         100: {
-          transform: [{translateY: -translateDistance}],
+          transform: [{ translateY: -translateDistance }],
           opacity: 0,
           easing: Easing.out(Easing.ease),
         },
       }).duration(150);
-    case "left":
+    case 'left':
       // Content exits rightward (translateX: 0 -> translateDistance)
       return new Keyframe({
         0: {
-          transform: [{translateX: 0}],
+          transform: [{ translateX: 0 }],
           opacity: 1,
         },
         100: {
-          transform: [{translateX: translateDistance}],
+          transform: [{ translateX: translateDistance }],
           opacity: 0,
           easing: Easing.out(Easing.ease),
         },
       }).duration(150);
-    case "right":
+    case 'right':
       // Content exits leftward (translateX: 0 -> -translateDistance)
       return new Keyframe({
         0: {
-          transform: [{translateX: 0}],
+          transform: [{ translateX: 0 }],
           opacity: 1,
         },
         100: {
-          transform: [{translateX: -translateDistance}],
+          transform: [{ translateX: -translateDistance }],
           opacity: 0,
           easing: Easing.out(Easing.ease),
         },
@@ -128,18 +131,18 @@ function getDefaultExitingAnimation(
 function getEnteringTranslate(
   placement: PopoverContentPlacement,
   offset: number,
-): {axis: "x" | "y"; distance: number} {
+): { axis: 'x' | 'y'; distance: number } {
   const distance = Math.min(offset, MAX_TRANSLATE_DISTANCE);
 
   switch (placement) {
-    case "top":
-      return {axis: "y", distance};
-    case "bottom":
-      return {axis: "y", distance: -distance};
-    case "left":
-      return {axis: "x", distance};
-    case "right":
-      return {axis: "x", distance: -distance};
+    case 'top':
+      return { axis: 'y', distance };
+    case 'bottom':
+      return { axis: 'y', distance: -distance };
+    case 'left':
+      return { axis: 'x', distance };
+    case 'right':
+      return { axis: 'x', distance: -distance };
   }
 }
 
@@ -159,9 +162,9 @@ export function usePopupPopoverContentAnimation({
   animation,
   isReady = false,
 }: UsePopupPopoverContentAnimationProps) {
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -176,9 +179,10 @@ export function usePopupPopoverContentAnimation({
   const isDrivenEntering = !customEntering;
 
   // Get exiting animation value with default based on placement
-  const exitingValue = animationConfig?.exiting ?? getDefaultExitingAnimation(placement, offset);
+  const exitingValue =
+    animationConfig?.exiting ?? getDefaultExitingAnimation(placement, offset);
 
-  const {axis, distance} = getEnteringTranslate(placement, offset);
+  const { axis, distance } = getEnteringTranslate(placement, offset);
 
   const progress = useSharedValue(0);
 
@@ -209,7 +213,9 @@ export function usePopupPopoverContentAnimation({
     return {
       opacity,
       transform:
-        axis === "y" ? [{translateY: translate}, {scale}] : [{translateX: translate}, {scale}],
+        axis === 'y'
+          ? [{ translateY: translate }, { scale }]
+          : [{ translateX: translate }, { scale }],
     };
   });
 
@@ -219,7 +225,8 @@ export function usePopupPopoverContentAnimation({
   return {
     isDrivenEntering,
     rEnteringStyle,
-    entering: isDrivenEntering || isAnimationDisabledValue ? undefined : customEntering,
+    entering:
+      isDrivenEntering || isAnimationDisabledValue ? undefined : customEntering,
     exiting: isAnimationDisabledValue ? undefined : exitingValue,
   };
 }

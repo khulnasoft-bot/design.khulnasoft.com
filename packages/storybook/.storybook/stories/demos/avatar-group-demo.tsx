@@ -1,34 +1,41 @@
-import {Avatar, AvatarGroup} from "@khulnasoft/react";
-import React from "react";
+import { Avatar, AvatarGroup } from '@khulnasoft/react';
+import React from 'react';
 
 const avatars = [
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
-    name: "Blue",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
+    name: 'Blue',
   },
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
-    name: "Green",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg',
+    name: 'Green',
   },
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
-    name: "Purple",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg',
+    name: 'Purple',
   },
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg",
-    name: "Orange",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg',
+    name: 'Orange',
   },
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg",
-    name: "red",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg',
+    name: 'red',
   },
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
-    name: "Blue",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg',
+    name: 'Blue',
   },
   {
-    image: "https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg",
-    name: "Black",
+    image:
+      'https://khulnasoftui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/black.jpg',
+    name: 'Black',
   },
 ];
 
@@ -41,9 +48,9 @@ export function AvatarGroupDemo() {
             <Avatar.Image alt={item.name} src={item.image} />
             <Avatar.Fallback>
               {item.name
-                .split(" ")
+                .split(' ')
                 .map((n) => n[0])
-                .join("")}
+                .join('')}
             </Avatar.Fallback>
           </Avatar>
         ))}

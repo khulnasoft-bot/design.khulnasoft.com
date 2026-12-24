@@ -1,29 +1,38 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React, {useState} from "react";
+import React, { useState } from 'react';
 
-import {ColorSwatch} from "../color-swatch";
-import {Label} from "../label";
-import {parseColor} from "../rac";
+import { ColorSwatch } from '../color-swatch';
+import { Label } from '../label';
+import { parseColor } from '../rac';
 
-import {ColorSlider} from "./index";
+import { ColorSlider } from './index';
 
 const meta: Meta<typeof ColorSlider> = {
   argTypes: {
     isDisabled: {
-      control: {type: "boolean"},
+      control: { type: 'boolean' },
     },
     colorSpace: {
-      control: {type: "select"},
-      options: ["hsl", "hsb", "rgb"],
+      control: { type: 'select' },
+      options: ['hsl', 'hsb', 'rgb'],
     },
     channel: {
-      control: {type: "select"},
-      options: ["hue", "saturation", "brightness", "lightness", "alpha", "red", "green", "blue"],
+      control: { type: 'select' },
+      options: [
+        'hue',
+        'saturation',
+        'brightness',
+        'lightness',
+        'alpha',
+        'red',
+        'green',
+        'blue',
+      ],
     },
     orientation: {
-      control: {type: "select"},
-      options: ["horizontal", "vertical"],
+      control: { type: 'select' },
+      options: ['horizontal', 'vertical'],
     },
   },
   component: ColorSlider,
@@ -35,10 +44,10 @@ const meta: Meta<typeof ColorSlider> = {
     ),
   ],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Colors/ColorSlider",
+  tags: ['autodocs'],
+  title: 'Components/Colors/ColorSlider',
 };
 
 export default meta;
@@ -46,17 +55,17 @@ type Story = StoryObj<typeof ColorSlider>;
 
 export const Default: Story = {
   args: {
-    channel: "hue",
-    defaultValue: "hsl(0, 100%, 50%)",
+    channel: 'hue',
+    defaultValue: 'hsl(0, 100%, 50%)',
     isDisabled: false,
-    orientation: "horizontal",
-    colorSpace: "hsl",
+    orientation: 'horizontal',
+    colorSpace: 'hsl',
   },
   render: (args) => {
-    const isVertical = args.orientation === "vertical";
+    const isVertical = args.orientation === 'vertical';
 
     return (
-      <div className={isVertical ? "h-64" : undefined}>
+      <div className={isVertical ? 'h-64' : undefined}>
         <ColorSlider {...args}>
           <Label>Hue</Label>
           <ColorSlider.Output />
@@ -71,9 +80,9 @@ export const Default: Story = {
 
 export const SaturationChannel: Story = {
   args: {
-    channel: "saturation",
-    defaultValue: "hsl(0, 100%, 50%)",
-    colorSpace: "hsl",
+    channel: 'saturation',
+    defaultValue: 'hsl(0, 100%, 50%)',
+    colorSpace: 'hsl',
   },
   render: (args) => {
     return (
@@ -90,9 +99,9 @@ export const SaturationChannel: Story = {
 
 export const LightnessChannel: Story = {
   args: {
-    channel: "lightness",
-    defaultValue: "hsl(0, 100%, 50%)",
-    colorSpace: "hsl",
+    channel: 'lightness',
+    defaultValue: 'hsl(0, 100%, 50%)',
+    colorSpace: 'hsl',
   },
   render: (args) => {
     return (
@@ -109,9 +118,9 @@ export const LightnessChannel: Story = {
 
 export const AlphaChannel: Story = {
   args: {
-    channel: "alpha",
-    defaultValue: "hsla(0, 100%, 50%, 0.5)",
-    colorSpace: "hsl",
+    channel: 'alpha',
+    defaultValue: 'hsla(0, 100%, 50%, 0.5)',
+    colorSpace: 'hsl',
   },
   render: (args) => {
     return (
@@ -128,25 +137,40 @@ export const AlphaChannel: Story = {
 
 export const RGBChannels: Story = {
   render: (_args) => {
-    const [color, setColor] = useState(parseColor("rgb(255, 0, 0)"));
+    const [color, setColor] = useState(parseColor('rgb(255, 0, 0)'));
 
     return (
       <div className="flex flex-col gap-4">
-        <ColorSlider channel="red" colorSpace="rgb" value={color} onChange={setColor}>
+        <ColorSlider
+          channel="red"
+          colorSpace="rgb"
+          value={color}
+          onChange={setColor}
+        >
           <Label>Red</Label>
           <ColorSlider.Output />
           <ColorSlider.Track>
             <ColorSlider.Thumb />
           </ColorSlider.Track>
         </ColorSlider>
-        <ColorSlider channel="green" colorSpace="rgb" value={color} onChange={setColor}>
+        <ColorSlider
+          channel="green"
+          colorSpace="rgb"
+          value={color}
+          onChange={setColor}
+        >
           <Label>Green</Label>
           <ColorSlider.Output />
           <ColorSlider.Track>
             <ColorSlider.Thumb />
           </ColorSlider.Track>
         </ColorSlider>
-        <ColorSlider channel="blue" colorSpace="rgb" value={color} onChange={setColor}>
+        <ColorSlider
+          channel="blue"
+          colorSpace="rgb"
+          value={color}
+          onChange={setColor}
+        >
           <Label>Blue</Label>
           <ColorSlider.Output />
           <ColorSlider.Track>
@@ -169,17 +193,29 @@ export const Vertical: Story = {
   render: (_args) => {
     return (
       <>
-        <ColorSlider channel="hue" defaultValue="hsl(0, 100%, 50%)" orientation="vertical">
+        <ColorSlider
+          channel="hue"
+          defaultValue="hsl(0, 100%, 50%)"
+          orientation="vertical"
+        >
           <ColorSlider.Track>
             <ColorSlider.Thumb />
           </ColorSlider.Track>
         </ColorSlider>
-        <ColorSlider channel="saturation" defaultValue="hsl(0, 100%, 50%)" orientation="vertical">
+        <ColorSlider
+          channel="saturation"
+          defaultValue="hsl(0, 100%, 50%)"
+          orientation="vertical"
+        >
           <ColorSlider.Track>
             <ColorSlider.Thumb />
           </ColorSlider.Track>
         </ColorSlider>
-        <ColorSlider channel="lightness" defaultValue="hsl(0, 100%, 50%)" orientation="vertical">
+        <ColorSlider
+          channel="lightness"
+          defaultValue="hsl(0, 100%, 50%)"
+          orientation="vertical"
+        >
           <ColorSlider.Track>
             <ColorSlider.Thumb />
           </ColorSlider.Track>
@@ -192,8 +228,8 @@ export const Vertical: Story = {
 export const Disabled: Story = {
   args: {
     isDisabled: true,
-    channel: "hue",
-    defaultValue: "hsl(200, 100%, 50%)",
+    channel: 'hue',
+    defaultValue: 'hsl(200, 100%, 50%)',
   },
   render: (args) => {
     return (
@@ -210,7 +246,7 @@ export const Disabled: Story = {
 
 export const Controlled: Story = {
   render: function ControlledColorSlider(_args) {
-    const [color, setColor] = React.useState(parseColor("hsl(0, 100%, 50%)"));
+    const [color, setColor] = React.useState(parseColor('hsl(0, 100%, 50%)'));
 
     return (
       <div className="flex w-full flex-col gap-4">
@@ -240,7 +276,8 @@ export const Controlled: Story = {
         <div className="mt-3 flex w-[350px] items-center gap-3">
           <ColorSwatch color={color} size="lg" />
           <p className="text-sm text-muted">
-            Current color: <span className="font-mono">{color.toString("hsl")}</span>
+            Current color:{' '}
+            <span className="font-mono">{color.toString('hsl')}</span>
           </p>
         </div>
       </div>
@@ -250,9 +287,9 @@ export const Controlled: Story = {
 
 export const WithoutLabel: Story = {
   args: {
-    channel: "hue",
-    defaultValue: "hsl(200, 100%, 50%)",
-    "aria-label": "Hue",
+    channel: 'hue',
+    defaultValue: 'hsl(200, 100%, 50%)',
+    'aria-label': 'Hue',
   },
   render: (args) => {
     return (

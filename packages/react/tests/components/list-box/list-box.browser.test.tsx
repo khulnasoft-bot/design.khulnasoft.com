@@ -1,29 +1,34 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from 'react';
 
-import {render} from "@khulnasoft/testing/browser";
+import { render } from '@khulnasoft/testing/browser';
 
-import {Description} from "@/components/description";
-import {Label} from "@/components/label";
-import {ListBox} from "@/components/list-box";
+import { Description } from '@/components/description';
+import { Label } from '@/components/label';
+import { ListBox } from '@/components/list-box';
 
 // Item layout (icon shrink, label wrapping) lives in CSS; Vite Tailwind compiles `@/styles.css`.
-import "@/styles.css";
+import '@/styles.css';
 
 const ICON_SIZE = 16;
-const LONG_WORD = "Entlassungsanfragebearbeitung";
+const LONG_WORD = 'Entlassungsanfragebearbeitung';
 
 // Inline sizes: the compiled stylesheet only ships the utilities KhulnasoftUI itself uses.
-const Icon = () => <svg aria-hidden data-testid="icon" height={ICON_SIZE} width={ICON_SIZE} />;
-
-const Column = ({children}: {children: ReactNode}) => (
-  <div style={{display: "flex", flexDirection: "column"}}>{children}</div>
+const Icon = () => (
+  <svg aria-hidden data-testid="icon" height={ICON_SIZE} width={ICON_SIZE} />
 );
 
-const renderListBox = (width: number, items: {id: string; content: ReactNode}[]) =>
+const Column = ({ children }: { children: ReactNode }) => (
+  <div style={{ display: 'flex', flexDirection: 'column' }}>{children}</div>
+);
+
+const renderListBox = (
+  width: number,
+  items: { id: string; content: ReactNode }[],
+) =>
   render(
-    <div style={{width}}>
+    <div style={{ width }}>
       <ListBox aria-label="Actions">
-        {items.map(({content, id}) => (
+        {items.map(({ content, id }) => (
           <ListBox.Item key={id} id={id} textValue={id}>
             {content}
           </ListBox.Item>
@@ -32,7 +37,8 @@ const renderListBox = (width: number, items: {id: string; content: ReactNode}[])
     </div>,
   );
 
-const getItems = () => Array.from(document.querySelectorAll<HTMLElement>(".list-box-item"));
+const getItems = () =>
+  Array.from(document.querySelectorAll<HTMLElement>('.list-box-item'));
 
 const iconWidth = (item: HTMLElement) =>
   item.querySelector('[data-testid="icon"]')!.getBoundingClientRect().width;
@@ -44,11 +50,12 @@ const labelOffset = (item: HTMLElement) =>
 const labelHeight = (item: HTMLElement) =>
   item.querySelector('[data-slot="label"]')!.getBoundingClientRect().height;
 
-const overflowsItem = (item: HTMLElement) => item.scrollWidth > item.clientWidth;
+const overflowsItem = (item: HTMLElement) =>
+  item.scrollWidth > item.clientWidth;
 
-describe("ListBox (browser)", () => {
-  describe("item layout", () => {
-    it("keeps icons at full size and labels aligned when a label wraps", async () => {
+describe('ListBox (browser)', () => {
+  describe('item layout', () => {
+    it('keeps icons at full size and labels aligned when a label wraps', async () => {
       await renderListBox(224, [
         {
           content: (
@@ -57,7 +64,7 @@ describe("ListBox (browser)", () => {
               <Label>New file</Label>
             </>
           ),
-          id: "new",
+          id: 'new',
         },
         {
           content: (
@@ -66,7 +73,7 @@ describe("ListBox (browser)", () => {
               <Label>Open a recently used project from disk</Label>
             </>
           ),
-          id: "open",
+          id: 'open',
         },
       ]);
 
@@ -79,7 +86,7 @@ describe("ListBox (browser)", () => {
       expect(labelOffset(wrapped!)).toBe(labelOffset(short!));
     });
 
-    it("wraps a long unbroken word inside the item", async () => {
+    it('wraps a long unbroken word inside the item', async () => {
       await renderListBox(150, [
         {
           content: (
@@ -88,7 +95,7 @@ describe("ListBox (browser)", () => {
               <Label>{LONG_WORD}</Label>
             </>
           ),
-          id: "long",
+          id: 'long',
         },
       ]);
 
@@ -98,7 +105,7 @@ describe("ListBox (browser)", () => {
       expect(overflowsItem(item!)).toBe(false);
     });
 
-    it("wraps a long unbroken word when the label sits in a wrapper with a description", async () => {
+    it('wraps a long unbroken word when the label sits in a wrapper with a description', async () => {
       await renderListBox(150, [
         {
           content: (
@@ -110,7 +117,7 @@ describe("ListBox (browser)", () => {
               </Column>
             </>
           ),
-          id: "long",
+          id: 'long',
         },
       ]);
 

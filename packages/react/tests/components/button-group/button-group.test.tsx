@@ -1,16 +1,16 @@
-import {render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Button} from "@/components/button";
-import {ButtonGroup} from "@/components/button-group";
+import { Button } from '@/components/button';
+import { ButtonGroup } from '@/components/button-group';
 
-describe("ButtonGroup", () => {
+describe('ButtonGroup', () => {
   let user: ReturnType<typeof setupUser>;
 
   beforeAll(() => {
     user = setupUser();
   });
 
-  it("renders with role=group and data-slot", () => {
+  it('renders with role=group and data-slot', () => {
     render(
       <ButtonGroup>
         <Button>One</Button>
@@ -18,21 +18,21 @@ describe("ButtonGroup", () => {
       </ButtonGroup>,
     );
 
-    const group = screen.getByRole("group");
+    const group = screen.getByRole('group');
 
-    expect(group).toHaveAttribute("data-slot", "button-group");
-    expect(group.className).toEqual(expect.stringContaining("button-group"));
+    expect(group).toHaveAttribute('data-slot', 'button-group');
+    expect(group.className).toEqual(expect.stringContaining('button-group'));
   });
 
-  it("exposes orientation BEM modifiers", () => {
-    const {rerender} = render(
+  it('exposes orientation BEM modifiers', () => {
+    const { rerender } = render(
       <ButtonGroup>
         <Button>One</Button>
       </ButtonGroup>,
     );
 
-    expect(screen.getByRole("group").className).toEqual(
-      expect.stringContaining("button-group--horizontal"),
+    expect(screen.getByRole('group').className).toEqual(
+      expect.stringContaining('button-group--horizontal'),
     );
 
     rerender(
@@ -41,12 +41,12 @@ describe("ButtonGroup", () => {
       </ButtonGroup>,
     );
 
-    expect(screen.getByRole("group").className).toEqual(
-      expect.stringContaining("button-group--vertical"),
+    expect(screen.getByRole('group').className).toEqual(
+      expect.stringContaining('button-group--vertical'),
     );
   });
 
-  it("renders Separator with data-slot", () => {
+  it('renders Separator with data-slot', () => {
     render(
       <ButtonGroup>
         <Button>One</Button>
@@ -55,36 +55,40 @@ describe("ButtonGroup", () => {
       </ButtonGroup>,
     );
 
-    const separator = document.querySelector('[data-slot="button-group-separator"]');
+    const separator = document.querySelector(
+      '[data-slot="button-group-separator"]',
+    );
 
     expect(separator).not.toBeNull();
-    expect(separator).toHaveAttribute("aria-hidden", "true");
+    expect(separator).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it("exposes inherited size and variant on direct Button children", () => {
+  it('exposes inherited size and variant on direct Button children', () => {
     render(
       <ButtonGroup size="sm" variant="secondary">
         <Button>Save</Button>
       </ButtonGroup>,
     );
 
-    const button = screen.getByRole("button", {name: "Save"});
+    const button = screen.getByRole('button', { name: 'Save' });
 
-    expect(button.className).toEqual(expect.stringContaining("button--sm"));
-    expect(button.className).toEqual(expect.stringContaining("button--secondary"));
+    expect(button.className).toEqual(expect.stringContaining('button--sm'));
+    expect(button.className).toEqual(
+      expect.stringContaining('button--secondary'),
+    );
   });
 
-  it("exposes inherited isDisabled on direct Button children", () => {
+  it('exposes inherited isDisabled on direct Button children', () => {
     render(
       <ButtonGroup isDisabled>
         <Button>Save</Button>
       </ButtonGroup>,
     );
 
-    expect(screen.getByRole("button", {name: "Save"})).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
   });
 
-  it("supports child Button props overriding group defaults", () => {
+  it('supports child Button props overriding group defaults', () => {
     render(
       <ButtonGroup size="sm" variant="secondary">
         <Button size="lg" variant="primary">
@@ -93,14 +97,16 @@ describe("ButtonGroup", () => {
       </ButtonGroup>,
     );
 
-    const button = screen.getByRole("button", {name: "Override"});
+    const button = screen.getByRole('button', { name: 'Override' });
 
-    expect(button.className).toEqual(expect.stringContaining("button--lg"));
-    expect(button.className).toEqual(expect.stringContaining("button--primary"));
-    expect(button.className).not.toEqual(expect.stringContaining("button--sm"));
+    expect(button.className).toEqual(expect.stringContaining('button--lg'));
+    expect(button.className).toEqual(
+      expect.stringContaining('button--primary'),
+    );
+    expect(button.className).not.toEqual(expect.stringContaining('button--sm'));
   });
 
-  it("exposes no inherited context on nested non-direct Buttons", () => {
+  it('exposes no inherited context on nested non-direct Buttons', () => {
     render(
       <ButtonGroup size="sm" variant="secondary">
         <div>
@@ -109,13 +115,15 @@ describe("ButtonGroup", () => {
       </ButtonGroup>,
     );
 
-    const button = screen.getByRole("button", {name: "Nested"});
+    const button = screen.getByRole('button', { name: 'Nested' });
 
-    expect(button.className).not.toEqual(expect.stringContaining("button--sm"));
-    expect(button.className).not.toEqual(expect.stringContaining("button--secondary"));
+    expect(button.className).not.toEqual(expect.stringContaining('button--sm'));
+    expect(button.className).not.toEqual(
+      expect.stringContaining('button--secondary'),
+    );
   });
 
-  it("supports pressing grouped buttons", async () => {
+  it('supports pressing grouped buttons', async () => {
     const onPress = vi.fn();
 
     render(
@@ -125,7 +133,7 @@ describe("ButtonGroup", () => {
       </ButtonGroup>,
     );
 
-    await user.click(screen.getByRole("button", {name: "Save"}));
+    await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });

@@ -1,17 +1,19 @@
-import type {SAFE_ANY} from '@helpers/type';
+import type { SAFE_ANY } from '@helpers/type';
 
-import {Logger} from '@helpers/logger';
-import {type Command} from 'commander';
+import { Logger } from '@helpers/logger';
+import { type Command } from 'commander';
 
-import {DEBUG} from './helpers/debug';
-import {initOptions} from './helpers/options';
+import { DEBUG } from './helpers/debug';
+import { initOptions } from './helpers/options';
 
-export async function runCodemodPreAction(command: Command | {rawArgs?: string[]}): Promise<void> {
+export async function runCodemodPreAction(
+  command: Command | { rawArgs?: string[] },
+): Promise<void> {
   const options = ((command as SAFE_ANY).rawArgs ?? []).slice(2);
   const debug = options.includes('--debug') || options.includes('-d');
   const format = options.includes('--format') || options.includes('-f');
 
-  initOptions({format});
+  initOptions({ format });
 
   DEBUG.enabled = debug;
 }

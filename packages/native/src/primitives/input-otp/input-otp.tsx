@@ -1,4 +1,4 @@
-import type {TextInputRef} from "../../helpers/internal/types";
+import type { TextInputRef } from '../../helpers/internal/types';
 /**
  * Big thank you to https://github.com/yjose/input-otp-native for logic and inspiration
  */
@@ -12,11 +12,18 @@ import {
   useMemo,
   useRef,
   useState,
-} from "react";
-import {Platform, Pressable, StyleSheet, View, type BlurEvent, type FocusEvent} from "react-native";
-import {KhulnasoftTextInput} from "../../helpers/internal/components";
-import {useControllableState} from "../../helpers/internal/hooks";
-import * as SlotPrimitive from "../slot";
+} from 'react';
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  type BlurEvent,
+  type FocusEvent,
+} from 'react-native';
+import { KhulnasoftTextInput } from '../../helpers/internal/components';
+import { useControllableState } from '../../helpers/internal/hooks';
+import * as SlotPrimitive from '../slot';
 import type {
   GroupProps,
   GroupRef,
@@ -28,8 +35,8 @@ import type {
   SlotData,
   SlotProps,
   SlotRef,
-} from "./input-otp.types";
-import {defaultPasteTransformer} from "./input-otp.utils";
+} from './input-otp.types';
+import { defaultPasteTransformer } from './input-otp.utils';
 
 const InputOTPContext = createContext<InputOTPContext | null>(null);
 
@@ -42,7 +49,7 @@ function useInputOTPContext(): InputOTPContext {
 
   if (!context) {
     throw new Error(
-      "InputOTP compound components cannot be rendered outside the InputOTP component",
+      'InputOTP compound components cannot be rendered outside the InputOTP component',
     );
   }
 
@@ -60,7 +67,7 @@ const Root = forwardRef<RootRef, RootProps>(
       isInvalid = false,
       variant,
       pattern,
-      inputMode = "numeric",
+      inputMode = 'numeric',
       pasteTransformer,
       value: valueProp,
       defaultValue,
@@ -77,7 +84,7 @@ const Root = forwardRef<RootRef, RootProps>(
     },
     ref,
   ) => {
-    const [value = "", setValue] = useControllableState<string>({
+    const [value = '', setValue] = useControllableState<string>({
       prop: valueProp,
       defaultProp: defaultValue,
       onChange,
@@ -87,7 +94,7 @@ const Root = forwardRef<RootRef, RootProps>(
     const inputRef = useRef<TextInputRef>(null);
 
     const slots = useMemo<SlotData[]>(() => {
-      return Array.from({length: maxLength}).map((_, slotIdx) => {
+      return Array.from({ length: maxLength }).map((_, slotIdx) => {
         const isActive = isFocused && slotIdx === value.length;
         const char = value[slotIdx] !== undefined ? value[slotIdx] : null;
         const placeholderChar = isActive
@@ -113,7 +120,7 @@ const Root = forwardRef<RootRef, RootProps>(
     // Convert pattern string to RegExp if provided
     const regexp = useMemo(() => {
       if (!pattern) return null;
-      return typeof pattern === "string" ? new RegExp(pattern) : pattern;
+      return typeof pattern === 'string' ? new RegExp(pattern) : pattern;
     }, [pattern]);
 
     // Get paste transformer function
@@ -127,7 +134,8 @@ const Root = forwardRef<RootRef, RootProps>(
         // Detect paste operation: if text length increases by more than 1 character
         // it's likely a paste operation rather than normal typing
         const isPaste = text.length > value.length + 1;
-        const transformedText = isPaste && pasteTransformFn ? pasteTransformFn(text) : text;
+        const transformedText =
+          isPaste && pasteTransformFn ? pasteTransformFn(text) : text;
         // Slice the text to the maxLength as we're not limiting the input length to handle paste properly
         const newValue = transformedText.slice(0, maxLength);
         // Validate against pattern if provided
@@ -178,7 +186,7 @@ const Root = forwardRef<RootRef, RootProps>(
 
     const clear = useCallback(() => {
       inputRef.current?.clear();
-      setValue("");
+      setValue('');
     }, [setValue]);
 
     useImperativeHandle(
@@ -285,7 +293,7 @@ const Root = forwardRef<RootRef, RootProps>(
               Platform.select({
                 ios: {
                   opacity: 0.02,
-                  color: "transparent",
+                  color: 'transparent',
                 },
                 android: {
                   opacity: 0,
@@ -302,8 +310,10 @@ const Root = forwardRef<RootRef, RootProps>(
              * On iOS if the input has an opacity of 0, we can't paste text into it.
              * As we're setting the opacity to 0.02, we need to hide the caret.
              */
-            caretHidden={Platform.OS === "ios"}
-            autoComplete={Platform.OS === "android" ? "sms-otp" : "one-time-code"}
+            caretHidden={Platform.OS === 'ios'}
+            autoComplete={
+              Platform.OS === 'android' ? 'sms-otp' : 'one-time-code'
+            }
             autoCorrect={false}
             autoCapitalize="none"
             textContentType="oneTimeCode"
@@ -322,12 +332,15 @@ const Root = forwardRef<RootRef, RootProps>(
   },
 );
 
-Root.displayName = "KhulnasoftUINative.Primitive.InputOTP.Root";
+Root.displayName = 'KhulnasoftUINative.Primitive.InputOTP.Root';
 
 // --------------------------------------------------
 
 const Group = forwardRef<GroupRef, GroupProps>(
-  ({asChild, accessible = false, accessibilityRole = "none", ...props}, ref) => {
+  (
+    { asChild, accessible = false, accessibilityRole = 'none', ...props },
+    ref,
+  ) => {
     useInputOTPContext(); // Ensure we're inside InputOTP
 
     const Component = asChild ? SlotPrimitive.View : View;
@@ -343,16 +356,23 @@ const Group = forwardRef<GroupRef, GroupProps>(
   },
 );
 
-Group.displayName = "KhulnasoftUINative.Primitive.InputOTP.Group";
+Group.displayName = 'KhulnasoftUINative.Primitive.InputOTP.Group';
 
 // --------------------------------------------------
 
 const Slot = forwardRef<SlotRef, SlotProps>(
   (
-    {asChild, index, accessible = false, accessibilityRole = "none", accessibilityLabel, ...props},
+    {
+      asChild,
+      index,
+      accessible = false,
+      accessibilityRole = 'none',
+      accessibilityLabel,
+      ...props
+    },
     ref,
   ) => {
-    const {slots, maxLength} = useInputOTPContext();
+    const { slots, maxLength } = useInputOTPContext();
 
     if (index < 0 || index >= slots.length) {
       throw new Error(
@@ -364,7 +384,7 @@ const Slot = forwardRef<SlotRef, SlotProps>(
     const computedAccessibilityLabel =
       accessibilityLabel ??
       (accessible && slot
-        ? `Digit ${index + 1} of ${maxLength}${slot.char ? `, value ${slot.char}` : ", empty"}`
+        ? `Digit ${index + 1} of ${maxLength}${slot.char ? `, value ${slot.char}` : ', empty'}`
         : undefined);
 
     const Component = asChild ? SlotPrimitive.View : View;
@@ -381,12 +401,15 @@ const Slot = forwardRef<SlotRef, SlotProps>(
   },
 );
 
-Slot.displayName = "KhulnasoftUINative.Primitive.InputOTP.Slot";
+Slot.displayName = 'KhulnasoftUINative.Primitive.InputOTP.Slot';
 
 // --------------------------------------------------
 
 const Separator = forwardRef<SeparatorRef, SeparatorProps>(
-  ({asChild, accessible = false, accessibilityRole = "none", ...props}, ref) => {
+  (
+    { asChild, accessible = false, accessibilityRole = 'none', ...props },
+    ref,
+  ) => {
     useInputOTPContext(); // Ensure we're inside InputOTP
 
     const Component = asChild ? SlotPrimitive.View : View;
@@ -402,8 +425,8 @@ const Separator = forwardRef<SeparatorRef, SeparatorProps>(
   },
 );
 
-Separator.displayName = "KhulnasoftUINative.Primitive.InputOTP.Separator";
+Separator.displayName = 'KhulnasoftUINative.Primitive.InputOTP.Separator';
 
 // --------------------------------------------------
 
-export {Group, Root, Separator, Slot, useInputOTPContext};
+export { Group, Root, Separator, Slot, useInputOTPContext };

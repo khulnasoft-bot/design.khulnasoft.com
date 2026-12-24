@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   AutocompleteClearButton,
@@ -8,7 +8,7 @@ import {
   AutocompleteRoot,
   AutocompleteTrigger,
   AutocompleteValue,
-} from "./autocomplete";
+} from './autocomplete';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +23,10 @@ export const Autocomplete = Object.assign(AutocompleteRoot, {
   ClearButton: AutocompleteClearButton,
 });
 
-export type Autocomplete<T extends object = object, M extends "single" | "multiple" = "single"> = {
+export type Autocomplete<
+  T extends object = object,
+  M extends 'single' | 'multiple' = 'single',
+> = {
   Props: ComponentProps<typeof AutocompleteRoot<T, M>>;
   RootProps: ComponentProps<typeof AutocompleteRoot<T, M>>;
   TriggerProps: ComponentProps<typeof AutocompleteTrigger>;
@@ -56,11 +59,11 @@ export type {
   AutocompletePopoverProps,
   AutocompleteFilterProps,
   AutocompleteClearButtonProps,
-} from "./autocomplete";
+} from './autocomplete';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {autocompleteVariants} from "@khulnasoft/styles";
+export { autocompleteVariants } from '@khulnasoft/styles';
 
-export type {AutocompleteVariants} from "@khulnasoft/styles";
+export type { AutocompleteVariants } from '@khulnasoft/styles';

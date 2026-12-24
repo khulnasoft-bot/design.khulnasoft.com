@@ -1,6 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {FieldGroup, FieldsetActions, FieldsetLegend, FieldsetRoot} from "./fieldset";
+import {
+  FieldGroup,
+  FieldsetActions,
+  FieldsetLegend,
+  FieldsetRoot,
+} from './fieldset';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +28,7 @@ export type Fieldset = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {FieldsetRoot, FieldsetLegend, FieldGroup, FieldsetActions};
+export { FieldsetRoot, FieldsetLegend, FieldGroup, FieldsetActions };
 
 export type {
   FieldsetRootProps,
@@ -31,11 +36,11 @@ export type {
   FieldsetLegendProps,
   FieldGroupProps,
   FieldsetActionsProps,
-} from "./fieldset";
+} from './fieldset';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {fieldsetVariants} from "@khulnasoft/styles";
+export { fieldsetVariants } from '@khulnasoft/styles';
 
-export type {FieldsetVariants} from "@khulnasoft/styles";
+export type { FieldsetVariants } from '@khulnasoft/styles';

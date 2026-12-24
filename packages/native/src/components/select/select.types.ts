@@ -1,6 +1,10 @@
-import type {ReactNode} from "react";
-import type {TextProps, ViewProps, ViewStyle} from "react-native";
-import type {AnimatedProps, SharedValue, WithSpringConfig} from "react-native-reanimated";
+import type { ReactNode } from 'react';
+import type { TextProps, ViewProps, ViewStyle } from 'react-native';
+import type {
+  AnimatedProps,
+  SharedValue,
+  WithSpringConfig,
+} from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRootDisableAll,
@@ -10,10 +14,10 @@ import type {
   PopupDialogContentAnimation,
   PopupOverlayAnimation,
   PopupPopoverContentAnimation,
-} from "../../helpers/internal/types";
-import type * as SelectPrimitivesTypes from "../../primitives/select/select.types";
-import type {CloseButtonProps} from "../close-button/close-button.types";
-import type {DialogContentFallbackSlots} from "./select.styles";
+} from '../../helpers/internal/types';
+import type * as SelectPrimitivesTypes from '../../primitives/select/select.types';
+import type { CloseButtonProps } from '../close-button/close-button.types';
+import type { DialogContentFallbackSlots } from './select.styles';
 
 /**
  * Props for the Select.ContentBackground sub-component.
@@ -30,7 +34,7 @@ export type SelectContentBackgroundProps = ViewProps & {
 /**
  * Select internal state for animation coordination
  */
-export type SelectState = "idle" | "open" | "close";
+export type SelectState = 'idle' | 'open' | 'close';
 
 /**
  * Context value for select animation state
@@ -52,43 +56,44 @@ export type SelectTriggerRef = SelectPrimitivesTypes.TriggerRef;
 /**
  * Select placement options
  */
-export type SelectPlacement = "top" | "bottom" | "left" | "right";
+export type SelectPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 /**
  * Select alignment options
  */
-export type SelectAlign = "start" | "center" | "end";
+export type SelectAlign = 'start' | 'center' | 'end';
 
 /**
  * Select Root component props.
  * Generic on `M extends SelectionMode` — inherits value/onChange typing from the primitive.
  */
-export type SelectRootProps<M extends SelectPrimitivesTypes.SelectionMode = "single"> =
-  SelectPrimitivesTypes.RootProps<M> & {
-    /**
-     * The content of the select
-     */
-    children?: ReactNode;
-    /**
-     * Additional CSS classes for the select root
-     */
-    className?: string;
-    /**
-     * The controlled open state of the select
-     */
-    isOpen?: boolean;
-    /**
-     * The open state of the select when initially rendered (uncontrolled)
-     */
-    isDefaultOpen?: boolean;
-    /**
-     * Animation configuration for select root
-     * - `"disable-all"`: Disable all animations including children
-     * - `false` or `"disabled"`: Disable only root animations
-     * - `true` or `undefined`: Use default animations
-     */
-    animation?: AnimationRootDisableAll;
-  };
+export type SelectRootProps<
+  M extends SelectPrimitivesTypes.SelectionMode = 'single',
+> = SelectPrimitivesTypes.RootProps<M> & {
+  /**
+   * The content of the select
+   */
+  children?: ReactNode;
+  /**
+   * Additional CSS classes for the select root
+   */
+  className?: string;
+  /**
+   * The controlled open state of the select
+   */
+  isOpen?: boolean;
+  /**
+   * The open state of the select when initially rendered (uncontrolled)
+   */
+  isDefaultOpen?: boolean;
+  /**
+   * Animation configuration for select root
+   * - `"disable-all"`: Disable all animations including children
+   * - `false` or `"disabled"`: Disable only root animations
+   * - `true` or `undefined`: Use default animations
+   */
+  animation?: AnimationRootDisableAll;
+};
 
 /**
  * Props for the Select.TriggerBackground sub-component.
@@ -110,7 +115,7 @@ export interface SelectTriggerProps extends SelectPrimitivesTypes.TriggerProps {
    * The variant of the trigger
    * @default 'default'
    */
-  variant?: "default" | "unstyled";
+  variant?: 'default' | 'unstyled';
   /**
    * The trigger element content
    */
@@ -285,7 +290,8 @@ export type SelectContentPopoverAnimation = PopupPopoverContentAnimation;
 /**
  * Select Content props for 'popover' presentation
  */
-export interface SelectContentPopoverProps extends SelectPrimitivesTypes.PopoverContentProps {
+export interface SelectContentPopoverProps
+  extends SelectPrimitivesTypes.PopoverContentProps {
   /**
    * Additional CSS class for the content container
    */
@@ -306,7 +312,7 @@ export interface SelectContentPopoverProps extends SelectPrimitivesTypes.Popover
   /**
    * Presentation mode for the select
    */
-  presentation: "popover";
+  presentation: 'popover';
   /**
    * Animation configuration for content
    * - `false` or `"disabled"`: Disable all animations
@@ -323,7 +329,7 @@ export interface SelectContentBottomSheetProps extends BaseBottomSheetContentPro
   /**
    * Presentation mode for the select
    */
-  presentation: "bottom-sheet";
+  presentation: 'bottom-sheet';
 }
 
 /**
@@ -335,7 +341,8 @@ export type SelectContentAnimation = PopupDialogContentAnimation;
 /**
  * Select Content props for 'dialog' presentation
  */
-export interface SelectContentDialogProps extends SelectPrimitivesTypes.DialogContentProps {
+export interface SelectContentDialogProps
+  extends SelectPrimitivesTypes.DialogContentProps {
   /**
    * Additional CSS classes for the content container
    */
@@ -360,7 +367,7 @@ export interface SelectContentDialogProps extends SelectPrimitivesTypes.DialogCo
   /**
    * Presentation mode for the select
    */
-  presentation: "dialog";
+  presentation: 'dialog';
   /**
    * Animation configuration for content
    * - `false` or `"disabled"`: Disable all animations
@@ -379,7 +386,9 @@ export interface SelectContentDialogProps extends SelectPrimitivesTypes.DialogCo
  * Select Content component props
  */
 export type SelectContentProps =
-  SelectContentPopoverProps | SelectContentBottomSheetProps | SelectContentDialogProps;
+  | SelectContentPopoverProps
+  | SelectContentBottomSheetProps
+  | SelectContentDialogProps;
 
 /**
  * Select Close component props
@@ -424,7 +433,10 @@ export interface SelectItemRenderProps {
 /**
  * Select Item component props
  */
-export interface SelectItemProps extends Omit<SelectPrimitivesTypes.ItemProps, "children"> {
+export interface SelectItemProps extends Omit<
+  SelectPrimitivesTypes.ItemProps,
+  'children'
+> {
   /**
    * Additional CSS class for the item
    */
@@ -438,7 +450,7 @@ export interface SelectItemProps extends Omit<SelectPrimitivesTypes.ItemProps, "
 /**
  * Select Item Label component props
  */
-export interface SelectItemLabelProps extends Omit<TextProps, "children"> {
+export interface SelectItemLabelProps extends Omit<TextProps, 'children'> {
   /**
    * Additional CSS class for the item label
    */
@@ -474,7 +486,8 @@ export interface SelectItemIndicatorIconProps {
 /**
  * Select Item Indicator component props
  */
-export interface SelectItemIndicatorProps extends SelectPrimitivesTypes.ItemIndicatorProps {
+export interface SelectItemIndicatorProps
+  extends SelectPrimitivesTypes.ItemIndicatorProps {
   /**
    * Additional CSS class for the item indicator
    */

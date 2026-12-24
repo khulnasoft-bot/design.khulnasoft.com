@@ -1,6 +1,6 @@
-import type {DateValue} from "@internationalized/date";
+import type { DateValue } from '@internationalized/date';
 
-import {isSameDay, startOfWeek, startOfYear} from "@internationalized/date";
+import { isSameDay, startOfWeek, startOfYear } from '@internationalized/date';
 
 /**
  * Returns the year offset between the Gregorian calendar and the given
@@ -8,26 +8,26 @@ import {isSameDay, startOfWeek, startOfYear} from "@internationalized/date";
  */
 export function getGregorianYearOffset(identifier: string): number {
   switch (identifier) {
-    case "buddhist":
+    case 'buddhist':
       return 543;
-    case "ethiopic":
-    case "ethioaa":
+    case 'ethiopic':
+    case 'ethioaa':
       return -8;
-    case "coptic":
+    case 'coptic':
       return -284;
-    case "hebrew":
+    case 'hebrew':
       return 3760;
-    case "indian":
+    case 'indian':
       return -78;
-    case "islamic-civil":
-    case "islamic-tbla":
-    case "islamic-umalqura":
+    case 'islamic-civil':
+    case 'islamic-tbla':
+    case 'islamic-umalqura':
       return -579;
-    case "persian":
+    case 'persian':
       return -600;
-    case "roc":
-    case "japanese":
-    case "gregory":
+    case 'roc':
+    case 'japanese':
+    case 'gregory':
     default:
       return 0;
   }
@@ -38,7 +38,10 @@ export function getGregorianYearOffset(identifier: string): number {
  * non-Gregorian calendars (e.g. Japanese, Hebrew) produce correct year
  * boundaries.  Ported from KhulnasoftUI v2.
  */
-export function getYearRange(start?: DateValue | null, end?: DateValue | null): DateValue[] {
+export function getYearRange(
+  start?: DateValue | null,
+  end?: DateValue | null,
+): DateValue[] {
   const years: DateValue[] = [];
 
   if (!start || !end) return years;
@@ -47,31 +50,34 @@ export function getYearRange(start?: DateValue | null, end?: DateValue | null): 
 
   while (current.compare(end) <= 0) {
     years.push(current);
-    current = startOfYear(current.add({years: 1}));
+    current = startOfYear(current.add({ years: 1 }));
   }
 
   return years;
 }
 
-type DayOfWeek = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
+type DayOfWeek = 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 
-type WeekdayStyle = "narrow" | "short" | "long";
+type WeekdayStyle = 'narrow' | 'short' | 'long';
 
 export function getDayViewWeekDayLabels(
   start: DateValue,
   locale: string,
   firstDayOfWeek: DayOfWeek | undefined,
-  weekdayStyle: WeekdayStyle = "short",
-  timeZone = "UTC",
+  weekdayStyle: WeekdayStyle = 'short',
+  timeZone = 'UTC',
 ): string[] {
-  const formatter = new Intl.DateTimeFormat(locale, {weekday: weekdayStyle, timeZone});
+  const formatter = new Intl.DateTimeFormat(locale, {
+    weekday: weekdayStyle,
+    timeZone,
+  });
   const weekStart = startOfWeek(start, locale, firstDayOfWeek);
   const labels: string[] = [];
   let date = weekStart;
 
   for (let index = 0; index < 7; index++) {
     labels.push(formatter.format(date.toDate(timeZone)));
-    const next = date.add({days: 1});
+    const next = date.add({ days: 1 });
 
     if (isSameDay(date, next)) {
       break;
@@ -81,20 +87,23 @@ export function getDayViewWeekDayLabels(
   }
 
   while (labels.length < 7) {
-    labels.push("");
+    labels.push('');
   }
 
   return labels;
 }
 
-function buildDayViewWeekRow(rowStart: DateValue, end: DateValue): (DateValue | null)[] {
+function buildDayViewWeekRow(
+  rowStart: DateValue,
+  end: DateValue,
+): (DateValue | null)[] {
   const row: (DateValue | null)[] = [];
   let date = rowStart;
 
   for (let index = 0; index < 7; index++) {
     row.push(date.compare(end) > 0 ? null : date);
 
-    const next = date.add({days: 1});
+    const next = date.add({ days: 1 });
 
     if (isSameDay(date, next)) {
       while (row.length < 7) {
@@ -126,11 +135,11 @@ export function getDayViewGridRows(
 
   rows.push(buildDayViewWeekRow(rowStart, end));
 
-  rowStart = rowStart.add({weeks: 1});
+  rowStart = rowStart.add({ weeks: 1 });
 
   while (rowStart.compare(end) <= 0) {
     rows.push(buildDayViewWeekRow(rowStart, end));
-    const nextWeek = rowStart.add({weeks: 1});
+    const nextWeek = rowStart.add({ weeks: 1 });
 
     if (isSameDay(rowStart, nextWeek)) {
       break;

@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   DisclosureBody,
@@ -7,7 +7,7 @@ import {
   DisclosureIndicator,
   DisclosureRoot,
   DisclosureTrigger,
-} from "./disclosure";
+} from './disclosure';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -51,11 +51,11 @@ export type {
   DisclosureTriggerProps,
   DisclosureIndicatorProps,
   DisclosureBodyContentProps,
-} from "./disclosure";
+} from './disclosure';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {disclosureVariants} from "@khulnasoft/styles";
+export { disclosureVariants } from '@khulnasoft/styles';
 
-export type {DisclosureVariants} from "@khulnasoft/styles";
+export type { DisclosureVariants } from '@khulnasoft/styles';

@@ -1,5 +1,5 @@
-import {Label, ListBox, Select} from "@khulnasoft/react";
-import React from "react";
+import { Label, ListBox, Select } from '@khulnasoft/react';
+import React from 'react';
 
 export function SelectDemo() {
   return (

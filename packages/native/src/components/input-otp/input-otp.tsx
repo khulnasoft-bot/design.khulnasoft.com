@@ -1,17 +1,20 @@
-import {forwardRef, useMemo} from "react";
-import Animated from "react-native-reanimated";
-import {KhulnasoftText, ThemeBackground} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import * as InputOTPPrimitives from "../../primitives/input-otp";
+import { forwardRef, useMemo } from 'react';
+import Animated from 'react-native-reanimated';
+import {
+  KhulnasoftText,
+  ThemeBackground,
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import * as InputOTPPrimitives from '../../primitives/input-otp';
 import {
   useInputOTPRootAnimation,
   useInputOTPSlotCaretAnimation,
   useInputOTPSlotValueAnimation,
-} from "./input-otp.animation";
-import {DISPLAY_NAME} from "./input-otp.constants";
-import {inputOTPClassNames, inputOTPStyleSheet} from "./input-otp.styles";
+} from './input-otp.animation';
+import { DISPLAY_NAME } from './input-otp.constants';
+import { inputOTPClassNames, inputOTPStyleSheet } from './input-otp.styles';
 import type {
   InputOTPGroupProps,
   InputOTPGroupRef,
@@ -30,71 +33,87 @@ import type {
   InputOTPSlotRef,
   InputOTPSlotValueProps,
   InputOTPSlotValueRef,
-} from "./input-otp.types";
+} from './input-otp.types';
 
 const AnimatedText = Animated.createAnimatedComponent(KhulnasoftText);
 
-const [InputOTPSlotProvider, useInputOTPSlot] = createContext<InputOTPSlotContextValue>({
-  name: "InputOTPSlotContext",
-});
+const [InputOTPSlotProvider, useInputOTPSlot] =
+  createContext<InputOTPSlotContextValue>({
+    name: 'InputOTPSlotContext',
+  });
 
 const useInputOTP = InputOTPPrimitives.useInputOTPContext;
 
 const REGEXP_ONLY_CHARS = InputOTPPrimitives.REGEXP_ONLY_CHARS;
 const REGEXP_ONLY_DIGITS = InputOTPPrimitives.REGEXP_ONLY_DIGITS;
-const REGEXP_ONLY_DIGITS_AND_CHARS = InputOTPPrimitives.REGEXP_ONLY_DIGITS_AND_CHARS;
+const REGEXP_ONLY_DIGITS_AND_CHARS =
+  InputOTPPrimitives.REGEXP_ONLY_DIGITS_AND_CHARS;
 
 // --------------------------------------------------
 
-const InputOTPRoot = forwardRef<InputOTPRef, InputOTPRootProps>((props, ref) => {
-  const {className, animation, ...restProps} = props;
+const InputOTPRoot = forwardRef<InputOTPRef, InputOTPRootProps>(
+  (props, ref) => {
+    const { className, animation, ...restProps } = props;
 
-  const rootClassName = inputOTPClassNames.root({className});
+    const rootClassName = inputOTPClassNames.root({ className });
 
-  const {isAllAnimationsDisabled} = useInputOTPRootAnimation({
-    animation,
-  });
+    const { isAllAnimationsDisabled } = useInputOTPRootAnimation({
+      animation,
+    });
 
-  const animationSettingsContextValue = useMemo(
-    () => ({
-      isAllAnimationsDisabled,
-    }),
-    [isAllAnimationsDisabled],
-  );
+    const animationSettingsContextValue = useMemo(
+      () => ({
+        isAllAnimationsDisabled,
+      }),
+      [isAllAnimationsDisabled],
+    );
 
-  return (
-    <AnimationSettingsProvider value={animationSettingsContextValue}>
-      <InputOTPPrimitives.Root ref={ref} className={rootClassName} {...restProps} />
-    </AnimationSettingsProvider>
-  );
-});
+    return (
+      <AnimationSettingsProvider value={animationSettingsContextValue}>
+        <InputOTPPrimitives.Root
+          ref={ref}
+          className={rootClassName}
+          {...restProps}
+        />
+      </AnimationSettingsProvider>
+    );
+  },
+);
 
 // --------------------------------------------------
 
-const InputOTPGroup = forwardRef<InputOTPGroupRef, InputOTPGroupProps>((props, ref) => {
-  const {className, children, ...restProps} = props;
+const InputOTPGroup = forwardRef<InputOTPGroupRef, InputOTPGroupProps>(
+  (props, ref) => {
+    const { className, children, ...restProps } = props;
 
-  const {slots, maxLength, value, isFocused, isDisabled, isInvalid} = useInputOTP();
+    const { slots, maxLength, value, isFocused, isDisabled, isInvalid } =
+      useInputOTP();
 
-  const groupClassName = inputOTPClassNames.group({className});
+    const groupClassName = inputOTPClassNames.group({ className });
 
-  const renderProps: InputOTPGroupRenderProps = {
-    slots,
-    maxLength,
-    value,
-    isFocused,
-    isDisabled,
-    isInvalid,
-  };
+    const renderProps: InputOTPGroupRenderProps = {
+      slots,
+      maxLength,
+      value,
+      isFocused,
+      isDisabled,
+      isInvalid,
+    };
 
-  const content = typeof children === "function" ? children(renderProps) : children;
+    const content =
+      typeof children === 'function' ? children(renderProps) : children;
 
-  return (
-    <InputOTPPrimitives.Group ref={ref} className={groupClassName} {...restProps}>
-      {content}
-    </InputOTPPrimitives.Group>
-  );
-});
+    return (
+      <InputOTPPrimitives.Group
+        ref={ref}
+        className={groupClassName}
+        {...restProps}
+      >
+        {content}
+      </InputOTPPrimitives.Group>
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -106,7 +125,7 @@ const InputOTPGroup = forwardRef<InputOTPGroupRef, InputOTPGroupProps>((props, r
  * with the container's positioning and clipping applied.
  */
 const InputOTPSlotBackground = forwardRef<ViewRef, InputOTPSlotBackgroundProps>(
-  ({className, fallbackColor = "field", ...props}, ref) => {
+  ({ className, fallbackColor = 'field', ...props }, ref) => {
     const slotBackgroundClassName = inputOTPClassNames.slotBackground({
       className,
     });
@@ -124,71 +143,88 @@ const InputOTPSlotBackground = forwardRef<ViewRef, InputOTPSlotBackgroundProps>(
 
 // --------------------------------------------------
 
-const InputOTPSlot = forwardRef<InputOTPSlotRef, InputOTPSlotProps>((props, ref) => {
-  const {className, style, index, variant, background, children, ...restProps} = props;
+const InputOTPSlot = forwardRef<InputOTPSlotRef, InputOTPSlotProps>(
+  (props, ref) => {
+    const {
+      className,
+      style,
+      index,
+      variant,
+      background,
+      children,
+      ...restProps
+    } = props;
 
-  const {slots, isDisabled, isInvalid, variant: groupVariant} = useInputOTP();
+    const {
+      slots,
+      isDisabled,
+      isInvalid,
+      variant: groupVariant,
+    } = useInputOTP();
 
-  const slot = slots[index];
-  const isActive = slot?.isActive ?? false;
-  const isCaretVisible = slot?.isCaretVisible ?? false;
+    const slot = slots[index];
+    const isActive = slot?.isActive ?? false;
+    const isCaretVisible = slot?.isCaretVisible ?? false;
 
-  const finalVariant = variant ?? groupVariant ?? "primary";
+    const finalVariant = variant ?? groupVariant ?? 'primary';
 
-  const slotClassName = inputOTPClassNames.slot({
-    variant: finalVariant,
-    isActive,
-    isInvalid,
-    isDisabled,
-    className,
-  });
-
-  const slotContextValue = useMemo<InputOTPSlotContextValue>(
-    () => ({
-      slot,
-      isActive,
-      isCaretVisible,
+    const slotClassName = inputOTPClassNames.slot({
       variant: finalVariant,
-    }),
-    [slot, isActive, isCaretVisible, finalVariant],
-  );
+      isActive,
+      isInvalid,
+      isDisabled,
+      className,
+    });
 
-  /**
-   * Background layer rendered behind the slot content. `undefined` falls
-   * back to the theme-aware default — the fallback color follows the
-   * variant (primary → field token, secondary → default token); `null`
-   * removes it.
-   */
-  const backgroundElement =
-    background === undefined ? (
-      <InputOTPSlotBackground fallbackColor={finalVariant === "secondary" ? "default" : "field"} />
-    ) : (
-      background
+    const slotContextValue = useMemo<InputOTPSlotContextValue>(
+      () => ({
+        slot,
+        isActive,
+        isCaretVisible,
+        variant: finalVariant,
+      }),
+      [slot, isActive, isCaretVisible, finalVariant],
     );
 
-  return (
-    <InputOTPSlotProvider value={slotContextValue}>
-      <InputOTPPrimitives.Slot
-        ref={ref}
-        index={index}
-        className={slotClassName}
-        style={[inputOTPStyleSheet.slotRoot, style]}
-        {...restProps}
-      >
-        {backgroundElement}
-        {children !== undefined ? (
-          children
-        ) : (
-          <>
-            <InputOTPSlotPlaceholder />
-            <InputOTPSlotValue />
-            <InputOTPSlotCaret />
-          </>
-        )}
-      </InputOTPPrimitives.Slot>
-    </InputOTPSlotProvider>
-  );
-});
+    /**
+     * Background layer rendered behind the slot content. `undefined` falls
+     * back to the theme-aware default — the fallback color follows the
+     * variant (primary → field token, secondary → default token); `null`
+     * removes it.
+     */
+    const backgroundElement =
+      background === undefined ? (
+        <InputOTPSlotBackground
+          fallbackColor={finalVariant === 'secondary' ? 'default' : 'field'}
+        />
+      ) : (
+        background
+      );
+
+    return (
+      <InputOTPSlotProvider value={slotContextValue}>
+        <InputOTPPrimitives.Slot
+          ref={ref}
+          index={index}
+          className={slotClassName}
+          style={[inputOTPStyleSheet.slotRoot, style]}
+          {...restProps}
+        >
+          {backgroundElement}
+          {children !== undefined ? (
+            children
+          ) : (
+            <>
+              <InputOTPSlotPlaceholder />
+              <InputOTPSlotValue />
+              <InputOTPSlotCaret />
+            </>
+          )}
+        </InputOTPPrimitives.Slot>
+      </InputOTPSlotProvider>
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -200,18 +236,20 @@ const InputOTPSlotPlaceholder = forwardRef<
   InputOTPSlotPlaceholderRef,
   InputOTPSlotPlaceholderProps
 >((props, ref) => {
-  const {className, style, children, ...restProps} = props;
+  const { className, style, children, ...restProps } = props;
 
-  const {slot, isActive} = useInputOTPSlot();
-  const {placeholderTextColor, placeholderTextClassName} = useInputOTP();
+  const { slot, isActive } = useInputOTPSlot();
+  const { placeholderTextColor, placeholderTextClassName } = useInputOTP();
 
-  const displayChar = children ?? slot?.placeholderChar ?? "";
+  const displayChar = children ?? slot?.placeholderChar ?? '';
 
   if (slot?.char || isActive || !displayChar) {
     return null;
   }
 
-  const slotPlaceholderTextStyle = placeholderTextColor ? {color: placeholderTextColor} : undefined;
+  const slotPlaceholderTextStyle = placeholderTextColor
+    ? { color: placeholderTextColor }
+    : undefined;
 
   const slotPlaceholderTextClassName = placeholderTextClassName
     ? placeholderTextClassName
@@ -239,14 +277,17 @@ const InputOTPSlotPlaceholder = forwardRef<
  * Component that displays the actual character value for an InputOTP slot
  * Used when the slot has a value and should display it with animations
  */
-const InputOTPSlotValue = forwardRef<InputOTPSlotValueRef, InputOTPSlotValueProps>((props, ref) => {
-  const {className, children, animation, ...restProps} = props;
+const InputOTPSlotValue = forwardRef<
+  InputOTPSlotValueRef,
+  InputOTPSlotValueProps
+>((props, ref) => {
+  const { className, children, animation, ...restProps } = props;
 
-  const {slot} = useInputOTPSlot();
+  const { slot } = useInputOTPSlot();
 
-  const displayChar = children ?? slot?.char ?? "";
+  const displayChar = children ?? slot?.char ?? '';
 
-  const {wrapperEntering, wrapperExiting, textEntering, textExiting} =
+  const { wrapperEntering, wrapperExiting, textEntering, textExiting } =
     useInputOTPSlotValueAnimation({
       animation,
     });
@@ -277,24 +318,29 @@ const InputOTPSlotValue = forwardRef<InputOTPSlotValueRef, InputOTPSlotValueProp
 
 // --------------------------------------------------
 
-const InputOTPSlotCaret = forwardRef<InputOTPSlotCaretRef, InputOTPSlotCaretProps>((props, ref) => {
+const InputOTPSlotCaret = forwardRef<
+  InputOTPSlotCaretRef,
+  InputOTPSlotCaretProps
+>((props, ref) => {
   const {
     className,
     animation,
     isAnimatedStyleActive = true,
-    pointerEvents = "none",
+    pointerEvents = 'none',
     style,
     ...restProps
   } = props;
-  const {isCaretVisible} = useInputOTPSlot();
+  const { isCaretVisible } = useInputOTPSlot();
 
-  const {rContainerStyle} = useInputOTPSlotCaretAnimation({
+  const { rContainerStyle } = useInputOTPSlotCaretAnimation({
     animation,
   });
 
-  const slotCaretClassName = inputOTPClassNames.slotCaret({className});
+  const slotCaretClassName = inputOTPClassNames.slotCaret({ className });
 
-  const containerStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+  const containerStyle = isAnimatedStyleActive
+    ? [rContainerStyle, style]
+    : style;
 
   if (!isCaretVisible) return null;
 
@@ -311,12 +357,21 @@ const InputOTPSlotCaret = forwardRef<InputOTPSlotCaretRef, InputOTPSlotCaretProp
 
 // --------------------------------------------------
 
-const InputOTPSeparator = forwardRef<InputOTPSeparatorRef, InputOTPSeparatorProps>((props, ref) => {
-  const {className, ...restProps} = props;
+const InputOTPSeparator = forwardRef<
+  InputOTPSeparatorRef,
+  InputOTPSeparatorProps
+>((props, ref) => {
+  const { className, ...restProps } = props;
 
-  const separatorClassName = inputOTPClassNames.separator({className});
+  const separatorClassName = inputOTPClassNames.separator({ className });
 
-  return <InputOTPPrimitives.Separator ref={ref} className={separatorClassName} {...restProps} />;
+  return (
+    <InputOTPPrimitives.Separator
+      ref={ref}
+      className={separatorClassName}
+      {...restProps}
+    />
+  );
 });
 
 // --------------------------------------------------

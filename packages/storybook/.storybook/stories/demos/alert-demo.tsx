@@ -1,5 +1,5 @@
-import {Alert, Button} from "@khulnasoft/react";
-import React from "react";
+import { Alert, Button } from '@khulnasoft/react';
+import React from 'react';
 
 export function AlertDemo() {
   return (

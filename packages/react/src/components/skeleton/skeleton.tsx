@@ -1,49 +1,57 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SkeletonVariants} from "@khulnasoft/styles";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SkeletonVariants } from '@khulnasoft/styles';
 
-import {skeletonVariants} from "@khulnasoft/styles";
-import React from "react";
+import { skeletonVariants } from '@khulnasoft/styles';
+import React from 'react';
 
-import {useCSSVariable} from "../../hooks/use-css-variable";
-import {dom} from "../../utils/dom";
+import { useCSSVariable } from '../../hooks/use-css-variable';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Skeleton Root
  * -----------------------------------------------------------------------------------------------*/
 interface SkeletonRootProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   className?: string;
   /** Animation type. */
-  animationType?: SkeletonVariants["animationType"];
+  animationType?: SkeletonVariants['animationType'];
 }
 
-const SkeletonRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const SkeletonRoot = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   animationType,
   className,
   ...props
-}: SkeletonRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SkeletonRootProps<E>>) => {
+}: SkeletonRootProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof SkeletonRootProps<E>>) => {
   // Use the new hook to get CSS variable value with SSR support
-  const resolvedAnimationType = useCSSVariable("--skeleton-animation", animationType);
+  const resolvedAnimationType = useCSSVariable(
+    '--skeleton-animation',
+    animationType,
+  );
   const slots = React.useMemo(
     () =>
       skeletonVariants({
-        animationType: resolvedAnimationType as SkeletonVariants["animationType"],
+        animationType:
+          resolvedAnimationType as SkeletonVariants['animationType'],
       }),
     [resolvedAnimationType],
   );
-  const resolvedClassName = React.useMemo(() => slots.base({className}), [className, slots]);
+  const resolvedClassName = React.useMemo(
+    () => slots.base({ className }),
+    [className, slots],
+  );
 
   return <dom.div className={resolvedClassName} {...(props as any)} />;
 };
 
-SkeletonRoot.displayName = "KhulnasoftUI.Skeleton";
+SkeletonRoot.displayName = 'KhulnasoftUI.Skeleton';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {SkeletonRoot};
+export { SkeletonRoot };
 
-export type {SkeletonRootProps};
+export type { SkeletonRootProps };

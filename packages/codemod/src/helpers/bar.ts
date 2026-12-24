@@ -1,5 +1,5 @@
 import c from 'chalk';
-import {MultiBar, Presets, SingleBar} from 'cli-progress';
+import { MultiBar, Presets, SingleBar } from 'cli-progress';
 
 export function createSingleProgressBar() {
   return new SingleBar(
@@ -8,9 +8,9 @@ export function createSingleProgressBar() {
       clearOnComplete: true,
       format: `${c.green('{head}')} ${c.green('{bar}')} | {percentage}% || {value}/{total} || time: {duration}s | ${c.gray('{name}')}`,
       hideCursor: true,
-      linewrap: false
+      linewrap: false,
     },
-    Presets.shades_classic
+    Presets.shades_classic,
   );
 }
 
@@ -21,8 +21,8 @@ export function createMultiProgressBar() {
       clearOnComplete: true,
       format: `${c.green('{head}')} ${c.green('{bar}')} | {percentage}% || {value}/{total} || time: {duration}s | ${c.gray('{name}')}`,
       hideCursor: true,
-      linewrap: false
+      linewrap: false,
     },
-    Presets.shades_classic
+    Presets.shades_classic,
   );
 }

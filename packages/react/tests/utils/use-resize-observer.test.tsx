@@ -1,7 +1,7 @@
-import {act, render} from "@khulnasoft/testing/helpers";
-import {useRef} from "react";
+import { act, render } from '@khulnasoft/testing/helpers';
+import { useRef } from 'react';
 
-import {useResizeObserver} from "@/utils/use-resize-observer";
+import { useResizeObserver } from '@/utils/use-resize-observer';
 
 class FakeResizeObserver {
   static instances: FakeResizeObserver[] = [];
@@ -24,10 +24,10 @@ class FakeResizeObserver {
   }
 }
 
-const Box = ({onResize}: {onResize: () => void}) => {
+const Box = ({ onResize }: { onResize: () => void }) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useResizeObserver({onResize, ref});
+  useResizeObserver({ onResize, ref });
 
   return <div ref={ref} data-testid="box" />;
 };
@@ -38,21 +38,23 @@ const resize = () => {
   });
 };
 
-describe("useResizeObserver", () => {
+describe('useResizeObserver', () => {
   beforeEach(() => {
     FakeResizeObserver.instances = [];
-    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    vi.stubGlobal('ResizeObserver', FakeResizeObserver);
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it("calls onResize when the observed element resizes", () => {
+  it('calls onResize when the observed element resizes', () => {
     const onResize = vi.fn();
-    const {getByTestId} = render(<Box onResize={onResize} />);
+    const { getByTestId } = render(<Box onResize={onResize} />);
 
-    expect(FakeResizeObserver.instances[0]!.observed).toEqual([getByTestId("box")]);
+    expect(FakeResizeObserver.instances[0]!.observed).toEqual([
+      getByTestId('box'),
+    ]);
     expect(onResize).not.toHaveBeenCalled();
 
     resize();
@@ -60,10 +62,10 @@ describe("useResizeObserver", () => {
     expect(onResize).toHaveBeenCalledTimes(1);
   });
 
-  it("calls the latest onResize without observing again", () => {
+  it('calls the latest onResize without observing again', () => {
     const first = vi.fn();
     const second = vi.fn();
-    const {rerender} = render(<Box onResize={first} />);
+    const { rerender } = render(<Box onResize={first} />);
 
     rerender(<Box onResize={second} />);
     resize();
@@ -73,28 +75,28 @@ describe("useResizeObserver", () => {
     expect(second).toHaveBeenCalledTimes(1);
   });
 
-  it("supports disconnecting on unmount", () => {
-    const {unmount} = render(<Box onResize={vi.fn()} />);
+  it('supports disconnecting on unmount', () => {
+    const { unmount } = render(<Box onResize={vi.fn()} />);
 
     unmount();
 
     expect(FakeResizeObserver.instances[0]!.isDisconnected).toBe(true);
   });
 
-  it("supports the window resize event when ResizeObserver is unavailable", () => {
-    vi.stubGlobal("ResizeObserver", undefined);
+  it('supports the window resize event when ResizeObserver is unavailable', () => {
+    vi.stubGlobal('ResizeObserver', undefined);
 
     const onResize = vi.fn();
-    const {unmount} = render(<Box onResize={onResize} />);
+    const { unmount } = render(<Box onResize={onResize} />);
 
     act(() => {
-      window.dispatchEvent(new Event("resize"));
+      window.dispatchEvent(new Event('resize'));
     });
 
     expect(onResize).toHaveBeenCalledTimes(1);
 
     unmount();
-    window.dispatchEvent(new Event("resize"));
+    window.dispatchEvent(new Event('resize'));
 
     expect(onResize).toHaveBeenCalledTimes(1);
   });

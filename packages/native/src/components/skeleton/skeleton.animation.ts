@@ -1,5 +1,5 @@
-import {useEffect, useMemo} from "react";
-import type {SharedValue} from "react-native-reanimated";
+import { useEffect, useMemo } from 'react';
+import type { SharedValue } from 'react-native-reanimated';
 import {
   cancelAnimation,
   Easing,
@@ -10,19 +10,22 @@ import {
   useAnimatedStyle,
   withRepeat,
   withTiming,
-} from "react-native-reanimated";
-import {useUniwind} from "uniwind";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {colorKit} from "../../helpers/external/utils";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState, useIsRTL} from "../../helpers/internal/hooks";
+} from 'react-native-reanimated';
+import { useUniwind } from 'uniwind';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { colorKit } from '../../helpers/external/utils';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import {
+  useCombinedAnimationDisabledState,
+  useIsRTL,
+} from '../../helpers/internal/hooks';
 import {
   createContext,
   getAnimationState,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
   getRootAnimationState,
-} from "../../helpers/internal/utils";
+} from '../../helpers/internal/utils';
 import {
   DEFAULT_EASING,
   DEFAULT_PULSE_DURATION,
@@ -30,19 +33,19 @@ import {
   DEFAULT_PULSE_MIN_OPACITY,
   DEFAULT_SHIMMER_DURATION,
   DEFAULT_SPEED,
-} from "./skeleton.constants";
+} from './skeleton.constants';
 import type {
   SkeletonAnimation,
   SkeletonAnimationContextValue,
   SkeletonRootAnimation,
-} from "./skeleton.types";
+} from './skeleton.types';
 
 const [SkeletonAnimationProvider, useSkeletonAnimation] =
   createContext<SkeletonAnimationContextValue>({
-    name: "SkeletonAnimationContext",
+    name: 'SkeletonAnimationContext',
   });
 
-export {SkeletonAnimationProvider, useSkeletonAnimation};
+export { SkeletonAnimationProvider, useSkeletonAnimation };
 
 // --------------------------------------------------
 
@@ -57,26 +60,29 @@ export function useSkeletonRootAnimation(options: {
   variant: SkeletonAnimation;
   progress: SharedValue<number>;
 }) {
-  const {animation, isLoading, variant, progress} = options;
+  const { animation, isLoading, variant, progress } = options;
 
-  const {isAnimationDisabled: isAnimationDisabledFromRoot} = getRootAnimationState(animation);
-  const isAllAnimationsDisabledFromRoot = useCombinedAnimationDisabledState(animation);
-  const isAllAnimationsDisabled = isAllAnimationsDisabledFromRoot || isAnimationDisabledFromRoot;
+  const { isAnimationDisabled: isAnimationDisabledFromRoot } =
+    getRootAnimationState(animation);
+  const isAllAnimationsDisabledFromRoot =
+    useCombinedAnimationDisabledState(animation);
+  const isAllAnimationsDisabled =
+    isAllAnimationsDisabledFromRoot || isAnimationDisabledFromRoot;
 
   const enteringAnimation = useMemo(() => {
-    return typeof animation === "object" ? animation?.entering : undefined;
+    return typeof animation === 'object' ? animation?.entering : undefined;
   }, [animation]);
 
   const exitingAnimation = useMemo(() => {
-    return typeof animation === "object" ? animation?.exiting : undefined;
+    return typeof animation === 'object' ? animation?.exiting : undefined;
   }, [animation]);
 
   const shimmerAnimation = useMemo(() => {
-    return typeof animation === "object" ? animation?.shimmer : undefined;
+    return typeof animation === 'object' ? animation?.shimmer : undefined;
   }, [animation]);
 
   const pulseAnimation = useMemo(() => {
-    return typeof animation === "object" ? animation?.pulse : undefined;
+    return typeof animation === 'object' ? animation?.pulse : undefined;
   }, [animation]);
 
   const {
@@ -84,12 +90,16 @@ export function useSkeletonRootAnimation(options: {
     isAnimationDisabled: isEnteringAnimationDisabled,
   } = getAnimationState(enteringAnimation);
 
-  const {animationConfig: exitingAnimationConfig, isAnimationDisabled: isExitingAnimationDisabled} =
-    getAnimationState(exitingAnimation);
+  const {
+    animationConfig: exitingAnimationConfig,
+    isAnimationDisabled: isExitingAnimationDisabled,
+  } = getAnimationState(exitingAnimation);
 
-  const {animationConfig: shimmerAnimationConfig} = getAnimationState(shimmerAnimation);
+  const { animationConfig: shimmerAnimationConfig } =
+    getAnimationState(shimmerAnimation);
 
-  const {animationConfig: pulseAnimationConfig} = getAnimationState(pulseAnimation);
+  const { animationConfig: pulseAnimationConfig } =
+    getAnimationState(pulseAnimation);
 
   const isEnteringAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled: isEnteringAnimationDisabled,
@@ -103,13 +113,13 @@ export function useSkeletonRootAnimation(options: {
 
   const enteringValue = getAnimationValueProperty({
     animationValue: enteringAnimationConfig,
-    property: "value",
+    property: 'value',
     defaultValue: FadeIn,
   });
 
   const exitingValue = getAnimationValueProperty({
     animationValue: exitingAnimationConfig,
-    property: "value",
+    property: 'value',
     defaultValue: FadeOut,
   });
 
@@ -119,50 +129,54 @@ export function useSkeletonRootAnimation(options: {
    * Explicit `animation.entering` / `animation.exiting` still apply.
    */
   const hasExplicitEntering =
-    typeof animation === "object" && animation !== null && "entering" in animation;
+    typeof animation === 'object' &&
+    animation !== null &&
+    'entering' in animation;
   const hasExplicitExiting =
-    typeof animation === "object" && animation !== null && "exiting" in animation;
-  const skipDefaultEntering = variant === "none" && !hasExplicitEntering;
-  const skipDefaultExiting = variant === "none" && !hasExplicitExiting;
+    typeof animation === 'object' &&
+    animation !== null &&
+    'exiting' in animation;
+  const skipDefaultEntering = variant === 'none' && !hasExplicitEntering;
+  const skipDefaultExiting = variant === 'none' && !hasExplicitExiting;
 
   // Extract shimmer animation configuration for progress animation
   const shimmerDuration = getAnimationValueProperty({
     animationValue: shimmerAnimationConfig,
-    property: "duration",
+    property: 'duration',
     defaultValue: DEFAULT_SHIMMER_DURATION,
   });
 
   const shimmerSpeed = getAnimationValueProperty({
     animationValue: shimmerAnimationConfig,
-    property: "speed",
+    property: 'speed',
     defaultValue: DEFAULT_SPEED,
   });
 
   const shimmerEasing = getAnimationValueProperty({
     animationValue: shimmerAnimationConfig,
-    property: "easing",
+    property: 'easing',
     defaultValue: DEFAULT_EASING,
   });
 
   // Extract pulse animation configuration for progress animation
   const pulseDuration = getAnimationValueProperty({
     animationValue: pulseAnimationConfig,
-    property: "duration",
+    property: 'duration',
     defaultValue: DEFAULT_PULSE_DURATION,
   });
 
   const pulseEasing = getAnimationValueProperty({
     animationValue: pulseAnimationConfig,
-    property: "easing",
+    property: 'easing',
     defaultValue: Easing.inOut(Easing.ease),
   });
 
   // Handle progress animation
   useEffect(() => {
-    if (isLoading && variant !== "none" && !isAllAnimationsDisabled) {
+    if (isLoading && variant !== 'none' && !isAllAnimationsDisabled) {
       progress.set(0);
 
-      if (variant === "shimmer") {
+      if (variant === 'shimmer') {
         progress.value = withRepeat(
           withTiming(1, {
             duration: shimmerDuration / shimmerSpeed,
@@ -173,7 +187,7 @@ export function useSkeletonRootAnimation(options: {
           undefined,
           ReduceMotion.System,
         );
-      } else if (variant === "pulse") {
+      } else if (variant === 'pulse') {
         progress.value = withRepeat(
           withTiming(1, {
             duration: pulseDuration,
@@ -207,8 +221,14 @@ export function useSkeletonRootAnimation(options: {
 
   return {
     isAllAnimationsDisabled,
-    entering: isEnteringAnimationDisabledValue || skipDefaultEntering ? undefined : enteringValue,
-    exiting: isExitingAnimationDisabledValue || skipDefaultExiting ? undefined : exitingValue,
+    entering:
+      isEnteringAnimationDisabledValue || skipDefaultEntering
+        ? undefined
+        : enteringValue,
+    exiting:
+      isExitingAnimationDisabledValue || skipDefaultExiting
+        ? undefined
+        : exitingValue,
   };
 }
 
@@ -221,22 +241,24 @@ export function useSkeletonRootAnimation(options: {
 export function useSkeletonShimmerAnimation(options: {
   animation: SkeletonRootAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
-  const {componentWidth, offset, progress, screenWidth} = useSkeletonAnimation();
+  const { componentWidth, offset, progress, screenWidth } =
+    useSkeletonAnimation();
 
   const isRTL = useIsRTL();
 
-  const {theme} = useUniwind();
-  const themeColorBackground = useThemeColor("background");
+  const { theme } = useUniwind();
+  const themeColorBackground = useThemeColor('background');
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
   const shimmerAnimation = useMemo(() => {
-    return typeof animation === "object" ? animation?.shimmer : undefined;
+    return typeof animation === 'object' ? animation?.shimmer : undefined;
   }, [animation]);
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(shimmerAnimation);
+  const { animationConfig, isAnimationDisabled } =
+    getAnimationState(shimmerAnimation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -245,22 +267,33 @@ export function useSkeletonShimmerAnimation(options: {
 
   // Calculate default highlight color based on theme
   const defaultHighlightColor = useMemo(() => {
-    return theme === "dark"
-      ? colorKit.setAlpha(colorKit.increaseBrightness(themeColorBackground, 10).hex(), 0.1).hex()
-      : colorKit.setAlpha(colorKit.decreaseBrightness(themeColorBackground, 10).hex(), 0.75).hex();
+    return theme === 'dark'
+      ? colorKit
+          .setAlpha(
+            colorKit.increaseBrightness(themeColorBackground, 10).hex(),
+            0.1,
+          )
+          .hex()
+      : colorKit
+          .setAlpha(
+            colorKit.decreaseBrightness(themeColorBackground, 10).hex(),
+            0.75,
+          )
+          .hex();
   }, [theme, themeColorBackground]);
 
-  const shimmerHighlightColor = animationConfig?.highlightColor ?? defaultHighlightColor;
+  const shimmerHighlightColor =
+    animationConfig?.highlightColor ?? defaultHighlightColor;
 
   const gradientColors = useMemo(
-    () => ["transparent", shimmerHighlightColor, "transparent"],
+    () => ['transparent', shimmerHighlightColor, 'transparent'],
     [shimmerHighlightColor],
   );
 
   const rContainerStyle = useAnimatedStyle(() => {
     if (isAnimationDisabledValue || componentWidth === 0) {
       return {
-        transform: [{translateX: 0}],
+        transform: [{ translateX: 0 }],
       };
     }
 
@@ -269,11 +302,13 @@ export function useSkeletonShimmerAnimation(options: {
     const translateX = interpolate(
       progress.get(),
       [0, 1],
-      isRTL ? [screenWidth, -(componentWidth + offset)] : [-(componentWidth + offset), screenWidth],
+      isRTL
+        ? [screenWidth, -(componentWidth + offset)]
+        : [-(componentWidth + offset), screenWidth],
     );
 
     return {
-      transform: [{translateX}],
+      transform: [{ translateX }],
     };
   });
 
@@ -289,18 +324,21 @@ export function useSkeletonShimmerAnimation(options: {
  * Animation hook for Skeleton pulse component
  * Handles pulse animation configuration and animated styles
  */
-export function useSkeletonPulseAnimation(options: {animation: SkeletonRootAnimation | undefined}) {
-  const {animation} = options;
+export function useSkeletonPulseAnimation(options: {
+  animation: SkeletonRootAnimation | undefined;
+}) {
+  const { animation } = options;
 
-  const {variant, progress} = useSkeletonAnimation();
+  const { variant, progress } = useSkeletonAnimation();
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
   const pulseAnimation = useMemo(() => {
-    return typeof animation === "object" ? animation?.pulse : undefined;
+    return typeof animation === 'object' ? animation?.pulse : undefined;
   }, [animation]);
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(pulseAnimation);
+  const { animationConfig, isAnimationDisabled } =
+    getAnimationState(pulseAnimation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -310,24 +348,28 @@ export function useSkeletonPulseAnimation(options: {animation: SkeletonRootAnima
   // Pulse animation configuration
   const pulseMinOpacity = getAnimationValueProperty({
     animationValue: animationConfig,
-    property: "minOpacity",
+    property: 'minOpacity',
     defaultValue: DEFAULT_PULSE_MIN_OPACITY,
   });
 
   const pulseMaxOpacity = getAnimationValueProperty({
     animationValue: animationConfig,
-    property: "maxOpacity",
+    property: 'maxOpacity',
     defaultValue: DEFAULT_PULSE_MAX_OPACITY,
   });
 
   const rContainerStyle = useAnimatedStyle(() => {
-    if (isAnimationDisabledValue || variant !== "pulse") {
+    if (isAnimationDisabledValue || variant !== 'pulse') {
       return {
         opacity: 1,
       };
     }
 
-    const opacity = interpolate(progress.get(), [0, 1], [pulseMinOpacity, pulseMaxOpacity]);
+    const opacity = interpolate(
+      progress.get(),
+      [0, 1],
+      [pulseMinOpacity, pulseMaxOpacity],
+    );
 
     return {
       opacity,

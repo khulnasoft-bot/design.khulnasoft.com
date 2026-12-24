@@ -1,5 +1,5 @@
-import type {ViewProps} from "react-native";
-import type {ThemeColor} from "../../helpers/external/hooks";
+import type { ViewProps } from 'react-native';
+import type { ThemeColor } from '../../helpers/external/hooks';
 
 /**
  * Props for the ThemeBackground component.

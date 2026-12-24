@@ -6,5 +6,5 @@ export const isDocumentScrollLocked = () => {
   const htmlOverflow = html.style.overflow || getComputedStyle(html).overflow;
   const bodyOverflow = body.style.overflow || getComputedStyle(body).overflow;
 
-  return htmlOverflow === "hidden" || bodyOverflow === "hidden";
+  return htmlOverflow === 'hidden' || bodyOverflow === 'hidden';
 };

@@ -1,5 +1,10 @@
-export {default as Select, useSelect, useSelectAnimation, useSelectItem} from "./select";
-export {selectClassNames} from "./select.styles";
+export {
+  default as Select,
+  useSelect,
+  useSelectAnimation,
+  useSelectItem,
+} from './select';
+export { selectClassNames } from './select.styles';
 export type {
   SelectAlign,
   SelectCloseProps,
@@ -22,4 +27,4 @@ export type {
   SelectTriggerProps,
   SelectTriggerRef,
   SelectValueProps,
-} from "./select.types";
+} from './select.types';

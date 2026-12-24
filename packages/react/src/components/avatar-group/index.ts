@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {AvatarGroupCount, AvatarGroupRoot} from "./avatar-group";
+import { AvatarGroupCount, AvatarGroupRoot } from './avatar-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,22 +19,22 @@ export type AvatarGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {AvatarGroupRoot, AvatarGroupCount};
+export { AvatarGroupRoot, AvatarGroupCount };
 
 export type {
   AvatarGroupRootProps,
   AvatarGroupRootProps as AvatarGroupProps,
   AvatarGroupCountProps,
-} from "./avatar-group";
+} from './avatar-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Context
  * -----------------------------------------------------------------------------------------------*/
-export {AvatarGroupContext, AVATAR_GROUP_CHILD} from "./avatar-group";
+export { AvatarGroupContext, AVATAR_GROUP_CHILD } from './avatar-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {avatarGroupVariants} from "@khulnasoft/styles";
+export { avatarGroupVariants } from '@khulnasoft/styles';
 
-export type {AvatarGroupVariants} from "@khulnasoft/styles";
+export type { AvatarGroupVariants } from '@khulnasoft/styles';

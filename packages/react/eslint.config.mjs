@@ -1,5 +1,5 @@
-import baseReactConfig from "@khulnasoft/standard/eslint/react.mjs";
-import {defineConfig} from "eslint/config";
+import baseReactConfig from '@khulnasoft/standard/eslint/react.mjs';
+import { defineConfig } from 'eslint/config';
 
 const config = defineConfig([
   ...baseReactConfig,
@@ -8,9 +8,9 @@ const config = defineConfig([
     // recognise as components, so every hook call inside a story trips the rule.
     // Scoped here rather than package-wide so real conditional-hook bugs in
     // src/ and tests/ are still caught.
-    files: ["**/*.stories.tsx"],
+    files: ['**/*.stories.tsx'],
     rules: {
-      "react-hooks/rules-of-hooks": "off",
+      'react-hooks/rules-of-hooks': 'off',
     },
   },
 ]);

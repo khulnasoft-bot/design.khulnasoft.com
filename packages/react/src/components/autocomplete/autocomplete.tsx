@@ -1,34 +1,43 @@
-"use client";
+'use client';
 
-import type {Booleanish} from "../../utils/assertion";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {AutocompleteVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode, RefObject} from "react";
+import type { Booleanish } from '../../utils/assertion';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { AutocompleteVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode, RefObject } from 'react';
 
-import {autocompleteVariants} from "@khulnasoft/styles";
-import React, {createContext, use, useCallback, useRef, useState} from "react";
-import {mergeRefs} from "react-aria/mergeRefs";
-import {useIsHidden} from "react-aria/private/collections/Hidden";
-import {Autocomplete as AutocompletePrimitive} from "react-aria-components/Autocomplete";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
-import {Group as GroupPrimitive} from "react-aria-components/Group";
-import {Popover as PopoverPrimitive} from "react-aria-components/Popover";
+import { autocompleteVariants } from '@khulnasoft/styles';
+import React, {
+  createContext,
+  use,
+  useCallback,
+  useRef,
+  useState,
+} from 'react';
+import { mergeRefs } from 'react-aria/mergeRefs';
+import { useIsHidden } from 'react-aria/private/collections/Hidden';
+import { Autocomplete as AutocompletePrimitive } from 'react-aria-components/Autocomplete';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
+import { Group as GroupPrimitive } from 'react-aria-components/Group';
+import { Popover as PopoverPrimitive } from 'react-aria-components/Popover';
 import {
   Select as SelectPrimitive,
   SelectStateContext,
   SelectValue as SelectValuePrimitive,
-} from "react-aria-components/Select";
+} from 'react-aria-components/Select';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {FieldSlotsGate} from "../../utils/field-slots-gate";
-import {useFrameDeferred} from "../../utils/use-frame-deferred";
-import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
-import {useResizeObserver} from "../../utils/use-resize-observer";
-import {CloseIcon, IconChevronDown} from "../icons";
-import {SurfaceContext} from "../surface";
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { FieldSlotsGate } from '../../utils/field-slots-gate';
+import { useFrameDeferred } from '../../utils/use-frame-deferred';
+import { usePopoverExitHold } from '../../utils/use-popover-exit-hold';
+import { useResizeObserver } from '../../utils/use-resize-observer';
+import { CloseIcon, IconChevronDown } from '../icons';
+import { SurfaceContext } from '../surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Context
@@ -42,22 +51,30 @@ type AutocompleteContext = {
 };
 
 const AutocompleteContext = createContext<AutocompleteContext>({
-  triggerRef: {current: null} as RefObject<HTMLElement | null>,
-  clearButtonRef: {current: null} as RefObject<HTMLButtonElement | null>,
+  triggerRef: { current: null } as RefObject<HTMLElement | null>,
+  clearButtonRef: { current: null } as RefObject<HTMLButtonElement | null>,
   isDisabled: false,
 });
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Root
  * -----------------------------------------------------------------------------------------------*/
-interface AutocompleteRootProps<T extends object, M extends "single" | "multiple" = "single">
-  extends ComponentPropsWithRef<typeof SelectPrimitive<T, M>>, AutocompleteVariants {
+interface AutocompleteRootProps<
+  T extends object,
+  M extends 'single' | 'multiple' = 'single',
+>
+  extends
+    ComponentPropsWithRef<typeof SelectPrimitive<T, M>>,
+    AutocompleteVariants {
   items?: Iterable<T, M>;
   // Handler that is called when the clear button is pressed.
   onClear?: () => void;
 }
 
-const AutocompleteRoot = <T extends object = object, M extends "single" | "multiple" = "single">({
+const AutocompleteRoot = <
+  T extends object = object,
+  M extends 'single' | 'multiple' = 'single',
+>({
   children,
   className,
   fullWidth,
@@ -67,14 +84,14 @@ const AutocompleteRoot = <T extends object = object, M extends "single" | "multi
   ...props
 }: AutocompleteRootProps<T, M>) => {
   const slots = React.useMemo(
-    () => autocompleteVariants({fullWidth, variant}),
+    () => autocompleteVariants({ fullWidth, variant }),
     [fullWidth, variant],
   );
   const triggerRef = useRef<HTMLElement | null>(null);
   const clearButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const context = React.useMemo<AutocompleteContext>(
-    () => ({slots, triggerRef, clearButtonRef, onClear, isDisabled}),
+    () => ({ slots, triggerRef, clearButtonRef, onClear, isDisabled }),
     [slots, onClear, isDisabled],
   );
 
@@ -94,12 +111,14 @@ const AutocompleteRoot = <T extends object = object, M extends "single" | "multi
   );
 };
 
-AutocompleteRoot.displayName = "KhulnasoftUI.Autocomplete";
+AutocompleteRoot.displayName = 'KhulnasoftUI.Autocomplete';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Trigger
  * -----------------------------------------------------------------------------------------------*/
-interface AutocompleteTriggerProps extends ComponentPropsWithRef<typeof GroupPrimitive> {}
+interface AutocompleteTriggerProps extends ComponentPropsWithRef<
+  typeof GroupPrimitive
+> {}
 
 const AutocompleteTrigger = ({
   children,
@@ -109,7 +128,12 @@ const AutocompleteTrigger = ({
   ref,
   ...props
 }: AutocompleteTriggerProps) => {
-  const {clearButtonRef, isDisabled: rootDisabled, slots, triggerRef} = use(AutocompleteContext);
+  const {
+    clearButtonRef,
+    isDisabled: rootDisabled,
+    slots,
+    triggerRef,
+  } = use(AutocompleteContext);
   const state = use(SelectStateContext);
   const isDisabled = isDisabledProp ?? rootDisabled ?? false;
   const isHidden = useIsHidden();
@@ -156,15 +180,21 @@ const AutocompleteTrigger = ({
   );
 };
 
-AutocompleteTrigger.displayName = "KhulnasoftUI.Autocomplete.Trigger";
+AutocompleteTrigger.displayName = 'KhulnasoftUI.Autocomplete.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Value
  * -----------------------------------------------------------------------------------------------*/
-interface AutocompleteValueProps extends ComponentPropsWithRef<typeof SelectValuePrimitive> {}
+interface AutocompleteValueProps extends ComponentPropsWithRef<
+  typeof SelectValuePrimitive
+> {}
 
-const AutocompleteValue = ({children, className, ...props}: AutocompleteValueProps) => {
-  const {slots} = use(AutocompleteContext);
+const AutocompleteValue = ({
+  children,
+  className,
+  ...props
+}: AutocompleteValueProps) => {
+  const { slots } = use(AutocompleteContext);
 
   return (
     <SelectValuePrimitive
@@ -177,25 +207,30 @@ const AutocompleteValue = ({children, className, ...props}: AutocompleteValuePro
   );
 };
 
-AutocompleteValue.displayName = "KhulnasoftUI.Autocomplete.Value";
+AutocompleteValue.displayName = 'KhulnasoftUI.Autocomplete.Value';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Indicator
  * -----------------------------------------------------------------------------------------------*/
 interface AutocompleteIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "svg",
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AutocompleteIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
+const AutocompleteIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
+>({
   children,
   className,
   ...props
 }: AutocompleteIndicatorProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof AutocompleteIndicatorProps<E>>) => {
-  const {slots} = use(AutocompleteContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof AutocompleteIndicatorProps<E>
+  >) => {
+  const { slots } = use(AutocompleteContext);
   const state = use(SelectStateContext);
   const isOpen = useFrameDeferred(state?.isOpen ?? false);
 
@@ -204,14 +239,14 @@ const AutocompleteIndicator = <E extends keyof React.JSX.IntrinsicElements = "sv
       React.cloneElement(
         children as React.ReactElement<{
           className?: string;
-          "data-slot"?: "autocomplete-indicator";
-          "data-open"?: Booleanish;
+          'data-slot'?: 'autocomplete-indicator';
+          'data-open'?: Booleanish;
         }>,
         {
           ...(props as any),
           className: composeSlotClassName(slots?.indicator, className),
-          "data-slot": "autocomplete-indicator",
-          "data-open": dataAttr(isOpen),
+          'data-slot': 'autocomplete-indicator',
+          'data-open': dataAttr(isOpen),
         },
       )
     ) : (
@@ -226,20 +261,23 @@ const AutocompleteIndicator = <E extends keyof React.JSX.IntrinsicElements = "sv
   // This is the Select's trigger button: it consumes the Select's ButtonContext, which supplies its
   // accessible name (value + label), `aria-haspopup`, `aria-expanded` and keyboard handling.
   return (
-    <ButtonPrimitive className={slots?.indicatorButton()} data-slot="autocomplete-indicator-button">
+    <ButtonPrimitive
+      className={slots?.indicatorButton()}
+      data-slot="autocomplete-indicator-button"
+    >
       {indicator}
     </ButtonPrimitive>
   );
 };
 
-AutocompleteIndicator.displayName = "KhulnasoftUI.Autocomplete.Indicator";
+AutocompleteIndicator.displayName = 'KhulnasoftUI.Autocomplete.Indicator';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Popover
  * -----------------------------------------------------------------------------------------------*/
 interface AutocompletePopoverProps extends Omit<
   ComponentPropsWithRef<typeof PopoverPrimitive>,
-  "children"
+  'children'
 > {
   children: React.ReactNode;
 }
@@ -250,27 +288,30 @@ const AutocompletePopover = ({
   defaultOpen,
   isExiting: isExitingProp,
   isOpen,
-  placement = "bottom",
+  placement = 'bottom',
   ref,
   style,
   ...props
 }: AutocompletePopoverProps) => {
-  const {slots, triggerRef} = use(AutocompleteContext);
-  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
+  const { slots, triggerRef } = use(AutocompleteContext);
+  const { isExiting, ref: overlayRef } = usePopoverExitHold(
+    { ...props, defaultOpen, isOpen },
+    { ref },
+  );
   const [triggerWidth, setTriggerWidth] = useState<string | null>(null);
 
   const onResize = useCallback(() => {
     if (triggerRef.current) {
-      setTriggerWidth(triggerRef.current.offsetWidth + "px");
+      setTriggerWidth(triggerRef.current.offsetWidth + 'px');
     }
   }, [triggerRef]);
 
-  useResizeObserver({ref: triggerRef, onResize});
+  useResizeObserver({ ref: triggerRef, onResize });
 
   return (
     <SurfaceContext
       value={{
-        variant: "default" as SurfaceVariants["variant"],
+        variant: 'default' as SurfaceVariants['variant'],
       }}
     >
       <PopoverPrimitive
@@ -285,8 +326,8 @@ const AutocompletePopover = ({
         triggerRef={triggerRef}
         style={
           {
-            "--trigger-width": triggerWidth,
-            ...(typeof style === "object" && style !== null ? style : {}),
+            '--trigger-width': triggerWidth,
+            ...(typeof style === 'object' && style !== null ? style : {}),
           } as React.CSSProperties
         }
       >
@@ -296,14 +337,19 @@ const AutocompletePopover = ({
   );
 };
 
-AutocompletePopover.displayName = "KhulnasoftUI.Autocomplete.Popover";
+AutocompletePopover.displayName = 'KhulnasoftUI.Autocomplete.Popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Filter
  * -----------------------------------------------------------------------------------------------*/
-interface AutocompleteFilterProps extends ComponentPropsWithRef<typeof AutocompletePrimitive> {}
+interface AutocompleteFilterProps extends ComponentPropsWithRef<
+  typeof AutocompletePrimitive
+> {}
 
-const AutocompleteFilter = ({children, ...props}: AutocompleteFilterProps) => {
+const AutocompleteFilter = ({
+  children,
+  ...props
+}: AutocompleteFilterProps) => {
   return (
     <AutocompletePrimitive data-slot="autocomplete-filter" {...props}>
       {children}
@@ -311,26 +357,32 @@ const AutocompleteFilter = ({children, ...props}: AutocompleteFilterProps) => {
   );
 };
 
-AutocompleteFilter.displayName = "KhulnasoftUI.Autocomplete.Filter";
+AutocompleteFilter.displayName = 'KhulnasoftUI.Autocomplete.Filter';
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Clear Button
  * -----------------------------------------------------------------------------------------------*/
 interface AutocompleteClearButtonProps<
-  E extends keyof React.JSX.IntrinsicElements = "button",
+  E extends keyof React.JSX.IntrinsicElements = 'button',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const AutocompleteClearButton = <E extends keyof React.JSX.IntrinsicElements = "button">({
+const AutocompleteClearButton = <
+  E extends keyof React.JSX.IntrinsicElements = 'button',
+>({
   className,
   onClick,
   ref,
   ...props
 }: AutocompleteClearButtonProps<E> &
-  Omit<React.JSX.IntrinsicElements[E], keyof AutocompleteClearButtonProps<E>>) => {
-  const {clearButtonRef, isDisabled, onClear, slots} = use(AutocompleteContext);
+  Omit<
+    React.JSX.IntrinsicElements[E],
+    keyof AutocompleteClearButtonProps<E>
+  >) => {
+  const { clearButtonRef, isDisabled, onClear, slots } =
+    use(AutocompleteContext);
   const state = use(SelectStateContext);
 
   const clearButtonRefCallback = React.useCallback(
@@ -359,7 +411,7 @@ const AutocompleteClearButton = <E extends keyof React.JSX.IntrinsicElements = "
       ref={mergedRef}
       aria-hidden={isEmpty || undefined}
       aria-label="Clear selection"
-      className={slots?.clearButton({className})}
+      className={slots?.clearButton({ className })}
       data-empty={dataAttr(isEmpty)}
       data-slot="autocomplete-clear-button"
       disabled={isDisabled ?? false}
@@ -373,7 +425,7 @@ const AutocompleteClearButton = <E extends keyof React.JSX.IntrinsicElements = "
   );
 };
 
-AutocompleteClearButton.displayName = "KhulnasoftUI.Autocomplete.ClearButton";
+AutocompleteClearButton.displayName = 'KhulnasoftUI.Autocomplete.ClearButton';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

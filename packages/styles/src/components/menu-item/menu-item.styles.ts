@@ -1,23 +1,23 @@
-import type {VariantProps} from "tailwind-variants";
+import type { VariantProps } from 'tailwind-variants';
 
-import {tv} from "tailwind-variants";
+import { tv } from 'tailwind-variants';
 
 export const menuItemVariants = tv({
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
   slots: {
-    indicator: "menu-item__indicator",
-    item: "menu-item",
-    submenuIndicator: "menu-item__indicator menu-item__indicator--submenu",
+    indicator: 'menu-item__indicator',
+    item: 'menu-item',
+    submenuIndicator: 'menu-item__indicator menu-item__indicator--submenu',
   },
   variants: {
     variant: {
       danger: {
-        item: "menu-item--danger",
+        item: 'menu-item--danger',
       },
       default: {
-        item: "menu-item--default",
+        item: 'menu-item--default',
       },
     },
   },

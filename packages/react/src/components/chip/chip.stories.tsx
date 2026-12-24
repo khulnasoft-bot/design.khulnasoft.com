@@ -1,40 +1,40 @@
-import type {ChipProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { ChipProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Separator} from "../separator";
+import { Separator } from '../separator';
 
-import {Chip} from "./index";
+import { Chip } from './index';
 
 export default {
   argTypes: {
     color: {
-      control: "select",
-      options: ["accent", "default", "success", "warning", "danger"],
+      control: 'select',
+      options: ['accent', 'default', 'success', 'warning', 'danger'],
     },
     variant: {
-      control: "select",
-      options: ["primary", "secondary", "tertiary", "soft"],
+      control: 'select',
+      options: ['primary', 'secondary', 'tertiary', 'soft'],
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
     //  TODO: Add sizes
   },
   component: Chip,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Data Display/Chip",
+  title: 'Components/Data Display/Chip',
 } as Meta<typeof Chip>;
 
 const defaultArgs: ChipProps = {
-  children: "Label",
-  color: "accent",
-  variant: "secondary",
+  children: 'Label',
+  color: 'accent',
+  variant: 'secondary',
 };
 
 const Template = (props: ChipProps) => (
@@ -68,7 +68,7 @@ const WithIconTemplate = (props: ChipProps) => (
 );
 
 const StatusesTemplate = (props: ChipProps) => {
-  const variants = ["primary", "secondary", "tertiary", "soft"] as const;
+  const variants = ['primary', 'secondary', 'tertiary', 'soft'] as const;
 
   return (
     <div className="flex flex-col gap-4">
@@ -97,16 +97,18 @@ const StatusesTemplate = (props: ChipProps) => {
 };
 
 const VariantsTemplate = (props: ChipProps) => {
-  const sizes = ["lg", "md", "sm"] as const;
-  const variants = ["primary", "secondary", "tertiary", "soft"] as const;
-  const colors = ["accent", "default", "success", "warning", "danger"] as const;
+  const sizes = ['lg', 'md', 'sm'] as const;
+  const variants = ['primary', 'secondary', 'tertiary', 'soft'] as const;
+  const colors = ['accent', 'default', 'success', 'warning', 'danger'] as const;
 
   return (
     <div className="flex flex-col gap-8">
       {sizes.map((size, index) => (
         <React.Fragment key={size}>
           <div className="flex flex-col gap-4">
-            <h3 className="text-sm font-semibold text-muted capitalize">{size}</h3>
+            <h3 className="text-sm font-semibold text-muted capitalize">
+              {size}
+            </h3>
             {/* Color labels header */}
             <div className="flex items-center gap-3">
               <div className="w-24 shrink-0" />
@@ -114,7 +116,7 @@ const VariantsTemplate = (props: ChipProps) => {
                 <div
                   key={color}
                   className="flex shrink-0 items-center justify-center"
-                  style={{width: "130px"}}
+                  style={{ width: '130px' }}
                 >
                   <span className="text-xs text-muted capitalize">{color}</span>
                 </div>
@@ -123,14 +125,21 @@ const VariantsTemplate = (props: ChipProps) => {
             <div className="flex flex-col gap-3">
               {variants.map((variant) => (
                 <div key={variant} className="flex items-center gap-3">
-                  <div className="w-24 shrink-0 text-sm text-muted capitalize">{variant}</div>
+                  <div className="w-24 shrink-0 text-sm text-muted capitalize">
+                    {variant}
+                  </div>
                   {colors.map((color) => (
                     <div
                       key={color}
                       className="flex shrink-0 items-center justify-center"
-                      style={{width: "130px"}}
+                      style={{ width: '130px' }}
                     >
-                      <Chip {...props} color={color} size={size} variant={variant}>
+                      <Chip
+                        {...props}
+                        color={color}
+                        size={size}
+                        variant={variant}
+                      >
                         <Icon icon="gravity-ui:circle-dashed" />
                         <Chip.Label>Label</Chip.Label>
                         <Icon icon="gravity-ui:circle-dashed" />

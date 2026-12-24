@@ -1,8 +1,9 @@
-import {createContext} from "../../helpers/internal/utils";
-import type {TextComponentContextValue} from "./types";
+import { createContext } from '../../helpers/internal/utils';
+import type { TextComponentContextValue } from './types';
 
-const [TextComponentProvider, useTextComponent] = createContext<TextComponentContextValue>({
-  name: "TextComponentContext",
-});
+const [TextComponentProvider, useTextComponent] =
+  createContext<TextComponentContextValue>({
+    name: 'TextComponentContext',
+  });
 
-export {TextComponentProvider, useTextComponent};
+export { TextComponentProvider, useTextComponent };

@@ -1,11 +1,11 @@
-import type {MenuItemRoot} from "../menu-item";
-import type {MenuSectionRoot} from "../menu-section";
-import type {ComponentProps} from "react";
+import type { MenuItemRoot } from '../menu-item';
+import type { MenuSectionRoot } from '../menu-section';
+import type { ComponentProps } from 'react';
 
-import {MenuItem, MenuItemIndicator} from "../menu-item";
-import {MenuSection} from "../menu-section";
+import { MenuItem, MenuItemIndicator } from '../menu-item';
+import { MenuSection } from '../menu-section';
 
-import {MenuRoot} from "./menu";
+import { MenuRoot } from './menu';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -27,13 +27,13 @@ export type Menu<T extends object = object> = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {MenuRoot};
+export { MenuRoot };
 
-export type {MenuRootProps, MenuRootProps as MenuProps} from "./menu";
+export type { MenuRootProps, MenuRootProps as MenuProps } from './menu';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {menuVariants} from "@khulnasoft/styles";
+export { menuVariants } from '@khulnasoft/styles';
 
-export type {MenuVariants} from "@khulnasoft/styles";
+export type { MenuVariants } from '@khulnasoft/styles';

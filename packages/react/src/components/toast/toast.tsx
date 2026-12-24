@@ -1,12 +1,20 @@
-"use client";
+'use client';
 
-import type {StatelyToastQueue, ToastContentValue} from "./toast-queue";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {ToastVariants} from "@khulnasoft/styles";
-import type {CSSProperties, ComponentPropsWithRef, ReactNode, Ref} from "react";
-import type {QueuedToast, ToastProps as ToastPrimitiveProps} from "react-aria-components/Toast";
+import type { StatelyToastQueue, ToastContentValue } from './toast-queue';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { ToastVariants } from '@khulnasoft/styles';
+import type {
+  CSSProperties,
+  ComponentPropsWithRef,
+  ReactNode,
+  Ref,
+} from 'react';
+import type {
+  QueuedToast,
+  ToastProps as ToastPrimitiveProps,
+} from 'react-aria-components/Toast';
 
-import {toastVariants} from "@khulnasoft/styles";
+import { toastVariants } from '@khulnasoft/styles';
 import React, {
   createContext,
   use,
@@ -17,27 +25,30 @@ import React, {
   useRef,
   useState,
   useSyncExternalStore,
-} from "react";
-import {mergeRefs} from "react-aria/mergeRefs";
-import {useFocusVisible} from "react-aria/useFocusVisible";
-import {composeRenderProps} from "react-aria-components/composeRenderProps";
-import {Text as TextPrimitive} from "react-aria-components/Text";
+} from 'react';
+import { mergeRefs } from 'react-aria/mergeRefs';
+import { useFocusVisible } from 'react-aria/useFocusVisible';
+import { composeRenderProps } from 'react-aria-components/composeRenderProps';
+import { Text as TextPrimitive } from 'react-aria-components/Text';
 import {
   UNSTABLE_ToastContent as ToastContentPrimitive,
   UNSTABLE_Toast as ToastPrimitive,
   UNSTABLE_ToastRegion as ToastRegionPrimitive,
   UNSTABLE_ToastStateContext as ToastStateContext,
-} from "react-aria-components/Toast";
+} from 'react-aria-components/Toast';
 
-import {useMeasuredHeight} from "../../hooks/use-measured-height";
-import {useSafeLayoutEffect} from "../../hooks/use-safe-layout-effect";
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {Button} from "../button";
-import {CloseButton} from "../close-button";
-import {DangerIcon, InfoIcon, SuccessIcon, WarningIcon} from "../icons";
-import {Spinner} from "../spinner";
+import { useMeasuredHeight } from '../../hooks/use-measured-height';
+import { useSafeLayoutEffect } from '../../hooks/use-safe-layout-effect';
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { Button } from '../button';
+import { CloseButton } from '../close-button';
+import { DangerIcon, InfoIcon, SuccessIcon, WarningIcon } from '../icons';
+import { Spinner } from '../spinner';
 
 import {
   DEFAULT_GAP,
@@ -45,15 +56,19 @@ import {
   DEFAULT_MAX_VISIBLE_TOAST,
   DEFAULT_SCALE_FACTOR,
   DEFAULT_TOAST_WIDTH,
-} from "./constants";
-import {ToastQueue, toast as defaultToastQueue, isExitAwareToastQueue} from "./toast-queue";
+} from './constants';
+import {
+  ToastQueue,
+  toast as defaultToastQueue,
+  isExitAwareToastQueue,
+} from './toast-queue';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Context
  * --------------------------------------------------------------------------------------------- */
 type ToastContext = {
   slots?: ReturnType<typeof toastVariants>;
-  placement?: ToastVariants["placement"];
+  placement?: ToastVariants['placement'];
   scaleFactor?: number;
   gap?: number;
   maxVisibleToasts?: number;
@@ -68,7 +83,7 @@ type ToastContext = {
 const ToastContext = createContext<ToastContext>({});
 
 // The KeyboardEvent boolean props a hotkey entry can name; anything else is an event.code.
-const MODIFIER_PROPS = ["altKey", "ctrlKey", "metaKey", "shiftKey"] as const;
+const MODIFIER_PROPS = ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const;
 
 const EMPTY_EXITING_KEYS: ReadonlySet<string> = new Set();
 const getEmptyExitingKeys = (): ReadonlySet<string> => EMPTY_EXITING_KEYS;
@@ -85,7 +100,9 @@ const moveFocusFromToast = (toastEl: HTMLElement, isKeyboardFocus: boolean) => {
 
   const isViable = (el: Element | null): el is HTMLElement =>
     el instanceof HTMLElement &&
-    el.matches('[data-slot="toast"]:not([data-exiting="true"]):not([data-hidden="true"])');
+    el.matches(
+      '[data-slot="toast"]:not([data-exiting="true"]):not([data-hidden="true"])',
+    );
 
   // Prefer nearest newer toast (previous siblings, DOM order is newest-first).
   let target: HTMLElement | null = null;
@@ -173,7 +190,8 @@ const Toast = <T extends object = ToastContentValue>({
   } = use(ToastContext);
 
   const finalPlacement = placement ?? contextPlacement;
-  const finalScaleFactor = scaleFactor ?? contextScaleFactor ?? DEFAULT_SCALE_FACTOR;
+  const finalScaleFactor =
+    scaleFactor ?? contextScaleFactor ?? DEFAULT_SCALE_FACTOR;
 
   const state = use(ToastStateContext)!;
   const visibleToasts = state.visibleToasts;
@@ -186,7 +204,9 @@ const Toast = <T extends object = ToastContentValue>({
       return visibleToasts;
     }
 
-    return visibleToasts.filter((t) => !exitingKeys.has(t.key) || t.key === toastKey);
+    return visibleToasts.filter(
+      (t) => !exitingKeys.has(t.key) || t.key === toastKey,
+    );
   }, [exitingKeys, toastKey, visibleToasts]);
 
   const fullIndex = visibleToasts.indexOf(toast);
@@ -195,8 +215,8 @@ const Toast = <T extends object = ToastContentValue>({
   const isHidden = !isExiting && index >= maxVisibleToasts;
   const toastRef = useRef<HTMLDivElement | null>(null);
   const mergedRef = useMemo(() => mergeRefs(toastRef, ref), [ref]);
-  const {height: toastHeight} = useMeasuredHeight(toastRef);
-  const {isFocusVisible} = useFocusVisible();
+  const { height: toastHeight } = useMeasuredHeight(toastRef);
+  const { isFocusVisible } = useFocusVisible();
   const [isEntering, setIsEntering] = useState(true);
 
   useEffect(() => {
@@ -216,7 +236,7 @@ const Toast = <T extends object = ToastContentValue>({
   // Layout effect so siblings have this height before the first paint;
   // a passive effect would shift the stack one frame later.
   useLayoutEffect(() => {
-    if (toastKey && typeof toastHeight === "number") {
+    if (toastKey && typeof toastHeight === 'number') {
       onToastHeightChange?.(toastKey, toastHeight);
     }
   }, [toastKey, toastHeight, onToastHeightChange]);
@@ -237,7 +257,8 @@ const Toast = <T extends object = ToastContentValue>({
       return;
     }
 
-    el.tabIndex = isFrontmost || (isExpanded && !isHidden && !isExiting) ? 0 : -1;
+    el.tabIndex =
+      isFrontmost || (isExpanded && !isHidden && !isExiting) ? 0 : -1;
 
     if (isHidden || isExiting) {
       // Browsers block aria-hidden around a focused element, so focus must move out first.
@@ -245,21 +266,21 @@ const Toast = <T extends object = ToastContentValue>({
         moveFocusFromToast(el, isFocusVisible);
       }
 
-      el.setAttribute("aria-hidden", "true");
+      el.setAttribute('aria-hidden', 'true');
 
       if (isExiting) {
         // Exiting is one-way: drop the dying controls from the tab order.
         // inert would also stop pointer events, which must keep hitting the ghost so the stack stays expanded under a resting cursor.
-        for (const control of el.querySelectorAll<HTMLElement>("button, a")) {
+        for (const control of el.querySelectorAll<HTMLElement>('button, a')) {
           control.tabIndex = -1;
         }
       } else {
         // Hidden toasts can become visible again; inert is reversible and they are pointer-events: none already.
-        el.setAttribute("inert", "");
+        el.setAttribute('inert', '');
       }
     } else {
-      el.removeAttribute("aria-hidden");
-      el.removeAttribute("inert");
+      el.removeAttribute('aria-hidden');
+      el.removeAttribute('inert');
     }
   }, [isFrontmost, isExpanded, isHidden, isExiting, isFocusVisible]);
 
@@ -267,7 +288,9 @@ const Toast = <T extends object = ToastContentValue>({
     const frontToastKey = layoutToasts[0]?.key;
 
     const frontHeight =
-      (frontToastKey ? heightsByKey?.[frontToastKey] : undefined) ?? toastHeight ?? 0;
+      (frontToastKey ? heightsByKey?.[frontToastKey] : undefined) ??
+      toastHeight ??
+      0;
 
     let heightsBefore = 0;
 
@@ -282,17 +305,17 @@ const Toast = <T extends object = ToastContentValue>({
     // transitions with no animation of their own. Consumers who set `wrapUpdate`
     // can supply a `viewTransitionName` through the `style` prop, which merges.
     return {
-      "--offset-collapsed": `${index * gap}px`,
-      "--offset-expanded": `${heightsBefore + index * gap}px`,
-      "--scale-collapsed": `${1 - index * finalScaleFactor}`,
+      '--offset-collapsed': `${index * gap}px`,
+      '--offset-expanded': `${heightsBefore + index * gap}px`,
+      '--scale-collapsed': `${1 - index * finalScaleFactor}`,
       zIndex: isExiting ? 0 : visibleToasts.length - fullIndex,
 
       // frontHeight always resolves to a number, so this is unconditional.
-      "--front-height": `${frontHeight}px`,
+      '--front-height': `${frontHeight}px`,
 
-      ...(typeof toastHeight === "number"
+      ...(typeof toastHeight === 'number'
         ? ({
-            "--toast-height": `${toastHeight}px`,
+            '--toast-height': `${toastHeight}px`,
           } as CSSProperties)
         : null),
     } as const;
@@ -321,7 +344,7 @@ const Toast = <T extends object = ToastContentValue>({
     <ToastPrimitive
       {...rest}
       ref={mergedRef}
-      className={useResolvedClassName(className, slots?.toast({variant}))}
+      className={useResolvedClassName(className, slots?.toast({ variant }))}
       data-entering={dataAttr(isEntering)}
       data-exiting={dataAttr(isExiting)}
       data-expanded={dataAttr(isExpanded)}
@@ -338,15 +361,17 @@ const Toast = <T extends object = ToastContentValue>({
   );
 };
 
-Toast.displayName = "KhulnasoftUI.Toast";
+Toast.displayName = 'KhulnasoftUI.Toast';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Content
  * --------------------------------------------------------------------------------------------- */
-interface ToastContentProps extends ComponentPropsWithRef<typeof ToastContentPrimitive> {}
+interface ToastContentProps extends ComponentPropsWithRef<
+  typeof ToastContentPrimitive
+> {}
 
-const ToastContent = ({children, className, ...rest}: ToastContentProps) => {
-  const {slots} = use(ToastContext);
+const ToastContent = ({ children, className, ...rest }: ToastContentProps) => {
+  const { slots } = use(ToastContext);
 
   return (
     <ToastContentPrimitive
@@ -359,29 +384,32 @@ const ToastContent = ({children, className, ...rest}: ToastContentProps) => {
   );
 };
 
-ToastContent.displayName = "KhulnasoftUI.Toast.Content";
+ToastContent.displayName = 'KhulnasoftUI.Toast.Content';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Indicator
  * --------------------------------------------------------------------------------------------- */
 interface ToastIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
-  variant?: ToastVariants["variant"];
+  variant?: ToastVariants['variant'];
 }
 
-const ToastIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ToastIndicator = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   variant,
   ...rest
-}: ToastIndicatorProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ToastIndicatorProps<E>>) => {
-  const {slots} = use(ToastContext);
+}: ToastIndicatorProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ToastIndicatorProps<E>>) => {
+  const { slots } = use(ToastContext);
 
   // The swap marker lets CSS animate content that replaces earlier content (a promise toast settling) without animating the first paint.
-  const childrenKind = React.isValidElement(children) ? children.type : (children ?? "default");
+  const childrenKind = React.isValidElement(children)
+    ? children.type
+    : (children ?? 'default');
   const previousKindRef = useRef(childrenKind);
   const [hasSwapped, setHasSwapped] = useState(false);
 
@@ -394,13 +422,13 @@ const ToastIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
 
   const getDefaultIcon = useCallback(() => {
     switch (variant) {
-      case "accent":
+      case 'accent':
         return <InfoIcon data-slot="toast-default-icon" />;
-      case "success":
+      case 'success':
         return <SuccessIcon data-slot="toast-default-icon" />;
-      case "warning":
+      case 'warning':
         return <WarningIcon data-slot="toast-default-icon" />;
-      case "danger":
+      case 'danger':
         return <DangerIcon data-slot="toast-default-icon" />;
       default:
         return <InfoIcon data-slot="toast-default-icon" />;
@@ -419,15 +447,15 @@ const ToastIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ToastIndicator.displayName = "KhulnasoftUI.Toast.Indicator";
+ToastIndicator.displayName = 'KhulnasoftUI.Toast.Indicator';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Title
  * --------------------------------------------------------------------------------------------- */
 interface ToastTitleProps extends ComponentPropsWithRef<typeof TextPrimitive> {}
 
-const ToastTitle = ({children, className, ...rest}: ToastTitleProps) => {
-  const {slots} = use(ToastContext);
+const ToastTitle = ({ children, className, ...rest }: ToastTitleProps) => {
+  const { slots } = use(ToastContext);
 
   return (
     <TextPrimitive
@@ -441,15 +469,21 @@ const ToastTitle = ({children, className, ...rest}: ToastTitleProps) => {
   );
 };
 
-ToastTitle.displayName = "KhulnasoftUI.Toast.Title";
+ToastTitle.displayName = 'KhulnasoftUI.Toast.Title';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Description
  * --------------------------------------------------------------------------------------------- */
-interface ToastDescriptionProps extends ComponentPropsWithRef<typeof TextPrimitive> {}
+interface ToastDescriptionProps extends ComponentPropsWithRef<
+  typeof TextPrimitive
+> {}
 
-const ToastDescription = ({children, className, ...rest}: ToastDescriptionProps) => {
-  const {slots} = use(ToastContext);
+const ToastDescription = ({
+  children,
+  className,
+  ...rest
+}: ToastDescriptionProps) => {
+  const { slots } = use(ToastContext);
 
   return (
     <TextPrimitive
@@ -463,15 +497,17 @@ const ToastDescription = ({children, className, ...rest}: ToastDescriptionProps)
   );
 };
 
-ToastDescription.displayName = "KhulnasoftUI.Toast.Description";
+ToastDescription.displayName = 'KhulnasoftUI.Toast.Description';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Close Button
  * --------------------------------------------------------------------------------------------- */
-interface ToastCloseButtonProps extends ComponentPropsWithRef<typeof CloseButton> {}
+interface ToastCloseButtonProps extends ComponentPropsWithRef<
+  typeof CloseButton
+> {}
 
-const ToastCloseButton = ({className, ...rest}: ToastCloseButtonProps) => {
-  const {slots} = use(ToastContext);
+const ToastCloseButton = ({ className, ...rest }: ToastCloseButtonProps) => {
+  const { slots } = use(ToastContext);
 
   return (
     <CloseButton
@@ -483,15 +519,19 @@ const ToastCloseButton = ({className, ...rest}: ToastCloseButtonProps) => {
   );
 };
 
-ToastCloseButton.displayName = "KhulnasoftUI.Toast.CloseButton";
+ToastCloseButton.displayName = 'KhulnasoftUI.Toast.CloseButton';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Action Button
  * --------------------------------------------------------------------------------------------- */
 interface ToastActionButtonProps extends ComponentPropsWithRef<typeof Button> {}
 
-const ToastActionButton = ({children, className, ...rest}: ToastActionButtonProps) => {
-  const {slots} = use(ToastContext);
+const ToastActionButton = ({
+  children,
+  className,
+  ...rest
+}: ToastActionButtonProps) => {
+  const { slots } = use(ToastContext);
 
   return (
     <Button
@@ -504,21 +544,20 @@ const ToastActionButton = ({children, className, ...rest}: ToastActionButtonProp
   );
 };
 
-ToastActionButton.displayName = "KhulnasoftUI.Toast.ActionButton";
+ToastActionButton.displayName = 'KhulnasoftUI.Toast.ActionButton';
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Region
  * --------------------------------------------------------------------------------------------- */
-type ToastRegionPrimitiveProps<T extends object = ToastContentValue> = ComponentPropsWithRef<
-  typeof ToastRegionPrimitive<T>
->;
+type ToastRegionPrimitiveProps<T extends object = ToastContentValue> =
+  ComponentPropsWithRef<typeof ToastRegionPrimitive<T>>;
 
 interface ToastProviderProps<T extends object = ToastContentValue> extends Omit<
   ToastRegionPrimitiveProps<T>,
-  "queue" | "children"
+  'queue' | 'children'
 > {
   // Custom render function or element replacing the default toast layout.
-  children?: ToastRegionPrimitiveProps<T>["children"];
+  children?: ToastRegionPrimitiveProps<T>['children'];
   /**
    * The gap between toasts in pixels.
    * @default 12
@@ -549,7 +588,7 @@ interface ToastProviderProps<T extends object = ToastContentValue> extends Omit<
    * Placement of the toast region.
    * @default "bottom"
    */
-  placement?: ToastVariants["placement"];
+  placement?: ToastVariants['placement'];
   // Custom toast queue instance; defaults to the shared toastQueue.
   queue?: ToastQueue<T>;
   /**
@@ -566,7 +605,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
   hotkey = DEFAULT_HOTKEY,
   isExpanded: isExpandedProp = false,
   maxVisibleToasts,
-  placement = "bottom",
+  placement = 'bottom',
   queue: queueProp,
   ref: refProp,
   scaleFactor = DEFAULT_SCALE_FACTOR,
@@ -574,7 +613,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
   width = DEFAULT_TOAST_WIDTH,
   ...rest
 }: ToastProviderProps<T>) => {
-  const slots = useMemo(() => toastVariants({placement}), [placement]);
+  const slots = useMemo(() => toastVariants({ placement }), [placement]);
   const [toastHeights, setToastHeights] = useState<Record<string, number>>({});
 
   // Keeps the latest hotkey without re-registering the document listener.
@@ -623,10 +662,11 @@ const ToastProvider = <T extends object = ToastContentValue>({
   const handleRegionRef = useCallback(
     (node: HTMLElement | null) => {
       const forwardRegionRef = (value: HTMLElement | null) => {
-        if (typeof refProp === "function") {
+        if (typeof refProp === 'function') {
           (refProp as (instance: HTMLElement | null) => void)(value);
-        } else if (refProp && typeof refProp === "object") {
-          (refProp as React.MutableRefObject<HTMLElement | null>).current = value;
+        } else if (refProp && typeof refProp === 'object') {
+          (refProp as React.MutableRefObject<HTMLElement | null>).current =
+            value;
         }
       };
 
@@ -640,13 +680,16 @@ const ToastProvider = <T extends object = ToastContentValue>({
       // are unreliable when the focused toast is removed (no focusout fires),
       // so a tracked flag would go stale.
       const collapseIfOutside = () => {
-        if (!pointerWithinRef.current && !node.contains(document.activeElement)) {
+        if (
+          !pointerWithinRef.current &&
+          !node.contains(document.activeElement)
+        ) {
           setIsPointerOrFocusWithin(false);
         }
       };
 
       const handlePointerEnterOrMove = (event: PointerEvent) => {
-        if (event.pointerType === "touch") {
+        if (event.pointerType === 'touch') {
           return;
         }
 
@@ -655,7 +698,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
       };
 
       const handlePointerLeave = (event: PointerEvent) => {
-        if (event.pointerType === "touch") {
+        if (event.pointerType === 'touch') {
           return;
         }
 
@@ -668,7 +711,10 @@ const ToastProvider = <T extends object = ToastContentValue>({
       };
 
       const handleFocusOut = (event: FocusEvent) => {
-        if (event.relatedTarget instanceof Node && node.contains(event.relatedTarget)) {
+        if (
+          event.relatedTarget instanceof Node &&
+          node.contains(event.relatedTarget)
+        ) {
           return;
         }
 
@@ -679,7 +725,10 @@ const ToastProvider = <T extends object = ToastContentValue>({
       // toast is removed; the only later signal is a pointerover on an outside
       // target. Same fallback React Aria's useHover uses.
       const handleGlobalPointerOver = (event: PointerEvent) => {
-        if (event.pointerType === "touch" || node.contains(event.target as Node)) {
+        if (
+          event.pointerType === 'touch' ||
+          node.contains(event.target as Node)
+        ) {
           return;
         }
 
@@ -690,7 +739,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
       // Escape folds the expanded stack; focus is released so the live
       // focus check doesn't immediately re-expand it.
       const handleRegionKeyDown = (event: KeyboardEvent) => {
-        if (event.key !== "Escape") {
+        if (event.key !== 'Escape') {
           return;
         }
 
@@ -719,7 +768,8 @@ const ToastProvider = <T extends object = ToastContentValue>({
         );
         const hasExpectedCodes = hotkey.every(
           (key) =>
-            MODIFIER_PROPS.includes(key as (typeof MODIFIER_PROPS)[number]) || event.code === key,
+            MODIFIER_PROPS.includes(key as (typeof MODIFIER_PROPS)[number]) ||
+            event.code === key,
         );
 
         if (!hasExpectedModifiers || !hasExpectedCodes) {
@@ -732,26 +782,30 @@ const ToastProvider = <T extends object = ToastContentValue>({
         node.focus();
       };
 
-      node.addEventListener("pointerenter", handlePointerEnterOrMove);
+      node.addEventListener('pointerenter', handlePointerEnterOrMove);
       // pointermove re-expands when the stack shifts under a still cursor;
       // Safari/Firefox don't re-fire boundary events without movement.
-      node.addEventListener("pointermove", handlePointerEnterOrMove);
-      node.addEventListener("pointerleave", handlePointerLeave);
-      node.addEventListener("focusin", handleFocusIn);
-      node.addEventListener("focusout", handleFocusOut);
-      node.addEventListener("keydown", handleRegionKeyDown);
-      document.addEventListener("pointerover", handleGlobalPointerOver, true);
-      document.addEventListener("keydown", handleDocumentKeyDown);
+      node.addEventListener('pointermove', handlePointerEnterOrMove);
+      node.addEventListener('pointerleave', handlePointerLeave);
+      node.addEventListener('focusin', handleFocusIn);
+      node.addEventListener('focusout', handleFocusOut);
+      node.addEventListener('keydown', handleRegionKeyDown);
+      document.addEventListener('pointerover', handleGlobalPointerOver, true);
+      document.addEventListener('keydown', handleDocumentKeyDown);
 
       return () => {
-        node.removeEventListener("pointerenter", handlePointerEnterOrMove);
-        node.removeEventListener("pointermove", handlePointerEnterOrMove);
-        node.removeEventListener("pointerleave", handlePointerLeave);
-        node.removeEventListener("focusin", handleFocusIn);
-        node.removeEventListener("focusout", handleFocusOut);
-        node.removeEventListener("keydown", handleRegionKeyDown);
-        document.removeEventListener("pointerover", handleGlobalPointerOver, true);
-        document.removeEventListener("keydown", handleDocumentKeyDown);
+        node.removeEventListener('pointerenter', handlePointerEnterOrMove);
+        node.removeEventListener('pointermove', handlePointerEnterOrMove);
+        node.removeEventListener('pointerleave', handlePointerLeave);
+        node.removeEventListener('focusin', handleFocusIn);
+        node.removeEventListener('focusout', handleFocusOut);
+        node.removeEventListener('keydown', handleRegionKeyDown);
+        document.removeEventListener(
+          'pointerover',
+          handleGlobalPointerOver,
+          true,
+        );
+        document.removeEventListener('keydown', handleDocumentKeyDown);
 
         // The region unmounts when the queue empties — reset so the next
         // batch starts collapsed.
@@ -773,43 +827,46 @@ const ToastProvider = <T extends object = ToastContentValue>({
       return;
     }
 
-    exitAwareQueue.suspendTimers("interaction");
+    exitAwareQueue.suspendTimers('interaction');
 
     return () => {
-      exitAwareQueue.resumeTimers("interaction");
+      exitAwareQueue.resumeTimers('interaction');
     };
   }, [exitAwareQueue, isPointerOrFocusWithin]);
 
   // Pause timers while the page is hidden so toasts aren't missed in a
   // background tab.
   useEffect(() => {
-    if (typeof document === "undefined" || !exitAwareQueue) {
+    if (typeof document === 'undefined' || !exitAwareQueue) {
       return;
     }
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        exitAwareQueue.suspendTimers("visibility");
+        exitAwareQueue.suspendTimers('visibility');
       } else {
-        exitAwareQueue.resumeTimers("visibility");
+        exitAwareQueue.resumeTimers('visibility');
       }
     };
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      exitAwareQueue.resumeTimers("visibility");
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      exitAwareQueue.resumeTimers('visibility');
     };
   }, [exitAwareQueue]);
 
   // A single remaining toast never expands; exiting toasts don't count.
   const activeToastCount = visibleToastCount - exitingKeys.size;
-  const isExpanded = (isExpandedProp || isPointerOrFocusWithin) && activeToastCount > 1;
+  const isExpanded =
+    (isExpandedProp || isPointerOrFocusWithin) && activeToastCount > 1;
 
   const resolvedMaxVisibleToasts = useMemo(() => {
     const queueLimit =
-      queueProp && "maxVisibleToasts" in queueProp ? queueProp.maxVisibleToasts : undefined;
+      queueProp && 'maxVisibleToasts' in queueProp
+        ? queueProp.maxVisibleToasts
+        : undefined;
 
     return maxVisibleToasts ?? queueLimit ?? DEFAULT_MAX_VISIBLE_TOAST;
   }, [maxVisibleToasts, queueProp]);
@@ -833,7 +890,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
         return prev;
       }
 
-      const next = {...prev};
+      const next = { ...prev };
 
       delete next[key];
 
@@ -842,8 +899,8 @@ const ToastProvider = <T extends object = ToastContentValue>({
   }, []);
 
   const getDefaultChildren = useCallback(
-    (renderProps: {toast: QueuedToast<T>}) => {
-      const {actionProps, description, indicator, isLoading, title, variant} =
+    (renderProps: { toast: QueuedToast<T> }) => {
+      const { actionProps, description, indicator, isLoading, title, variant } =
         (renderProps.toast.content as ToastContentValue) ?? {};
 
       return (
@@ -862,10 +919,14 @@ const ToastProvider = <T extends object = ToastContentValue>({
           )}
           <ToastContent>
             {!!title && <ToastTitle>{title}</ToastTitle>}
-            {!!description && <ToastDescription>{description}</ToastDescription>}
+            {!!description && (
+              <ToastDescription>{description}</ToastDescription>
+            )}
           </ToastContent>
           {actionProps?.children ? (
-            <ToastActionButton {...actionProps}>{actionProps.children}</ToastActionButton>
+            <ToastActionButton {...actionProps}>
+              {actionProps.children}
+            </ToastActionButton>
           ) : null}
           <ToastCloseButton />
         </Toast>
@@ -905,10 +966,10 @@ const ToastProvider = <T extends object = ToastContentValue>({
     style,
     (userStyle) =>
       ({
-        "--gap": `${gap}px`,
-        "--placement": placement,
-        "--scale-factor": scaleFactor,
-        "--toast-width": typeof width === "number" ? `${width}px` : width,
+        '--gap': `${gap}px`,
+        '--placement': placement,
+        '--scale-factor': scaleFactor,
+        '--toast-width': typeof width === 'number' ? `${width}px` : width,
         ...userStyle,
       }) as CSSProperties,
   );
@@ -916,7 +977,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
   return (
     <ToastRegionPrimitive<T>
       {...rest}
-      ref={handleRegionRef as ToastRegionPrimitiveProps<T>["ref"]}
+      ref={handleRegionRef as ToastRegionPrimitiveProps<T>['ref']}
       className={useResolvedClassName(className, slots?.region())}
       data-expanded={dataAttr(isExpanded)}
       data-slot="toast-region"
@@ -932,9 +993,9 @@ const ToastProvider = <T extends object = ToastContentValue>({
 
         return (
           <ToastContext value={contextValue}>
-            {typeof children === "undefined"
+            {typeof children === 'undefined'
               ? getDefaultChildren(renderProps)
-              : typeof children === "function"
+              : typeof children === 'function'
                 ? children(renderPropsWithIsLoading)
                 : children}
           </ToastContext>
@@ -944,7 +1005,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
   );
 };
 
-ToastProvider.displayName = "KhulnasoftUI.Toast.Provider";
+ToastProvider.displayName = 'KhulnasoftUI.Toast.Provider';
 
 /* ------------------------------------------------------------------------------------------------
  * Exports

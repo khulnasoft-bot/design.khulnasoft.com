@@ -1,30 +1,33 @@
-"use client";
+'use client';
 
-import type {Booleanish} from "../../utils/assertion";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {SelectVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {KeyboardEvent as AriaKeyboardEvent} from "react-aria-components";
+import type { Booleanish } from '../../utils/assertion';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { SelectVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { KeyboardEvent as AriaKeyboardEvent } from 'react-aria-components';
 
-import {selectVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Button as ButtonPrimitive} from "react-aria-components/Button";
-import {Popover as PopoverPrimitive} from "react-aria-components/Popover";
+import { selectVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Button as ButtonPrimitive } from 'react-aria-components/Button';
+import { Popover as PopoverPrimitive } from 'react-aria-components/Popover';
 import {
   Select as SelectPrimitive,
   SelectStateContext,
   SelectValue as SelectValuePrimitive,
-} from "react-aria-components/Select";
+} from 'react-aria-components/Select';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {FieldSlotsGate} from "../../utils/field-slots-gate";
-import {useFrameDeferred} from "../../utils/use-frame-deferred";
-import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
-import {CloseIcon, IconChevronDown} from "../icons";
-import {SurfaceContext} from "../surface";
+import { dataAttr } from '../../utils/assertion';
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { FieldSlotsGate } from '../../utils/field-slots-gate';
+import { useFrameDeferred } from '../../utils/use-frame-deferred';
+import { usePopoverExitHold } from '../../utils/use-popover-exit-hold';
+import { CloseIcon, IconChevronDown } from '../icons';
+import { SurfaceContext } from '../surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Select Context
@@ -50,7 +53,7 @@ const SelectContext = createContext<SelectContext>({});
  * Exposes the trigger's resolved disabled state, which accounts for both the root's
  * `isDisabled` and a `Select.Trigger`-level override.
  */
-const SelectTriggerContext = createContext<{isDisabled?: boolean}>({});
+const SelectTriggerContext = createContext<{ isDisabled?: boolean }>({});
 
 const isSelectionEmpty = (state: SelectState) =>
   (state?.selectionManager.selectedKeys.size ?? 0) === 0;
@@ -63,14 +66,20 @@ const clearSelection = (state: SelectState, onClear?: () => void) => {
 /* -------------------------------------------------------------------------------------------------
  * Select Root
  * -----------------------------------------------------------------------------------------------*/
-interface SelectRootProps<T extends object, M extends "single" | "multiple" = "single">
+interface SelectRootProps<
+  T extends object,
+  M extends 'single' | 'multiple' = 'single',
+>
   extends ComponentPropsWithRef<typeof SelectPrimitive<T, M>>, SelectVariants {
   items?: Iterable<T, M>;
   /** Handler that is called when the selection is cleared. */
   onClear?: () => void;
 }
 
-const SelectRoot = <T extends object = object, M extends "single" | "multiple" = "single">({
+const SelectRoot = <
+  T extends object = object,
+  M extends 'single' | 'multiple' = 'single',
+>({
   children,
   className,
   fullWidth,
@@ -79,7 +88,10 @@ const SelectRoot = <T extends object = object, M extends "single" | "multiple" =
   variant,
   ...props
 }: SelectRootProps<T, M>) => {
-  const slots = React.useMemo(() => selectVariants({fullWidth, variant}), [fullWidth, variant]);
+  const slots = React.useMemo(
+    () => selectVariants({ fullWidth, variant }),
+    [fullWidth, variant],
+  );
   const clearButtonCount = React.useRef(0);
 
   // Counted rather than a boolean so unmounting one clear button cannot switch the
@@ -92,10 +104,13 @@ const SelectRoot = <T extends object = object, M extends "single" | "multiple" =
     };
   }, []);
 
-  const hasClearButton = React.useCallback(() => clearButtonCount.current > 0, []);
+  const hasClearButton = React.useCallback(
+    () => clearButtonCount.current > 0,
+    [],
+  );
 
   const context = React.useMemo<SelectContext>(
-    () => ({hasClearButton, isDisabled, onClear, registerClearButton, slots}),
+    () => ({ hasClearButton, isDisabled, onClear, registerClearButton, slots }),
     [hasClearButton, isDisabled, onClear, registerClearButton, slots],
   );
 
@@ -115,15 +130,22 @@ const SelectRoot = <T extends object = object, M extends "single" | "multiple" =
   );
 };
 
-SelectRoot.displayName = "KhulnasoftUI.Select";
+SelectRoot.displayName = 'KhulnasoftUI.Select';
 
 /* -------------------------------------------------------------------------------------------------
  * Select Trigger
  * -----------------------------------------------------------------------------------------------*/
-interface SelectTriggerProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {}
+interface SelectTriggerProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {}
 
-const SelectTrigger = ({children, className, onKeyDown, ...props}: SelectTriggerProps) => {
-  const {hasClearButton, onClear, slots} = use(SelectContext);
+const SelectTrigger = ({
+  children,
+  className,
+  onKeyDown,
+  ...props
+}: SelectTriggerProps) => {
+  const { hasClearButton, onClear, slots } = use(SelectContext);
   const state = use(SelectStateContext);
 
   // ARIA treats the children of a button as presentational, so Select.ClearButton can
@@ -132,7 +154,7 @@ const SelectTrigger = ({children, className, onKeyDown, ...props}: SelectTrigger
   const handleKeyDown = (e: AriaKeyboardEvent) => {
     onKeyDown?.(e);
 
-    const isClearKey = e.key === "Backspace" || e.key === "Delete";
+    const isClearKey = e.key === 'Backspace' || e.key === 'Delete';
     const canClear = Boolean(hasClearButton?.()) && !isSelectionEmpty(state);
 
     if (!isClearKey || !canClear || state?.isOpen) {
@@ -155,23 +177,25 @@ const SelectTrigger = ({children, className, onKeyDown, ...props}: SelectTrigger
       onKeyDown={handleKeyDown}
     >
       {(values) => (
-        <SelectTriggerContext value={{isDisabled: values.isDisabled}}>
-          {typeof children === "function" ? children(values) : children}
+        <SelectTriggerContext value={{ isDisabled: values.isDisabled }}>
+          {typeof children === 'function' ? children(values) : children}
         </SelectTriggerContext>
       )}
     </ButtonPrimitive>
   );
 };
 
-SelectTrigger.displayName = "KhulnasoftUI.Select.Trigger";
+SelectTrigger.displayName = 'KhulnasoftUI.Select.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Select Value
  * -----------------------------------------------------------------------------------------------*/
-interface SelectValueProps extends ComponentPropsWithRef<typeof SelectValuePrimitive> {}
+interface SelectValueProps extends ComponentPropsWithRef<
+  typeof SelectValuePrimitive
+> {}
 
-const SelectValue = ({children, className, ...props}: SelectValueProps) => {
-  const {slots} = use(SelectContext);
+const SelectValue = ({ children, className, ...props }: SelectValueProps) => {
+  const { slots } = use(SelectContext);
 
   return (
     <SelectValuePrimitive
@@ -184,25 +208,25 @@ const SelectValue = ({children, className, ...props}: SelectValueProps) => {
   );
 };
 
-SelectValue.displayName = "KhulnasoftUI.Select.Value";
+SelectValue.displayName = 'KhulnasoftUI.Select.Value';
 
 /* -------------------------------------------------------------------------------------------------
  * Select Indicator
  * -----------------------------------------------------------------------------------------------*/
 interface SelectIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "svg",
+  E extends keyof React.JSX.IntrinsicElements = 'svg',
 > extends DOMRenderProps<E, undefined> {
   children?: React.ReactNode;
   className?: string;
 }
 
-const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
+const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = 'svg'>({
   children,
   className,
   ...props
 }: SelectIndicatorProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof SelectIndicatorProps<E>>) => {
-  const {slots} = use(SelectContext);
+  const { slots } = use(SelectContext);
   const state = use(SelectStateContext);
   const isOpen = useFrameDeferred(state?.isOpen ?? false);
 
@@ -210,14 +234,14 @@ const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
     return React.cloneElement(
       children as React.ReactElement<{
         className?: string;
-        "data-slot"?: "select-indicator";
-        "data-open"?: Booleanish;
+        'data-slot'?: 'select-indicator';
+        'data-open'?: Booleanish;
       }>,
       {
         ...(props as any),
         className: composeSlotClassName(slots?.indicator, className),
-        "data-slot": "select-indicator",
-        "data-open": dataAttr(isOpen),
+        'data-slot': 'select-indicator',
+        'data-open': dataAttr(isOpen),
       },
     );
   }
@@ -232,19 +256,21 @@ const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
   );
 };
 
-SelectIndicator.displayName = "KhulnasoftUI.Select.Indicator";
+SelectIndicator.displayName = 'KhulnasoftUI.Select.Indicator';
 
 /* -------------------------------------------------------------------------------------------------
  * Select Clear Button
  * -----------------------------------------------------------------------------------------------*/
 interface SelectClearButtonProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const SelectClearButton = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const SelectClearButton = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   onClick,
@@ -252,8 +278,13 @@ const SelectClearButton = <E extends keyof React.JSX.IntrinsicElements = "span">
   ...props
 }: SelectClearButtonProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof SelectClearButtonProps<E>>) => {
-  const {isDisabled: rootDisabled, onClear, registerClearButton, slots} = use(SelectContext);
-  const {isDisabled: triggerDisabled} = use(SelectTriggerContext);
+  const {
+    isDisabled: rootDisabled,
+    onClear,
+    registerClearButton,
+    slots,
+  } = use(SelectContext);
+  const { isDisabled: triggerDisabled } = use(SelectTriggerContext);
   const state = use(SelectStateContext);
 
   const isDisabled = triggerDisabled ?? rootDisabled ?? false;
@@ -288,7 +319,7 @@ const SelectClearButton = <E extends keyof React.JSX.IntrinsicElements = "span">
   return (
     <dom.span
       aria-hidden
-      className={slots?.clearButton({className})}
+      className={slots?.clearButton({ className })}
       data-empty={dataAttr(isEmpty)}
       data-slot="select-clear-button"
       {...(props as any)}
@@ -300,14 +331,14 @@ const SelectClearButton = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
-SelectClearButton.displayName = "KhulnasoftUI.Select.ClearButton";
+SelectClearButton.displayName = 'KhulnasoftUI.Select.ClearButton';
 
 /* -------------------------------------------------------------------------------------------------
  * Select Popover
  * -----------------------------------------------------------------------------------------------*/
 interface SelectPopoverProps extends Omit<
   ComponentPropsWithRef<typeof PopoverPrimitive>,
-  "children"
+  'children'
 > {
   children: React.ReactNode;
 }
@@ -318,17 +349,20 @@ const SelectPopover = ({
   defaultOpen,
   isExiting: isExitingProp,
   isOpen,
-  placement = "bottom",
+  placement = 'bottom',
   ref,
   ...props
 }: SelectPopoverProps) => {
-  const {slots} = use(SelectContext);
-  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
+  const { slots } = use(SelectContext);
+  const { isExiting, ref: overlayRef } = usePopoverExitHold(
+    { ...props, defaultOpen, isOpen },
+    { ref },
+  );
 
   return (
     <SurfaceContext
       value={{
-        variant: "default" as SurfaceVariants["variant"],
+        variant: 'default' as SurfaceVariants['variant'],
       }}
     >
       <PopoverPrimitive
@@ -347,12 +381,19 @@ const SelectPopover = ({
   );
 };
 
-SelectPopover.displayName = "KhulnasoftUI.Select.Popover";
+SelectPopover.displayName = 'KhulnasoftUI.Select.Popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {SelectRoot, SelectTrigger, SelectValue, SelectIndicator, SelectClearButton, SelectPopover};
+export {
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectIndicator,
+  SelectClearButton,
+  SelectPopover,
+};
 
 export type {
   SelectRootProps,

@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {LabelRoot} from "./label";
+import { LabelRoot } from './label';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,13 +17,13 @@ export type Label = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {LabelRoot};
+export { LabelRoot };
 
-export type {LabelRootProps, LabelRootProps as LabelProps} from "./label";
+export type { LabelRootProps, LabelRootProps as LabelProps } from './label';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {labelVariants} from "@khulnasoft/styles";
+export { labelVariants } from '@khulnasoft/styles';
 
-export type {LabelVariants} from "@khulnasoft/styles";
+export type { LabelVariants } from '@khulnasoft/styles';

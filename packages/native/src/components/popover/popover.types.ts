@@ -1,14 +1,14 @@
-import type {ReactNode} from "react";
-import type {StyleProp, TextProps, ViewProps, ViewStyle} from "react-native";
-import type {SharedValue} from "react-native-reanimated";
+import type { ReactNode } from 'react';
+import type { StyleProp, TextProps, ViewProps, ViewStyle } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 import type {
   AnimationRootDisableAll,
   BaseBottomSheetContentProps,
   PopupOverlayAnimation,
   PopupPopoverContentAnimation,
-} from "../../helpers/internal/types";
-import type * as PopoverPrimitivesTypes from "../../primitives/popover/popover.types";
-import type {CloseButtonProps} from "../close-button/close-button.types";
+} from '../../helpers/internal/types';
+import type * as PopoverPrimitivesTypes from '../../primitives/popover/popover.types';
+import type { CloseButtonProps } from '../close-button/close-button.types';
 
 /**
  * Context value for popover animation state
@@ -28,17 +28,17 @@ export type PopoverTriggerRef = PopoverPrimitivesTypes.TriggerRef;
 /**
  * Presentation mode for the popover content
  */
-export type PopoverPresentation = "popover" | "bottom-sheet";
+export type PopoverPresentation = 'popover' | 'bottom-sheet';
 
 /**
  * Popover placement options
  */
-export type PopoverPlacement = "top" | "bottom" | "left" | "right";
+export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 /**
  * Popover alignment options
  */
-export type PopoverAlign = "start" | "center" | "end";
+export type PopoverAlign = 'start' | 'center' | 'end';
 
 /**
  * Popover context value with presentation and placement
@@ -70,7 +70,8 @@ export interface PopoverRootProps extends PopoverPrimitivesTypes.RootProps {
 /**
  * Popover Trigger component props
  */
-export interface PopoverTriggerProps extends PopoverPrimitivesTypes.TriggerProps {
+export interface PopoverTriggerProps
+  extends PopoverPrimitivesTypes.TriggerProps {
   /**
    * The trigger element content
    */
@@ -114,7 +115,10 @@ export interface PopoverPortalProps extends PopoverPrimitivesTypes.PortalProps {
 /**
  * Popover Overlay component props
  */
-export interface PopoverOverlayProps extends Omit<PopoverPrimitivesTypes.OverlayProps, "asChild"> {
+export interface PopoverOverlayProps extends Omit<
+  PopoverPrimitivesTypes.OverlayProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the overlay
    *
@@ -166,11 +170,12 @@ export type PopoverContentBackgroundProps = ViewProps & {
 /**
  * Popover Content props for 'popover' presentation
  */
-export interface PopoverContentPopoverProps extends PopoverPrimitivesTypes.ContentProps {
+export interface PopoverContentPopoverProps
+  extends PopoverPrimitivesTypes.ContentProps {
   /**
    * Presentation mode for the popover content
    */
-  presentation: "popover";
+  presentation: 'popover';
   /**
    * Additional CSS class for the content container
    */
@@ -204,13 +209,14 @@ export interface PopoverContentBottomSheetProps extends BaseBottomSheetContentPr
   /**
    * Presentation mode for the popover
    */
-  presentation: "bottom-sheet";
+  presentation: 'bottom-sheet';
 }
 
 /**
  * Popover Content component props
  */
-export type PopoverContentProps = PopoverContentPopoverProps | PopoverContentBottomSheetProps;
+export type PopoverContentProps =
+  PopoverContentPopoverProps | PopoverContentBottomSheetProps;
 
 /**
  * Popover Close component props

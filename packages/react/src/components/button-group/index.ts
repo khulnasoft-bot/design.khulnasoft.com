@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {ButtonGroupRoot, ButtonGroupSeparator} from "./button-group";
+import { ButtonGroupRoot, ButtonGroupSeparator } from './button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -19,22 +19,22 @@ export type ButtonGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {ButtonGroupRoot, ButtonGroupSeparator};
+export { ButtonGroupRoot, ButtonGroupSeparator };
 
 export type {
   ButtonGroupRootProps,
   ButtonGroupRootProps as ButtonGroupProps,
   ButtonGroupSeparatorProps,
-} from "./button-group";
+} from './button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Context
  * -----------------------------------------------------------------------------------------------*/
-export {ButtonGroupContext, BUTTON_GROUP_CHILD} from "./button-group";
+export { ButtonGroupContext, BUTTON_GROUP_CHILD } from './button-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {buttonGroupVariants} from "@khulnasoft/styles";
+export { buttonGroupVariants } from '@khulnasoft/styles';
 
-export type {ButtonGroupVariants} from "@khulnasoft/styles";
+export type { ButtonGroupVariants } from '@khulnasoft/styles';

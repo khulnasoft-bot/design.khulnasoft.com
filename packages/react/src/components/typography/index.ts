@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {Code, Heading, Paragraph, Prose, TypographyRoot} from "./typography";
+import { Code, Heading, Paragraph, Prose, TypographyRoot } from './typography';
 
 export const Typography = Object.assign(TypographyRoot, {
   Code,
@@ -19,7 +19,7 @@ export type Typography = {
   RootProps: ComponentProps<typeof TypographyRoot>;
 };
 
-export {Code, Heading, Paragraph, Prose, TypographyRoot};
+export { Code, Heading, Paragraph, Prose, TypographyRoot };
 
 export type {
   CodeProps,
@@ -28,8 +28,8 @@ export type {
   ProseProps,
   TypographyRootProps,
   TypographyRootProps as TypographyProps,
-} from "./typography";
+} from './typography';
 
-export {typographyVariants} from "@khulnasoft/styles";
+export { typographyVariants } from '@khulnasoft/styles';
 
-export type {TypographyVariants} from "@khulnasoft/styles";
+export type { TypographyVariants } from '@khulnasoft/styles';

@@ -1,9 +1,15 @@
-import {existsSync, mkdtempSync, readdirSync, renameSync, rmSync} from "node:fs";
-import {Readable} from "node:stream";
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+} from 'node:fs';
+import { Readable } from 'node:stream';
 
-import retry from "async-retry";
-import {join} from "pathe";
-import * as tar from "tar";
+import retry from 'async-retry';
+import { join } from 'pathe';
+import * as tar from 'tar';
 
 /**
  * Fetch the tar stream from the specified URL.
@@ -15,7 +21,9 @@ async function fetchTarStream(url: string) {
   // Without this an error page is piped straight into `tar.x`, which then fails
   // with an unrelated "unexpected end of file" instead of the real cause
   if (!res.ok) {
-    throw new Error(`Failed to download ${url}: ${res.status} ${res.statusText}`);
+    throw new Error(
+      `Failed to download ${url}: ${res.status} ${res.statusText}`,
+    );
   }
 
   if (!res.body) {
@@ -38,7 +46,7 @@ export async function downloadTemplate(root: string, url: string) {
       // rename across volumes fails with EXDEV. A retry must not merge into
       // files left by a failed attempt, and it must not delete a directory
       // the user already had.
-      const staging = mkdtempSync(join(root, ".khulnasoftui-template-"));
+      const staging = mkdtempSync(join(root, '.khulnasoftui-template-'));
       const moved: string[] = [];
 
       try {
@@ -63,12 +71,12 @@ export async function downloadTemplate(root: string, url: string) {
         }
       } catch (error) {
         for (const destination of moved) {
-          rmSync(destination, {force: true, recursive: true});
+          rmSync(destination, { force: true, recursive: true });
         }
 
         throw error;
       } finally {
-        rmSync(staging, {force: true, recursive: true});
+        rmSync(staging, { force: true, recursive: true });
       }
     },
     {

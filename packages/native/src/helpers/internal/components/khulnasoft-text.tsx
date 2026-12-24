@@ -1,8 +1,8 @@
-import React from "react";
-import {Text as RNText, type TextProps as RNTextProps} from "react-native";
-import {useTextComponent} from "../../external/hooks";
-import {cn} from "../../external/utils";
-import type {TextRef} from "../types";
+import React from 'react';
+import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
+import { useTextComponent } from '../../external/hooks';
+import { cn } from '../../external/utils';
+import type { TextRef } from '../types';
 
 /**
  * Props for KhulnasoftText component
@@ -52,13 +52,21 @@ export interface KhulnasoftTextProps extends RNTextProps {
  * </KhulnasoftUINativeProvider>
  * ```
  */
-export const KhulnasoftText = React.forwardRef<TextRef, KhulnasoftTextProps>((props, ref) => {
-  const {className, ...restProps} = props;
-  const {textProps} = useTextComponent();
+export const KhulnasoftText = React.forwardRef<TextRef, KhulnasoftTextProps>(
+  (props, ref) => {
+    const { className, ...restProps } = props;
+    const { textProps } = useTextComponent();
 
-  const mergedProps = Object.assign({}, textProps, restProps);
+    const mergedProps = Object.assign({}, textProps, restProps);
 
-  return <RNText ref={ref} className={cn("khulnasoft-text", className)} {...mergedProps} />;
-});
+    return (
+      <RNText
+        ref={ref}
+        className={cn('khulnasoft-text', className)}
+        {...mergedProps}
+      />
+    );
+  },
+);
 
-KhulnasoftText.displayName = "KhulnasoftText";
+KhulnasoftText.displayName = 'KhulnasoftText';

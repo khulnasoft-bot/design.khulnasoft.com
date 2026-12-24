@@ -49,33 +49,33 @@
 
   /* Focus state */
   &:focus-visible,
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
   /* Hover state */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       background-color: var(--pagination-link-bg-hover);
     }
   }
 
   /* Active / pressed */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     background-color: var(--pagination-link-bg-pressed);
     transform: scale(0.97);
   }
 
   /* Active page - tertiary button style */
-  &[data-active="true"] {
+  &[data-active='true'] {
     --pagination-link-bg: var(--default);
     --pagination-link-bg-hover: var(--default-hover);
     --pagination-link-bg-pressed: var(--default-hover);
@@ -91,8 +91,8 @@
 .pagination__link--nav {
   @apply w-auto gap-1.5 px-2.5;
 
-  & [data-slot="pagination-previous-icon"],
-  & [data-slot="pagination-next-icon"] {
+  & [data-slot='pagination-previous-icon'],
+  & [data-slot='pagination-next-icon'] {
     @apply rtl:rotate-180;
   }
 }
@@ -106,7 +106,7 @@
     @apply size-8 text-xs md:size-7;
 
     &:active,
-    &[data-pressed="true"] {
+    &[data-pressed='true'] {
       transform: scale(0.98);
     }
   }
@@ -133,7 +133,7 @@
     @apply size-10 text-base md:size-9;
 
     &:active,
-    &[data-pressed="true"] {
+    &[data-pressed='true'] {
       transform: scale(0.96);
     }
   }

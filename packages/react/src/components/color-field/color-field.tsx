@@ -1,24 +1,34 @@
-"use client";
+'use client';
 
-import type {ColorFieldVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {Color} from "react-aria-components/ColorArea";
+import type { ColorFieldVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { Color } from 'react-aria-components/ColorArea';
 
-import {colorFieldVariants} from "@khulnasoft/styles";
-import React from "react";
-import {ColorField as ColorFieldPrimitive} from "react-aria-components/ColorField";
+import { colorFieldVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { ColorField as ColorFieldPrimitive } from 'react-aria-components/ColorField';
 
-import {dataAttr} from "../../utils/assertion";
-import {useResolvedClassName} from "../../utils/compose";
+import { dataAttr } from '../../utils/assertion';
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * ColorField Root
  * -----------------------------------------------------------------------------------------------*/
 interface ColorFieldRootProps
-  extends ComponentPropsWithRef<typeof ColorFieldPrimitive>, ColorFieldVariants {}
+  extends
+    ComponentPropsWithRef<typeof ColorFieldPrimitive>,
+    ColorFieldVariants {}
 
-function ColorFieldRoot({children, className, fullWidth, ...props}: ColorFieldRootProps) {
-  const styles = React.useMemo(() => colorFieldVariants({fullWidth}), [fullWidth]);
+function ColorFieldRoot({
+  children,
+  className,
+  fullWidth,
+  ...props
+}: ColorFieldRootProps) {
+  const styles = React.useMemo(
+    () => colorFieldVariants({ fullWidth }),
+    [fullWidth],
+  );
 
   return (
     <ColorFieldPrimitive
@@ -32,11 +42,11 @@ function ColorFieldRoot({children, className, fullWidth, ...props}: ColorFieldRo
   );
 }
 
-ColorFieldRoot.displayName = "KhulnasoftUI.ColorField";
+ColorFieldRoot.displayName = 'KhulnasoftUI.ColorField';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {ColorFieldRoot};
+export { ColorFieldRoot };
 
-export type {ColorFieldRootProps, Color as ColorValue};
+export type { ColorFieldRootProps, Color as ColorValue };

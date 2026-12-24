@@ -1,11 +1,15 @@
-import * as React from "react";
-import {useWindowDimensions, type LayoutRectangle, type ScaledSize} from "react-native";
-import type {Insets} from "../types";
-import {useIsRTL} from "./use-is-rtl";
+import * as React from 'react';
+import {
+  useWindowDimensions,
+  type LayoutRectangle,
+  type ScaledSize,
+} from 'react-native';
+import type { Insets } from '../types';
+import { useIsRTL } from './use-is-rtl';
 
 type UseRelativePositionArgs = Omit<
   GetContentStyleArgs,
-  "triggerPosition" | "contentLayout" | "dimensions" | "isRTL"
+  'triggerPosition' | 'contentLayout' | 'dimensions' | 'isRTL'
 > & {
   triggerPosition: LayoutPosition | null;
   contentLayout: LayoutRectangle | null;
@@ -32,7 +36,7 @@ export function useRelativePosition({
     }
     if (!triggerPosition || !contentLayout) {
       return {
-        position: "absolute",
+        position: 'absolute',
         opacity: 0,
         top: dimensions.height,
       } as const;
@@ -80,7 +84,7 @@ interface GetPositionArgs {
 }
 
 interface GetSidePositionArgs extends GetPositionArgs {
-  placement: "top" | "bottom" | "left" | "right";
+  placement: 'top' | 'bottom' | 'left' | 'right';
   offset: number;
 }
 
@@ -99,17 +103,18 @@ function getSidePosition({
   const insetRight = insets?.right ?? 0;
 
   // Handle vertical sides (top/bottom)
-  if (placement === "top" || placement === "bottom") {
+  if (placement === 'top' || placement === 'bottom') {
     const positionTop = triggerPosition?.pageY - offset - contentLayout.height;
-    const positionBottom = triggerPosition.pageY + triggerPosition.height + offset;
+    const positionBottom =
+      triggerPosition.pageY + triggerPosition.height + offset;
 
     if (!avoidCollisions) {
       return {
-        top: placement === "top" ? positionTop : positionBottom,
+        top: placement === 'top' ? positionTop : positionBottom,
       };
     }
 
-    if (placement === "top") {
+    if (placement === 'top') {
       return {
         top: Math.min(
           Math.max(insetTop, positionTop),
@@ -119,7 +124,10 @@ function getSidePosition({
     }
 
     return {
-      top: Math.min(dimensions.height - insetBottom - contentLayout.height, positionBottom),
+      top: Math.min(
+        dimensions.height - insetBottom - contentLayout.height,
+        positionBottom,
+      ),
     };
   }
 
@@ -132,11 +140,11 @@ function getSidePosition({
 
   if (!avoidCollisions) {
     return {
-      left: placement === "left" ? positionLeft : positionRight,
+      left: placement === 'left' ? positionLeft : positionRight,
     };
   }
 
-  if (placement === "left") {
+  if (placement === 'left') {
     return {
       left: Math.min(
         Math.max(insetLeft, positionLeft),
@@ -155,9 +163,9 @@ function getSidePosition({
 }
 
 interface GetAlignPositionArgs extends GetPositionArgs {
-  align: "start" | "center" | "end";
+  align: 'start' | 'center' | 'end';
   alignOffset: number;
-  placement: "top" | "bottom" | "left" | "right";
+  placement: 'top' | 'bottom' | 'left' | 'right';
   isRTL: boolean;
 }
 
@@ -178,14 +186,18 @@ function getAlignPosition({
   const insetBottom = insets?.bottom ?? 0;
 
   // For top/bottom sides, align horizontally
-  if (placement === "top" || placement === "bottom") {
+  if (placement === 'top' || placement === 'bottom') {
     const maxContentWidth = dimensions.width - insetLeft - insetRight;
     const contentWidth = Math.min(contentLayout.width, maxContentWidth);
 
     // In RTL the logical "start" edge is on the right, so swap the physical
     // horizontal alignment. "center" is direction-agnostic.
-    const physicalAlign: "start" | "center" | "end" =
-      isRTL && align === "start" ? "end" : isRTL && align === "end" ? "start" : align;
+    const physicalAlign: 'start' | 'center' | 'end' =
+      isRTL && align === 'start'
+        ? 'end'
+        : isRTL && align === 'end'
+          ? 'start'
+          : align;
 
     let left = getHorizontalAlignPosition(
       physicalAlign,
@@ -199,10 +211,12 @@ function getAlignPosition({
     );
 
     if (avoidCollisions) {
-      const doesCollide = left < insetLeft || left + contentWidth > dimensions.width - insetRight;
+      const doesCollide =
+        left < insetLeft || left + contentWidth > dimensions.width - insetRight;
       if (doesCollide) {
         const spaceLeft = left - insetLeft;
-        const spaceRight = dimensions.width - insetRight - (left + contentWidth);
+        const spaceRight =
+          dimensions.width - insetRight - (left + contentWidth);
 
         if (spaceLeft > spaceRight && spaceLeft >= contentWidth) {
           left = insetLeft;
@@ -218,7 +232,7 @@ function getAlignPosition({
       }
     }
 
-    return {left, maxWidth: maxContentWidth};
+    return { left, maxWidth: maxContentWidth };
   }
 
   // For left/right sides, align vertically and constrain width
@@ -238,10 +252,12 @@ function getAlignPosition({
   );
 
   if (avoidCollisions) {
-    const doesCollide = top < insetTop || top + contentHeight > dimensions.height - insetBottom;
+    const doesCollide =
+      top < insetTop || top + contentHeight > dimensions.height - insetBottom;
     if (doesCollide) {
       const spaceTop = top - insetTop;
-      const spaceBottom = dimensions.height - insetBottom - (top + contentHeight);
+      const spaceBottom =
+        dimensions.height - insetBottom - (top + contentHeight);
 
       if (spaceTop > spaceBottom && spaceTop >= contentHeight) {
         top = insetTop;
@@ -257,11 +273,11 @@ function getAlignPosition({
     }
   }
 
-  return {top, maxHeight: maxContentHeight, maxWidth: maxContentWidth};
+  return { top, maxHeight: maxContentHeight, maxWidth: maxContentWidth };
 }
 
 function getHorizontalAlignPosition(
-  align: "start" | "center" | "end",
+  align: 'start' | 'center' | 'end',
   triggerPageX: number,
   triggerWidth: number,
   contentWidth: number,
@@ -271,13 +287,13 @@ function getHorizontalAlignPosition(
   dimensions: ScaledSize,
 ) {
   let left = 0;
-  if (align === "start") {
+  if (align === 'start') {
     left = triggerPageX;
   }
-  if (align === "center") {
+  if (align === 'center') {
     left = triggerPageX + triggerWidth / 2 - contentWidth / 2;
   }
-  if (align === "end") {
+  if (align === 'end') {
     left = triggerPageX + triggerWidth - contentWidth;
   }
   return Math.max(
@@ -287,7 +303,7 @@ function getHorizontalAlignPosition(
 }
 
 function getVerticalAlignPosition(
-  align: "start" | "center" | "end",
+  align: 'start' | 'center' | 'end',
   triggerPageY: number,
   triggerHeight: number,
   contentHeight: number,
@@ -297,22 +313,27 @@ function getVerticalAlignPosition(
   dimensions: ScaledSize,
 ) {
   let top = 0;
-  if (align === "start") {
+  if (align === 'start') {
     top = triggerPageY;
   }
-  if (align === "center") {
+  if (align === 'center') {
     top = triggerPageY + triggerHeight / 2 - contentHeight / 2;
   }
-  if (align === "end") {
+  if (align === 'end') {
     top = triggerPageY + triggerHeight - contentHeight;
   }
   return Math.max(
     insetTop,
-    Math.min(top + alignOffset, dimensions.height - contentHeight - insetBottom),
+    Math.min(
+      top + alignOffset,
+      dimensions.height - contentHeight - insetBottom,
+    ),
   );
 }
 
-type GetContentStyleArgs = GetPositionArgs & GetSidePositionArgs & GetAlignPositionArgs;
+type GetContentStyleArgs = GetPositionArgs &
+  GetSidePositionArgs &
+  GetAlignPositionArgs;
 
 function getContentStyle({
   align,
@@ -327,7 +348,7 @@ function getContentStyle({
   isRTL,
 }: GetContentStyleArgs) {
   return Object.assign(
-    {position: "absolute"} as const,
+    { position: 'absolute' } as const,
     getSidePosition({
       placement,
       triggerPosition,

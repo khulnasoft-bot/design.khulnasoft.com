@@ -1,25 +1,25 @@
-import type {PaginationProps} from "./index";
-import type {Meta} from "@storybook/react";
+import type { PaginationProps } from './index';
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Separator} from "../separator";
+import { Separator } from '../separator';
 
-import {Pagination} from "./index";
+import { Pagination } from './index';
 
 export default {
   argTypes: {
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
     },
   },
   component: Pagination,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Navigation/Pagination",
+  title: 'Components/Navigation/Pagination',
 } as Meta<typeof Pagination>;
 
 const defaultArgs: PaginationProps = {
@@ -66,15 +66,21 @@ export const Default = {
  * Sizes
  * -----------------------------------------------------------------------------------------------*/
 const SizesTemplate = (props: PaginationProps) => {
-  const sizes = ["sm", "md", "lg"] as const;
+  const sizes = ['sm', 'md', 'lg'] as const;
 
   return (
     <div className="flex flex-col gap-8">
       {sizes.map((size, index) => (
         <React.Fragment key={size}>
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-semibold text-muted capitalize">{size}</span>
-            <Pagination {...props} aria-label={`${size} pagination`} size={size}>
+            <span className="text-sm font-semibold text-muted capitalize">
+              {size}
+            </span>
+            <Pagination
+              {...props}
+              aria-label={`${size} pagination`}
+              size={size}
+            >
               <Pagination.Content>
                 <Pagination.Item>
                   <Pagination.Previous>
@@ -289,7 +295,7 @@ const ControlledTemplate = (props: PaginationProps) => {
   const totalItems = 120;
 
   const getPageNumbers = () => {
-    const pages: (number | "start-ellipsis" | "end-ellipsis")[] = [];
+    const pages: (number | 'start-ellipsis' | 'end-ellipsis')[] = [];
 
     if (totalPages <= 7) {
       for (let i = 1; i <= totalPages; i++) {
@@ -299,7 +305,7 @@ const ControlledTemplate = (props: PaginationProps) => {
       pages.push(1);
 
       if (page > 3) {
-        pages.push("start-ellipsis");
+        pages.push('start-ellipsis');
       }
 
       const start = Math.max(2, page - 1);
@@ -310,7 +316,7 @@ const ControlledTemplate = (props: PaginationProps) => {
       }
 
       if (page < totalPages - 2) {
-        pages.push("end-ellipsis");
+        pages.push('end-ellipsis');
       }
 
       pages.push(totalPages);
@@ -330,26 +336,35 @@ const ControlledTemplate = (props: PaginationProps) => {
         </Pagination.Summary>
         <Pagination.Content>
           <Pagination.Item>
-            <Pagination.Previous isDisabled={page === 1} onPress={() => setPage((p) => p - 1)}>
+            <Pagination.Previous
+              isDisabled={page === 1}
+              onPress={() => setPage((p) => p - 1)}
+            >
               <Pagination.PreviousIcon />
               <span>Previous</span>
             </Pagination.Previous>
           </Pagination.Item>
           {getPageNumbers().map((p) =>
-            p === "start-ellipsis" || p === "end-ellipsis" ? (
+            p === 'start-ellipsis' || p === 'end-ellipsis' ? (
               <Pagination.Item key={p}>
                 <Pagination.Ellipsis />
               </Pagination.Item>
             ) : (
               <Pagination.Item key={p}>
-                <Pagination.Link isActive={p === page} onPress={() => setPage(p)}>
+                <Pagination.Link
+                  isActive={p === page}
+                  onPress={() => setPage(p)}
+                >
                   {p}
                 </Pagination.Link>
               </Pagination.Item>
             ),
           )}
           <Pagination.Item>
-            <Pagination.Next isDisabled={page === totalPages} onPress={() => setPage((p) => p + 1)}>
+            <Pagination.Next
+              isDisabled={page === totalPages}
+              onPress={() => setPage((p) => p + 1)}
+            >
               <span>Next</span>
               <Pagination.NextIcon />
             </Pagination.Next>

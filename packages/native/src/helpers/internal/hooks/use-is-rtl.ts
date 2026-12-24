@@ -1,5 +1,5 @@
-import {I18nManager} from "react-native";
-import {useLayoutDirectionContext} from "../contexts";
+import { I18nManager } from 'react-native';
+import { useLayoutDirectionContext } from '../contexts';
 
 /**
  * Hook that resolves the effective layout direction for JS-driven logic

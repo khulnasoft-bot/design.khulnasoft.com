@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import { useEffect } from 'react';
 import {
   Easing,
   FadeIn,
@@ -10,16 +10,19 @@ import {
   withRepeat,
   withSequence,
   withTiming,
-} from "react-native-reanimated";
-import {useAnimationSettings} from "../../helpers/internal/contexts";
-import {useCombinedAnimationDisabledState} from "../../helpers/internal/hooks";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../../helpers/internal/contexts';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
 import {
   getAnimationState,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
-} from "../../helpers/internal/utils";
-import type {InputOTPSlotCaretAnimation, InputOTPSlotValueAnimation} from "./input-otp.types";
+} from '../../helpers/internal/utils';
+import type {
+  InputOTPSlotCaretAnimation,
+  InputOTPSlotValueAnimation,
+} from './input-otp.types';
 
 /**
  * Animation hook for InputOTP root component
@@ -28,7 +31,7 @@ import type {InputOTPSlotCaretAnimation, InputOTPSlotValueAnimation} from "./inp
 export function useInputOTPRootAnimation(options: {
   animation: AnimationRootDisableAll | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
 
@@ -46,12 +49,12 @@ export function useInputOTPRootAnimation(options: {
 export function useInputOTPSlotCaretAnimation(options: {
   animation: InputOTPSlotCaretAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -61,26 +64,26 @@ export function useInputOTPSlotCaretAnimation(options: {
   // Opacity animation configuration
   const opacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 1] as [number, number],
   });
 
   const opacityDuration = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "duration",
+    property: 'duration',
     defaultValue: 500,
   });
 
   // Height animation configuration
   const heightValue = getAnimationValueProperty({
     animationValue: animationConfig?.height,
-    property: "value",
+    property: 'value',
     defaultValue: [16, 18] as [number, number],
   });
 
   const heightDuration = getAnimationValueProperty({
     animationValue: animationConfig?.height,
-    property: "duration",
+    property: 'duration',
     defaultValue: 500,
   });
 
@@ -97,8 +100,8 @@ export function useInputOTPSlotCaretAnimation(options: {
     opacity.set(
       withRepeat(
         withSequence(
-          withTiming(opacityValue[0], {duration: opacityDuration}),
-          withTiming(opacityValue[1], {duration: opacityDuration}),
+          withTiming(opacityValue[0], { duration: opacityDuration }),
+          withTiming(opacityValue[1], { duration: opacityDuration }),
         ),
         -1,
         true,
@@ -108,8 +111,8 @@ export function useInputOTPSlotCaretAnimation(options: {
     height.set(
       withRepeat(
         withSequence(
-          withTiming(heightValue[0], {duration: heightDuration}),
-          withTiming(heightValue[1], {duration: heightDuration}),
+          withTiming(heightValue[0], { duration: heightDuration }),
+          withTiming(heightValue[1], { duration: heightDuration }),
         ),
         -1,
         true,
@@ -144,12 +147,12 @@ export function useInputOTPSlotCaretAnimation(options: {
 export function useInputOTPSlotValueAnimation(options: {
   animation: InputOTPSlotValueAnimation | undefined;
 }) {
-  const {animation} = options;
+  const { animation } = options;
 
   // Read from global animation context (always available in compound parts)
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -159,20 +162,20 @@ export function useInputOTPSlotValueAnimation(options: {
   // Wrapper animation configuration (fade)
   const wrapperEntering = getAnimationValueProperty({
     animationValue: animationConfig?.wrapper,
-    property: "entering",
+    property: 'entering',
     defaultValue: FadeIn.duration(250),
   });
 
   const wrapperExiting = getAnimationValueProperty({
     animationValue: animationConfig?.wrapper,
-    property: "exiting",
+    property: 'exiting',
     defaultValue: FadeOut.duration(100),
   });
 
   // Text animation configuration (flip)
   const textEntering = getAnimationValueProperty({
     animationValue: animationConfig?.text,
-    property: "entering",
+    property: 'entering',
     defaultValue: FlipInXDown.duration(250)
       .delay(0)
       .easing(Easing.bezier(0, 0.75, 0.5, 0.9).factory())
@@ -181,7 +184,7 @@ export function useInputOTPSlotValueAnimation(options: {
 
   const textExiting = getAnimationValueProperty({
     animationValue: animationConfig?.text,
-    property: "exiting",
+    property: 'exiting',
     defaultValue: FlipOutXDown.duration(250)
       .easing(Easing.bezier(0.6, 0.1, 0.4, 0.8).factory())
       .build(),

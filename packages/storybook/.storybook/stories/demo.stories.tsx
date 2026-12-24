@@ -1,13 +1,13 @@
-import type {Meta} from "@storybook/react";
+import type { Meta } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {DemoComponents} from "./demos";
+import { DemoComponents } from './demos';
 
 const meta: Meta = {
-  title: "Components Demo",
+  title: 'Components Demo',
   parameters: {
-    layout: "fullscreen",
+    layout: 'fullscreen',
   },
 };
 
@@ -21,7 +21,7 @@ Components.parameters = {
   docs: {
     description: {
       story:
-        "A comprehensive showcase of KhulnasoftUI components in action. These demos demonstrate real-world usage patterns and component combinations.",
+        'A comprehensive showcase of KhulnasoftUI components in action. These demos demonstrate real-world usage patterns and component combinations.',
     },
   },
 };

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 /* eslint-disable no-console */
 /*
@@ -6,18 +6,21 @@
  * Remove it and import directly from react-aria-components when they export it.
  */
 
-import type {AllHTMLAttributes, ReactElement} from "react";
+import type { AllHTMLAttributes, ReactElement } from 'react';
 
-import React, {useMemo, useRef} from "react";
-import {mergeRefs} from "react-aria/mergeRefs";
+import React, { useMemo, useRef } from 'react';
+import { mergeRefs } from 'react-aria/mergeRefs';
 
-import {useIsomorphicLayoutEffect} from "../hooks/use-isomorphic-layout-effect";
+import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 
-export type DOMRenderFunction<E extends keyof React.JSX.IntrinsicElements, T> = (
-  props: React.JSX.IntrinsicElements[E],
-  renderProps: T,
-) => ReactElement;
-export interface DOMRenderProps<E extends keyof React.JSX.IntrinsicElements, T> {
+export type DOMRenderFunction<
+  E extends keyof React.JSX.IntrinsicElements,
+  T,
+> = (props: React.JSX.IntrinsicElements[E], renderProps: T) => ReactElement;
+export interface DOMRenderProps<
+  E extends keyof React.JSX.IntrinsicElements,
+  T,
+> {
   /**
    * Overrides the default DOM element with a custom render function.
    * This allows rendering existing components with built-in styles and behaviors
@@ -35,23 +38,31 @@ export interface DOMRenderProps<E extends keyof React.JSX.IntrinsicElements, T> 
 // eslint-disable-next-line react-refresh/only-export-components
 function DOMElement(
   ElementType: string,
-  props: DOMRenderProps<any, any> & AllHTMLAttributes<HTMLElement> & {ref?: React.Ref<HTMLElement>},
+  props: DOMRenderProps<any, any> &
+    AllHTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> },
 ) {
-  const {ref: forwardedRef, render, ...otherProps} = props;
+  const { ref: forwardedRef, render, ...otherProps } = props;
   const elementRef = useRef<HTMLElement | null>(null);
-  const ref = useMemo(() => mergeRefs(forwardedRef, elementRef), [forwardedRef, elementRef]);
+  const ref = useMemo(
+    () => mergeRefs(forwardedRef, elementRef),
+    [forwardedRef, elementRef],
+  );
 
   useIsomorphicLayoutEffect(() => {
-    if (typeof process !== "undefined" && process.env?.["NODE_ENV"] !== "production" && render) {
+    if (
+      typeof process !== 'undefined' &&
+      process.env?.['NODE_ENV'] !== 'production' &&
+      render
+    ) {
       if (!elementRef.current) {
         console.warn(
-          "Ref was not connected to DOM element returned by custom `render` function. Did you forget to pass through or merge the `ref`?",
+          'Ref was not connected to DOM element returned by custom `render` function. Did you forget to pass through or merge the `ref`?',
         );
       }
     }
   }, [ElementType, render]);
 
-  const domProps: any = {...otherProps, ref};
+  const domProps: any = { ...otherProps, ref };
 
   if (render) {
     return render(domProps, undefined);
@@ -73,7 +84,7 @@ export const dom = new Proxy(
   {},
   {
     get(_target, elementType) {
-      if (typeof elementType !== "string") {
+      if (typeof elementType !== 'string') {
         return undefined;
       }
 

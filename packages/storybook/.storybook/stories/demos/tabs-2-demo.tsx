@@ -1,6 +1,6 @@
-import {Comment, Envelope} from "@gravity-ui/icons";
-import {Tabs} from "@khulnasoft/react";
-import React from "react";
+import { Comment, Envelope } from '@gravity-ui/icons';
+import { Tabs } from '@khulnasoft/react';
+import React from 'react';
 
 export function TabsDemo2() {
   return (

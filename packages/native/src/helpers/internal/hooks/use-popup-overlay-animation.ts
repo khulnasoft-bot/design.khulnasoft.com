@@ -1,12 +1,17 @@
-import type {SharedValue} from "react-native-reanimated";
-import {FadeIn, FadeOut, interpolate, useAnimatedStyle} from "react-native-reanimated";
-import {useAnimationSettings} from "../contexts/animation-settings-context";
-import type {PopupOverlayAnimation} from "../types/animation";
+import type { SharedValue } from 'react-native-reanimated';
+import {
+  FadeIn,
+  FadeOut,
+  interpolate,
+  useAnimatedStyle,
+} from 'react-native-reanimated';
+import { useAnimationSettings } from '../contexts/animation-settings-context';
+import type { PopupOverlayAnimation } from '../types/animation';
 import {
   getAnimationState,
   getAnimationValueProperty,
   getIsAnimationDisabledValue,
-} from "../utils/animation";
+} from '../utils/animation';
 
 /**
  * Animation hook for popup overlay components (Dialog, Select, Popover, Menu)
@@ -22,11 +27,12 @@ export function usePopupOverlayAnimation(options: {
   /** Animation configuration for overlay */
   animation?: PopupOverlayAnimation;
 }) {
-  const {progress, isDragging, isGestureReleaseAnimationRunning, animation} = options;
+  const { progress, isDragging, isGestureReleaseAnimationRunning, animation } =
+    options;
 
-  const {isAllAnimationsDisabled} = useAnimationSettings();
+  const { isAllAnimationsDisabled } = useAnimationSettings();
 
-  const {animationConfig, isAnimationDisabled} = getAnimationState(animation);
+  const { animationConfig, isAnimationDisabled } = getAnimationState(animation);
 
   const isAnimationDisabledValue = getIsAnimationDisabledValue({
     isAnimationDisabled,
@@ -36,7 +42,7 @@ export function usePopupOverlayAnimation(options: {
   // Opacity animation (progress-based, for bottom-sheet/dialog)
   const opacityValue = getAnimationValueProperty({
     animationValue: animationConfig?.opacity,
-    property: "value",
+    property: 'value',
     defaultValue: [0, 1, 0] as [number, number, number],
   });
 
@@ -51,7 +57,10 @@ export function usePopupOverlayAnimation(options: {
       };
     }
 
-    if ((isDragging?.get() || isGestureReleaseAnimationRunning?.get()) && progress.get() <= 1) {
+    if (
+      (isDragging?.get() || isGestureReleaseAnimationRunning?.get()) &&
+      progress.get() <= 1
+    ) {
       return {
         opacity: 1,
       };
@@ -64,10 +73,12 @@ export function usePopupOverlayAnimation(options: {
 
   // Entering/exiting animations (for popover presentation)
   const enteringValue =
-    animationConfig?.entering ?? (isAnimationDisabledValue ? undefined : FadeIn.duration(200));
+    animationConfig?.entering ??
+    (isAnimationDisabledValue ? undefined : FadeIn.duration(200));
 
   const exitingValue =
-    animationConfig?.exiting ?? (isAnimationDisabledValue ? undefined : FadeOut.duration(150));
+    animationConfig?.exiting ??
+    (isAnimationDisabledValue ? undefined : FadeOut.duration(150));
 
   return {
     /** Progress-based animated style (for bottom-sheet/dialog) */

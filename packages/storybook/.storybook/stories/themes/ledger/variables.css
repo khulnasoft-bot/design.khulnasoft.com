@@ -1,7 +1,7 @@
 /* Ledger Theme Variables */
 
 .ledger-light,
-[data-theme="ledger-light"] {
+[data-theme='ledger-light'] {
   color-scheme: light;
 
   /* Primitives */
@@ -66,12 +66,13 @@
 
   /* Elevation: a hairline instead of a shadow. Never `none`, so focus rings compose. */
   --surface-shadow: 0 0 0 1px var(--ledger-rule);
-  --overlay-shadow: 0 0 0 1px var(--foreground), 0 16px 32px -16px oklch(0.2 0.02 160 / 0.35);
+  --overlay-shadow:
+    0 0 0 1px var(--foreground), 0 16px 32px -16px oklch(0.2 0.02 160 / 0.35);
   --field-shadow: 0 0 0 0 transparent;
 }
 
 .ledger-dark,
-[data-theme="ledger-dark"] {
+[data-theme='ledger-dark'] {
   color-scheme: dark;
 
   --snow: oklch(0.99 0.004 150);
@@ -125,6 +126,7 @@
   --field-radius: 0.125rem;
 
   --surface-shadow: 0 0 0 1px var(--ledger-rule);
-  --overlay-shadow: 0 0 0 1px var(--foreground), 0 16px 32px -16px oklch(0 0 0 / 0.6);
+  --overlay-shadow:
+    0 0 0 1px var(--foreground), 0 16px 32px -16px oklch(0 0 0 / 0.6);
   --field-shadow: 0 0 0 0 transparent;
 }

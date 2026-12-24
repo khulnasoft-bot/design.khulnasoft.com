@@ -1,51 +1,53 @@
-import {render, screen} from "@khulnasoft/testing/helpers";
+import { render, screen } from '@khulnasoft/testing/helpers';
 
-import {Chip} from "@/components/chip";
+import { Chip } from '@/components/chip';
 
-describe("Chip", () => {
-  it("renders text content", () => {
+describe('Chip', () => {
+  it('renders text content', () => {
     render(<Chip>New</Chip>);
 
-    expect(screen.getByText("New")).toBeInTheDocument();
+    expect(screen.getByText('New')).toBeInTheDocument();
   });
 
-  it("exposes BEM block and data-slot", () => {
+  it('exposes BEM block and data-slot', () => {
     render(<Chip data-testid="status">Beta</Chip>);
-    const chip = screen.getByTestId("status");
+    const chip = screen.getByTestId('status');
 
-    expect(chip).toHaveAttribute("data-slot", "chip");
-    expect(chip.className).toEqual(expect.stringContaining("chip"));
+    expect(chip).toHaveAttribute('data-slot', 'chip');
+    expect(chip.className).toEqual(expect.stringContaining('chip'));
   });
 
-  it("exposes color BEM modifier", () => {
+  it('exposes color BEM modifier', () => {
     render(
       <Chip color="accent" data-testid="chip">
         Pro
       </Chip>,
     );
 
-    expect(screen.getByTestId("chip").className).toEqual(expect.stringContaining("chip--accent"));
+    expect(screen.getByTestId('chip').className).toEqual(
+      expect.stringContaining('chip--accent'),
+    );
   });
 
-  it("supports data attribute passthrough", () => {
+  it('supports data attribute passthrough', () => {
     render(
       <Chip data-foo="bar" data-testid="chip">
         Tag
       </Chip>,
     );
 
-    expect(screen.getByTestId("chip")).toHaveAttribute("data-foo", "bar");
+    expect(screen.getByTestId('chip')).toHaveAttribute('data-foo', 'bar');
   });
 
-  describe("Chip.Label", () => {
-    it("exposes data-slot when composed", () => {
+  describe('Chip.Label', () => {
+    it('exposes data-slot when composed', () => {
       render(
         <Chip>
           <Chip.Label>Pro</Chip.Label>
         </Chip>,
       );
 
-      expect(screen.getByText("Pro")).toBeInTheDocument();
+      expect(screen.getByText('Pro')).toBeInTheDocument();
       expect(document.querySelector('[data-slot="chip-label"]')).not.toBeNull();
     });
   });

@@ -1,37 +1,48 @@
-"use client";
+'use client';
 
-import type {UseOverlayStateProps, UseOverlayStateReturn} from "../../hooks/use-overlay-state";
-import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "../surface";
-import type {ModalVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {Button as ButtonPrimitive} from "react-aria-components/Button";
-import type {DialogProps as DialogPrimitiveProps} from "react-aria-components/Dialog";
+import type {
+  UseOverlayStateProps,
+  UseOverlayStateReturn,
+} from '../../hooks/use-overlay-state';
+import type { DOMRenderProps } from '../../utils/dom';
+import type { SurfaceVariants } from '../surface';
+import type { ModalVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { Button as ButtonPrimitive } from 'react-aria-components/Button';
+import type { DialogProps as DialogPrimitiveProps } from 'react-aria-components/Dialog';
 
-import {modalVariants} from "@khulnasoft/styles";
-import {createContext, use, useMemo} from "react";
-import {mergeProps} from "react-aria/mergeProps";
+import { modalVariants } from '@khulnasoft/styles';
+import { createContext, use, useMemo } from 'react';
+import { mergeProps } from 'react-aria/mergeProps';
 import {
   Dialog as DialogPrimitive,
   Heading as HeadingPrimitive,
   DialogTrigger as ModalTriggerPrimitive,
   OverlayTriggerStateContext,
-} from "react-aria-components/Dialog";
+} from 'react-aria-components/Dialog';
 import {
   ModalOverlay as ModalOverlayPrimitive,
   Modal as ModalPrimitive,
   Pressable as PressablePrimitive,
-} from "react-aria-components/Modal";
+} from 'react-aria-components/Modal';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {resolveOverlayOpen, useOverlayExitHold} from "../../utils/use-overlay-exit-hold";
-import {CloseButton} from "../close-button";
-import {SurfaceContext} from "../surface";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import {
+  resolveOverlayOpen,
+  useOverlayExitHold,
+} from '../../utils/use-overlay-exit-hold';
+import { CloseButton } from '../close-button';
+import { SurfaceContext } from '../surface';
 
-const DEFAULT_SURFACE_CONTEXT = {variant: "default" as SurfaceVariants["variant"]};
+const DEFAULT_SURFACE_CONTEXT = {
+  variant: 'default' as SurfaceVariants['variant'],
+};
 
-type ModalPlacement = "auto" | "top" | "center" | "bottom";
+type ModalPlacement = 'auto' | 'top' | 'center' | 'bottom';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Context
@@ -46,48 +57,54 @@ const ModalContext = createContext<ModalContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Modal Root
  * -----------------------------------------------------------------------------------------------*/
-interface ModalRootProps extends ComponentPropsWithRef<typeof ModalTriggerPrimitive> {
+interface ModalRootProps extends ComponentPropsWithRef<
+  typeof ModalTriggerPrimitive
+> {
   state?: UseOverlayStateReturn;
 }
 
-const ModalRoot = ({children, state, ...props}: ModalRootProps) => {
+const ModalRoot = ({ children, state, ...props }: ModalRootProps) => {
   const modalContext = useMemo<ModalContext>(
-    () => ({slots: modalVariants(), placement: undefined}),
+    () => ({ slots: modalVariants(), placement: undefined }),
     [],
   );
 
   const controlledProps = useMemo<UseOverlayStateProps>(
-    () => (state ? {isOpen: state.isOpen, onOpenChange: state.setOpen} : {}),
+    () => (state ? { isOpen: state.isOpen, onOpenChange: state.setOpen } : {}),
     [state],
   );
 
   return (
     <ModalContext value={modalContext}>
-      <ModalTriggerPrimitive data-slot="modal-root" {...mergeProps(props, controlledProps)}>
+      <ModalTriggerPrimitive
+        data-slot="modal-root"
+        {...mergeProps(props, controlledProps)}
+      >
         {children}
       </ModalTriggerPrimitive>
     </ModalContext>
   );
 };
 
-ModalRoot.displayName = "KhulnasoftUI.Modal";
+ModalRoot.displayName = 'KhulnasoftUI.Modal';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Trigger
  * -----------------------------------------------------------------------------------------------*/
 interface ModalTriggerProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ModalTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ModalTrigger = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: ModalTriggerProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ModalTriggerProps<E>>) => {
-  const {slots} = use(ModalContext);
+}: ModalTriggerProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ModalTriggerProps<E>>) => {
+  const { slots } = use(ModalContext);
 
   return (
     <PressablePrimitive>
@@ -103,13 +120,15 @@ const ModalTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalTrigger.displayName = "KhulnasoftUI.Modal.Trigger";
+ModalTrigger.displayName = 'KhulnasoftUI.Modal.Trigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Backdrop
  * -----------------------------------------------------------------------------------------------*/
-interface ModalBackdropProps extends ComponentPropsWithRef<typeof ModalOverlayPrimitive> {
-  variant?: ModalVariants["variant"];
+interface ModalBackdropProps extends ComponentPropsWithRef<
+  typeof ModalOverlayPrimitive
+> {
+  variant?: ModalVariants['variant'];
   /**
    * Whether to close the modal when the user interacts outside it.
    * @default true
@@ -129,19 +148,19 @@ const ModalBackdrop = ({
   variant,
   ...props
 }: ModalBackdropProps) => {
-  const {slots: contextSlots} = use(ModalContext);
+  const { slots: contextSlots } = use(ModalContext);
   const overlayState = use(OverlayTriggerStateContext);
   // React Aria only accepts `isExiting` on the overlay. The hold also waits for the
   // container's exit animation inside it.
-  const {isExiting, ref: overlayRef} = useOverlayExitHold(
+  const { isExiting, ref: overlayRef } = useOverlayExitHold(
     resolveOverlayOpen(isOpen, defaultOpen, overlayState),
-    {ref},
+    { ref },
   );
 
-  const updatedSlots = useMemo(() => modalVariants({variant}), [variant]);
+  const updatedSlots = useMemo(() => modalVariants({ variant }), [variant]);
 
   const updatedModalContext = useMemo<ModalContext>(
-    () => ({slots: {...contextSlots, ...updatedSlots}}),
+    () => ({ slots: { ...contextSlots, ...updatedSlots } }),
     [contextSlots, updatedSlots],
   );
 
@@ -162,41 +181,46 @@ const ModalBackdrop = ({
     >
       {(renderProps) => (
         <ModalContext value={updatedModalContext}>
-          {typeof children === "function" ? children(renderProps) : children}{" "}
+          {typeof children === 'function'
+            ? children(renderProps)
+            : children}{' '}
         </ModalContext>
       )}
     </ModalOverlayPrimitive>
   );
 };
 
-ModalBackdrop.displayName = "KhulnasoftUI.Modal.Backdrop";
+ModalBackdrop.displayName = 'KhulnasoftUI.Modal.Backdrop';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Container
  * -----------------------------------------------------------------------------------------------*/
 interface ModalContainerProps extends Omit<
   ComponentPropsWithRef<typeof ModalPrimitive>,
-  Exclude<keyof ModalBackdropProps, "children" | "className">
+  Exclude<keyof ModalBackdropProps, 'children' | 'className'>
 > {
   placement?: ModalPlacement;
-  scroll?: ModalVariants["scroll"];
-  size?: ModalVariants["size"];
+  scroll?: ModalVariants['scroll'];
+  size?: ModalVariants['size'];
 }
 
 const ModalContainer = ({
   children,
   className,
-  placement = "auto",
+  placement = 'auto',
   scroll,
   size,
   ...props
 }: ModalContainerProps) => {
-  const {slots: contextSlots} = use(ModalContext);
+  const { slots: contextSlots } = use(ModalContext);
 
-  const updatedSlots = useMemo(() => modalVariants({scroll, size}), [scroll, size]);
+  const updatedSlots = useMemo(
+    () => modalVariants({ scroll, size }),
+    [scroll, size],
+  );
 
   const updatedModalContext = useMemo<ModalContext>(
-    () => ({placement, slots: {...contextSlots, ...updatedSlots}}),
+    () => ({ placement, slots: { ...contextSlots, ...updatedSlots } }),
     [contextSlots, placement, updatedSlots],
   );
 
@@ -209,22 +233,22 @@ const ModalContainer = ({
     >
       {(renderProps) => (
         <ModalContext value={updatedModalContext}>
-          {typeof children === "function" ? children(renderProps) : children}
+          {typeof children === 'function' ? children(renderProps) : children}
         </ModalContext>
       )}
     </ModalPrimitive>
   );
 };
 
-ModalContainer.displayName = "KhulnasoftUI.Modal.Container";
+ModalContainer.displayName = 'KhulnasoftUI.Modal.Container';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Dialog
  * -----------------------------------------------------------------------------------------------*/
 interface ModalDialogProps extends DialogPrimitiveProps {}
 
-const ModalDialog = ({children, className, ...props}: ModalDialogProps) => {
-  const {placement, slots} = use(ModalContext);
+const ModalDialog = ({ children, className, ...props }: ModalDialogProps) => {
+  const { placement, slots } = use(ModalContext);
 
   return (
     <SurfaceContext value={DEFAULT_SURFACE_CONTEXT}>
@@ -240,24 +264,25 @@ const ModalDialog = ({children, className, ...props}: ModalDialogProps) => {
   );
 };
 
-ModalDialog.displayName = "KhulnasoftUI.Modal.Dialog";
+ModalDialog.displayName = 'KhulnasoftUI.Modal.Dialog';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Header
  * -----------------------------------------------------------------------------------------------*/
 interface ModalHeaderProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ModalHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ModalHeader = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: ModalHeaderProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ModalHeaderProps<E>>) => {
-  const {slots} = use(ModalContext);
+}: ModalHeaderProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ModalHeaderProps<E>>) => {
+  const { slots } = use(ModalContext);
 
   return (
     <dom.div
@@ -270,24 +295,25 @@ const ModalHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalHeader.displayName = "KhulnasoftUI.Modal.Header";
+ModalHeader.displayName = 'KhulnasoftUI.Modal.Header';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Body
  * -----------------------------------------------------------------------------------------------*/
 interface ModalBodyProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ModalBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ModalBody = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: ModalBodyProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ModalBodyProps<E>>) => {
-  const {slots} = use(ModalContext);
+}: ModalBodyProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ModalBodyProps<E>>) => {
+  const { slots } = use(ModalContext);
 
   return (
     <dom.div
@@ -300,24 +326,25 @@ const ModalBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalBody.displayName = "KhulnasoftUI.Modal.Body";
+ModalBody.displayName = 'KhulnasoftUI.Modal.Body';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Footer
  * -----------------------------------------------------------------------------------------------*/
 interface ModalFooterProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ModalFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ModalFooter = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: ModalFooterProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ModalFooterProps<E>>) => {
-  const {slots} = use(ModalContext);
+}: ModalFooterProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ModalFooterProps<E>>) => {
+  const { slots } = use(ModalContext);
 
   return (
     <dom.div
@@ -330,15 +357,17 @@ const ModalFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalFooter.displayName = "KhulnasoftUI.Modal.Footer";
+ModalFooter.displayName = 'KhulnasoftUI.Modal.Footer';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Heading
  * -----------------------------------------------------------------------------------------------*/
-interface ModalHeadingProps extends ComponentPropsWithRef<typeof HeadingPrimitive> {}
+interface ModalHeadingProps extends ComponentPropsWithRef<
+  typeof HeadingPrimitive
+> {}
 
-const ModalHeading = ({children, className, ...props}: ModalHeadingProps) => {
-  const {slots} = use(ModalContext);
+const ModalHeading = ({ children, className, ...props }: ModalHeadingProps) => {
+  const { slots } = use(ModalContext);
 
   return (
     <HeadingPrimitive
@@ -352,24 +381,25 @@ const ModalHeading = ({children, className, ...props}: ModalHeadingProps) => {
   );
 };
 
-ModalHeading.displayName = "KhulnasoftUI.Modal.Heading";
+ModalHeading.displayName = 'KhulnasoftUI.Modal.Heading';
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Icon
  * -----------------------------------------------------------------------------------------------*/
 interface ModalIconProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const ModalIcon = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const ModalIcon = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: ModalIconProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof ModalIconProps<E>>) => {
-  const {slots} = use(ModalContext);
+}: ModalIconProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof ModalIconProps<E>>) => {
+  const { slots } = use(ModalContext);
 
   return (
     <dom.div
@@ -382,18 +412,20 @@ const ModalIcon = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalIcon.displayName = "KhulnasoftUI.Modal.Icon";
+ModalIcon.displayName = 'KhulnasoftUI.Modal.Icon';
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Close Trigger
  * -----------------------------------------------------------------------------------------------*/
-interface ModalCloseTriggerProps extends ComponentPropsWithRef<typeof ButtonPrimitive> {
+interface ModalCloseTriggerProps extends ComponentPropsWithRef<
+  typeof ButtonPrimitive
+> {
   className?: string;
   children?: ReactNode;
 }
 
-const ModalCloseTrigger = ({className, ...rest}: ModalCloseTriggerProps) => {
-  const {slots} = use(ModalContext);
+const ModalCloseTrigger = ({ className, ...rest }: ModalCloseTriggerProps) => {
+  const { slots } = use(ModalContext);
 
   return (
     <CloseButton
@@ -405,7 +437,7 @@ const ModalCloseTrigger = ({className, ...rest}: ModalCloseTriggerProps) => {
   );
 };
 
-ModalCloseTrigger.displayName = "KhulnasoftUI.Modal.CloseTrigger";
+ModalCloseTrigger.displayName = 'KhulnasoftUI.Modal.CloseTrigger';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

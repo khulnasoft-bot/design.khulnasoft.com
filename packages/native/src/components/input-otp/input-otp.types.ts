@@ -1,14 +1,14 @@
-import type {TextProps, ViewProps} from "react-native";
-import type {EntryOrExitLayoutType} from "react-native-reanimated";
-import type {ThemeColor} from "../../helpers/external/hooks";
+import type { TextProps, ViewProps } from 'react-native';
+import type { EntryOrExitLayoutType } from 'react-native-reanimated';
+import type { ThemeColor } from '../../helpers/external/hooks';
 import type {
   Animation,
   AnimationRootDisableAll,
   AnimationValue,
   TextRef,
   ViewRef,
-} from "../../helpers/internal/types";
-import type * as InputOTPPrimitivesTypes from "../../primitives/input-otp/input-otp.types";
+} from '../../helpers/internal/types';
+import type * as InputOTPPrimitivesTypes from '../../primitives/input-otp/input-otp.types';
 
 /**
  * Render function props for InputOTP.Group children
@@ -54,7 +54,10 @@ export type InputOTPRef = InputOTPPrimitivesTypes.RootRef;
  * Props for the InputOTP.Group component
  * Extends the primitive GroupProps
  */
-export interface InputOTPGroupProps extends Omit<InputOTPPrimitivesTypes.GroupProps, "children"> {
+export interface InputOTPGroupProps extends Omit<
+  InputOTPPrimitivesTypes.GroupProps,
+  'children'
+> {
   /**
    * Additional CSS classes
    */
@@ -63,7 +66,8 @@ export interface InputOTPGroupProps extends Omit<InputOTPPrimitivesTypes.GroupPr
    * Children elements to be rendered inside the group, or a render function
    * that receives slot data and other context values
    */
-  children?: React.ReactNode | ((props: InputOTPGroupRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: InputOTPGroupRenderProps) => React.ReactNode);
 }
 
 /**
@@ -97,7 +101,7 @@ export interface InputOTPSlotProps extends InputOTPPrimitivesTypes.SlotProps {
    * Variant style for the slot
    * @default 'primary'
    */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
   /**
    * Additional CSS classes
    */
@@ -130,7 +134,7 @@ export interface InputOTPSlotContextValue {
   /** Whether to show fake caret (when active but empty) */
   isCaretVisible: boolean;
   /** Variant style for the slot */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
 }
 
 /**
@@ -278,7 +282,8 @@ export type InputOTPSlotCaretRef = ViewRef;
  * Props for the InputOTP.Separator component
  * Extends the primitive SeparatorProps
  */
-export interface InputOTPSeparatorProps extends InputOTPPrimitivesTypes.SeparatorProps {
+export interface InputOTPSeparatorProps
+  extends InputOTPPrimitivesTypes.SeparatorProps {
   /**
    * Additional CSS classes
    */

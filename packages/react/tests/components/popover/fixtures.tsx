@@ -1,5 +1,5 @@
-import {Button} from "@/components/button";
-import {Popover} from "@/components/popover";
+import { Button } from '@/components/button';
+import { Popover } from '@/components/popover';
 
 export type PopoverFixtureProps = {
   isOpen?: boolean;
@@ -8,7 +8,11 @@ export type PopoverFixtureProps = {
 };
 
 export const PopoverFixture = (props: PopoverFixtureProps = {}) => (
-  <Popover defaultOpen={props.defaultOpen} isOpen={props.isOpen} onOpenChange={props.onOpenChange}>
+  <Popover
+    defaultOpen={props.defaultOpen}
+    isOpen={props.isOpen}
+    onOpenChange={props.onOpenChange}
+  >
     <Button>Open popover</Button>
     <Popover.Content>
       <Popover.Dialog>

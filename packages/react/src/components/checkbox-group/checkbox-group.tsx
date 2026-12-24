@@ -1,32 +1,42 @@
-"use client";
+'use client';
 
-import type {CheckboxVariants} from "../checkbox";
-import type {CheckboxGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { CheckboxVariants } from '../checkbox';
+import type { CheckboxGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {checkboxGroupVariants} from "@khulnasoft/styles";
-import React, {createContext} from "react";
-import {CheckboxGroup as CheckboxGroupPrimitive} from "react-aria-components/CheckboxGroup";
+import { checkboxGroupVariants } from '@khulnasoft/styles';
+import React, { createContext } from 'react';
+import { CheckboxGroup as CheckboxGroupPrimitive } from 'react-aria-components/CheckboxGroup';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * CheckboxGroup Context
  * -----------------------------------------------------------------------------------------------*/
 interface CheckboxGroupContext {
-  variant?: CheckboxVariants["variant"];
+  variant?: CheckboxVariants['variant'];
 }
 
 const CheckboxGroupContext = createContext<CheckboxGroupContext>({});
 
 interface CheckboxGroupProps
-  extends ComponentPropsWithRef<typeof CheckboxGroupPrimitive>, CheckboxGroupVariants {}
+  extends
+    ComponentPropsWithRef<typeof CheckboxGroupPrimitive>,
+    CheckboxGroupVariants {}
 
-const CheckboxGroup = ({children, className, variant, ...props}: CheckboxGroupProps) => {
-  const styles = React.useMemo(() => checkboxGroupVariants({variant}), [variant]);
+const CheckboxGroup = ({
+  children,
+  className,
+  variant,
+  ...props
+}: CheckboxGroupProps) => {
+  const styles = React.useMemo(
+    () => checkboxGroupVariants({ variant }),
+    [variant],
+  );
 
   return (
-    <CheckboxGroupContext.Provider value={{variant}}>
+    <CheckboxGroupContext.Provider value={{ variant }}>
       <CheckboxGroupPrimitive
         className={useResolvedClassName(className, styles)}
         data-slot="checkbox-group"
@@ -38,7 +48,7 @@ const CheckboxGroup = ({children, className, variant, ...props}: CheckboxGroupPr
   );
 };
 
-CheckboxGroup.displayName = "KhulnasoftUI.CheckboxGroup";
+CheckboxGroup.displayName = 'KhulnasoftUI.CheckboxGroup';
 
-export {CheckboxGroup, CheckboxGroupContext};
-export type {CheckboxGroupProps};
+export { CheckboxGroup, CheckboxGroupContext };
+export type { CheckboxGroupProps };

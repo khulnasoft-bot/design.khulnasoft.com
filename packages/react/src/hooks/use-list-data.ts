@@ -17,17 +17,17 @@
  * large package that would significantly increase our bundle size. We maintain full attribution to
  * Adobe and comply with the Apache License 2.0 requirements.
  */
-"use client";
+'use client';
 
-import type {Key, Selection} from "react-aria-components";
+import type { Key, Selection } from 'react-aria-components';
 
-import {useMemo, useState} from "react";
+import { useMemo, useState } from 'react';
 
 export interface ListOptions<T> {
   /** Initial items in the list. */
   initialItems?: T[];
   /** The keys for the initially selected items. */
-  initialSelectedKeys?: "all" | Iterable<Key>;
+  initialSelectedKeys?: 'all' | Iterable<Key>;
   /** The initial text to filter the list by. */
   initialFilterText?: string;
   /** A function that returns a unique key for an item object. */
@@ -156,7 +156,7 @@ export function useListData<T>(options: ListOptions<T>): ListData<T> {
   const {
     filter,
     getKey = (item: any) => item.id ?? item.key,
-    initialFilterText = "",
+    initialFilterText = '',
     initialItems = [],
     initialSelectedKeys,
   } = options;
@@ -164,19 +164,25 @@ export function useListData<T>(options: ListOptions<T>): ListData<T> {
   // Store both items and filteredItems in state so we can go back to the unfiltered list
   const [state, setState] = useState<ListState<T>>({
     items: initialItems,
-    selectedKeys: initialSelectedKeys === "all" ? "all" : new Set(initialSelectedKeys || []),
+    selectedKeys:
+      initialSelectedKeys === 'all'
+        ? 'all'
+        : new Set(initialSelectedKeys || []),
     filterText: initialFilterText,
   });
 
   const filteredItems = useMemo(
-    () => (filter ? state.items.filter((item) => filter(item, state.filterText)) : state.items),
+    () =>
+      filter
+        ? state.items.filter((item) => filter(item, state.filterText))
+        : state.items,
     [state.items, state.filterText, filter],
   );
 
   return {
     ...state,
     items: filteredItems,
-    ...createListActions({getKey}, setState),
+    ...createListActions({ getKey }, setState),
     getItem(key: Key) {
       return state.items.find((item) => getKey(item) === key);
     },
@@ -186,8 +192,8 @@ export function useListData<T>(options: ListOptions<T>): ListData<T> {
 export function createListActions<T, C>(
   opts: CreateListOptions<T, C>,
   dispatch: (updater: (state: ListState<T>) => ListState<T>) => void,
-): Omit<ListData<T>, "items" | "selectedKeys" | "getItem" | "filterText"> {
-  const {cursor, getKey} = opts;
+): Omit<ListData<T>, 'items' | 'selectedKeys' | 'getItem' | 'filterText'> {
+  const { cursor, getKey } = opts;
 
   return {
     setSelectedKeys(selectedKeys: Selection) {
@@ -198,13 +204,13 @@ export function createListActions<T, C>(
     },
     addKeysToSelection(selectedKeys: Selection) {
       dispatch((state) => {
-        if (state.selectedKeys === "all") {
+        if (state.selectedKeys === 'all') {
           return state;
         }
-        if (selectedKeys === "all") {
+        if (selectedKeys === 'all') {
           return {
             ...state,
-            selectedKeys: "all",
+            selectedKeys: 'all',
           };
         }
 
@@ -216,7 +222,7 @@ export function createListActions<T, C>(
     },
     removeKeysFromSelection(selectedKeys: Selection) {
       dispatch((state) => {
-        if (selectedKeys === "all") {
+        if (selectedKeys === 'all') {
           return {
             ...state,
             selectedKeys: new Set(),
@@ -224,7 +230,7 @@ export function createListActions<T, C>(
         }
 
         const selection: Selection =
-          state.selectedKeys === "all"
+          state.selectedKeys === 'all'
             ? new Set(state.items.map(getKey!))
             : new Set(state.selectedKeys);
 
@@ -288,9 +294,9 @@ export function createListActions<T, C>(
         const keySet = new Set(keys);
         const items = state.items.filter((item) => !keySet.has(getKey!(item)));
 
-        let selection: Selection = "all";
+        let selection: Selection = 'all';
 
-        if (state.selectedKeys !== "all") {
+        if (state.selectedKeys !== 'all') {
           selection = new Set(state.selectedKeys);
           for (const key of keys) {
             selection.delete(key);
@@ -309,7 +315,7 @@ export function createListActions<T, C>(
     },
     removeSelectedItems() {
       dispatch((state) => {
-        if (state.selectedKeys === "all") {
+        if (state.selectedKeys === 'all') {
           return {
             ...state,
             items: [],
@@ -318,7 +324,9 @@ export function createListActions<T, C>(
         }
 
         const selectedKeys = state.selectedKeys;
-        const items = state.items.filter((item) => !selectedKeys.has(getKey!(item)));
+        const items = state.items.filter(
+          (item) => !selectedKeys.has(getKey!(item)),
+        );
 
         return {
           ...state,
@@ -397,7 +405,7 @@ export function createListActions<T, C>(
 
         let updatedValue: T;
 
-        if (typeof newValue === "function") {
+        if (typeof newValue === 'function') {
           updatedValue = (newValue as (prev: T) => T)(currentItem);
         } else {
           updatedValue = newValue;
@@ -405,21 +413,37 @@ export function createListActions<T, C>(
 
         return {
           ...state,
-          items: [...state.items.slice(0, index), updatedValue, ...state.items.slice(index + 1)],
+          items: [
+            ...state.items.slice(0, index),
+            updatedValue,
+            ...state.items.slice(index + 1),
+          ],
         };
       });
     },
   };
 }
 
-function insert<T>(state: ListState<T>, index: number, ...values: T[]): ListState<T> {
+function insert<T>(
+  state: ListState<T>,
+  index: number,
+  ...values: T[]
+): ListState<T> {
   return {
     ...state,
-    items: [...state.items.slice(0, index), ...values, ...state.items.slice(index)],
+    items: [
+      ...state.items.slice(0, index),
+      ...values,
+      ...state.items.slice(index),
+    ],
   };
 }
 
-function move<T>(state: ListState<T>, indices: number[], toIndex: number): ListState<T> {
+function move<T>(
+  state: ListState<T>,
+  indices: number[],
+  toIndex: number,
+): ListState<T> {
   // Shift the target down by the number of items being moved from before the target
   toIndex -= indices.filter((index) => index < toIndex).length;
 

@@ -1,19 +1,19 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Button} from "../button";
-import {Switch} from "../switch";
+import { Button } from '../button';
+import { Switch } from '../switch';
 
-import {SwitchGroup} from "./index";
+import { SwitchGroup } from './index';
 
 export default {
   argTypes: {},
   component: SwitchGroup,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Controls/SwitchGroup",
+  title: 'Components/Controls/SwitchGroup',
 } as Meta<typeof SwitchGroup>;
 
 type Story = StoryObj<typeof SwitchGroup>;
@@ -89,7 +89,7 @@ export const Form: Story = {
       alert(
         `Form submitted with:\n${Array.from(formData.entries())
           .map(([key, value]) => `${key}: ${value}`)
-          .join("\n")}`,
+          .join('\n')}`,
       );
     };
 

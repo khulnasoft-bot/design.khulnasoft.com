@@ -1,10 +1,10 @@
-import type {Image, ImageSourcePropType} from "react-native";
+import type { Image, ImageSourcePropType } from 'react-native';
 import type {
   ComponentPropsWithAsChild,
   ImageRef,
   SlottableViewProps,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Represents the loading state of an avatar image.
@@ -12,7 +12,7 @@ import type {
  * - 'loaded': Image has successfully loaded
  * - 'error': Image failed to load or source is invalid
  */
-type AvatarStatus = "loading" | "loaded" | "error";
+type AvatarStatus = 'loading' | 'loaded' | 'error';
 
 /**
  * Props for the Avatar root component.
@@ -30,7 +30,10 @@ type RootProps = SlottableViewProps & {
  * Props for the Avatar image component.
  * Extends React Native Image props with additional avatar-specific functionality.
  */
-type ImageProps = Omit<ComponentPropsWithAsChild<typeof Image>, "alt" | "source" | "children"> & {
+type ImageProps = Omit<
+  ComponentPropsWithAsChild<typeof Image>,
+  'alt' | 'source' | 'children'
+> & {
   /** Optional child elements to render within the image component */
   children?: React.ReactNode;
   /** Source of the image */
@@ -50,4 +53,12 @@ type RootRef = ViewRef;
 /** Reference type for the Avatar fallback component */
 type FallbackRef = ViewRef;
 
-export type {AvatarStatus, FallbackProps, FallbackRef, ImageProps, ImageRef, RootProps, RootRef};
+export type {
+  AvatarStatus,
+  FallbackProps,
+  FallbackRef,
+  ImageProps,
+  ImageRef,
+  RootProps,
+  RootRef,
+};

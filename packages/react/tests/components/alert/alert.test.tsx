@@ -1,9 +1,9 @@
-import {render, screen} from "@khulnasoft/testing/helpers";
+import { render, screen } from '@khulnasoft/testing/helpers';
 
-import {Alert} from "@/components/alert";
+import { Alert } from '@/components/alert';
 
-describe("Alert", () => {
-  it("exposes data-slot and BEM block", () => {
+describe('Alert', () => {
+  it('exposes data-slot and BEM block', () => {
     render(
       <Alert>
         <Alert.Indicator />
@@ -17,14 +17,20 @@ describe("Alert", () => {
     const root = document.querySelector('[data-slot="alert-root"]');
 
     expect(root).not.toBeNull();
-    expect(root?.className).toEqual(expect.stringContaining("alert"));
-    expect(document.querySelector('[data-slot="alert-indicator"]')).not.toBeNull();
-    expect(document.querySelector('[data-slot="alert-content"]')).not.toBeNull();
-    expect(screen.getByText("New features available")).toBeInTheDocument();
-    expect(screen.getByText("Check out our latest updates.")).toBeInTheDocument();
+    expect(root?.className).toEqual(expect.stringContaining('alert'));
+    expect(
+      document.querySelector('[data-slot="alert-indicator"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="alert-content"]'),
+    ).not.toBeNull();
+    expect(screen.getByText('New features available')).toBeInTheDocument();
+    expect(
+      screen.getByText('Check out our latest updates.'),
+    ).toBeInTheDocument();
   });
 
-  it("exposes default status BEM modifier", () => {
+  it('exposes default status BEM modifier', () => {
     render(
       <Alert>
         <Alert.Content>
@@ -33,13 +39,13 @@ describe("Alert", () => {
       </Alert>,
     );
 
-    expect(document.querySelector('[data-slot="alert-root"]')?.className).toEqual(
-      expect.stringContaining("alert--default"),
-    );
+    expect(
+      document.querySelector('[data-slot="alert-root"]')?.className,
+    ).toEqual(expect.stringContaining('alert--default'));
   });
 
-  it.each(["accent", "success", "warning", "danger"] as const)(
-    "maps status=%s to the matching BEM modifier",
+  it.each(['accent', 'success', 'warning', 'danger'] as const)(
+    'maps status=%s to the matching BEM modifier',
     (status) => {
       render(
         <Alert status={status}>
@@ -49,13 +55,13 @@ describe("Alert", () => {
         </Alert>,
       );
 
-      expect(document.querySelector('[data-slot="alert-root"]')?.className).toEqual(
-        expect.stringContaining(`alert--${status}`),
-      );
+      expect(
+        document.querySelector('[data-slot="alert-root"]')?.className,
+      ).toEqual(expect.stringContaining(`alert--${status}`));
     },
   );
 
-  it("renders a default icon per status when no indicator children are given", () => {
+  it('renders a default icon per status when no indicator children are given', () => {
     render(
       <Alert status="danger">
         <Alert.Indicator />
@@ -65,10 +71,12 @@ describe("Alert", () => {
       </Alert>,
     );
 
-    expect(document.querySelector('[data-slot="alert-default-icon"]')).not.toBeNull();
+    expect(
+      document.querySelector('[data-slot="alert-default-icon"]'),
+    ).not.toBeNull();
   });
 
-  it("renders custom indicator children instead of the default icon", () => {
+  it('renders custom indicator children instead of the default icon', () => {
     render(
       <Alert status="accent">
         <Alert.Indicator>
@@ -80,11 +88,13 @@ describe("Alert", () => {
       </Alert>,
     );
 
-    expect(screen.getByTestId("custom-indicator")).toBeInTheDocument();
-    expect(document.querySelector('[data-slot="alert-default-icon"]')).toBeNull();
+    expect(screen.getByTestId('custom-indicator')).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="alert-default-icon"]'),
+    ).toBeNull();
   });
 
-  it("renders without a description", () => {
+  it('renders without a description', () => {
     render(
       <Alert status="success">
         <Alert.Indicator />
@@ -94,7 +104,11 @@ describe("Alert", () => {
       </Alert>,
     );
 
-    expect(screen.getByText("Profile updated successfully")).toBeInTheDocument();
-    expect(document.querySelector('[data-slot="alert-description"]')).toBeNull();
+    expect(
+      screen.getByText('Profile updated successfully'),
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="alert-description"]'),
+    ).toBeNull();
   });
 });

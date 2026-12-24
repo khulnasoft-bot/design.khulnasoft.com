@@ -1,24 +1,24 @@
-import type {Meta} from "@storybook/react";
+import type { Meta } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {useOverlayState} from "../../hooks/use-overlay-state";
-import {Button} from "../button";
-import {Form} from "../form";
-import {Input} from "../input";
-import {Label} from "../label";
-import {TextField} from "../textfield";
+import { useOverlayState } from '../../hooks/use-overlay-state';
+import { Button } from '../button';
+import { Form } from '../form';
+import { Input } from '../input';
+import { Label } from '../label';
+import { TextField } from '../textfield';
 
-import {Drawer} from "./index";
+import { Drawer } from './index';
 
 export default {
   argTypes: {},
   component: Drawer,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Overlays/Drawer",
+  title: 'Components/Overlays/Drawer',
 } as Meta<typeof Drawer>;
 
 export const Default = () => {
@@ -34,8 +34,9 @@ export const Default = () => {
             </Drawer.Header>
             <Drawer.Body>
               <p>
-                This is a bottom drawer built with React Aria's Modal component. It slides up from
-                the bottom of the screen with a smooth CSS transition.
+                This is a bottom drawer built with React Aria's Modal component.
+                It slides up from the bottom of the screen with a smooth CSS
+                transition.
               </p>
             </Drawer.Body>
             <Drawer.Footer>
@@ -52,7 +53,7 @@ export const Default = () => {
 };
 
 export const Placements = () => {
-  const placements = ["bottom", "top", "left", "right"] as const;
+  const placements = ['bottom', 'top', 'left', 'right'] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
@@ -65,15 +66,17 @@ export const Placements = () => {
             <Drawer.Content placement={placement}>
               <Drawer.Dialog>
                 <Drawer.CloseTrigger />
-                {placement === "bottom" && <Drawer.Handle />}
+                {placement === 'bottom' && <Drawer.Handle />}
                 <Drawer.Header>
                   <Drawer.Heading>
-                    {placement.charAt(0).toUpperCase() + placement.slice(1)} Drawer
+                    {placement.charAt(0).toUpperCase() + placement.slice(1)}{' '}
+                    Drawer
                   </Drawer.Heading>
                 </Drawer.Header>
                 <Drawer.Body>
                   <p>
-                    This drawer slides in from the <strong>{placement}</strong> edge of the screen.
+                    This drawer slides in from the <strong>{placement}</strong>{' '}
+                    edge of the screen.
                   </p>
                 </Drawer.Body>
                 <Drawer.Footer>
@@ -82,7 +85,7 @@ export const Placements = () => {
                   </Button>
                   <Button slot="close">Done</Button>
                 </Drawer.Footer>
-                {placement === "top" && <Drawer.Handle />}
+                {placement === 'top' && <Drawer.Handle />}
               </Drawer.Dialog>
             </Drawer.Content>
           </Drawer.Backdrop>
@@ -93,13 +96,15 @@ export const Placements = () => {
 };
 
 export const BackdropVariants = () => {
-  const variants = ["opaque", "blur", "transparent"] as const;
+  const variants = ['opaque', 'blur', 'transparent'] as const;
 
   return (
     <div className="flex flex-wrap gap-4">
       {variants.map((variant) => (
         <Drawer key={variant}>
-          <Button variant="secondary">{variant.charAt(0).toUpperCase() + variant.slice(1)}</Button>
+          <Button variant="secondary">
+            {variant.charAt(0).toUpperCase() + variant.slice(1)}
+          </Button>
           <Drawer.Backdrop variant={variant}>
             <Drawer.Content>
               <Drawer.Dialog>
@@ -107,12 +112,14 @@ export const BackdropVariants = () => {
                 <Drawer.CloseTrigger />
                 <Drawer.Header>
                   <Drawer.Heading>
-                    Backdrop: {variant.charAt(0).toUpperCase() + variant.slice(1)}
+                    Backdrop:{' '}
+                    {variant.charAt(0).toUpperCase() + variant.slice(1)}
                   </Drawer.Heading>
                 </Drawer.Header>
                 <Drawer.Body>
                   <p>
-                    This drawer uses the <code>{variant}</code> backdrop variant.
+                    This drawer uses the <code>{variant}</code> backdrop
+                    variant.
                   </p>
                 </Drawer.Body>
                 <Drawer.Footer>
@@ -147,7 +154,11 @@ export const WithForm = () => {
               <Drawer.Heading>Edit Profile</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body>
-              <Form className="flex flex-col gap-4" id="profile-form" onSubmit={handleSubmit}>
+              <Form
+                className="flex flex-col gap-4"
+                id="profile-form"
+                onSubmit={handleSubmit}
+              >
                 <TextField className="w-full" name="name" type="text">
                   <Label>Name</Label>
                   <Input placeholder="Enter your name" variant="secondary" />
@@ -158,7 +169,10 @@ export const WithForm = () => {
                 </TextField>
                 <TextField className="w-full" name="bio">
                   <Label>Bio</Label>
-                  <Input placeholder="Tell us about yourself" variant="secondary" />
+                  <Input
+                    placeholder="Tell us about yourself"
+                    variant="secondary"
+                  />
                 </TextField>
               </Form>
             </Drawer.Body>
@@ -189,11 +203,12 @@ export const WithScrollableContent = () => (
             <Drawer.Heading>Terms & Conditions</Drawer.Heading>
           </Drawer.Header>
           <Drawer.Body>
-            {Array.from({length: 20}).map((_, i) => (
+            {Array.from({ length: 20 }).map((_, i) => (
               <p key={i} className="mb-3">
-                Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-                pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus,
-                sed porttitor quam.
+                Paragraph {i + 1}: Lorem ipsum dolor sit amet, consectetur
+                adipiscing elit. Nullam pulvinar risus non risus hendrerit
+                venenatis. Pellentesque sit amet hendrerit risus, sed porttitor
+                quam.
               </p>
             ))}
           </Drawer.Body>
@@ -211,12 +226,12 @@ export const WithScrollableContent = () => (
 
 export const NavigationDrawer = () => {
   const navItems = [
-    {icon: "gravity-ui:house", label: "Home"},
-    {icon: "gravity-ui:magnifier", label: "Search"},
-    {icon: "gravity-ui:bell", label: "Notifications"},
-    {icon: "gravity-ui:envelope", label: "Messages"},
-    {icon: "gravity-ui:person", label: "Profile"},
-    {icon: "gravity-ui:gear", label: "Settings"},
+    { icon: 'gravity-ui:house', label: 'Home' },
+    { icon: 'gravity-ui:magnifier', label: 'Search' },
+    { icon: 'gravity-ui:bell', label: 'Notifications' },
+    { icon: 'gravity-ui:envelope', label: 'Messages' },
+    { icon: 'gravity-ui:person', label: 'Profile' },
+    { icon: 'gravity-ui:gear', label: 'Settings' },
   ];
 
   return (
@@ -264,8 +279,8 @@ export const NonDismissable = () => (
           </Drawer.Header>
           <Drawer.Body>
             <p>
-              This drawer cannot be dismissed by clicking outside. You must use one of the buttons
-              below.
+              This drawer cannot be dismissed by clicking outside. You must use
+              one of the buttons below.
             </p>
           </Drawer.Body>
           <Drawer.Footer>
@@ -290,9 +305,9 @@ export const Controlled = () => {
           Open Drawer
         </Button>
         <p className="text-sm text-muted">
-          Status:{" "}
+          Status:{' '}
           <span className="font-mono font-medium text-foreground">
-            {isOpen ? "open" : "closed"}
+            {isOpen ? 'open' : 'closed'}
           </span>
         </p>
       </div>

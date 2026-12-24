@@ -7,7 +7,7 @@ import React, {
   useLayoutEffect,
   useMemo,
   useState,
-} from "react";
+} from 'react';
 import {
   BackHandler,
   Pressable,
@@ -18,16 +18,16 @@ import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
   type LayoutRectangle,
-} from "react-native";
+} from 'react-native';
 import {
   useAugmentedRef,
   useControllableState,
   useRelativePosition,
   useWebContentLayoutSync,
   type LayoutPosition,
-} from "../../helpers/internal/hooks";
-import {Portal as PrimitivePortal} from "../portal";
-import * as Slot from "../slot";
+} from '../../helpers/internal/hooks';
+import { Portal as PrimitivePortal } from '../portal';
+import * as Slot from '../slot';
 import type {
   CloseProps,
   CloseRef,
@@ -58,20 +58,22 @@ import type {
   TriggerRef,
   ValueProps,
   ValueRef,
-} from "./select.types";
-import {formatSelectedLabels, isItemSelected} from "./select.utils";
+} from './select.types';
+import { formatSelectedLabels, isItemSelected } from './select.utils';
 
 const RootContext = createContext<IRootContext | null>(null);
 
 const useRootContext = () => {
   const context = useContext(RootContext);
   if (!context) {
-    throw new Error("Select compound components cannot be rendered outside the Select component");
+    throw new Error(
+      'Select compound components cannot be rendered outside the Select component',
+    );
   }
   return context;
 };
 
-function Root<M extends SelectionMode = "single">({
+function Root<M extends SelectionMode = 'single'>({
   asChild,
   ref,
   value: valueProp,
@@ -81,10 +83,10 @@ function Root<M extends SelectionMode = "single">({
   isDefaultOpen,
   onOpenChange: onOpenChangeProp,
   isDisabled,
-  selectionMode = "single" as M,
-  presentation = "popover",
+  selectionMode = 'single' as M,
+  presentation = 'popover',
   ...viewProps
-}: RootProps<M> & {ref?: React.Ref<RootRef>}) {
+}: RootProps<M> & { ref?: React.Ref<RootRef> }) {
   const nativeID = useId();
 
   // Widen to SelectValue internally so the context can serve both modes.
@@ -100,8 +102,12 @@ function Root<M extends SelectionMode = "single">({
     onChange: onOpenChangeProp,
   });
 
-  const [triggerPosition, setTriggerPosition] = useState<LayoutPosition | null>(null);
-  const [contentLayout, setContentLayout] = useState<LayoutRectangle | null>(null);
+  const [triggerPosition, setTriggerPosition] = useState<LayoutPosition | null>(
+    null,
+  );
+  const [contentLayout, setContentLayout] = useState<LayoutRectangle | null>(
+    null,
+  );
 
   const Component = asChild ? Slot.View : View;
   return (
@@ -130,7 +136,16 @@ function Root<M extends SelectionMode = "single">({
 // --------------------------------------------------
 
 const Trigger = forwardRef<TriggerRef, TriggerProps>(
-  ({asChild, onPress: onPressProp, onLayout: onLayoutProp, isDisabled = false, ...props}, ref) => {
+  (
+    {
+      asChild,
+      onPress: onPressProp,
+      onLayout: onLayoutProp,
+      isDisabled = false,
+      ...props
+    },
+    ref,
+  ) => {
     const {
       onOpenChange,
       isOpen,
@@ -143,16 +158,18 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
     } = useRootContext();
 
     const isDisabledValue = isDisabled || isDisabledRoot;
-    const {width: windowWidth, height: windowHeight} = useWindowDimensions();
+    const { width: windowWidth, height: windowHeight } = useWindowDimensions();
 
     const augmentedRef = useAugmentedRef({
       ref,
       methods: {
         open: () => {
           onOpenChange(true);
-          augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-            setTriggerPosition({width, pageX, pageY: pageY, height});
-          });
+          augmentedRef.current?.measure(
+            (_x, _y, width, height, pageX, pageY) => {
+              setTriggerPosition({ width, pageX, pageY: pageY, height });
+            },
+          );
         },
         close: () => {
           onOpenChange(false);
@@ -165,23 +182,32 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
     // A centered ancestor can move without changing the trigger's local layout.
     useLayoutEffect(() => {
-      if (!isOpen || presentation !== "popover") return;
+      if (!isOpen || presentation !== 'popover') return;
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, height, pageX, pageY});
+        setTriggerPosition({ width, height, pageX, pageY });
       });
-    }, [isOpen, presentation, windowWidth, windowHeight, augmentedRef, setTriggerPosition]);
+    }, [
+      isOpen,
+      presentation,
+      windowWidth,
+      windowHeight,
+      augmentedRef,
+      setTriggerPosition,
+    ]);
 
     // Open popover on mount if isDefaultOpen is true or isOpen is true initially
     useEffect(() => {
       if ((isDefaultOpen || isOpen) && !triggerPosition) {
         // Use setTimeout to ensure the component is mounted and can be measured
         const timeoutId = setTimeout(() => {
-          augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-            setTriggerPosition({width, pageX, pageY: pageY, height});
-            if (isDefaultOpen) {
-              onOpenChange(true);
-            }
-          });
+          augmentedRef.current?.measure(
+            (_x, _y, width, height, pageX, pageY) => {
+              setTriggerPosition({ width, pageX, pageY: pageY, height });
+              if (isDefaultOpen) {
+                onOpenChange(true);
+              }
+            },
+          );
         }, 0);
         return () => clearTimeout(timeoutId);
       }
@@ -192,7 +218,7 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
     function onPress(ev: GestureResponderEvent) {
       if (isDisabledValue) return;
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, pageX, pageY: pageY, height});
+        setTriggerPosition({ width, pageX, pageY: pageY, height });
       });
       onOpenChange(!isOpen);
       onPressProp?.(ev);
@@ -200,7 +226,7 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
     function onLayout(event: LayoutChangeEvent) {
       augmentedRef.current?.measure((_x, _y, width, height, pageX, pageY) => {
-        setTriggerPosition({width, pageX, pageY: pageY, height});
+        setTriggerPosition({ width, pageX, pageY: pageY, height });
         if (isDefaultOpen) {
           onOpenChange(true);
         }
@@ -226,44 +252,48 @@ const Trigger = forwardRef<TriggerRef, TriggerProps>(
 
 // --------------------------------------------------
 
-const Value = React.forwardRef<ValueRef, ValueProps>(({asChild, placeholder, ...props}, ref) => {
-  const {value, selectionMode} = useRootContext();
+const Value = React.forwardRef<ValueRef, ValueProps>(
+  ({ asChild, placeholder, ...props }, ref) => {
+    const { value, selectionMode } = useRootContext();
 
-  /** Resolves the display text based on selection mode and current value */
-  const displayText = useMemo(() => {
-    if (selectionMode === "multiple") {
-      const values = Array.isArray(value) ? value : value ? [value] : [];
-      const labels = values
-        .map((v) => v?.label)
-        .filter((label): label is string => typeof label === "string");
+    /** Resolves the display text based on selection mode and current value */
+    const displayText = useMemo(() => {
+      if (selectionMode === 'multiple') {
+        const values = Array.isArray(value) ? value : value ? [value] : [];
+        const labels = values
+          .map((v) => v?.label)
+          .filter((label): label is string => typeof label === 'string');
 
-      return formatSelectedLabels(labels) ?? placeholder;
-    }
+        return formatSelectedLabels(labels) ?? placeholder;
+      }
 
-    // Single mode — preserve backward-compatible behavior
-    if (Array.isArray(value)) {
-      return value[0]?.label ?? placeholder;
-    }
+      // Single mode — preserve backward-compatible behavior
+      if (Array.isArray(value)) {
+        return value[0]?.label ?? placeholder;
+      }
 
-    return value?.label ?? placeholder;
-  }, [value, selectionMode, placeholder]);
+      return value?.label ?? placeholder;
+    }, [value, selectionMode, placeholder]);
 
-  const Component = asChild ? Slot.Text : Text;
+    const Component = asChild ? Slot.Text : Text;
 
-  return (
-    <Component ref={ref} {...props}>
-      {displayText}
-    </Component>
-  );
-});
+    return (
+      <Component ref={ref} {...props}>
+        {displayText}
+      </Component>
+    );
+  },
+);
 
 // --------------------------------------------------
 
 const TriggerIndicator = forwardRef<TriggerIndicatorRef, TriggerIndicatorProps>(
-  ({asChild, ...props}, ref) => {
+  ({ asChild, ...props }, ref) => {
     const Component = asChild ? Slot.View : View;
 
-    return <Component ref={ref} role="presentation" aria-hidden={true} {...props} />;
+    return (
+      <Component ref={ref} role="presentation" aria-hidden={true} {...props} />
+    );
   },
 );
 
@@ -272,11 +302,11 @@ const TriggerIndicator = forwardRef<TriggerIndicatorRef, TriggerIndicatorProps>(
 /**
  * @warning when using a custom `<PortalHost />`, you might have to adjust the Content's offset to account for nav elements like headers.
  */
-function Portal({forceMount, hostName, children}: PortalProps) {
+function Portal({ forceMount, hostName, children }: PortalProps) {
   const value = useRootContext();
 
-  const isBottomSheet = value.presentation === "bottom-sheet";
-  const isDialog = value.presentation === "dialog";
+  const isBottomSheet = value.presentation === 'bottom-sheet';
+  const isDialog = value.presentation === 'dialog';
 
   // For popover presentation, triggerPosition is required
   // For bottom-sheet and dialog, triggerPosition is not required
@@ -300,8 +330,18 @@ function Portal({forceMount, hostName, children}: PortalProps) {
 // --------------------------------------------------
 
 const Overlay = forwardRef<OverlayRef, OverlayProps>(
-  ({asChild, forceMount, onPress: OnPressProp, closeOnPress = true, ...props}, ref) => {
-    const {isOpen, onOpenChange, setTriggerPosition, setContentLayout} = useRootContext();
+  (
+    {
+      asChild,
+      forceMount,
+      onPress: OnPressProp,
+      closeOnPress = true,
+      ...props
+    },
+    ref,
+  ) => {
+    const { isOpen, onOpenChange, setTriggerPosition, setContentLayout } =
+      useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (closeOnPress) {
@@ -333,8 +373,8 @@ const PopoverContent = forwardRef<ContentRef, PopoverContentProps>(
     {
       asChild = false,
       forceMount,
-      align = "start",
-      placement = "bottom",
+      align = 'start',
+      placement = 'bottom',
       offset = 0,
       alignOffset = 0,
       avoidCollisions = true,
@@ -342,7 +382,7 @@ const PopoverContent = forwardRef<ContentRef, PopoverContentProps>(
       insets,
       style,
       disablePositioningStyle,
-      width = "content-fit",
+      width = 'content-fit',
       ...props
     },
     ref,
@@ -358,12 +398,15 @@ const PopoverContent = forwardRef<ContentRef, PopoverContentProps>(
     } = useRootContext();
 
     useEffect(() => {
-      const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-        onOpenChange(false);
-        setTriggerPosition(null);
-        setContentLayout(null);
-        return true;
-      });
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => {
+          onOpenChange(false);
+          setTriggerPosition(null);
+          setContentLayout(null);
+          return true;
+        },
+      );
 
       return () => {
         setContentLayout(null);
@@ -392,12 +435,12 @@ const PopoverContent = forwardRef<ContentRef, PopoverContentProps>(
     });
 
     // Calculate content width based on width prop
-    const widthStyle: {width?: number | `${number}%`} = {};
-    if (width === "trigger" && triggerPosition) {
+    const widthStyle: { width?: number | `${number}%` } = {};
+    if (width === 'trigger' && triggerPosition) {
       widthStyle.width = triggerPosition.width;
-    } else if (width === "full") {
-      widthStyle.width = "100%";
-    } else if (typeof width === "number") {
+    } else if (width === 'full') {
+      widthStyle.width = '100%';
+    } else if (typeof width === 'number') {
       widthStyle.width = width;
     }
     // 'content-fit' is default - no explicit width set
@@ -434,14 +477,17 @@ const PopoverContent = forwardRef<ContentRef, PopoverContentProps>(
 // --------------------------------------------------
 
 const DialogContent = forwardRef<ContentRef, DialogContentProps>(
-  ({asChild, forceMount, ...props}, ref) => {
-    const {isOpen, nativeID, onOpenChange} = useRootContext();
+  ({ asChild, forceMount, ...props }, ref) => {
+    const { isOpen, nativeID, onOpenChange } = useRootContext();
 
     useEffect(() => {
-      const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-        onOpenChange(false);
-        return true;
-      });
+      const backHandler = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => {
+          onOpenChange(false);
+          return true;
+        },
+      );
 
       return () => {
         backHandler.remove();
@@ -474,8 +520,9 @@ const DialogContent = forwardRef<ContentRef, DialogContentProps>(
 // --------------------------------------------------
 
 const Close = forwardRef<CloseRef, CloseProps>(
-  ({asChild, onPress: onPressProp, disabled = false, ...props}, ref) => {
-    const {onOpenChange, setContentLayout, setTriggerPosition} = useRootContext();
+  ({ asChild, onPress: onPressProp, disabled = false, ...props }, ref) => {
+    const { onOpenChange, setContentLayout, setTriggerPosition } =
+      useRootContext();
 
     function onPress(ev: GestureResponderEvent) {
       if (disabled) return;
@@ -510,7 +557,9 @@ const ItemContext = createContext<{
 function useItemContext() {
   const context = useContext(ItemContext);
   if (!context) {
-    throw new Error("Item compound components cannot be rendered outside of an Item component");
+    throw new Error(
+      'Item compound components cannot be rendered outside of an Item component',
+    );
   }
   return context;
 }
@@ -540,21 +589,25 @@ const Item = React.forwardRef<ItemRef, ItemProps>(
     } = useRootContext();
 
     /** Default closeOnPress to `true` for single mode, `false` for multiple mode */
-    const closeOnPress = closeOnPressProp ?? selectionMode === "single";
+    const closeOnPress = closeOnPressProp ?? selectionMode === 'single';
     const checked = isItemSelected(value, itemValue);
 
     function onPress(ev: GestureResponderEvent) {
-      if (selectionMode === "multiple") {
+      if (selectionMode === 'multiple') {
         // Toggle item in the selected values array
-        const currentValues = Array.isArray(value) ? value : value ? [value] : [];
+        const currentValues = Array.isArray(value)
+          ? value
+          : value
+            ? [value]
+            : [];
 
         const nextValues = checked
           ? currentValues.filter((v) => v?.value !== itemValue)
-          : [...currentValues, {value: itemValue, label}];
+          : [...currentValues, { value: itemValue, label }];
 
         onValueChange(nextValues);
       } else {
-        onValueChange({value: itemValue, label});
+        onValueChange({ value: itemValue, label });
       }
 
       if (closeOnPress) {
@@ -569,7 +622,7 @@ const Item = React.forwardRef<ItemRef, ItemProps>(
     const Component = asChild ? Slot.Pressable : Pressable;
 
     return (
-      <ItemContext.Provider value={{itemValue, label}}>
+      <ItemContext.Provider value={{ itemValue, label }}>
         <Component
           ref={ref}
           role="option"
@@ -591,24 +644,26 @@ const Item = React.forwardRef<ItemRef, ItemProps>(
 
 // --------------------------------------------------
 
-const ItemLabel = React.forwardRef<ItemLabelRef, ItemLabelProps>(({asChild, ...props}, ref) => {
-  const {label} = useItemContext();
+const ItemLabel = React.forwardRef<ItemLabelRef, ItemLabelProps>(
+  ({ asChild, ...props }, ref) => {
+    const { label } = useItemContext();
 
-  const Component = asChild ? Slot.Text : Text;
+    const Component = asChild ? Slot.Text : Text;
 
-  return (
-    <Component ref={ref} {...props}>
-      {label}
-    </Component>
-  );
-});
+    return (
+      <Component ref={ref} {...props}>
+        {label}
+      </Component>
+    );
+  },
+);
 
 // --------------------------------------------------
 
 const ItemIndicator = React.forwardRef<ItemIndicatorRef, ItemIndicatorProps>(
-  ({asChild, forceMount, ...props}, ref) => {
-    const {itemValue} = useItemContext();
-    const {value} = useRootContext();
+  ({ asChild, forceMount, ...props }, ref) => {
+    const { itemValue } = useItemContext();
+    const { value } = useRootContext();
 
     if (!forceMount) {
       if (!isItemSelected(value, itemValue)) {
@@ -623,35 +678,41 @@ const ItemIndicator = React.forwardRef<ItemIndicatorRef, ItemIndicatorProps>(
 
 // --------------------------------------------------
 
-const Group = React.forwardRef<GroupRef, GroupProps>(({asChild, ...props}, ref) => {
-  const Component = asChild ? Slot.View : View;
+const Group = React.forwardRef<GroupRef, GroupProps>(
+  ({ asChild, ...props }, ref) => {
+    const Component = asChild ? Slot.View : View;
 
-  return <Component ref={ref} role="group" {...props} />;
-});
-
-// --------------------------------------------------
-
-const GroupLabel = React.forwardRef<GroupLabelRef, GroupLabelProps>(({asChild, ...props}, ref) => {
-  const Component = asChild ? Slot.Text : Text;
-
-  return <Component ref={ref} {...props} />;
-});
+    return <Component ref={ref} role="group" {...props} />;
+  },
+);
 
 // --------------------------------------------------
 
-Root.displayName = "KhulnasoftUINative.Primitive.Select.Root";
-Trigger.displayName = "KhulnasoftUINative.Primitive.Select.Trigger";
-TriggerIndicator.displayName = "KhulnasoftUINative.Primitive.Select.TriggerIndicator";
-Value.displayName = "KhulnasoftUINative.Primitive.Select.Value";
-Overlay.displayName = "KhulnasoftUINative.Primitive.Select.Overlay";
-PopoverContent.displayName = "KhulnasoftUINative.Primitive.Select.PopoverContent";
-DialogContent.displayName = "KhulnasoftUINative.Primitive.Select.DialogContent";
-Close.displayName = "KhulnasoftUINative.Primitive.Select.Close";
-Item.displayName = "KhulnasoftUINative.Primitive.Select.Item";
-ItemLabel.displayName = "KhulnasoftUINative.Primitive.Select.ItemLabel";
-ItemIndicator.displayName = "KhulnasoftUINative.Primitive.Select.ItemIndicator";
-Group.displayName = "KhulnasoftUINative.Primitive.Select.Group";
-GroupLabel.displayName = "KhulnasoftUINative.Primitive.Select.GroupLabel";
+const GroupLabel = React.forwardRef<GroupLabelRef, GroupLabelProps>(
+  ({ asChild, ...props }, ref) => {
+    const Component = asChild ? Slot.Text : Text;
+
+    return <Component ref={ref} {...props} />;
+  },
+);
+
+// --------------------------------------------------
+
+Root.displayName = 'KhulnasoftUINative.Primitive.Select.Root';
+Trigger.displayName = 'KhulnasoftUINative.Primitive.Select.Trigger';
+TriggerIndicator.displayName =
+  'KhulnasoftUINative.Primitive.Select.TriggerIndicator';
+Value.displayName = 'KhulnasoftUINative.Primitive.Select.Value';
+Overlay.displayName = 'KhulnasoftUINative.Primitive.Select.Overlay';
+PopoverContent.displayName =
+  'KhulnasoftUINative.Primitive.Select.PopoverContent';
+DialogContent.displayName = 'KhulnasoftUINative.Primitive.Select.DialogContent';
+Close.displayName = 'KhulnasoftUINative.Primitive.Select.Close';
+Item.displayName = 'KhulnasoftUINative.Primitive.Select.Item';
+ItemLabel.displayName = 'KhulnasoftUINative.Primitive.Select.ItemLabel';
+ItemIndicator.displayName = 'KhulnasoftUINative.Primitive.Select.ItemIndicator';
+Group.displayName = 'KhulnasoftUINative.Primitive.Select.Group';
+GroupLabel.displayName = 'KhulnasoftUINative.Primitive.Select.GroupLabel';
 
 export {
   Close,

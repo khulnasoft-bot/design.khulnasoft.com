@@ -1,29 +1,35 @@
-import {forwardRef} from "react";
-import type {TextInputComponent} from "../../helpers/internal/types";
-import Input from "../input/input";
-import {DISPLAY_NAME} from "./text-area.constants";
-import {textAreaClassNames} from "./text-area.styles";
-import type {TextAreaProps, TextAreaRef} from "./text-area.types";
+import { forwardRef } from 'react';
+import type { TextInputComponent } from '../../helpers/internal/types';
+import Input from '../input/input';
+import { DISPLAY_NAME } from './text-area.constants';
+import { textAreaClassNames } from './text-area.styles';
+import type { TextAreaProps, TextAreaRef } from './text-area.types';
 
 // --------------------------------------------------
 
-const TextAreaRoot: TextInputComponent<TextAreaProps> = forwardRef<TextAreaRef, TextAreaProps>(
-  (props, ref) => {
-    const {multiline = true, textAlignVertical = "top", className, ...restProps} = props;
+const TextAreaRoot: TextInputComponent<TextAreaProps> = forwardRef<
+  TextAreaRef,
+  TextAreaProps
+>((props, ref) => {
+  const {
+    multiline = true,
+    textAlignVertical = 'top',
+    className,
+    ...restProps
+  } = props;
 
-    const textAreaClassName = textAreaClassNames.root({className});
+  const textAreaClassName = textAreaClassNames.root({ className });
 
-    return (
-      <Input
-        ref={ref}
-        className={textAreaClassName}
-        multiline={multiline}
-        textAlignVertical={textAlignVertical}
-        {...restProps}
-      />
-    );
-  },
-);
+  return (
+    <Input
+      ref={ref}
+      className={textAreaClassName}
+      multiline={multiline}
+      textAlignVertical={textAlignVertical}
+      {...restProps}
+    />
+  );
+});
 
 // --------------------------------------------------
 

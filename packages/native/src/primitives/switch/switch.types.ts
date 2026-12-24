@@ -3,13 +3,13 @@ import type {
   SlottablePressableProps,
   SlottableViewProps,
   ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Props for the primitive Root Switch component
  * Extends SlottablePressableProps to support slot-based styling and pressable behavior
  */
-interface RootProps extends Omit<SlottablePressableProps, "disabled"> {
+interface RootProps extends Omit<SlottablePressableProps, 'disabled'> {
   /**
    * Whether the switch is currently selected/checked
    * @type {boolean}
@@ -52,4 +52,4 @@ type RootRef = PressableRef;
  */
 type ThumbRef = ViewRef;
 
-export type {RootProps, RootRef, ThumbProps, ThumbRef};
+export type { RootProps, RootRef, ThumbProps, ThumbRef };

@@ -1,10 +1,16 @@
-import type {TabsProps} from "@/components/tabs";
+import type { TabsProps } from '@/components/tabs';
 
-import {User, act, render, screen, waitFor} from "@khulnasoft/testing/helpers";
+import {
+  User,
+  act,
+  render,
+  screen,
+  waitFor,
+} from '@khulnasoft/testing/helpers';
 
-import {Tabs} from "@/components/tabs";
+import { Tabs } from '@/components/tabs';
 
-const renderTabs = async (props: Omit<Partial<TabsProps>, "children"> = {}) => {
+const renderTabs = async (props: Omit<Partial<TabsProps>, 'children'> = {}) => {
   const result = render(
     <Tabs data-testid="tabs" {...props}>
       <Tabs.ListContainer>
@@ -34,100 +40,100 @@ const renderTabs = async (props: Omit<Partial<TabsProps>, "children"> = {}) => {
     await Promise.resolve();
   });
   await waitFor(() => {
-    expect(screen.getByTestId("tabs")).toBeInTheDocument();
+    expect(screen.getByTestId('tabs')).toBeInTheDocument();
   });
 
   return result;
 };
 
-describe("Tabs", () => {
+describe('Tabs', () => {
   let testUtilUser: User;
 
   beforeAll(() => {
-    testUtilUser = new User({interactionType: "mouse"});
+    testUtilUser = new User({ interactionType: 'mouse' });
   });
 
-  it("exposes data-slots and BEM block", async () => {
+  it('exposes data-slots and BEM block', async () => {
     await renderTabs();
 
-    const root = screen.getByTestId("tabs");
+    const root = screen.getByTestId('tabs');
 
-    expect(root).toHaveAttribute("data-slot", "tabs");
-    expect(root.className).toEqual(expect.stringContaining("tabs"));
+    expect(root).toHaveAttribute('data-slot', 'tabs');
+    expect(root.className).toEqual(expect.stringContaining('tabs'));
     expect(document.querySelector('[data-slot="tabs-list"]')).not.toBeNull();
     expect(document.querySelectorAll('[data-slot="tabs-tab"]')).toHaveLength(3);
     expect(document.querySelector('[data-slot="tabs-panel"]')).not.toBeNull();
   });
 
-  it("exposes variant BEM modifier", async () => {
-    await renderTabs({variant: "secondary"});
+  it('exposes variant BEM modifier', async () => {
+    await renderTabs({ variant: 'secondary' });
 
-    expect(screen.getByTestId("tabs").className).toEqual(
-      expect.stringContaining("tabs--secondary"),
+    expect(screen.getByTestId('tabs').className).toEqual(
+      expect.stringContaining('tabs--secondary'),
     );
   });
 
-  it("exposes align BEM modifier", async () => {
-    await renderTabs({align: "start"});
+  it('exposes align BEM modifier', async () => {
+    await renderTabs({ align: 'start' });
 
-    expect(screen.getByTestId("tabs").className).toEqual(
-      expect.stringContaining("tabs--align-start"),
+    expect(screen.getByTestId('tabs').className).toEqual(
+      expect.stringContaining('tabs--align-start'),
     );
   });
 
-  it("omits the align BEM modifier when centered by default", async () => {
+  it('omits the align BEM modifier when centered by default', async () => {
     await renderTabs();
 
-    expect(screen.getByTestId("tabs").className).toEqual(
-      expect.not.stringContaining("tabs--align-"),
+    expect(screen.getByTestId('tabs').className).toEqual(
+      expect.not.stringContaining('tabs--align-'),
     );
   });
 
-  it("supports selecting tabs via createTester", async () => {
+  it('supports selecting tabs via createTester', async () => {
     const onSelectionChange = vi.fn();
 
-    await renderTabs({onSelectionChange});
+    await renderTabs({ onSelectionChange });
 
-    const tester = testUtilUser.createTester("Tabs", {
-      root: screen.getByTestId("tabs"),
+    const tester = testUtilUser.createTester('Tabs', {
+      root: screen.getByTestId('tabs'),
     });
 
     expect(tester.getTabs()).toHaveLength(3);
-    expect(tester.getSelectedTab()).toHaveTextContent("Overview");
-    expect(tester.getActiveTabpanel()).toHaveTextContent("Overview panel");
+    expect(tester.getSelectedTab()).toHaveTextContent('Overview');
+    expect(tester.getActiveTabpanel()).toHaveTextContent('Overview panel');
 
-    await tester.triggerTab({tab: "Analytics"});
+    await tester.triggerTab({ tab: 'Analytics' });
 
-    expect(onSelectionChange).toHaveBeenCalledWith("analytics");
-    expect(tester.getSelectedTab()).toHaveTextContent("Analytics");
-    expect(tester.getActiveTabpanel()).toHaveTextContent("Analytics panel");
+    expect(onSelectionChange).toHaveBeenCalledWith('analytics');
+    expect(tester.getSelectedTab()).toHaveTextContent('Analytics');
+    expect(tester.getActiveTabpanel()).toHaveTextContent('Analytics panel');
   });
 
-  it("supports keyboard selection via createTester", async () => {
+  it('supports keyboard selection via createTester', async () => {
     await renderTabs();
 
-    const tester = testUtilUser.createTester("Tabs", {
-      root: screen.getByTestId("tabs"),
-      interactionType: "keyboard",
+    const tester = testUtilUser.createTester('Tabs', {
+      root: screen.getByTestId('tabs'),
+      interactionType: 'keyboard',
     });
 
-    await tester.triggerTab({tab: "Analytics"});
+    await tester.triggerTab({ tab: 'Analytics' });
 
-    expect(tester.getSelectedTab()).toHaveTextContent("Analytics");
+    expect(tester.getSelectedTab()).toHaveTextContent('Analytics');
   });
 
-  it("supports disabled tabs without selecting", async () => {
+  it('supports disabled tabs without selecting', async () => {
     const onSelectionChange = vi.fn();
 
-    await renderTabs({onSelectionChange});
+    await renderTabs({ onSelectionChange });
 
-    const tester = testUtilUser.createTester("Tabs", {
-      root: screen.getByTestId("tabs"),
+    const tester = testUtilUser.createTester('Tabs', {
+      root: screen.getByTestId('tabs'),
     });
 
-    await tester.triggerTab({tab: "Reports"});
+    await tester.triggerTab({ tab: 'Reports' });
 
-    expect(tester.getSelectedTab()).toHaveTextContent("Overview");
-    expect(onSelectionChange).not.toHaveBeenCalledWith("reports");
+    expect(tester.getSelectedTab()).toHaveTextContent('Overview');
+    expect(onSelectionChange).not.toHaveBeenCalledWith('reports');
   });
 });

@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Button root style definition
@@ -22,58 +22,58 @@ import {combineStyles} from "../../helpers/internal/utils";
  * To disable the scale animation, set `animation={{ scale: false }}` or `animation={false}`.
  */
 const root = tv({
-  base: "button__root",
+  base: 'button__root',
   variants: {
     variant: {
-      primary: "button__root--variant-primary",
-      secondary: "button__root--variant-secondary",
-      tertiary: "button__root--variant-tertiary",
-      outline: "button__root--variant-outline",
-      ghost: "button__root--variant-ghost",
-      danger: "button__root--variant-danger",
-      ["danger-soft"]: "button__root--variant-danger-soft",
+      primary: 'button__root--variant-primary',
+      secondary: 'button__root--variant-secondary',
+      tertiary: 'button__root--variant-tertiary',
+      outline: 'button__root--variant-outline',
+      ghost: 'button__root--variant-ghost',
+      danger: 'button__root--variant-danger',
+      ['danger-soft']: 'button__root--variant-danger-soft',
     },
     size: {
-      sm: "button__root--size-sm",
-      md: "button__root--size-md",
-      lg: "button__root--size-lg",
+      sm: 'button__root--size-sm',
+      md: 'button__root--size-md',
+      lg: 'button__root--size-lg',
     },
     isIconOnly: {
-      true: "button__root--is-icon-only",
+      true: 'button__root--is-icon-only',
     },
     isDisabled: {
-      true: "disabled:element-disabled",
+      true: 'disabled:element-disabled',
     },
   },
   defaultVariants: {
-    variant: "primary",
-    size: "md",
+    variant: 'primary',
+    size: 'md',
     isIconOnly: false,
     isDisabled: false,
   },
 });
 
 const label = tv({
-  base: "button__label",
+  base: 'button__label',
   variants: {
     variant: {
-      primary: "button__label--variant-primary",
-      secondary: "button__label--variant-secondary",
-      tertiary: "button__label--variant-tertiary",
-      outline: "button__label--variant-outline",
-      ghost: "button__label--variant-ghost",
-      danger: "button__label--variant-danger",
-      ["danger-soft"]: "button__label--variant-danger-soft",
+      primary: 'button__label--variant-primary',
+      secondary: 'button__label--variant-secondary',
+      tertiary: 'button__label--variant-tertiary',
+      outline: 'button__label--variant-outline',
+      ghost: 'button__label--variant-ghost',
+      danger: 'button__label--variant-danger',
+      ['danger-soft']: 'button__label--variant-danger-soft',
     },
     size: {
-      sm: "button__label--size-sm",
-      md: "button__label--size-md",
-      lg: "button__label--size-lg",
+      sm: 'button__label--size-sm',
+      md: 'button__label--size-md',
+      lg: 'button__label--size-lg',
     },
   },
   defaultVariants: {
-    variant: "primary",
-    size: "md",
+    variant: 'primary',
+    size: 'md',
   },
 });
 
@@ -83,16 +83,16 @@ const label = tv({
  * root's border radius per size and clipping its content.
  */
 const background = tv({
-  base: "button__background",
+  base: 'button__background',
   variants: {
     size: {
-      sm: "button__background--size-sm",
-      md: "button__background--size-md",
-      lg: "button__background--size-lg",
+      sm: 'button__background--size-sm',
+      md: 'button__background--size-md',
+      lg: 'button__background--size-lg',
     },
   },
   defaultVariants: {
-    size: "md",
+    size: 'md',
   },
 });
 
@@ -104,6 +104,6 @@ export const buttonClassNames = combineStyles({
 
 export const buttonStyleSheet = StyleSheet.create({
   buttonRoot: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

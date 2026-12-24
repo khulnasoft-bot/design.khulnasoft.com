@@ -1,4 +1,4 @@
-import type {TextProps} from "react-native";
+import type { TextProps } from 'react-native';
 
 /**
  * Global text component configuration props.
@@ -15,13 +15,13 @@ export type TextComponentProps = {
    *
    * @default false
    */
-  adjustsFontSizeToFit?: TextProps["adjustsFontSizeToFit"];
+  adjustsFontSizeToFit?: TextProps['adjustsFontSizeToFit'];
   /**
    * Specifies whether fonts should scale to respect Text Size accessibility settings.
    *
    * @default true
    */
-  allowFontScaling?: TextProps["allowFontScaling"];
+  allowFontScaling?: TextProps['allowFontScaling'];
   /**
    * Specifies the largest possible scale a font can reach when `allowFontScaling` is enabled.
    *
@@ -33,7 +33,7 @@ export type TextComponentProps = {
    *
    * @default `undefined`
    */
-  maxFontSizeMultiplier?: TextProps["maxFontSizeMultiplier"];
+  maxFontSizeMultiplier?: TextProps['maxFontSizeMultiplier'];
   /**
    * Specifies the smallest possible scale a font can reach when adjustsFontSizeToFit is enabled. (values 0.01-1.0).
    *
@@ -41,7 +41,7 @@ export type TextComponentProps = {
    *
    * @default `undefined`
    */
-  minimumFontScale?: TextProps["minimumFontScale"];
+  minimumFontScale?: TextProps['minimumFontScale'];
 };
 
 /**

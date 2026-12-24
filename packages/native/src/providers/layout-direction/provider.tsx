@@ -1,6 +1,6 @@
-import React, {useMemo} from "react";
-import {LayoutDirectionProvider} from "../../helpers/internal/contexts";
-import type {LayoutDirectionScopeProps} from "./types";
+import React, { useMemo } from 'react';
+import { LayoutDirectionProvider } from '../../helpers/internal/contexts';
+import type { LayoutDirectionScopeProps } from './types';
 
 /**
  * LayoutDirectionScope Component
@@ -35,10 +35,15 @@ import type {LayoutDirectionScopeProps} from "./types";
  * </LayoutDirectionScope>
  * ```
  */
-export const LayoutDirectionScope: React.FC<LayoutDirectionScopeProps> = ({isRTL, children}) => {
-  const value = useMemo(() => ({isRTL}), [isRTL]);
+export const LayoutDirectionScope: React.FC<LayoutDirectionScopeProps> = ({
+  isRTL,
+  children,
+}) => {
+  const value = useMemo(() => ({ isRTL }), [isRTL]);
 
-  return <LayoutDirectionProvider value={value}>{children}</LayoutDirectionProvider>;
+  return (
+    <LayoutDirectionProvider value={value}>{children}</LayoutDirectionProvider>
+  );
 };
 
 export default LayoutDirectionScope;

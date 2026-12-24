@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   PopoverArrow,
@@ -7,7 +7,7 @@ import {
   PopoverHeading,
   PopoverRoot,
   PopoverTrigger,
-} from "./popover";
+} from './popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -34,7 +34,14 @@ export type Popover = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {PopoverArrow, PopoverContent, PopoverDialog, PopoverHeading, PopoverRoot, PopoverTrigger};
+export {
+  PopoverArrow,
+  PopoverContent,
+  PopoverDialog,
+  PopoverHeading,
+  PopoverRoot,
+  PopoverTrigger,
+};
 
 export type {
   PopoverRootProps,
@@ -44,11 +51,11 @@ export type {
   PopoverArrowProps,
   PopoverContentProps,
   PopoverHeadingProps,
-} from "./popover";
+} from './popover';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {popoverVariants} from "@khulnasoft/styles";
+export { popoverVariants } from '@khulnasoft/styles';
 
-export type {PopoverVariants} from "@khulnasoft/styles";
+export type { PopoverVariants } from '@khulnasoft/styles';

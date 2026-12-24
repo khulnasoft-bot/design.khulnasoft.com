@@ -1,6 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {CheckboxContent, CheckboxControl, CheckboxIndicator, CheckboxRoot} from "./checkbox";
+import {
+  CheckboxContent,
+  CheckboxControl,
+  CheckboxIndicator,
+  CheckboxRoot,
+} from './checkbox';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +28,7 @@ export type Checkbox = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {CheckboxContent, CheckboxControl, CheckboxIndicator, CheckboxRoot};
+export { CheckboxContent, CheckboxControl, CheckboxIndicator, CheckboxRoot };
 
 export type {
   CheckboxRootProps,
@@ -35,11 +40,11 @@ export type {
   CheckboxButtonRenderProps,
   /** @deprecated Use {@link CheckboxFieldRenderProps} for the root render prop, or {@link CheckboxButtonRenderProps} for content/control/indicator. */
   CheckboxFieldRenderProps as CheckboxRenderProps,
-} from "./checkbox";
+} from './checkbox';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {checkboxVariants} from "@khulnasoft/styles";
+export { checkboxVariants } from '@khulnasoft/styles';
 
-export type {CheckboxVariants} from "@khulnasoft/styles";
+export type { CheckboxVariants } from '@khulnasoft/styles';

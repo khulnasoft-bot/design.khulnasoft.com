@@ -1,17 +1,17 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React from "react";
+import { Icon } from '@iconify/react';
+import React from 'react';
 
-import {Breadcrumbs, BreadcrumbsItem} from "./index";
+import { Breadcrumbs, BreadcrumbsItem } from './index';
 
 const meta: Meta<typeof Breadcrumbs> = {
   component: Breadcrumbs,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Navigation/Breadcrumbs",
+  tags: ['autodocs'],
+  title: 'Components/Navigation/Breadcrumbs',
 };
 
 export default meta;

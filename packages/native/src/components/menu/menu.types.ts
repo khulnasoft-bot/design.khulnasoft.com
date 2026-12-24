@@ -1,6 +1,6 @@
-import type {ReactNode} from "react";
-import type {TextProps, ViewProps} from "react-native";
-import type {SharedValue, WithTimingConfig} from "react-native-reanimated";
+import type { ReactNode } from 'react';
+import type { TextProps, ViewProps } from 'react-native';
+import type { SharedValue, WithTimingConfig } from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRootDisableAll,
@@ -8,9 +8,9 @@ import type {
   BaseBottomSheetContentProps,
   PopupOverlayAnimation,
   PopupPopoverContentAnimation,
-} from "../../helpers/internal/types";
-import type * as MenuPrimitivesTypes from "../../primitives/menu/menu.types";
-import type {CloseButtonProps} from "../close-button/close-button.types";
+} from '../../helpers/internal/types';
+import type * as MenuPrimitivesTypes from '../../primitives/menu/menu.types';
+import type { CloseButtonProps } from '../close-button/close-button.types';
 
 /**
  * Props for the Menu.ContentBackground sub-component.
@@ -41,17 +41,17 @@ export type MenuTriggerRef = MenuPrimitivesTypes.TriggerRef;
 /**
  * Presentation mode for the menu content
  */
-export type MenuPresentation = "popover" | "bottom-sheet";
+export type MenuPresentation = 'popover' | 'bottom-sheet';
 
 /**
  * Menu placement options
  */
-export type MenuPlacement = "top" | "bottom" | "left" | "right";
+export type MenuPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 /**
  * Menu alignment options
  */
-export type MenuAlign = "start" | "center" | "end";
+export type MenuAlign = 'start' | 'center' | 'end';
 
 /**
  * Menu context value with presentation and placement
@@ -149,11 +149,12 @@ export interface MenuOverlayProps extends MenuPrimitivesTypes.OverlayProps {
 /**
  * Menu Content props for 'popover' presentation
  */
-export interface MenuContentPopoverProps extends MenuPrimitivesTypes.ContentProps {
+export interface MenuContentPopoverProps
+  extends MenuPrimitivesTypes.ContentProps {
   /**
    * Presentation mode for the menu content
    */
-  presentation: "popover";
+  presentation: 'popover';
   /**
    * Additional CSS class for the content container
    */
@@ -188,13 +189,14 @@ export interface MenuContentBottomSheetProps extends BaseBottomSheetContentProps
   /**
    * Presentation mode for the menu
    */
-  presentation: "bottom-sheet";
+  presentation: 'bottom-sheet';
 }
 
 /**
  * Menu Content component props
  */
-export type MenuContentProps = MenuContentPopoverProps | MenuContentBottomSheetProps;
+export type MenuContentProps =
+  MenuContentPopoverProps | MenuContentBottomSheetProps;
 
 /**
  * Menu Close component props
@@ -211,7 +213,10 @@ export type MenuCloseProps = CloseButtonProps;
 /**
  * Menu Group component props
  */
-export interface MenuGroupProps extends Omit<MenuPrimitivesTypes.GroupProps, "asChild"> {
+export interface MenuGroupProps extends Omit<
+  MenuPrimitivesTypes.GroupProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the group container
    */
@@ -299,7 +304,10 @@ export interface MenuItemRenderProps {
 /**
  * Menu Item component props
  */
-export interface MenuItemProps extends Omit<MenuPrimitivesTypes.ItemProps, "children"> {
+export interface MenuItemProps extends Omit<
+  MenuPrimitivesTypes.ItemProps,
+  'children'
+> {
   /**
    * Additional CSS class for the item
    */
@@ -348,7 +356,7 @@ export interface MenuItemDescriptionProps extends TextProps {
  * - `'checkmark'` – Renders a check icon when selected.
  * - `'dot'`       – Renders a small filled circle when selected.
  */
-export type MenuItemIndicatorVariant = "checkmark" | "dot";
+export type MenuItemIndicatorVariant = 'checkmark' | 'dot';
 
 /**
  * Menu Item Indicator Icon props (applies to the `'checkmark'` variant)
@@ -368,7 +376,8 @@ export interface MenuItemIndicatorIconProps {
 /**
  * Menu ItemIndicator component props
  */
-export interface MenuItemIndicatorProps extends MenuPrimitivesTypes.ItemIndicatorProps {
+export interface MenuItemIndicatorProps
+  extends MenuPrimitivesTypes.ItemIndicatorProps {
   /**
    * Additional CSS class for the item indicator
    */
@@ -413,4 +422,4 @@ export type {
   GroupSelectionMode as MenuGroupSelectionMode,
   ItemVariant as MenuItemVariant,
   MenuKey,
-} from "../../primitives/menu/menu.types";
+} from '../../primitives/menu/menu.types';

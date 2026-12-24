@@ -1,30 +1,40 @@
-"use client";
+'use client';
 
-import {useMemo} from "react";
-import {composeRenderProps} from "react-aria-components/composeRenderProps";
-import {cx} from "tailwind-variants";
+import { useMemo } from 'react';
+import { composeRenderProps } from 'react-aria-components/composeRenderProps';
+import { cx } from 'tailwind-variants';
 
 // Re-export utility classes from @khulnasoft/styles for backward compatibility
-export {disabledClasses, focusRingClasses, ariaDisabledClasses} from "@khulnasoft/styles";
+export {
+  disabledClasses,
+  focusRingClasses,
+  ariaDisabledClasses,
+} from '@khulnasoft/styles';
 
 function composeTwRenderProps<T>(
   className: string | ((v: T) => string) | undefined,
   tailwind?: string | ((v: T) => string | undefined),
 ): string | ((v: T) => string) {
   return composeRenderProps(className, (className, renderProps): string => {
-    const tw = typeof tailwind === "function" ? (tailwind(renderProps) ?? "") : (tailwind ?? "");
-    const cls = className ?? "";
+    const tw =
+      typeof tailwind === 'function'
+        ? (tailwind(renderProps) ?? '')
+        : (tailwind ?? '');
+    const cls = className ?? '';
 
     return cx(tw, cls);
   });
 }
 
 export const composeSlotClassName = (
-  slotFn: ((args?: {className?: string; [key: string]: any}) => string) | undefined,
+  slotFn:
+    ((args?: { className?: string; [key: string]: any }) => string) | undefined,
   className?: string,
   variants?: Record<string, any>,
 ): string | undefined => {
-  return typeof slotFn === "function" ? slotFn({...(variants ?? {}), className}) : className;
+  return typeof slotFn === 'function'
+    ? slotFn({ ...(variants ?? {}), className })
+    : className;
 };
 
 function useResolvedClassName<T>(
@@ -32,16 +42,16 @@ function useResolvedClassName<T>(
   styles?: string,
 ): string | ((v: T) => string) {
   return useMemo(() => {
-    if (typeof className === "function") {
+    if (typeof className === 'function') {
       return composeTwRenderProps(className, styles);
     }
 
     if (!styles) {
-      return className ?? "";
+      return className ?? '';
     }
 
     return className ? cx(styles, className) : styles;
   }, [className, styles]);
 }
 
-export {composeTwRenderProps, useResolvedClassName};
+export { composeTwRenderProps, useResolvedClassName };

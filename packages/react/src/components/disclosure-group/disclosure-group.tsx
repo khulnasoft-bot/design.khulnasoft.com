@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import type {DisclosureGroupVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
+import type { DisclosureGroupVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
 
-import {disclosureGroupVariants} from "@khulnasoft/styles";
-import React, {createContext} from "react";
-import {DisclosureGroup as DisclosureGroupPrimitive} from "react-aria-components/DisclosureGroup";
+import { disclosureGroupVariants } from '@khulnasoft/styles';
+import React, { createContext } from 'react';
+import { DisclosureGroup as DisclosureGroupPrimitive } from 'react-aria-components/DisclosureGroup';
 
-import {useResolvedClassName} from "../../utils/compose";
+import { useResolvedClassName } from '../../utils/compose';
 
 /* -------------------------------------------------------------------------------------------------
  * Disclosure Group Context
@@ -22,12 +22,18 @@ const DisclosureGroupContext = createContext<DisclosureGroupContext>({});
  * Disclosure Group Root
  * -----------------------------------------------------------------------------------------------*/
 interface DisclosureGroupRootProps
-  extends ComponentPropsWithRef<typeof DisclosureGroupPrimitive>, DisclosureGroupVariants {}
+  extends
+    ComponentPropsWithRef<typeof DisclosureGroupPrimitive>,
+    DisclosureGroupVariants {}
 
-const DisclosureGroupRoot = ({children, className, ...props}: DisclosureGroupRootProps) => {
+const DisclosureGroupRoot = ({
+  children,
+  className,
+  ...props
+}: DisclosureGroupRootProps) => {
   const slots = React.useMemo(() => disclosureGroupVariants({}), []);
 
-  const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const contextValue = React.useMemo(() => ({ slots }), [slots]);
 
   return (
     <DisclosureGroupContext value={contextValue}>
@@ -42,11 +48,11 @@ const DisclosureGroupRoot = ({children, className, ...props}: DisclosureGroupRoo
   );
 };
 
-DisclosureGroupRoot.displayName = "KhulnasoftUI.DisclosureGroup";
+DisclosureGroupRoot.displayName = 'KhulnasoftUI.DisclosureGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {DisclosureGroupRoot};
+export { DisclosureGroupRoot };
 
-export type {DisclosureGroupRootProps};
+export type { DisclosureGroupRootProps };

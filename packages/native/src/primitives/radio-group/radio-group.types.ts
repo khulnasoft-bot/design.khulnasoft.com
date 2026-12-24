@@ -4,14 +4,14 @@ import {
   type SlottablePressableProps,
   type SlottableViewProps,
   type ViewRef,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 
 /**
  * Props for the radio group root component.
  *
  * @extends SlottableViewProps Inherits view props except 'disabled'
  */
-type RootProps = Omit<SlottableViewProps, "disabled"> & {
+type RootProps = Omit<SlottableViewProps, 'disabled'> & {
   /** The currently selected value of the radio group */
   value: string | undefined;
   /** Callback fired when the selected value changes */
@@ -21,7 +21,7 @@ type RootProps = Omit<SlottableViewProps, "disabled"> & {
   /** Whether the radio group is invalid @default false */
   isInvalid?: boolean;
   /** Variant style for the radio group */
-  variant?: "primary" | "secondary";
+  variant?: 'primary' | 'secondary';
 };
 
 /**
@@ -29,13 +29,13 @@ type RootProps = Omit<SlottableViewProps, "disabled"> & {
  *
  * @extends SlottablePressableProps Inherits pressable props except 'disabled'
  */
-type ItemProps = Omit<SlottablePressableProps, "disabled"> & {
+type ItemProps = Omit<SlottablePressableProps, 'disabled'> & {
   /** Whether this specific radio item is disabled */
   isDisabled?: boolean;
   /** The value associated with this radio item */
   value: string;
   /** ID of the element that labels this radio item */
-  "aria-labelledby"?: string;
+  'aria-labelledby'?: string;
 };
 
 /**
@@ -55,4 +55,11 @@ type ItemRef = PressableRef;
 /** Reference type for the radio group indicator component */
 type IndicatorRef = ViewRef;
 
-export type {IndicatorProps, IndicatorRef, ItemProps, ItemRef, RootProps, RootRef};
+export type {
+  IndicatorProps,
+  IndicatorRef,
+  ItemProps,
+  ItemRef,
+  RootProps,
+  RootRef,
+};

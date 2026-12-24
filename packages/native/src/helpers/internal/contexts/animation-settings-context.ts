@@ -1,4 +1,4 @@
-import {createContext} from "../utils";
+import { createContext } from '../utils';
 
 /**
  * Context value for global animation settings
@@ -12,8 +12,8 @@ export interface AnimationSettingsContextValue {
 
 const [AnimationSettingsProvider, useAnimationSettings] =
   createContext<AnimationSettingsContextValue>({
-    name: "AnimationSettingsContext",
+    name: 'AnimationSettingsContext',
     strict: false,
   });
 
-export {AnimationSettingsProvider, useAnimationSettings};
+export { AnimationSettingsProvider, useAnimationSettings };

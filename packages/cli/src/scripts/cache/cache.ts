@@ -1,11 +1,18 @@
-import type {SAFE_ANY} from "@helpers/type";
+import type { SAFE_ANY } from '@helpers/type';
 
-import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 
-import {resolve} from "pathe";
+import { resolve } from 'pathe';
 
-import {oraExecCmd} from "../helpers";
-import {CACHE_DIR, FALLBACK_CACHE_DIR} from "../path";
+import { oraExecCmd } from '../helpers';
+import { CACHE_DIR, FALLBACK_CACHE_DIR } from '../path';
 
 /**
  * Cache time-to-live in milliseconds (30 minutes)
@@ -25,7 +32,7 @@ const CACHE_DIR_CANDIDATES = [...new Set([CACHE_DIR, FALLBACK_CACHE_DIR])];
 /**
  * Resolved cache location, undefined until the cache has been prepared
  */
-let cacheLocation: {dir: string; path: string} | undefined;
+let cacheLocation: { dir: string; path: string } | undefined;
 
 /**
  * Set once every candidate directory turned out to be unwritable
@@ -36,24 +43,24 @@ let cacheUnavailable = false;
  * Prepare the cache directory and data file.
  * @returns The cache location, or undefined when no writable location is available
  */
-function ensureCache(): {dir: string; path: string} | undefined {
+function ensureCache(): { dir: string; path: string } | undefined {
   if (cacheLocation || cacheUnavailable) {
     return cacheLocation;
   }
 
   for (const dir of CACHE_DIR_CANDIDATES) {
-    const path = resolve(dir, "data.json");
+    const path = resolve(dir, 'data.json');
 
     try {
       if (!existsSync(dir)) {
-        mkdirSync(dir, {recursive: true});
+        mkdirSync(dir, { recursive: true });
       }
 
       if (!existsSync(path)) {
-        writeFileSync(path, JSON.stringify({}), "utf8");
+        writeFileSync(path, JSON.stringify({}), 'utf8');
       }
 
-      cacheLocation = {dir, path};
+      cacheLocation = { dir, path };
 
       return cacheLocation;
     } catch {
@@ -94,7 +101,7 @@ export function getCacheData(): CacheData {
   }
 
   try {
-    return JSON.parse(readFileSync(cache.path, "utf8"));
+    return JSON.parse(readFileSync(cache.path, 'utf8'));
   } catch {
     return {};
   }
@@ -149,7 +156,7 @@ export function cacheData(
     // cannot leave a half-written JSON document behind
     const tempPath = `${cache.path}.${process.pid}.tmp`;
 
-    writeFileSync(tempPath, JSON.stringify(data, undefined, 2), "utf-8");
+    writeFileSync(tempPath, JSON.stringify(data, undefined, 2), 'utf-8');
     renameSync(tempPath, cache.path);
   } catch {
     // Caching is best-effort, never fail a command because the cache is unwritable
@@ -158,7 +165,7 @@ export function cacheData(
 
 export function removeCache() {
   for (const dir of CACHE_DIR_CANDIDATES) {
-    rmSync(dir, {force: true, recursive: true});
+    rmSync(dir, { force: true, recursive: true });
   }
 
   cacheLocation = undefined;
@@ -175,7 +182,10 @@ function now(): number {
  * @param existingCache - Optional existing cache data
  * @returns True if expired or not found, false otherwise
  */
-export function isExpired(packageName: string, existingCache?: CacheData): boolean {
+export function isExpired(
+  packageName: string,
+  existingCache?: CacheData,
+): boolean {
   if (noCache) {
     return true;
   }
@@ -195,7 +205,9 @@ export function isExpired(packageName: string, existingCache?: CacheData): boole
  * @param packageName - The npm package name
  * @returns Promise resolving to an object containing the version
  */
-export async function getPackageVersion(packageName: string): Promise<{version: string}> {
+export async function getPackageVersion(
+  packageName: string,
+): Promise<{ version: string }> {
   const data = getCacheData();
   const expired = isExpired(packageName, data);
 
@@ -205,14 +217,14 @@ export async function getPackageVersion(packageName: string): Promise<{version: 
       `Fetching ${packageName} latest version`,
     );
 
-    const pkgVersion = {version};
+    const pkgVersion = { version };
 
     cacheData(packageName, pkgVersion, data);
 
     return pkgVersion;
   }
 
-  return {version: data[packageName]!.version};
+  return { version: data[packageName]!.version };
 }
 
 /**
@@ -230,7 +242,7 @@ export async function getCacheExecData<T = SAFE_ANY>(
 
   if (expired) {
     const execResult = await oraExecCmd(key, execMessage);
-    const result = {execResult};
+    const result = { execResult };
 
     cacheData(key, result, data);
 

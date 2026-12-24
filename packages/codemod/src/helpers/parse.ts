@@ -1,19 +1,19 @@
-import type {SAFE_ANY} from '@helpers/type';
+import type { SAFE_ANY } from '@helpers/type';
 
-import {Logger} from '@helpers/logger';
-import jscodeshift, {type Collection} from 'jscodeshift';
+import { Logger } from '@helpers/logger';
+import jscodeshift, { type Collection } from 'jscodeshift';
 import babylonParse from 'jscodeshift/parser/babylon';
 import tsOptions from 'jscodeshift/parser/tsOptions';
 
-import {DEBUG} from './debug';
-import {getStore} from './store';
+import { DEBUG } from './debug';
+import { getStore } from './store';
 
 const dtsOptions = {
   ...tsOptions,
   plugins: [
     ...tsOptions.plugins.filter((plugin: SAFE_ANY) => plugin !== 'typescript'),
-    ['typescript', {dts: true}]
-  ]
+    ['typescript', { dts: true }],
+  ],
 };
 
 function createParserFromPath(filePath: string): jscodeshift.JSCodeshift {
@@ -28,7 +28,9 @@ function createParserFromPath(filePath: string): jscodeshift.JSCodeshift {
   // ts parser: .ts, .mts, .cts
   const isTsFile = /\.(m|c)?.ts$/.test(filePath);
 
-  return isTsFile ? jscodeshift.withParser('ts') : jscodeshift.withParser('tsx');
+  return isTsFile
+    ? jscodeshift.withParser('ts')
+    : jscodeshift.withParser('tsx');
 }
 
 export function parseContent(path: string): Collection<SAFE_ANY> | undefined {
@@ -44,7 +46,8 @@ export function parseContent(path: string): Collection<SAFE_ANY> | undefined {
 
     return jscodeShift;
   } catch (error) {
-    DEBUG.enabled && Logger.warn(`Parse ${path} content failed, skip it: ${error}`);
+    DEBUG.enabled &&
+      Logger.warn(`Parse ${path} content failed, skip it: ${error}`);
 
     return;
   }

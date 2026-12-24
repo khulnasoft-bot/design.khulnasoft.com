@@ -1,5 +1,11 @@
-import {Checkbox, Radio, RadioGroup, Spinner, Switch} from "@khulnasoft/react";
-import React from "react";
+import {
+  Checkbox,
+  Radio,
+  RadioGroup,
+  Spinner,
+  Switch,
+} from '@khulnasoft/react';
+import React from 'react';
 
 export function UIComponentsDemo() {
   return (

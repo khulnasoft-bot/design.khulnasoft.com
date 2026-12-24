@@ -68,7 +68,7 @@
 .calendar__header {
   @apply flex items-center justify-between px-0.5 pb-4;
 
-  &:has(.calendar-year-picker__trigger[data-open="true"]) {
+  &:has(.calendar-year-picker__trigger[data-open='true']) {
     .calendar__nav-button {
       @apply pointer-events-none opacity-0;
     }
@@ -100,26 +100,26 @@
   /* Hover state – only on devices that support hover (avoids false triggers on touch) */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default text-accent-soft-foreground;
     }
   }
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.95);
   }
 
   /* Focus state */
   &:focus-visible,
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"] {
+  &[data-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -142,7 +142,7 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   @apply w-full;
 
-  &[aria-readonly="true"] {
+  &[aria-readonly='true'] {
     .calendar__cell {
       @apply pointer-events-none;
     }
@@ -209,63 +209,63 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
   }
 
   /* Today indicator */
-  &[data-today="true"] {
+  &[data-today='true'] {
     @apply bg-accent-soft text-accent-soft-foreground;
 
     @media (hover: hover) {
-      &:hover:not([data-selected="true"]),
-      &[data-hovered="true"]:not([data-selected="true"]) {
+      &:hover:not([data-selected='true']),
+      &[data-hovered='true']:not([data-selected='true']) {
         @apply bg-accent-soft-hover;
       }
     }
   }
 
   /* Selected state */
-  &[data-selected="true"] {
+  &[data-selected='true'] {
     @apply bg-accent text-accent-foreground;
   }
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     @apply bg-default;
     transform: scale(0.95);
 
-    &[data-selected="true"] {
+    &[data-selected='true'] {
       @apply bg-accent-hover;
     }
   }
 
   /* Hover state – only on devices that support hover (avoids false triggers on touch) */
   @media (hover: hover) {
-    &:hover:not([data-selected="true"]),
-    &[data-hovered="true"]:not([data-selected="true"]) {
+    &:hover:not([data-selected='true']),
+    &[data-hovered='true']:not([data-selected='true']) {
       @apply bg-default;
     }
   }
 
   /* Outside month (previous/next month days) */
-  &[data-outside-month="true"] {
+  &[data-outside-month='true'] {
     @apply text-muted opacity-50;
   }
 
-  &[data-selected="true"][data-outside-month="true"] {
+  &[data-selected='true'][data-outside-month='true'] {
     @apply bg-default;
   }
 
   /* Unavailable dates */
-  &[data-unavailable="true"] {
+  &[data-unavailable='true'] {
     @apply status-disabled;
   }
 
   /* Disabled state */
-  &:disabled:not([data-outside-month="true"]),
-  &[data-disabled="true"]:not([data-outside-month="true"]) {
+  &:disabled:not([data-outside-month='true']),
+  &[data-disabled='true']:not([data-outside-month='true']) {
     @apply status-disabled;
 
     text-decoration: line-through;
@@ -277,7 +277,7 @@
   @apply absolute bottom-1 left-1/2 size-[3px] -translate-x-1/2 rounded-xs bg-muted;
 
   /* Indicator color changes when cell is selected */
-  [data-selected="true"] > & {
+  [data-selected='true'] > & {
     @apply bg-accent-foreground;
   }
 }

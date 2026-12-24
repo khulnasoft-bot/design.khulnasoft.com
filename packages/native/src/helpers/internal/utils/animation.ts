@@ -1,4 +1,8 @@
-import type {Animation, AnimationRoot, AnimationValue} from "../types/animation";
+import type {
+  Animation,
+  AnimationRoot,
+  AnimationValue,
+} from '../types/animation';
 
 /**
  * Check if the entire animation is disabled
@@ -9,14 +13,18 @@ export function isAnimationDisabled<TConfig extends Record<string, any>>(
   animation: Animation<TConfig> | AnimationRoot<TConfig> | undefined,
 ): boolean {
   // Check top-level disabled values
-  if (animation === false || animation === "disabled") {
+  if (animation === false || animation === 'disabled') {
     return true;
   }
 
   // Check state property in config objects
-  if (typeof animation === "object" && animation !== null && "state" in animation) {
+  if (
+    typeof animation === 'object' &&
+    animation !== null &&
+    'state' in animation
+  ) {
     const state = animation.state;
-    return state === false || state === "disabled";
+    return state === false || state === 'disabled';
   }
 
   return false;
@@ -31,14 +39,18 @@ export function shouldDisableAll<TConfig extends Record<string, any>>(
   animation: AnimationRoot<TConfig> | undefined,
 ): boolean {
   // Check top-level disable-all value
-  if (animation === "disable-all") {
+  if (animation === 'disable-all') {
     return true;
   }
 
   // Check state property in config objects
-  if (typeof animation === "object" && animation !== null && "state" in animation) {
+  if (
+    typeof animation === 'object' &&
+    animation !== null &&
+    'state' in animation
+  ) {
     const state = animation.state;
-    return state === "disable-all";
+    return state === 'disable-all';
   }
 
   return false;
@@ -59,7 +71,9 @@ export function getAnimationState<TConfig extends Record<string, any>>(
   // Always extract config when it's an object, regardless of disabled state
   // This allows users to customize colors/properties even when animations are disabled
   const config =
-    typeof animation === "object" && animation !== null ? (animation as TConfig) : undefined;
+    typeof animation === 'object' && animation !== null
+      ? (animation as TConfig)
+      : undefined;
 
   return {
     animationConfig: config,
@@ -84,7 +98,9 @@ export function getRootAnimationState<TConfig extends Record<string, any>>(
   // Always extract config when it's an object, regardless of disabled state
   // This allows users to customize colors/properties even when animations are disabled
   const config =
-    typeof animation === "object" && animation !== null ? (animation as TConfig) : undefined;
+    typeof animation === 'object' && animation !== null
+      ? (animation as TConfig)
+      : undefined;
 
   return {
     animationConfig: config,
@@ -125,9 +141,8 @@ export function getAnimationValueProperty<
   }
 
   // Return the property value if it exists, otherwise return default
-  return (options.animationValue[options.property] ?? options.defaultValue) as NonNullable<
-    TConfig[K]
-  >;
+  return (options.animationValue[options.property] ??
+    options.defaultValue) as NonNullable<TConfig[K]>;
 }
 
 /**
@@ -163,12 +178,12 @@ export function getAnimationValueMergedConfig<
   const value = options.animationValue[options.property];
 
   // If the specific property value is undefined or not an object, return default
-  if (value === undefined || typeof value !== "object") {
+  if (value === undefined || typeof value !== 'object') {
     return options.defaultValue;
   }
 
   // Merge with defaults to ensure all properties exist
-  return {...options.defaultValue, ...value};
+  return { ...options.defaultValue, ...value };
 }
 
 /**
@@ -191,7 +206,7 @@ export function getIsAnimationDisabledValue(options: {
   isAnimationDisabled: boolean;
   isAllAnimationsDisabled: boolean | undefined;
 }): boolean {
-  const {isAnimationDisabled: isDisabled, isAllAnimationsDisabled} = options;
+  const { isAnimationDisabled: isDisabled, isAllAnimationsDisabled } = options;
 
   // First priority: if all animations are disabled, return true
   if (isAllAnimationsDisabled === true) {
@@ -230,8 +245,11 @@ export function getCombinedAnimationDisabledState(options: {
   parentIsAllAnimationsDisabled: boolean | undefined;
   ownIsAllAnimationsDisabled: boolean;
 }): boolean {
-  const {globalIsAllAnimationsDisabled, parentIsAllAnimationsDisabled, ownIsAllAnimationsDisabled} =
-    options;
+  const {
+    globalIsAllAnimationsDisabled,
+    parentIsAllAnimationsDisabled,
+    ownIsAllAnimationsDisabled,
+  } = options;
 
   // Global always wins if it has disable-all
   if (globalIsAllAnimationsDisabled === true) {

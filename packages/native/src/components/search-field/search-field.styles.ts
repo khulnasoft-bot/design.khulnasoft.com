@@ -1,12 +1,12 @@
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "search-field__root",
+  base: 'search-field__root',
 });
 
 const group = tv({
-  base: "search-field__group",
+  base: 'search-field__group',
 });
 
 /**
@@ -16,7 +16,7 @@ const group = tv({
  * classes.
  */
 const searchIcon = tv({
-  base: "search-field__search-icon rtl:-scale-x-100",
+  base: 'search-field__search-icon rtl:-scale-x-100',
 });
 
 /**
@@ -24,7 +24,7 @@ const searchIcon = tv({
  * the row group, so `flex: 1` lives here rather than on the text input.
  */
 const inputContainer = tv({
-  base: "search-field__input-container",
+  base: 'search-field__input-container',
 });
 
 /**
@@ -42,13 +42,13 @@ const inputContainer = tv({
  * parser has no rtl variant for custom CSS classes.
  */
 const input = tv({
-  base: "search-field__input rtl:text-right",
+  base: 'search-field__input rtl:text-right',
   variants: {
     hasSearchIcon: {
-      true: "search-field__input--with-search-icon",
+      true: 'search-field__input--with-search-icon',
     },
     hasClearButton: {
-      true: "search-field__input--with-clear-button",
+      true: 'search-field__input--with-clear-button',
     },
   },
   defaultVariants: {
@@ -58,7 +58,7 @@ const input = tv({
 });
 
 const clearButton = tv({
-  base: "search-field__clear-button",
+  base: 'search-field__clear-button',
 });
 
 export const searchFieldClassNames = combineStyles({

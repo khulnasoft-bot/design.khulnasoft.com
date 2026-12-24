@@ -1,21 +1,30 @@
-"use client";
+'use client';
 
-import type {ComponentPropsWithRef} from "react";
+import type { ComponentPropsWithRef } from 'react';
 
-import {menuSectionVariants} from "@khulnasoft/styles";
-import React from "react";
-import {MenuSection as MenuSectionPrimitive} from "react-aria-components/Menu";
+import { menuSectionVariants } from '@khulnasoft/styles';
+import React from 'react';
+import { MenuSection as MenuSectionPrimitive } from 'react-aria-components/Menu';
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Section Root
  * -----------------------------------------------------------------------------------------------*/
-interface MenuSectionRootProps extends ComponentPropsWithRef<typeof MenuSectionPrimitive> {
+interface MenuSectionRootProps extends ComponentPropsWithRef<
+  typeof MenuSectionPrimitive
+> {
   className?: string;
 }
 
-const MenuSectionRoot = ({children, className, ...props}: MenuSectionRootProps) => {
+const MenuSectionRoot = ({
+  children,
+  className,
+  ...props
+}: MenuSectionRootProps) => {
   const styles = React.useMemo(
-    () => menuSectionVariants({class: typeof className === "string" ? className : undefined}),
+    () =>
+      menuSectionVariants({
+        class: typeof className === 'string' ? className : undefined,
+      }),
     [className],
   );
 
@@ -26,11 +35,11 @@ const MenuSectionRoot = ({children, className, ...props}: MenuSectionRootProps) 
   );
 };
 
-MenuSectionRoot.displayName = "KhulnasoftUI.MenuSection";
+MenuSectionRoot.displayName = 'KhulnasoftUI.MenuSection';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {MenuSectionRoot};
+export { MenuSectionRoot };
 
-export type {MenuSectionRootProps};
+export type { MenuSectionRootProps };

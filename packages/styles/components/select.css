@@ -2,14 +2,14 @@
 .select {
   @apply flex flex-col gap-1;
 
-  &[data-invalid="true"],
-  &[aria-invalid="true"] {
-    [data-slot="description"] {
+  &[data-invalid='true'],
+  &[aria-invalid='true'] {
+    [data-slot='description'] {
       @apply hidden;
     }
   }
 
-  [data-slot="label"] {
+  [data-slot='label'] {
     @apply w-fit;
   }
 }
@@ -41,7 +41,7 @@
   /* Hover state - exclude when clear button is hovered to prevent double hover effect */
   @media (hover: hover) {
     &:hover:not(:has(.select__clear-button:hover)),
-    &[data-hovered="true"]:not(:has(.select__clear-button:hover)) {
+    &[data-hovered='true']:not(:has(.select__clear-button:hover)) {
       @apply bg-field-hover;
       border-color: var(--field-border-hover);
     }
@@ -49,7 +49,7 @@
 
   /* Focus visible state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
     border-color: var(--field-border-focus);
     background-color: var(--field-focus);
@@ -57,20 +57,20 @@
 
   /* Focus state */
   &:focus,
-  &[data-focus="true"] {
+  &[data-focus='true'] {
   }
 
   /* Invalid state */
-  .select[data-invalid="true"] &,
-  .select[aria-invalid="true"] & {
+  .select[data-invalid='true'] &,
+  .select[aria-invalid='true'] & {
     @apply status-invalid-field;
     background-color: var(--field-focus);
   }
 
   /* Disabled state */
   &:disabled,
-  &[data-disabled="true"],
-  &[aria-disabled="true"] {
+  &[data-disabled='true'],
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 }
@@ -91,22 +91,22 @@
   /* Exclude when clear button is hovered to prevent double hover effect */
   @media (hover: hover) {
     &:hover:not(:has(.select__clear-button:hover)),
-    &[data-hovered="true"]:not(:has(.select__clear-button:hover)) {
+    &[data-hovered='true']:not(:has(.select__clear-button:hover)) {
       background-color: var(--select-trigger-bg-hover);
     }
   }
 
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     background-color: var(--select-trigger-bg-focus);
   }
 
   &:focus,
-  &[data-focus="true"] {
+  &[data-focus='true'] {
   }
 
-  .select[data-invalid="true"] &,
-  .select[aria-invalid="true"] & {
+  .select[data-invalid='true'] &,
+  .select[aria-invalid='true'] & {
     background-color: var(--select-trigger-bg-focus);
   }
 }
@@ -114,12 +114,12 @@
 .select__value {
   @apply flex-1 text-start text-base wrap-break-word text-current sm:text-sm;
 
-  &[data-placeholder="true"] {
+  &[data-placeholder='true'] {
     @apply text-field-placeholder;
   }
 
   /* Removes the list-box-item indicator element from the select value*/
-  [data-slot="list-box-item-indicator"] {
+  [data-slot='list-box-item-indicator'] {
     @apply hidden;
   }
 }
@@ -137,32 +137,32 @@
    */
   &::after {
     @apply absolute -inset-0.5;
-    content: "";
+    content: '';
   }
 
   /* Transition only when visible - disappears immediately when cleared */
-  &:not([data-empty="true"]) {
+  &:not([data-empty='true']) {
     transition: opacity 150ms var(--ease-smooth);
     @apply motion-reduce:transition-none;
   }
 
-  &[data-empty="true"] {
+  &[data-empty='true'] {
     @apply pointer-events-none opacity-0;
   }
 
-  [data-slot="select-clear-button-icon"] {
+  [data-slot='select-clear-button-icon'] {
     @apply size-3.5;
   }
 
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply bg-default-hover;
     }
   }
 
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     transform: scale(0.93);
   }
 }
@@ -171,11 +171,11 @@
   @apply absolute inset-y-0 end-2 my-auto flex shrink-0 items-center justify-center text-field-placeholder transition-[rotate,color] duration-150;
   @apply motion-reduce:transition-none;
 
-  &[data-open="true"] {
+  &[data-open='true'] {
     @apply rotate-180;
   }
 
-  &[data-slot="select-default-indicator"] {
+  &[data-slot='select-default-indicator'] {
     @apply size-4;
   }
 }
@@ -194,64 +194,64 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply outline-none;
   }
 
   /* Entering animations */
-  &[data-entering="true"] {
+  &[data-entering='true'] {
     animation: khulnasoftui-overlay-enter-95 150ms var(--ease-smooth);
 
     /* Placement-specific translations */
-    &[data-placement="top"] {
+    &[data-placement='top'] {
       animation-name: khulnasoftui-overlay-enter-95-y;
     }
 
-    &[data-placement="bottom"] {
+    &[data-placement='bottom'] {
       animation-name: khulnasoftui-overlay-enter-95-ny;
     }
 
-    &[data-placement="left"] {
+    &[data-placement='left'] {
       animation-name: khulnasoftui-overlay-enter-95-x;
     }
 
-    &[data-placement="right"] {
+    &[data-placement='right'] {
       animation-name: khulnasoftui-overlay-enter-95-nx;
     }
   }
 
   /* Exit must outrank the placement `animation-name` above. Fill stays `none` so WebKit plays it. */
-  &[data-exiting="true"],
-  &[data-exiting="true"][data-placement] {
+  &[data-exiting='true'],
+  &[data-exiting='true'][data-placement] {
     animation: khulnasoftui-overlay-exit 100ms var(--ease-smooth);
     /* Stays non-interactive while closing, even if the exit animation is interrupted. */
     @apply pointer-events-none;
   }
 
   /* Arrow styling */
-  & [data-slot="popover-overlay-arrow"] {
+  & [data-slot='popover-overlay-arrow'] {
     fill: var(--overlay);
   }
 
   /* Arrow rotation based on placement */
-  &[data-placement="bottom"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='bottom'] [data-slot='popover-overlay-arrow'] {
     rotate: 180deg;
   }
 
-  &[data-placement="left"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='left'] [data-slot='popover-overlay-arrow'] {
     rotate: -90deg;
   }
 
-  &[data-placement="right"] [data-slot="popover-overlay-arrow"] {
+  &[data-placement='right'] [data-slot='popover-overlay-arrow'] {
     rotate: 90deg;
   }
 
   /* Listbox styles. It shrinks to the popover's max height and scrolls inside the rounded corners. */
-  [data-slot="list-box"] {
+  [data-slot='list-box'] {
     @apply min-h-0 scroll-py-1 scrollbar overflow-y-auto overscroll-contain p-1.5 outline-none;
   }
 
-  [data-slot="list-box-item"] {
+  [data-slot='list-box-item'] {
     @apply px-2.5;
 
     /* list-box-item.css is imported earlier and at equal specificity, so the shorthand above
@@ -262,10 +262,11 @@
   }
 
   /* As the popover closes fast in single-select mode, the default item indicator transition is not even visible - so we disable it only for single-select */
-  [data-slot="list-box"]:not([aria-multiselectable="true"]) [data-slot="list-box-item-indicator"],
-  [data-slot="list-box"]:not([aria-multiselectable="true"])
-    [data-slot="list-box-item-indicator"]
-    [data-slot="list-box-item-indicator--checkmark"] {
+  [data-slot='list-box']:not([aria-multiselectable='true'])
+    [data-slot='list-box-item-indicator'],
+  [data-slot='list-box']:not([aria-multiselectable='true'])
+    [data-slot='list-box-item-indicator']
+    [data-slot='list-box-item-indicator--checkmark'] {
     @apply transition-none;
   }
 }

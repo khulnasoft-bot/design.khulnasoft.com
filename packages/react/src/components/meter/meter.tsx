@@ -1,16 +1,19 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {MeterVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
-import type {MeterRenderProps} from "react-aria-components/Meter";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { MeterVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { MeterRenderProps } from 'react-aria-components/Meter';
 
-import {meterVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
-import {Meter as MeterPrimitive} from "react-aria-components/Meter";
+import { meterVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
+import { Meter as MeterPrimitive } from 'react-aria-components/Meter';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
 
 /* -------------------------------------------------------------------------------------------------
  * Meter Context
@@ -25,10 +28,20 @@ const MeterContext = createContext<MeterContext>({});
 /* -------------------------------------------------------------------------------------------------
  * Meter Root
  * -----------------------------------------------------------------------------------------------*/
-interface MeterRootProps extends ComponentPropsWithRef<typeof MeterPrimitive>, MeterVariants {}
+interface MeterRootProps
+  extends ComponentPropsWithRef<typeof MeterPrimitive>, MeterVariants {}
 
-const MeterRoot = ({children, className, color, size, ...props}: MeterRootProps) => {
-  const slots = React.useMemo(() => meterVariants({color, size}), [color, size]);
+const MeterRoot = ({
+  children,
+  className,
+  color,
+  size,
+  ...props
+}: MeterRootProps) => {
+  const slots = React.useMemo(
+    () => meterVariants({ color, size }),
+    [color, size],
+  );
 
   return (
     <MeterPrimitive
@@ -37,32 +50,33 @@ const MeterRoot = ({children, className, color, size, ...props}: MeterRootProps)
       className={useResolvedClassName(className, slots.base())}
     >
       {(values) => (
-        <MeterContext value={{slots, state: values}}>
-          {typeof children === "function" ? children(values) : children}
+        <MeterContext value={{ slots, state: values }}>
+          {typeof children === 'function' ? children(values) : children}
         </MeterContext>
       )}
     </MeterPrimitive>
   );
 };
 
-MeterRoot.displayName = "KhulnasoftUI.Meter";
+MeterRoot.displayName = 'KhulnasoftUI.Meter';
 
 /* -------------------------------------------------------------------------------------------------
  * Meter Output
  * -----------------------------------------------------------------------------------------------*/
 interface MeterOutputProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const MeterOutput = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const MeterOutput = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
-}: MeterOutputProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof MeterOutputProps<E>>) => {
-  const {slots, state} = use(MeterContext);
+}: MeterOutputProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof MeterOutputProps<E>>) => {
+  const { slots, state } = use(MeterContext);
 
   return (
     <dom.span
@@ -75,24 +89,25 @@ const MeterOutput = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-MeterOutput.displayName = "KhulnasoftUI.Meter.Output";
+MeterOutput.displayName = 'KhulnasoftUI.Meter.Output';
 
 /* -------------------------------------------------------------------------------------------------
  * Meter Track
  * -----------------------------------------------------------------------------------------------*/
 interface MeterTrackProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const MeterTrack = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const MeterTrack = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   children,
   className,
   ...props
-}: MeterTrackProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof MeterTrackProps<E>>) => {
-  const {slots} = use(MeterContext);
+}: MeterTrackProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof MeterTrackProps<E>>) => {
+  const { slots } = use(MeterContext);
 
   return (
     <dom.div
@@ -105,25 +120,26 @@ const MeterTrack = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-MeterTrack.displayName = "KhulnasoftUI.Meter.Track";
+MeterTrack.displayName = 'KhulnasoftUI.Meter.Track';
 
 /* -------------------------------------------------------------------------------------------------
  * Meter Fill
  * -----------------------------------------------------------------------------------------------*/
 interface MeterFillProps<
-  E extends keyof React.JSX.IntrinsicElements = "div",
+  E extends keyof React.JSX.IntrinsicElements = 'div',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
   style?: React.CSSProperties;
 }
 
-const MeterFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
+const MeterFill = <E extends keyof React.JSX.IntrinsicElements = 'div'>({
   className,
   style,
   ...props
-}: MeterFillProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof MeterFillProps<E>>) => {
-  const {slots, state} = use(MeterContext);
+}: MeterFillProps<E> &
+  Omit<React.JSX.IntrinsicElements[E], keyof MeterFillProps<E>>) => {
+  const { slots, state } = use(MeterContext);
 
   return (
     <dom.div
@@ -138,11 +154,16 @@ const MeterFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-MeterFill.displayName = "KhulnasoftUI.Meter.Fill";
+MeterFill.displayName = 'KhulnasoftUI.Meter.Fill';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {MeterRoot, MeterOutput, MeterTrack, MeterFill};
+export { MeterRoot, MeterOutput, MeterTrack, MeterFill };
 
-export type {MeterRootProps, MeterOutputProps, MeterTrackProps, MeterFillProps};
+export type {
+  MeterRootProps,
+  MeterOutputProps,
+  MeterTrackProps,
+  MeterFillProps,
+};

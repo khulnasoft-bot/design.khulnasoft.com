@@ -37,23 +37,19 @@
     "dist"
   ],
   "scripts": {
-    "dev": "tsup --watch",
     "build": "tsup",
-    "lint": "eslint . --max-warnings=0",
-    "lint:fix": "eslint . --max-warnings=0 --fix",
-    "typecheck": "tsc --noEmit",
+    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s --commit-path .",
     "check:prettier": "prettier --check .",
     "check:types": "pnpm run typecheck",
-    "test": "node --input-type=module -e \"process.exit(0)\"",
+    "dev": "tsup --watch",
     "link:cli": "pnpm link --global",
     "link:remove": "pnpm uninstall --global khulnasoftui-codemod",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s --commit-path .",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --max-warnings=0 --fix",
+    "prepublishOnly": "pnpm run build",
     "release": "bumpp --execute='pnpm run changelog' --all --tag 'khulnasoftui-codemodv%s'",
-    "prepublishOnly": "pnpm run build"
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "test": "node --input-type=module -e \"process.exit(0)\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@clack/prompts": "1.9.0",
@@ -81,5 +77,9 @@
   "engines": {
     "node": ">=22.22.0",
     "pnpm": ">=12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

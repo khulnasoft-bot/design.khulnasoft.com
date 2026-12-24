@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {SurfaceRoot} from "./surface";
+import { SurfaceRoot } from './surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,18 +17,21 @@ export type Surface = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SurfaceRoot} from "./surface";
+export { SurfaceRoot } from './surface';
 
-export type {SurfaceRootProps, SurfaceRootProps as SurfaceProps} from "./surface";
+export type {
+  SurfaceRootProps,
+  SurfaceRootProps as SurfaceProps,
+} from './surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Context
  * -----------------------------------------------------------------------------------------------*/
-export {SurfaceContext} from "./surface";
+export { SurfaceContext } from './surface';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {surfaceVariants} from "@khulnasoft/styles";
+export { surfaceVariants } from '@khulnasoft/styles';
 
-export type {SurfaceVariants} from "@khulnasoft/styles";
+export type { SurfaceVariants } from '@khulnasoft/styles';

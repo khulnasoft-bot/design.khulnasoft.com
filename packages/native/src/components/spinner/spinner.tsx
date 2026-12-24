@@ -1,29 +1,45 @@
-import {forwardRef, useMemo} from "react";
-import Animated from "react-native-reanimated";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {createContext, getElementWithDefault} from "../../helpers/internal/utils";
-import * as ActivityIndicatorPrimitives from "../../primitives/activity-indicator";
-import {SpinnerIcon} from "./spinner-icon";
-import {useSpinnerIndicatorAnimation, useSpinnerRootAnimation} from "./spinner.animation";
-import {DISPLAY_NAME, SPINNER_SIZE_MAP} from "./spinner.constants";
-import {spinnerClassNames} from "./spinner.styles";
-import type {SpinnerContextValue, SpinnerIndicatorProps, SpinnerProps} from "./spinner.types";
+import { forwardRef, useMemo } from 'react';
+import Animated from 'react-native-reanimated';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import {
+  createContext,
+  getElementWithDefault,
+} from '../../helpers/internal/utils';
+import * as ActivityIndicatorPrimitives from '../../primitives/activity-indicator';
+import { SpinnerIcon } from './spinner-icon';
+import {
+  useSpinnerIndicatorAnimation,
+  useSpinnerRootAnimation,
+} from './spinner.animation';
+import { DISPLAY_NAME, SPINNER_SIZE_MAP } from './spinner.constants';
+import { spinnerClassNames } from './spinner.styles';
+import type {
+  SpinnerContextValue,
+  SpinnerIndicatorProps,
+  SpinnerProps,
+} from './spinner.types';
 
-const AnimatedRoot = Animated.createAnimatedComponent(ActivityIndicatorPrimitives.Root);
+const AnimatedRoot = Animated.createAnimatedComponent(
+  ActivityIndicatorPrimitives.Root,
+);
 
-const AnimatedIndicator = Animated.createAnimatedComponent(ActivityIndicatorPrimitives.Indicator);
+const AnimatedIndicator = Animated.createAnimatedComponent(
+  ActivityIndicatorPrimitives.Indicator,
+);
 
-const [SpinnerProvider, useSpinnerContext] = createContext<SpinnerContextValue>({
-  name: "SpinnerContext",
-});
+const [SpinnerProvider, useSpinnerContext] = createContext<SpinnerContextValue>(
+  {
+    name: 'SpinnerContext',
+  },
+);
 
 const SpinnerRoot = forwardRef<ViewRef, SpinnerProps>((props, ref) => {
   const {
     children,
-    size = "md",
-    color = "default",
+    size = 'md',
+    color = 'default',
     isLoading = true,
     className,
     animation,
@@ -35,12 +51,18 @@ const SpinnerRoot = forwardRef<ViewRef, SpinnerProps>((props, ref) => {
     className,
   });
 
-  const {entering, exiting, isAllAnimationsDisabled} = useSpinnerRootAnimation({
-    animation,
-  });
+  const { entering, exiting, isAllAnimationsDisabled } =
+    useSpinnerRootAnimation({
+      animation,
+    });
 
   const indicatorElement = useMemo(
-    () => getElementWithDefault(children, DISPLAY_NAME.INDICATOR, <SpinnerIndicator />),
+    () =>
+      getElementWithDefault(
+        children,
+        DISPLAY_NAME.INDICATOR,
+        <SpinnerIndicator />,
+      ),
     [children],
   );
 
@@ -80,69 +102,73 @@ const SpinnerRoot = forwardRef<ViewRef, SpinnerProps>((props, ref) => {
 
 // --------------------------------------------------
 
-const SpinnerIndicator = forwardRef<ViewRef, SpinnerIndicatorProps>((props, ref) => {
-  const {
-    children,
-    className,
-    style,
-    iconProps,
-    animation,
-    isAnimatedStyleActive = true,
-    ...restProps
-  } = props;
+const SpinnerIndicator = forwardRef<ViewRef, SpinnerIndicatorProps>(
+  (props, ref) => {
+    const {
+      children,
+      className,
+      style,
+      iconProps,
+      animation,
+      isAnimatedStyleActive = true,
+      ...restProps
+    } = props;
 
-  const {size, color, isLoading} = useSpinnerContext();
+    const { size, color, isLoading } = useSpinnerContext();
 
-  const [themeColorAccent, themeColorSuccess, themeColorWarning, themeColorDanger] = useThemeColor([
-    "accent",
-    "success",
-    "warning",
-    "danger",
-  ]);
+    const [
+      themeColorAccent,
+      themeColorSuccess,
+      themeColorWarning,
+      themeColorDanger,
+    ] = useThemeColor(['accent', 'success', 'warning', 'danger']);
 
-  const indicatorClassName = spinnerClassNames.indicator({
-    className,
-  });
+    const indicatorClassName = spinnerClassNames.indicator({
+      className,
+    });
 
-  const iconSize = SPINNER_SIZE_MAP[size];
+    const iconSize = SPINNER_SIZE_MAP[size];
 
-  const colorMap: Record<string, string> = {
-    default: themeColorAccent,
-    success: themeColorSuccess,
-    warning: themeColorWarning,
-    danger: themeColorDanger,
-  };
+    const colorMap: Record<string, string> = {
+      default: themeColorAccent,
+      success: themeColorSuccess,
+      warning: themeColorWarning,
+      danger: themeColorDanger,
+    };
 
-  const iconColor = colorMap[color] || color;
+    const iconColor = colorMap[color] || color;
 
-  const {rContainerStyle} = useSpinnerIndicatorAnimation({
-    animation,
-    isLoading,
-  });
+    const { rContainerStyle } = useSpinnerIndicatorAnimation({
+      animation,
+      isLoading,
+    });
 
-  const indicatorStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const indicatorStyle = isAnimatedStyleActive
+      ? [rContainerStyle, style]
+      : style;
 
-  if (!isLoading) {
-    return null;
-  }
+    if (!isLoading) {
+      return null;
+    }
 
-  return (
-    <AnimatedIndicator
-      ref={ref}
-      className={indicatorClassName}
-      style={indicatorStyle}
-      {...restProps}
-    >
-      {children || (
-        <SpinnerIcon
-          width={iconProps?.width ?? iconSize}
-          height={iconProps?.height ?? iconSize}
-          color={iconProps?.color ?? iconColor}
-        />
-      )}
-    </AnimatedIndicator>
-  );
-});
+    return (
+      <AnimatedIndicator
+        ref={ref}
+        className={indicatorClassName}
+        style={indicatorStyle}
+        {...restProps}
+      >
+        {children || (
+          <SpinnerIcon
+            width={iconProps?.width ?? iconSize}
+            height={iconProps?.height ?? iconSize}
+            color={iconProps?.color ?? iconColor}
+          />
+        )}
+      </AnimatedIndicator>
+    );
+  },
+);
 
 // --------------------------------------------------
 

@@ -1,7 +1,7 @@
-import {useMemo} from "react";
-import type {StyleProp, ViewStyle} from "react-native";
-import {StyleSheet} from "react-native";
-import {useResolveClassNames} from "uniwind";
+import { useMemo } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { useResolveClassNames } from 'uniwind';
 
 interface UseCoverBackgroundStyleParams {
   rootClassName?: string;
@@ -18,13 +18,13 @@ export function useCoverBackgroundStyle({
   rootClassName,
   style,
 }: UseCoverBackgroundStyleParams): ViewStyle | undefined {
-  const resolvedRootClassName = useResolveClassNames(rootClassName ?? "");
+  const resolvedRootClassName = useResolveClassNames(rootClassName ?? '');
 
   return useMemo(() => {
     const resolvedStyle = style ? StyleSheet.flatten(style) : undefined;
     const backgroundColor =
       resolvedStyle?.backgroundColor ?? resolvedRootClassName?.backgroundColor;
 
-    return backgroundColor !== undefined ? {backgroundColor} : undefined;
+    return backgroundColor !== undefined ? { backgroundColor } : undefined;
   }, [resolvedRootClassName, style]);
 }

@@ -1,6 +1,6 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {DisclosureGroupRoot} from "./disclosure-group";
+import { DisclosureGroupRoot } from './disclosure-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -17,26 +17,26 @@ export type DisclosureGroup = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {DisclosureGroupRoot};
+export { DisclosureGroupRoot };
 
 export type {
   DisclosureGroupRootProps,
   DisclosureGroupRootProps as DisclosureGroupProps,
-} from "./disclosure-group";
+} from './disclosure-group';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {disclosureGroupVariants} from "@khulnasoft/styles";
+export { disclosureGroupVariants } from '@khulnasoft/styles';
 
-export type {DisclosureGroupVariants} from "@khulnasoft/styles";
+export type { DisclosureGroupVariants } from '@khulnasoft/styles';
 
 /* -------------------------------------------------------------------------------------------------
  * Hooks
  * -----------------------------------------------------------------------------------------------*/
-export {useDisclosureGroupNavigation} from "./use-disclosure-group-navigation";
+export { useDisclosureGroupNavigation } from './use-disclosure-group-navigation';
 
 export type {
   UseDisclosureGroupNavigationProps,
   UseDisclosureGroupNavigationReturn,
-} from "./use-disclosure-group-navigation";
+} from './use-disclosure-group-navigation';

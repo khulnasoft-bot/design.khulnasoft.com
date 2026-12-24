@@ -1,10 +1,10 @@
-import {User, render, screen, setupUser} from "@khulnasoft/testing/helpers";
+import { User, render, screen, setupUser } from '@khulnasoft/testing/helpers';
 
-import {Description} from "@/components/description";
-import {FieldError} from "@/components/field-error";
-import {Label} from "@/components/label";
-import {Radio} from "@/components/radio";
-import {RadioGroup} from "@/components/radio-group";
+import { Description } from '@/components/description';
+import { FieldError } from '@/components/field-error';
+import { Label } from '@/components/label';
+import { Radio } from '@/components/radio';
+import { RadioGroup } from '@/components/radio-group';
 
 const renderPlan = (
   props: {
@@ -12,7 +12,7 @@ const renderPlan = (
     isInvalid?: boolean;
     onChange?: (value: string) => void;
     defaultValue?: string;
-    variant?: "primary" | "secondary";
+    variant?: 'primary' | 'secondary';
   } = {},
 ) =>
   render(
@@ -47,34 +47,34 @@ const renderPlan = (
     </RadioGroup>,
   );
 
-describe("RadioGroup", () => {
+describe('RadioGroup', () => {
   let user: ReturnType<typeof setupUser>;
   let testUtilUser: User;
 
   beforeAll(() => {
     user = setupUser();
-    testUtilUser = new User({interactionType: "mouse"});
+    testUtilUser = new User({ interactionType: 'mouse' });
   });
 
-  it("exposes radiogroup role, BEM, and data-slot", () => {
-    renderPlan({defaultValue: "a"});
+  it('exposes radiogroup role, BEM, and data-slot', () => {
+    renderPlan({ defaultValue: 'a' });
 
-    const group = screen.getByRole("radiogroup", {name: "Plan"});
+    const group = screen.getByRole('radiogroup', { name: 'Plan' });
 
-    expect(group).toHaveAttribute("data-slot", "radio-group");
-    expect(group.className).toEqual(expect.stringContaining("radio-group"));
-    expect(screen.getByText("Choose one plan")).toBeInTheDocument();
+    expect(group).toHaveAttribute('data-slot', 'radio-group');
+    expect(group.className).toEqual(expect.stringContaining('radio-group'));
+    expect(screen.getByText('Choose one plan')).toBeInTheDocument();
   });
 
-  it("exposes variant BEM modifier", () => {
-    renderPlan({variant: "secondary"});
+  it('exposes variant BEM modifier', () => {
+    renderPlan({ variant: 'secondary' });
 
-    expect(screen.getByTestId("plan").className).toEqual(
-      expect.stringContaining("radio-group--secondary"),
+    expect(screen.getByTestId('plan').className).toEqual(
+      expect.stringContaining('radio-group--secondary'),
     );
   });
 
-  it("keeps item Label ids from colliding with the group Label id", () => {
+  it('keeps item Label ids from colliding with the group Label id', () => {
     render(
       <RadioGroup name="plan">
         <Label>Plan</Label>
@@ -97,48 +97,54 @@ describe("RadioGroup", () => {
       </RadioGroup>,
     );
 
-    const groupLabelId = screen.getByText("Plan").id;
+    const groupLabelId = screen.getByText('Plan').id;
 
     expect(groupLabelId).toBeTruthy();
-    expect(screen.getByText("Basic")).not.toHaveAttribute("id", groupLabelId);
-    expect(screen.getByText("Premium")).not.toHaveAttribute("id", groupLabelId);
-    expect(screen.getByRole("radiogroup", {name: "Plan"})).toBeInTheDocument();
-    expect(screen.getByRole("radio", {name: "Basic"})).toBeInTheDocument();
+    expect(screen.getByText('Basic')).not.toHaveAttribute('id', groupLabelId);
+    expect(screen.getByText('Premium')).not.toHaveAttribute('id', groupLabelId);
+    expect(
+      screen.getByRole('radiogroup', { name: 'Plan' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Basic' })).toBeInTheDocument();
   });
 
-  it("supports selection via createTester", async () => {
+  it('supports selection via createTester', async () => {
     const onChange = vi.fn();
 
-    renderPlan({defaultValue: "a", onChange});
+    renderPlan({ defaultValue: 'a', onChange });
 
-    const tester = testUtilUser.createTester("RadioGroup", {
-      root: screen.getByTestId("plan"),
+    const tester = testUtilUser.createTester('RadioGroup', {
+      root: screen.getByTestId('plan'),
     });
 
     expect(tester.getRadios()).toHaveLength(2);
-    expect(tester.getSelectedRadio()).toBe(screen.getByRole("radio", {name: "Basic"}));
+    expect(tester.getSelectedRadio()).toBe(
+      screen.getByRole('radio', { name: 'Basic' }),
+    );
 
-    await tester.triggerRadio({radio: "Premium"});
-    expect(onChange).toHaveBeenCalledWith("b");
-    expect(tester.getSelectedRadio()).toBe(screen.getByRole("radio", {name: "Premium"}));
+    await tester.triggerRadio({ radio: 'Premium' });
+    expect(onChange).toHaveBeenCalledWith('b');
+    expect(tester.getSelectedRadio()).toBe(
+      screen.getByRole('radio', { name: 'Premium' }),
+    );
   });
 
-  it("supports group disabled state", async () => {
+  it('supports group disabled state', async () => {
     const onChange = vi.fn();
 
-    renderPlan({defaultValue: "a", isDisabled: true, onChange});
+    renderPlan({ defaultValue: 'a', isDisabled: true, onChange });
 
-    expect(screen.getByTestId("plan")).toHaveAttribute("data-disabled", "true");
-    expect(screen.getByRole("radio", {name: "Basic"})).toBeDisabled();
+    expect(screen.getByTestId('plan')).toHaveAttribute('data-disabled', 'true');
+    expect(screen.getByRole('radio', { name: 'Basic' })).toBeDisabled();
 
-    await user.click(screen.getByRole("radio", {name: "Premium"}));
+    await user.click(screen.getByRole('radio', { name: 'Premium' }));
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it("renders FieldError when invalid", () => {
-    renderPlan({isInvalid: true});
+  it('renders FieldError when invalid', () => {
+    renderPlan({ isInvalid: true });
 
-    expect(screen.getByText("Select a plan")).toBeInTheDocument();
-    expect(screen.getByTestId("plan")).toHaveAttribute("data-invalid", "true");
+    expect(screen.getByText('Select a plan')).toBeInTheDocument();
+    expect(screen.getByTestId('plan')).toHaveAttribute('data-invalid', 'true');
   });
 });

@@ -1,6 +1,6 @@
-import {memo, useMemo, useState} from "react";
-import {ToastItemContext} from "./toast-item.context";
-import type {ToastItemRendererProps} from "./types";
+import { memo, useMemo, useState } from 'react';
+import { ToastItemContext } from './toast-item.context';
+import type { ToastItemRendererProps } from './types';
 
 /**
  * Renders one toast of the stack.
@@ -29,12 +29,14 @@ export const ToastItemRenderer = memo(
     maxVisibleToasts,
     isBehindStack = false,
   }: ToastItemRendererProps) => {
-    if (typeof toastItem.component !== "function") {
-      throw new Error("Toast component must be a function that receives ToastComponentProps");
+    if (typeof toastItem.component !== 'function') {
+      throw new Error(
+        'Toast component must be a function that receives ToastComponentProps',
+      );
     }
 
     const itemContextValue = useMemo(
-      () => ({isBehindStack, stack, getStack, frontDrag, timers}),
+      () => ({ isBehindStack, stack, getStack, frontDrag, timers }),
       [isBehindStack, stack, getStack, frontDrag, timers],
     );
 
@@ -60,7 +62,9 @@ export const ToastItemRenderer = memo(
     );
 
     return (
-      <ToastItemContext.Provider value={itemContextValue}>{content}</ToastItemContext.Provider>
+      <ToastItemContext.Provider value={itemContextValue}>
+        {content}
+      </ToastItemContext.Provider>
     );
   },
   (prevProps, nextProps) =>
@@ -69,5 +73,6 @@ export const ToastItemRenderer = memo(
     prevProps.toastItem === nextProps.toastItem &&
     prevProps.isBehindStack === nextProps.isBehindStack &&
     prevProps.maxVisibleToasts === nextProps.maxVisibleToasts &&
-    (nextProps.toastItem.isIndexIndependent === true || prevProps.index === nextProps.index),
+    (nextProps.toastItem.isIndexIndependent === true ||
+      prevProps.index === nextProps.index),
 );

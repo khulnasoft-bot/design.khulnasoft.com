@@ -1,11 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {render} from "@khulnasoft/testing/browser";
+import { render } from '@khulnasoft/testing/browser';
 
-import {Checkbox} from "@/components/checkbox";
-import {Label} from "@/components/label";
+import { Checkbox } from '@/components/checkbox';
+import { Label } from '@/components/label';
 
-import "@/styles.css";
+import '@/styles.css';
 
 const DASH = '[data-slot="checkbox-default-indicator--indeterminate"]';
 
@@ -32,28 +32,33 @@ const transitionsOf = (target: Element, pseudoElement: string | null = null) =>
     );
   });
 
-const opacityTransitionOf = (target: Element, pseudoElement: string | null = null) =>
+const opacityTransitionOf = (
+  target: Element,
+  pseudoElement: string | null = null,
+) =>
   transitionsOf(target, pseudoElement).find(
-    (transition) => transition.transitionProperty === "opacity",
+    (transition) => transition.transitionProperty === 'opacity',
   );
 
 const opacityOf = (target: Element, pseudoElement?: string) =>
   Number(getComputedStyle(target, pseudoElement).opacity);
 
 const variants = [
-  {name: "primary", props: {}},
-  {name: "secondary", props: {variant: "secondary"}},
-  {name: "invalid", props: {isInvalid: true}},
+  { name: 'primary', props: {} },
+  { name: 'secondary', props: { variant: 'secondary' } },
+  { name: 'invalid', props: { isInvalid: true } },
 ] as const;
 
-describe("Checkbox (browser)", () => {
-  describe("indeterminate exit", () => {
-    for (const {name, props} of variants) {
+describe('Checkbox (browser)', () => {
+  describe('indeterminate exit', () => {
+    for (const { name, props } of variants) {
       it(`supports fading the fill and dash out together (${name})`, async () => {
-        const view = await render(fixture({...props, isIndeterminate: true}));
-        const control = document.querySelector('[data-slot="checkbox-control"]')!;
+        const view = await render(fixture({ ...props, isIndeterminate: true }));
+        const control = document.querySelector(
+          '[data-slot="checkbox-control"]',
+        )!;
 
-        expect(opacityOf(control, "::before")).toBe(1);
+        expect(opacityOf(control, '::before')).toBe(1);
         expect(opacityOf(document.querySelector(DASH)!)).toBe(1);
 
         await view.rerender(fixture(props));
@@ -62,10 +67,12 @@ describe("Checkbox (browser)", () => {
 
         expect(dash).not.toBeNull();
         expect(
-          transitionsOf(control).map((transition) => transition.transitionProperty),
-        ).not.toContain("background-color");
+          transitionsOf(control).map(
+            (transition) => transition.transitionProperty,
+          ),
+        ).not.toContain('background-color');
 
-        const fill = opacityTransitionOf(control, "::before");
+        const fill = opacityTransitionOf(control, '::before');
         const fade = opacityTransitionOf(dash!);
 
         expect(fill).toBeDefined();
@@ -78,7 +85,7 @@ describe("Checkbox (browser)", () => {
           transition.currentTime = midpoint;
         }
 
-        const fillOpacity = opacityOf(control, "::before");
+        const fillOpacity = opacityOf(control, '::before');
 
         expect(fillOpacity).toBeGreaterThan(0);
         expect(fillOpacity).toBeLessThan(1);
@@ -86,7 +93,7 @@ describe("Checkbox (browser)", () => {
 
         for (const transition of [fill!, fade!]) transition.finish();
 
-        expect(opacityOf(control, "::before")).toBe(0);
+        expect(opacityOf(control, '::before')).toBe(0);
         expect(opacityOf(dash!)).toBe(0);
       });
     }

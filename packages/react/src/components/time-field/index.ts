@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   DateInputGroupInput,
@@ -7,9 +7,9 @@ import {
   DateInputGroupRoot,
   DateInputGroupSegment,
   DateInputGroupSuffix,
-} from "../date-input-group";
+} from '../date-input-group';
 
-import {TimeFieldRoot} from "./time-field";
+import { TimeFieldRoot } from './time-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -38,13 +38,16 @@ export type TimeField = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TimeFieldRoot};
+export { TimeFieldRoot };
 
-export type {TimeFieldRootProps, TimeFieldRootProps as TimeFieldProps} from "./time-field";
+export type {
+  TimeFieldRootProps,
+  TimeFieldRootProps as TimeFieldProps,
+} from './time-field';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {timeFieldVariants} from "@khulnasoft/styles";
+export { timeFieldVariants } from '@khulnasoft/styles';
 
-export type {TimeFieldVariants} from "@khulnasoft/styles";
+export type { TimeFieldVariants } from '@khulnasoft/styles';

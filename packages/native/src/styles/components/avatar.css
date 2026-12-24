@@ -51,11 +51,19 @@
   }
 
   .avatar__root--variant-soft--color-success {
-    background-color: color-mix(in oklab, var(--color-success) 15%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--color-success) 15%,
+      transparent
+    );
   }
 
   .avatar__root--variant-soft--color-warning {
-    background-color: color-mix(in oklab, var(--color-warning) 15%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--color-warning) 15%,
+      transparent
+    );
   }
 
   .avatar__root--variant-soft--color-danger {

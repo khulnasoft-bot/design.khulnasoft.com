@@ -1,33 +1,33 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import React from "react";
+import React from 'react';
 
-import {Button} from "../button";
-import {Description} from "../description";
-import {Form} from "../form";
-import {Label} from "../label";
-import {Link} from "../link";
-import {Spinner} from "../spinner";
+import { Button } from '../button';
+import { Description } from '../description';
+import { Form } from '../form';
+import { Label } from '../label';
+import { Link } from '../link';
+import { Spinner } from '../spinner';
 
-import {InputOTP, REGEXP_ONLY_CHARS} from "./index";
+import { InputOTP, REGEXP_ONLY_CHARS } from './index';
 
 const meta: Meta<typeof InputOTP> = {
   argTypes: {
     isDisabled: {
-      control: "boolean",
+      control: 'boolean',
     },
     isInvalid: {
-      control: "boolean",
+      control: 'boolean',
     },
     maxLength: {
-      control: "number",
+      control: 'number',
     },
   },
   component: InputOTP,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  title: "Components/Forms/InputOTP",
+  title: 'Components/Forms/InputOTP',
 };
 
 export default meta;
@@ -38,7 +38,9 @@ export const Default: Story = {
     <div className="flex w-[280px] flex-col gap-2">
       <div className="flex flex-col gap-1">
         <Label htmlFor="otp-example-1">Verify account</Label>
-        <p className="text-sm text-muted">We&apos;ve sent a code to a****@gmail.com</p>
+        <p className="text-sm text-muted">
+          We&apos;ve sent a code to a****@gmail.com
+        </p>
       </div>
       <InputOTP id="otp-example-1" {...args} maxLength={6}>
         <InputOTP.Group>
@@ -147,7 +149,12 @@ export const WithPattern: Story = {
     <div className="flex w-[280px] flex-col gap-2">
       <Label htmlFor="otp-example-5">Enter code (letters only)</Label>
       <Description>Only alphabetic characters are allowed</Description>
-      <InputOTP id="otp-example-5" {...args} maxLength={6} pattern={REGEXP_ONLY_CHARS}>
+      <InputOTP
+        id="otp-example-5"
+        {...args}
+        maxLength={6}
+        pattern={REGEXP_ONLY_CHARS}
+      >
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />
@@ -166,12 +173,18 @@ export const WithPattern: Story = {
 
 export const Controlled: Story = {
   render: (args) => {
-    const [value, setValue] = React.useState("");
+    const [value, setValue] = React.useState('');
 
     return (
       <div className="flex w-[280px] flex-col gap-2">
         <Label htmlFor="otp-example-6">Verify account</Label>
-        <InputOTP id="otp-example-6" {...args} maxLength={6} value={value} onChange={setValue}>
+        <InputOTP
+          id="otp-example-6"
+          {...args}
+          maxLength={6}
+          value={value}
+          onChange={setValue}
+        >
           <InputOTP.Group>
             <InputOTP.Slot index={0} />
             <InputOTP.Slot index={1} />
@@ -187,16 +200,16 @@ export const Controlled: Story = {
         <Description>
           {value.length > 0 ? (
             <>
-              Value: {value} ({value.length}/6) •{" "}
+              Value: {value} ({value.length}/6) •{' '}
               <button
                 className="font-medium text-foreground underline"
-                onClick={() => setValue("")}
+                onClick={() => setValue('')}
               >
                 Clear
               </button>
             </>
           ) : (
-            "Enter a 6-digit code"
+            'Enter a 6-digit code'
           )}
         </Description>
       </div>
@@ -206,24 +219,24 @@ export const Controlled: Story = {
 
 export const WithValidation: Story = {
   render: (args) => {
-    const [value, setValue] = React.useState("");
+    const [value, setValue] = React.useState('');
     const [isInvalid, setIsInvalid] = React.useState(false);
 
     const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
       e.preventDefault();
       const formData = new FormData(e.currentTarget);
-      const code = formData.get("code");
+      const code = formData.get('code');
 
-      if (code !== "123456") {
+      if (code !== '123456') {
         setIsInvalid(true);
 
         return;
       }
 
       setIsInvalid(false);
-      setValue("");
+      setValue('');
 
-      alert("Code verified successfully!");
+      alert('Code verified successfully!');
     };
 
     const handleChange = (val: string) => {
@@ -239,7 +252,7 @@ export const WithValidation: Story = {
           <InputOTP
             id="otp-example-7"
             {...args}
-            aria-describedby={isInvalid ? "code-error" : undefined}
+            aria-describedby={isInvalid ? 'code-error' : undefined}
             isInvalid={isInvalid}
             maxLength={6}
             name="code"
@@ -258,7 +271,11 @@ export const WithValidation: Story = {
               <InputOTP.Slot index={5} />
             </InputOTP.Group>
           </InputOTP>
-          <span className="field-error" data-visible={isInvalid} id="code-error">
+          <span
+            className="field-error"
+            data-visible={isInvalid}
+            id="code-error"
+          >
             Invalid code. Please try again.
           </span>
           <Button isDisabled={value.length !== 6} type="submit">
@@ -272,14 +289,14 @@ export const WithValidation: Story = {
 
 export const OnComplete: Story = {
   render: (args) => {
-    const [value, setValue] = React.useState("");
+    const [value, setValue] = React.useState('');
     const [isComplete, setIsComplete] = React.useState(false);
     const [isSubmitting, setIsSubmitting] = React.useState(false);
 
     const handleComplete = (code: string) => {
       setIsComplete(true);
       // eslint-disable-next-line no-console
-      console.log("Code complete:", code);
+      console.log('Code complete:', code);
     };
 
     const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -289,7 +306,7 @@ export const OnComplete: Story = {
       // Simulate API call
       setTimeout(() => {
         setIsSubmitting(false);
-        setValue("");
+        setValue('');
         setIsComplete(false);
       }, 2000);
     };
@@ -333,7 +350,7 @@ export const OnComplete: Story = {
               Verifying...
             </>
           ) : (
-            "Verify Code"
+            'Verify Code'
           )}
         </Button>
       </Form>
@@ -343,16 +360,16 @@ export const OnComplete: Story = {
 
 export const FormExample: Story = {
   render: (args) => {
-    const [value, setValue] = React.useState("");
-    const [error, setError] = React.useState("");
+    const [value, setValue] = React.useState('');
+    const [error, setError] = React.useState('');
     const [isSubmitting, setIsSubmitting] = React.useState(false);
 
     const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
       e.preventDefault();
-      setError("");
+      setError('');
 
       if (value.length !== 6) {
-        setError("Please enter all 6 digits");
+        setError('Please enter all 6 digits');
 
         return;
       }
@@ -361,12 +378,12 @@ export const FormExample: Story = {
 
       // Simulate API call
       setTimeout(() => {
-        if (value === "123456") {
+        if (value === '123456') {
           // eslint-disable-next-line no-console
-          console.log("Code verified successfully!");
-          setValue("");
+          console.log('Code verified successfully!');
+          setValue('');
         } else {
-          setError("Invalid code. Please try again.");
+          setError('Invalid code. Please try again.');
         }
         setIsSubmitting(false);
       }, 1500);
@@ -376,7 +393,9 @@ export const FormExample: Story = {
       <Form className="flex w-[280px] flex-col gap-4" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-2">
           <Label htmlFor="otp-example-9">Two-factor authentication</Label>
-          <Description>Enter the 6-digit code from your authenticator app</Description>
+          <Description>
+            Enter the 6-digit code from your authenticator app
+          </Description>
           <InputOTP
             id="otp-example-9"
             {...args}
@@ -385,7 +404,7 @@ export const FormExample: Story = {
             value={value}
             onChange={(val) => {
               setValue(val);
-              setError("");
+              setError('');
             }}
           >
             <InputOTP.Group>
@@ -417,7 +436,7 @@ export const FormExample: Story = {
               Verifying...
             </>
           ) : (
-            "Verify"
+            'Verify'
           )}
         </Button>
         <div className="flex items-center justify-center gap-1">

@@ -1,25 +1,25 @@
-"use client";
+'use client';
 
-import type {TagVariants} from "../tag";
-import type {ComponentPropsWithRef} from "react";
+import type { TagVariants } from '../tag';
+import type { ComponentPropsWithRef } from 'react';
 
-import {tagGroupVariants} from "@khulnasoft/styles";
-import React, {createContext, use, useMemo} from "react";
+import { tagGroupVariants } from '@khulnasoft/styles';
+import React, { createContext, use, useMemo } from 'react';
 import {
   TagGroup as TagGroupPrimitive,
   TagList as TagListPrimitive,
-} from "react-aria-components/TagGroup";
+} from 'react-aria-components/TagGroup';
 
-import {useResolvedClassName} from "../../utils/compose";
-import {FieldSlotsGate} from "../../utils/field-slots-gate";
+import { useResolvedClassName } from '../../utils/compose';
+import { FieldSlotsGate } from '../../utils/field-slots-gate';
 
 /* -------------------------------------------------------------------------------------------------
  * TagGroup Context
  * -----------------------------------------------------------------------------------------------*/
 type TagGroupContext = {
   slots?: ReturnType<typeof tagGroupVariants>;
-  size?: TagVariants["size"];
-  variant?: TagVariants["variant"];
+  size?: TagVariants['size'];
+  variant?: TagVariants['variant'];
 };
 
 const TagGroupContext = createContext<TagGroupContext>({});
@@ -28,18 +28,31 @@ const TagGroupContext = createContext<TagGroupContext>({});
  * TagGroup Root
  * -----------------------------------------------------------------------------------------------*/
 type TagGroupRootProps = ComponentPropsWithRef<typeof TagGroupPrimitive> & {
-  size?: TagVariants["size"];
-  variant?: TagVariants["variant"];
+  size?: TagVariants['size'];
+  variant?: TagVariants['variant'];
 };
 
-const TagGroupRoot = ({children, className, size, variant, ...restProps}: TagGroupRootProps) => {
+const TagGroupRoot = ({
+  children,
+  className,
+  size,
+  variant,
+  ...restProps
+}: TagGroupRootProps) => {
   const slots = useMemo(() => tagGroupVariants(), []);
-  const contextValue = useMemo(() => ({slots, size, variant}), [slots, size, variant]);
+  const contextValue = useMemo(
+    () => ({ slots, size, variant }),
+    [slots, size, variant],
+  );
 
   return (
     <FieldSlotsGate>
       <TagGroupContext value={contextValue}>
-        <TagGroupPrimitive className={slots.base({className})} data-slot="tag-group" {...restProps}>
+        <TagGroupPrimitive
+          className={slots.base({ className })}
+          data-slot="tag-group"
+          {...restProps}
+        >
           {children}
         </TagGroupPrimitive>
       </TagGroupContext>
@@ -47,19 +60,21 @@ const TagGroupRoot = ({children, className, size, variant, ...restProps}: TagGro
   );
 };
 
-TagGroupRoot.displayName = "KhulnasoftUI.TagGroup";
+TagGroupRoot.displayName = 'KhulnasoftUI.TagGroup';
 
 /* -------------------------------------------------------------------------------------------------
  * TagGroup List
  * -----------------------------------------------------------------------------------------------*/
-type TagGroupListProps<T extends object> = ComponentPropsWithRef<typeof TagListPrimitive<T>> & {};
+type TagGroupListProps<T extends object> = ComponentPropsWithRef<
+  typeof TagListPrimitive<T>
+> & {};
 
 const TagGroupList = <T extends object>({
   children,
   className,
   ...restProps
 }: TagGroupListProps<T>) => {
-  const {slots} = use(TagGroupContext);
+  const { slots } = use(TagGroupContext);
 
   return (
     <TagListPrimitive
@@ -72,11 +87,11 @@ const TagGroupList = <T extends object>({
   );
 };
 
-TagGroupList.displayName = "KhulnasoftUI.TagGroup.List";
+TagGroupList.displayName = 'KhulnasoftUI.TagGroup.List';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {TagGroupRoot, TagGroupList, TagGroupContext};
+export { TagGroupRoot, TagGroupList, TagGroupContext };
 
-export type {TagGroupRootProps, TagGroupListProps};
+export type { TagGroupRootProps, TagGroupListProps };

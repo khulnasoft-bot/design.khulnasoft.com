@@ -1,26 +1,29 @@
-"use client";
+'use client';
 
-import type {DOMRenderProps} from "../../utils/dom";
-import type {CheckboxVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { DOMRenderProps } from '../../utils/dom';
+import type { CheckboxVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type {
   CheckboxButtonRenderProps,
   CheckboxFieldRenderProps,
-} from "react-aria-components/Checkbox";
+} from 'react-aria-components/Checkbox';
 
-import {checkboxVariants} from "@khulnasoft/styles";
-import React, {createContext, use} from "react";
+import { checkboxVariants } from '@khulnasoft/styles';
+import React, { createContext, use } from 'react';
 import {
   CheckboxButton as CheckboxButtonPrimitive,
   CheckboxField as CheckboxFieldPrimitive,
-} from "react-aria-components/Checkbox";
-import {LabelContext} from "react-aria-components/Label";
+} from 'react-aria-components/Checkbox';
+import { LabelContext } from 'react-aria-components/Label';
 
-import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
-import {dom} from "../../utils/dom";
-import {CheckboxGroupContext} from "../checkbox-group/checkbox-group";
+import {
+  composeSlotClassName,
+  useResolvedClassName,
+} from '../../utils/compose';
+import { dom } from '../../utils/dom';
+import { CheckboxGroupContext } from '../checkbox-group/checkbox-group';
 
-const LABEL_SPAN_CONTEXT = {elementType: "span" as const};
+const LABEL_SPAN_CONTEXT = { elementType: 'span' as const };
 
 interface CheckboxContext {
   slots?: ReturnType<typeof checkboxVariants>;
@@ -33,16 +36,23 @@ const CheckboxContext = createContext<CheckboxContext>({});
  * Checkbox (Field) — React Aria `CheckboxField`.
  * -----------------------------------------------------------------------------------------------*/
 interface CheckboxRootProps
-  extends ComponentPropsWithRef<typeof CheckboxFieldPrimitive>, CheckboxVariants {
+  extends
+    ComponentPropsWithRef<typeof CheckboxFieldPrimitive>,
+    CheckboxVariants {
   /** The name of the checkbox, used when submitting an HTML form. */
   name?: string;
 }
 
-const CheckboxRoot = ({children, className, variant, ...props}: CheckboxRootProps) => {
+const CheckboxRoot = ({
+  children,
+  className,
+  variant,
+  ...props
+}: CheckboxRootProps) => {
   const checkboxGroupContext = use(CheckboxGroupContext);
   const effectiveVariant = variant ?? checkboxGroupContext.variant;
   const slots = React.useMemo(
-    () => checkboxVariants({variant: effectiveVariant}),
+    () => checkboxVariants({ variant: effectiveVariant }),
     [effectiveVariant],
   );
 
@@ -53,24 +63,30 @@ const CheckboxRoot = ({children, className, variant, ...props}: CheckboxRootProp
       className={useResolvedClassName(className, slots.base())}
     >
       {(state) => (
-        <CheckboxContext value={{slots, state}}>
-          {typeof children === "function" ? children(state) : children}
+        <CheckboxContext value={{ slots, state }}>
+          {typeof children === 'function' ? children(state) : children}
         </CheckboxContext>
       )}
     </CheckboxFieldPrimitive>
   );
 };
 
-CheckboxRoot.displayName = "KhulnasoftUI.Checkbox";
+CheckboxRoot.displayName = 'KhulnasoftUI.Checkbox';
 
 /* -------------------------------------------------------------------------------------------------
  * Checkbox.Content — the clickable `CheckboxButton` label wrapping the control + `Label`.
  * Keep `Description`/`FieldError` as siblings of `Checkbox.Content`.
  * -----------------------------------------------------------------------------------------------*/
-interface CheckboxContentProps extends ComponentPropsWithRef<typeof CheckboxButtonPrimitive> {}
+interface CheckboxContentProps extends ComponentPropsWithRef<
+  typeof CheckboxButtonPrimitive
+> {}
 
-const CheckboxContent = ({children, className, ...props}: CheckboxContentProps) => {
-  const {slots} = use(CheckboxContext);
+const CheckboxContent = ({
+  children,
+  className,
+  ...props
+}: CheckboxContentProps) => {
+  const { slots } = use(CheckboxContext);
 
   return (
     <CheckboxButtonPrimitive
@@ -80,31 +96,31 @@ const CheckboxContent = ({children, className, ...props}: CheckboxContentProps) 
     >
       {(state) => (
         <LabelContext value={LABEL_SPAN_CONTEXT}>
-          {typeof children === "function" ? children(state) : children}
+          {typeof children === 'function' ? children(state) : children}
         </LabelContext>
       )}
     </CheckboxButtonPrimitive>
   );
 };
 
-CheckboxContent.displayName = "KhulnasoftUI.Checkbox.Content";
+CheckboxContent.displayName = 'KhulnasoftUI.Checkbox.Content';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface CheckboxControlProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode;
   className?: string;
 }
 
-const CheckboxControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const CheckboxControl = <E extends keyof React.JSX.IntrinsicElements = 'span'>({
   children,
   className,
   ...props
 }: CheckboxControlProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof CheckboxControlProps<E>>) => {
-  const {slots} = use(CheckboxContext);
+  const { slots } = use(CheckboxContext);
 
   return (
     <dom.span
@@ -117,29 +133,31 @@ const CheckboxControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-CheckboxControl.displayName = "KhulnasoftUI.Checkbox.Control";
+CheckboxControl.displayName = 'KhulnasoftUI.Checkbox.Control';
 
 /* -----------------------------------------------------------------------------------------------*/
 
 interface CheckboxIndicatorProps<
-  E extends keyof React.JSX.IntrinsicElements = "span",
+  E extends keyof React.JSX.IntrinsicElements = 'span',
 > extends DOMRenderProps<E, undefined> {
   children?: ReactNode | ((props: CheckboxFieldRenderProps) => ReactNode);
   className?: string;
 }
 
-const CheckboxIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
+const CheckboxIndicator = <
+  E extends keyof React.JSX.IntrinsicElements = 'span',
+>({
   children,
   className,
   ...props
 }: CheckboxIndicatorProps<E> &
   Omit<React.JSX.IntrinsicElements[E], keyof CheckboxIndicatorProps<E>>) => {
-  const {slots, state} = use(CheckboxContext);
+  const { slots, state } = use(CheckboxContext);
 
   const isSelected = state?.isSelected;
 
   const content =
-    typeof children === "function" ? (
+    typeof children === 'function' ? (
       children(state ?? ({} as CheckboxFieldRenderProps))
     ) : children ? (
       children
@@ -187,11 +205,11 @@ const CheckboxIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
-CheckboxIndicator.displayName = "KhulnasoftUI.Checkbox.Indicator";
+CheckboxIndicator.displayName = 'KhulnasoftUI.Checkbox.Indicator';
 
 /* ----------------------------------------------------------------------------------------------*/
 
-export {CheckboxRoot, CheckboxContent, CheckboxControl, CheckboxIndicator};
+export { CheckboxRoot, CheckboxContent, CheckboxControl, CheckboxIndicator };
 export type {
   CheckboxRootProps,
   CheckboxContentProps,

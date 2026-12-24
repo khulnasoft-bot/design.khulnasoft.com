@@ -1,33 +1,47 @@
-"use client";
+'use client';
 
-import type {SheetPlacement} from "./types";
-import type {SheetVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef, ReactElement, ReactNode} from "react";
-import type {SheetRenderProps} from "react-aria-components/Sheet";
+import type { SheetPlacement } from './types';
+import type { SheetVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import type { SheetRenderProps } from 'react-aria-components/Sheet';
 
-import {sheetVariants} from "@khulnasoft/styles";
-import React, {Suspense, isValidElement, useCallback, useMemo, useRef, useState} from "react";
-import {mergeProps} from "react-aria/mergeProps";
-import {mergeRefs} from "react-aria/mergeRefs";
-import {Heading as HeadingPrimitive} from "react-aria-components/Dialog";
+import { sheetVariants } from '@khulnasoft/styles';
+import React, {
+  Suspense,
+  isValidElement,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { mergeProps } from 'react-aria/mergeProps';
+import { mergeRefs } from 'react-aria/mergeRefs';
+import { Heading as HeadingPrimitive } from 'react-aria-components/Dialog';
 import {
   Sheet as AriaSheet,
   SheetBackdrop as AriaSheetBackdrop,
   SheetContent as AriaSheetContent,
   SheetOverlay as AriaSheetOverlay,
   SheetTrigger as AriaSheetTrigger,
-} from "react-aria-components/Sheet";
+} from 'react-aria-components/Sheet';
 
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose";
-import {CloseButton} from "../close-button";
-import {SurfaceContext} from "../surface";
+import {
+  composeSlotClassName,
+  composeTwRenderProps,
+} from '../../utils/compose';
+import { CloseButton } from '../close-button';
+import { SurfaceContext } from '../surface';
 
-import {SheetContext, SheetSwipeDirectionContext, useSheetContext} from "./context";
-import {SheetLifecycle} from "./sheet-lifecycle";
-import {useSheetHandleDrag} from "./use-sheet-handle-drag";
+import {
+  SheetContext,
+  SheetSwipeDirectionContext,
+  useSheetContext,
+} from './context';
+import { SheetLifecycle } from './sheet-lifecycle';
+import { useSheetHandleDrag } from './use-sheet-handle-drag';
 
-const STACK_ANIMATION = "khulnasoftui-sheet-scale-back";
-const BACKDROP_ANIMATION = "khulnasoftui-sheet-backdrop";
+const STACK_ANIMATION = 'khulnasoftui-sheet-scale-back';
+const BACKDROP_ANIMATION = 'khulnasoftui-sheet-backdrop';
 
 /* -------------------------------------------------------------------------------------------------
  * Types
@@ -74,10 +88,13 @@ export function SheetRoot({
   onAnimationEnd,
   onClose,
   onOpenChange,
-  placement = "bottom",
+  placement = 'bottom',
   snapPoints: snapPointsProp,
 }: SheetRootProps) {
-  const snapPoints = useMemo(() => normalizeSnapPoints(snapPointsProp), [snapPointsProp]);
+  const snapPoints = useMemo(
+    () => normalizeSnapPoints(snapPointsProp),
+    [snapPointsProp],
+  );
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isOpen = isOpenProp ?? uncontrolledOpen;
   const setIsOpen = useCallback(
@@ -115,7 +132,11 @@ export function SheetRoot({
       snapPoints,
     ],
   );
-  const content = <SheetContext.Provider value={contextValue}>{children}</SheetContext.Provider>;
+  const content = (
+    <SheetContext.Provider value={contextValue}>
+      {children}
+    </SheetContext.Provider>
+  );
 
   if (!isTriggerControlled) return content;
 
@@ -139,7 +160,7 @@ function normalizeSnapPoints(snapPoints?: Array<number | string>) {
 
     if (!isLast) return true;
 
-    return point !== 1 && point !== "1" && point !== "100%";
+    return point !== 1 && point !== '1' && point !== '100%';
   });
 
   return points.length > 0 ? points : undefined;
@@ -150,10 +171,12 @@ function normalizeSnapPoints(snapPoints?: Array<number | string>) {
  * -----------------------------------------------------------------------------------------------*/
 
 interface SheetTriggerProps {
-  children: ReactElement<{onPress?: ComponentPropsWithRef<typeof CloseButton>["onPress"]}>;
+  children: ReactElement<{
+    onPress?: ComponentPropsWithRef<typeof CloseButton>['onPress'];
+  }>;
 }
 
-function SheetTrigger({children}: SheetTriggerProps) {
+function SheetTrigger({ children }: SheetTriggerProps) {
   return children;
 }
 
@@ -162,14 +185,16 @@ function SheetTrigger({children}: SheetTriggerProps) {
  * -----------------------------------------------------------------------------------------------*/
 
 interface SheetCloseProps {
-  children: ReactElement<{onPress?: ComponentPropsWithRef<typeof CloseButton>["onPress"]}>;
+  children: ReactElement<{
+    onPress?: ComponentPropsWithRef<typeof CloseButton>['onPress'];
+  }>;
 }
 
-function SheetClose({children}: SheetCloseProps) {
-  const {closeSheet} = useSheetContext();
+function SheetClose({ children }: SheetCloseProps) {
+  const { closeSheet } = useSheetContext();
 
   return React.cloneElement(children, {
-    ...mergeProps(children.props, {onPress: closeSheet}),
+    ...mergeProps(children.props, { onPress: closeSheet }),
   });
 }
 
@@ -179,15 +204,15 @@ function SheetClose({children}: SheetCloseProps) {
 
 interface SheetBackdropProps extends Omit<
   ComponentPropsWithRef<typeof AriaSheetOverlay>,
-  | "children"
-  | "className"
-  | "defaultOpen"
-  | "isOpen"
-  | "onOpenChange"
-  | "position"
-  | "preventDismissal"
-  | "snapPoints"
-  | "style"
+  | 'children'
+  | 'className'
+  | 'defaultOpen'
+  | 'isOpen'
+  | 'onOpenChange'
+  | 'position'
+  | 'preventDismissal'
+  | 'snapPoints'
+  | 'style'
 > {
   children?: ReactNode;
   className?: string;
@@ -196,7 +221,7 @@ interface SheetBackdropProps extends Omit<
    * ends with `isOpen`; use it to retain content through an exit or while hidden.
    */
   isExiting?: boolean;
-  variant?: SheetVariants["backdrop"];
+  variant?: SheetVariants['backdrop'];
 }
 
 const SheetBackdrop = ({
@@ -204,12 +229,21 @@ const SheetBackdrop = ({
   className,
   isExiting,
   ref,
-  variant = "opaque",
+  variant = 'opaque',
   ...rest
 }: SheetBackdropProps) => {
-  const {isDismissable, isOpen, isTriggerControlled, placement, setIsOpen, snapPoints} =
-    useSheetContext();
-  const slots = useMemo(() => sheetVariants({backdrop: variant, placement}), [placement, variant]);
+  const {
+    isDismissable,
+    isOpen,
+    isTriggerControlled,
+    placement,
+    setIsOpen,
+    snapPoints,
+  } = useSheetContext();
+  const slots = useMemo(
+    () => sheetVariants({ backdrop: variant, placement }),
+    [placement, variant],
+  );
   const [hasOpened, setHasOpened] = useState(isOpen);
   const [hasExited, setHasExited] = useState(false);
 
@@ -220,10 +254,12 @@ const SheetBackdrop = ({
   if (isOpen && !hasOpened) setHasOpened(true);
 
   // RAC forwards this compatibility prop to ModalOverlay at runtime.
-  const retentionProps = {isExiting: hasOpened && isExiting};
+  const retentionProps = { isExiting: hasOpened && isExiting };
   const overlayRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMemo(() => mergeRefs(overlayRef, ref), [ref]);
-  const fadeRange = snapPoints?.length ? {start: snapPoints.length - 1} : undefined;
+  const fadeRange = snapPoints?.length
+    ? { start: snapPoints.length - 1 }
+    : undefined;
 
   // Releasing retained content must unmount it, rather than reveal a suspended
   // RAC overlay that may still be waiting for its native exit observer.
@@ -235,11 +271,11 @@ const SheetBackdrop = ({
         <AriaSheetOverlay
           {...rest}
           {...retentionProps}
-          {...(isTriggerControlled ? {} : {isOpen, onOpenChange: setIsOpen})}
+          {...(isTriggerControlled ? {} : { isOpen, onOpenChange: setIsOpen })}
           ref={mergedRef}
           aria-hidden={!isOpen || undefined}
           className={composeTwRenderProps(className, slots.overlay())}
-          data-closed={!isOpen ? "" : undefined}
+          data-closed={!isOpen ? '' : undefined}
           data-slot="sheet-overlay"
           inert={!isOpen}
           position={placement}
@@ -271,7 +307,13 @@ const SheetBackdrop = ({
 // Suspense preserves the mounted DOM/state but detaches layout refs while hidden.
 // RAC registers its stack entry through the overlay ref, so suspending only after
 // exit releases that entry without requiring React 19.2's Activity component.
-function SheetVisibility({children, isHidden}: {children: ReactNode; isHidden: boolean}) {
+function SheetVisibility({
+  children,
+  isHidden,
+}: {
+  children: ReactNode;
+  isHidden: boolean;
+}) {
   const [hidden] = useState(() => new Promise<void>(() => {}));
 
   if (isHidden) throw hidden;
@@ -285,25 +327,30 @@ function SheetVisibility({children, isHidden}: {children: ReactNode; isHidden: b
 
 interface SheetContentProps extends Omit<
   ComponentPropsWithRef<typeof AriaSheet>,
-  "children" | "className"
+  'children' | 'className'
 > {
   children?: ReactNode | ((props: SheetRenderProps) => ReactNode);
   className?: string;
 }
 
-const SheetContent = ({children, className, ref, ...rest}: SheetContentProps) => {
-  const {isDetached, placement, snapPoints} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetContent = ({
+  children,
+  className,
+  ref,
+  ...rest
+}: SheetContentProps) => {
+  const { isDetached, placement, snapPoints } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
     <AriaSheet
       {...rest}
       ref={ref}
       className={composeTwRenderProps(className, slots.content())}
-      data-detached={isDetached ? "" : undefined}
+      data-detached={isDetached ? '' : undefined}
       data-placement={placement}
       data-slot="sheet-content"
-      data-snap-points={snapPoints?.length ? "" : undefined}
+      data-snap-points={snapPoints?.length ? '' : undefined}
       overscrollPadding={!isDetached}
       stackAnimation={STACK_ANIMATION}
     >
@@ -318,17 +365,17 @@ const SheetContent = ({children, className, ref, ...rest}: SheetContentProps) =>
 
 interface SheetDialogProps extends Omit<
   ComponentPropsWithRef<typeof AriaSheetContent>,
-  "children"
+  'children'
 > {
   children?: ReactNode;
 }
 
-const SheetDialog = ({children, className, ...props}: SheetDialogProps) => {
-  const {placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetDialog = ({ children, className, ...props }: SheetDialogProps) => {
+  const { placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
-    <SurfaceContext value={{variant: "default"}}>
+    <SurfaceContext value={{ variant: 'default' }}>
       <AriaSheetContent
         {...props}
         className={composeSlotClassName(slots?.dialog, className)}
@@ -345,11 +392,11 @@ const SheetDialog = ({children, className, ...props}: SheetDialogProps) => {
  * Sheet Header
  * -----------------------------------------------------------------------------------------------*/
 
-interface SheetHeaderProps extends ComponentPropsWithRef<"div"> {}
+interface SheetHeaderProps extends ComponentPropsWithRef<'div'> {}
 
-const SheetHeader = ({children, className, ...props}: SheetHeaderProps) => {
-  const {placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetHeader = ({ children, className, ...props }: SheetHeaderProps) => {
+  const { placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
     <div
@@ -366,18 +413,20 @@ const SheetHeader = ({children, className, ...props}: SheetHeaderProps) => {
  * Sheet Heading
  * -----------------------------------------------------------------------------------------------*/
 
-interface SheetHeadingProps extends ComponentPropsWithRef<typeof HeadingPrimitive> {}
+interface SheetHeadingProps extends ComponentPropsWithRef<
+  typeof HeadingPrimitive
+> {}
 
-const SheetHeading = ({children, className, ...props}: SheetHeadingProps) => {
-  const {placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetHeading = ({ children, className, ...props }: SheetHeadingProps) => {
+  const { placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
     <HeadingPrimitive
       {...props}
       className={composeSlotClassName(slots?.heading, className)}
       data-slot="sheet-heading"
-      slot={props.slot ?? "title"}
+      slot={props.slot ?? 'title'}
     >
       {children}
     </HeadingPrimitive>
@@ -388,14 +437,18 @@ const SheetHeading = ({children, className, ...props}: SheetHeadingProps) => {
  * Sheet Body
  * -----------------------------------------------------------------------------------------------*/
 
-interface SheetBodyProps extends ComponentPropsWithRef<"div"> {}
+interface SheetBodyProps extends ComponentPropsWithRef<'div'> {}
 
-const SheetBody = ({children, className, ...props}: SheetBodyProps) => {
-  const {placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetBody = ({ children, className, ...props }: SheetBodyProps) => {
+  const { placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
-    <div className={composeSlotClassName(slots?.body, className)} data-slot="sheet-body" {...props}>
+    <div
+      className={composeSlotClassName(slots?.body, className)}
+      data-slot="sheet-body"
+      {...props}
+    >
       {children}
     </div>
   );
@@ -405,11 +458,11 @@ const SheetBody = ({children, className, ...props}: SheetBodyProps) => {
  * Sheet Footer
  * -----------------------------------------------------------------------------------------------*/
 
-interface SheetFooterProps extends ComponentPropsWithRef<"div"> {}
+interface SheetFooterProps extends ComponentPropsWithRef<'div'> {}
 
-const SheetFooter = ({children, className, ...props}: SheetFooterProps) => {
-  const {placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetFooter = ({ children, className, ...props }: SheetFooterProps) => {
+  const { placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
     <div
@@ -426,7 +479,7 @@ const SheetFooter = ({children, className, ...props}: SheetFooterProps) => {
  * Sheet Handle
  * -----------------------------------------------------------------------------------------------*/
 
-interface SheetHandleProps extends ComponentPropsWithRef<"div"> {}
+interface SheetHandleProps extends ComponentPropsWithRef<'div'> {}
 
 const SheetHandle = ({
   children,
@@ -438,9 +491,10 @@ const SheetHandle = ({
   onPointerUp,
   ...rest
 }: SheetHandleProps) => {
-  const {placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
-  const swipeDirection = React.useContext(SheetSwipeDirectionContext) ?? placement;
+  const { placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
+  const swipeDirection =
+    React.useContext(SheetSwipeDirectionContext) ?? placement;
   const drag = useSheetHandleDrag(swipeDirection);
 
   return (
@@ -471,7 +525,9 @@ const SheetHandle = ({
         drag.onPointerUp(event);
       }}
     >
-      {children ?? <span className={slots.handleBar()} data-slot="sheet-handle-bar" />}
+      {children ?? (
+        <span className={slots.handleBar()} data-slot="sheet-handle-bar" />
+      )}
     </div>
   );
 };
@@ -482,21 +538,26 @@ const SheetHandle = ({
 
 interface SheetCloseTriggerProps extends Omit<
   ComponentPropsWithRef<typeof CloseButton>,
-  "className"
+  'className'
 > {
   className?: string;
 }
 
-const SheetCloseTrigger = ({children, className, onPress, ...props}: SheetCloseTriggerProps) => {
-  const {closeSheet, placement} = useSheetContext();
-  const slots = useMemo(() => sheetVariants({placement}), [placement]);
+const SheetCloseTrigger = ({
+  children,
+  className,
+  onPress,
+  ...props
+}: SheetCloseTriggerProps) => {
+  const { closeSheet, placement } = useSheetContext();
+  const slots = useMemo(() => sheetVariants({ placement }), [placement]);
 
   return (
     <CloseButton
       {...props}
       className={composeSlotClassName(slots?.closeTrigger, className)}
       data-slot="sheet-close-trigger"
-      onPress={mergeProps({onPress}, {onPress: closeSheet}).onPress}
+      onPress={mergeProps({ onPress }, { onPress: closeSheet }).onPress}
     >
       {children}
     </CloseButton>
@@ -511,7 +572,7 @@ export function SheetNestedRoot(props: SheetRootProps) {
   const parent = React.useContext(SheetContext);
 
   if (!parent) {
-    throw new Error("Sheet.NestedRoot must be placed in another Sheet");
+    throw new Error('Sheet.NestedRoot must be placed in another Sheet');
   }
 
   return <SheetRoot {...props} isNested />;
@@ -545,16 +606,16 @@ export type {
   SheetCloseTriggerProps,
 };
 
-SheetRoot.displayName = "KhulnasoftUI.Sheet";
-SheetTrigger.displayName = "KhulnasoftUI.Sheet.Trigger";
-SheetClose.displayName = "KhulnasoftUI.Sheet.Close";
-SheetBackdrop.displayName = "KhulnasoftUI.Sheet.Backdrop";
-SheetContent.displayName = "KhulnasoftUI.Sheet.Content";
-SheetDialog.displayName = "KhulnasoftUI.Sheet.Dialog";
-SheetHeader.displayName = "KhulnasoftUI.Sheet.Header";
-SheetHeading.displayName = "KhulnasoftUI.Sheet.Heading";
-SheetBody.displayName = "KhulnasoftUI.Sheet.Body";
-SheetFooter.displayName = "KhulnasoftUI.Sheet.Footer";
-SheetHandle.displayName = "KhulnasoftUI.Sheet.Handle";
-SheetCloseTrigger.displayName = "KhulnasoftUI.Sheet.CloseTrigger";
-SheetNestedRoot.displayName = "KhulnasoftUI.Sheet.NestedRoot";
+SheetRoot.displayName = 'KhulnasoftUI.Sheet';
+SheetTrigger.displayName = 'KhulnasoftUI.Sheet.Trigger';
+SheetClose.displayName = 'KhulnasoftUI.Sheet.Close';
+SheetBackdrop.displayName = 'KhulnasoftUI.Sheet.Backdrop';
+SheetContent.displayName = 'KhulnasoftUI.Sheet.Content';
+SheetDialog.displayName = 'KhulnasoftUI.Sheet.Dialog';
+SheetHeader.displayName = 'KhulnasoftUI.Sheet.Header';
+SheetHeading.displayName = 'KhulnasoftUI.Sheet.Heading';
+SheetBody.displayName = 'KhulnasoftUI.Sheet.Body';
+SheetFooter.displayName = 'KhulnasoftUI.Sheet.Footer';
+SheetHandle.displayName = 'KhulnasoftUI.Sheet.Handle';
+SheetCloseTrigger.displayName = 'KhulnasoftUI.Sheet.CloseTrigger';
+SheetNestedRoot.displayName = 'KhulnasoftUI.Sheet.NestedRoot';

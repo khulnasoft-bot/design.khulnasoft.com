@@ -1,9 +1,13 @@
-import type {DocSelection} from "./khulnasoftui-agents-md";
+import type { DocSelection } from './khulnasoftui-agents-md';
 
-import fs from "node:fs";
-import path from "node:path";
+import fs from 'node:fs';
+import path from 'node:path';
 
-import {type DocSection, collectAllFilesFromSections, groupByDirectory} from "./doc-tree";
+import {
+  type DocSection,
+  collectAllFilesFromSections,
+  groupByDirectory,
+} from './doc-tree';
 
 export interface KhulnasoftuiMdIndexData {
   reactDocsPath?: string | undefined;
@@ -12,14 +16,14 @@ export interface KhulnasoftuiMdIndexData {
   reactSections?: DocSection[] | undefined;
   nativeSections?: DocSection[] | undefined;
   migrationSections?: DocSection[] | undefined;
-  reactDemoFiles?: {relativePath: string}[] | undefined;
+  reactDemoFiles?: { relativePath: string }[] | undefined;
   outputFile?: string | undefined;
   selection: DocSelection;
 }
 
 export function generateKhulnasoftuiMdIndex(
   data: KhulnasoftuiMdIndexData,
-  library: "react" | "native" | "migration",
+  library: 'react' | 'native' | 'migration',
 ): string {
   const {
     migrationDocsPath,
@@ -34,14 +38,14 @@ export function generateKhulnasoftuiMdIndex(
 
   const parts: string[] = [];
 
-  if (library === "react") {
-    parts.push("[KhulnasoftUI React Docs Index]");
+  if (library === 'react') {
+    parts.push('[KhulnasoftUI React Docs Index]');
     if (reactDocsPath) parts.push(`root: ${reactDocsPath}`);
     parts.push(
-      "STOP. What you remember about KhulnasoftUI React is WRONG for this project. Always search docs and read before any task.",
+      'STOP. What you remember about KhulnasoftUI React is WRONG for this project. Always search docs and read before any task.',
     );
 
-    const targetFile = outputFile || "AGENTS.md";
+    const targetFile = outputFile || 'AGENTS.md';
 
     parts.push(
       `If docs missing, run this command first: khulnasoftui agents-md --react --output ${targetFile}`,
@@ -52,26 +56,26 @@ export function generateKhulnasoftuiMdIndex(
       const reactGrouped = groupByDirectory(reactFiles);
 
       for (const [dir, files] of reactGrouped) {
-        parts.push(`${dir}:{${files.join(",")}}`);
+        parts.push(`${dir}:{${files.join(',')}}`);
       }
     }
 
     if (reactDemoFiles && reactDemoFiles.length > 0) {
       const demoFilePaths = reactDemoFiles.map((f) => f.relativePath);
-      const demoGrouped = groupByDirectory(demoFilePaths, "demos");
+      const demoGrouped = groupByDirectory(demoFilePaths, 'demos');
 
       for (const [dir, files] of demoGrouped) {
-        parts.push(`${dir}:{${files.join(",")}}`);
+        parts.push(`${dir}:{${files.join(',')}}`);
       }
     }
-  } else if (library === "native") {
-    parts.push("[KhulnasoftUI Native Docs Index]");
+  } else if (library === 'native') {
+    parts.push('[KhulnasoftUI Native Docs Index]');
     if (nativeDocsPath) parts.push(`root: ${nativeDocsPath}`);
     parts.push(
-      "STOP. What you remember about KhulnasoftUI Native is WRONG for this project. Always search docs and read before any task.",
+      'STOP. What you remember about KhulnasoftUI Native is WRONG for this project. Always search docs and read before any task.',
     );
 
-    const targetFile = outputFile || "AGENTS.md";
+    const targetFile = outputFile || 'AGENTS.md';
 
     parts.push(
       `If docs missing, run this command first: khulnasoftui agents-md --native --output ${targetFile}`,
@@ -82,18 +86,20 @@ export function generateKhulnasoftuiMdIndex(
       const nativeGrouped = groupByDirectory(nativeFiles);
 
       for (const [dir, files] of nativeGrouped) {
-        parts.push(`${dir}:{${files.join(",")}}`);
+        parts.push(`${dir}:{${files.join(',')}}`);
       }
     }
   } else {
-    parts.push("[KhulnasoftUI Migration Docs Index]");
+    parts.push('[KhulnasoftUI Migration Docs Index]');
     if (migrationDocsPath) parts.push(`root: ${migrationDocsPath}`);
     parts.push(
-      "STOP. Always search migration docs before migrating components.",
+      'STOP. Always search migration docs before migrating components.',
     );
-    parts.push("Start with: agent-index.mdx, then follow the workflow and component guides.");
+    parts.push(
+      'Start with: agent-index.mdx, then follow the workflow and component guides.',
+    );
 
-    const targetFile = outputFile || "AGENTS.md";
+    const targetFile = outputFile || 'AGENTS.md';
 
     parts.push(
       `If docs missing, run this command first: khulnasoftui agents-md --migration --output ${targetFile}`,
@@ -104,40 +110,50 @@ export function generateKhulnasoftuiMdIndex(
       const migrationGrouped = groupByDirectory(migrationFiles);
 
       for (const [dir, files] of migrationGrouped) {
-        parts.push(`${dir}:{${files.join(",")}}`);
+        parts.push(`${dir}:{${files.join(',')}}`);
       }
     }
   }
 
-  return parts.join("|");
+  return parts.join('|');
 }
 
-const REACT_START_MARKER = "<!-- KHULNASOFTUI-REACT-AGENTS-MD-START -->";
-const REACT_END_MARKER = "<!-- KHULNASOFTUI-REACT-AGENTS-MD-END -->";
-const NATIVE_START_MARKER = "<!-- KHULNASOFTUI-NATIVE-AGENTS-MD-START -->";
-const NATIVE_END_MARKER = "<!-- KHULNASOFTUI-NATIVE-AGENTS-MD-END -->";
-const MIGRATION_START_MARKER = "<!-- KHULNASOFTUI-MIGRATION-AGENTS-MD-START -->";
-const MIGRATION_END_MARKER = "<!-- KHULNASOFTUI-MIGRATION-AGENTS-MD-END -->";
+const REACT_START_MARKER = '<!-- KHULNASOFTUI-REACT-AGENTS-MD-START -->';
+const REACT_END_MARKER = '<!-- KHULNASOFTUI-REACT-AGENTS-MD-END -->';
+const NATIVE_START_MARKER = '<!-- KHULNASOFTUI-NATIVE-AGENTS-MD-START -->';
+const NATIVE_END_MARKER = '<!-- KHULNASOFTUI-NATIVE-AGENTS-MD-END -->';
+const MIGRATION_START_MARKER =
+  '<!-- KHULNASOFTUI-MIGRATION-AGENTS-MD-START -->';
+const MIGRATION_END_MARKER = '<!-- KHULNASOFTUI-MIGRATION-AGENTS-MD-END -->';
 
-function getMarkers(library: "react" | "native" | "migration"): {start: string; end: string} {
-  if (library === "react") {
-    return {end: REACT_END_MARKER, start: REACT_START_MARKER};
+function getMarkers(library: 'react' | 'native' | 'migration'): {
+  start: string;
+  end: string;
+} {
+  if (library === 'react') {
+    return { end: REACT_END_MARKER, start: REACT_START_MARKER };
   }
-  if (library === "native") {
-    return {end: NATIVE_END_MARKER, start: NATIVE_START_MARKER};
+  if (library === 'native') {
+    return { end: NATIVE_END_MARKER, start: NATIVE_START_MARKER };
   }
 
-  return {end: MIGRATION_END_MARKER, start: MIGRATION_START_MARKER};
+  return { end: MIGRATION_END_MARKER, start: MIGRATION_START_MARKER };
 }
 
-function hasExistingIndex(content: string, library: "react" | "native" | "migration"): boolean {
-  const {start} = getMarkers(library);
+function hasExistingIndex(
+  content: string,
+  library: 'react' | 'native' | 'migration',
+): boolean {
+  const { start } = getMarkers(library);
 
   return content.includes(start);
 }
 
-function wrapWithMarkers(content: string, library: "react" | "native" | "migration"): string {
-  const {end, start} = getMarkers(library);
+function wrapWithMarkers(
+  content: string,
+  library: 'react' | 'native' | 'migration',
+): string {
+  const { end, start } = getMarkers(library);
 
   return `${start}\n${content}\n${end}`;
 }
@@ -145,9 +161,9 @@ function wrapWithMarkers(content: string, library: "react" | "native" | "migrati
 function injectSection(
   content: string,
   sectionContent: string,
-  library: "react" | "native" | "migration",
+  library: 'react' | 'native' | 'migration',
 ): string {
-  const {end, start} = getMarkers(library);
+  const { end, start } = getMarkers(library);
   const wrappedContent = wrapWithMarkers(sectionContent, library);
 
   if (hasExistingIndex(content, library)) {
@@ -158,14 +174,18 @@ function injectSection(
     // marker would splice at an arbitrary offset and mangle the user's content,
     // so fall back to appending a fresh, fully delimited section instead.
     if (endMarkerIdx !== -1) {
-      return content.slice(0, startIdx) + wrappedContent + content.slice(endMarkerIdx + end.length);
+      return (
+        content.slice(0, startIdx) +
+        wrappedContent +
+        content.slice(endMarkerIdx + end.length)
+      );
     }
   }
 
   // If section doesn't exist, append it
-  const separator = content.endsWith("\n") ? "\n" : "\n\n";
+  const separator = content.endsWith('\n') ? '\n' : '\n\n';
 
-  return content + separator + wrappedContent + "\n";
+  return content + separator + wrappedContent + '\n';
 }
 
 export function injectIntoClaudeMd(
@@ -178,17 +198,17 @@ export function injectIntoClaudeMd(
 
   // Inject React section if provided
   if (reactIndexContent !== undefined) {
-    result = injectSection(result, reactIndexContent, "react");
+    result = injectSection(result, reactIndexContent, 'react');
   }
 
   // Inject Native section if provided
   if (nativeIndexContent !== undefined) {
-    result = injectSection(result, nativeIndexContent, "native");
+    result = injectSection(result, nativeIndexContent, 'native');
   }
 
   // Inject Migration section if provided
   if (migrationIndexContent !== undefined) {
-    result = injectSection(result, migrationIndexContent, "migration");
+    result = injectSection(result, migrationIndexContent, 'migration');
   }
 
   return result;
@@ -200,29 +220,32 @@ export interface GitignoreStatus {
   alreadyPresent: boolean;
 }
 
-const GITIGNORE_ENTRY = ".khulnasoftui-docs/";
+const GITIGNORE_ENTRY = '.khulnasoftui-docs/';
 
 export function ensureGitignoreEntry(cwd: string): GitignoreStatus {
-  const gitignorePath = path.join(cwd, ".gitignore");
+  const gitignorePath = path.join(cwd, '.gitignore');
   const entryRegex = /^\s*\.khulnasoftui-docs(?:\/.*)?$/;
 
-  let content = "";
+  let content = '';
 
   if (fs.existsSync(gitignorePath)) {
-    content = fs.readFileSync(gitignorePath, "utf-8");
+    content = fs.readFileSync(gitignorePath, 'utf-8');
   }
 
   const hasEntry = content.split(/\r?\n/).some((line) => entryRegex.test(line));
 
   if (hasEntry) {
-    return {alreadyPresent: true, path: gitignorePath, updated: false};
+    return { alreadyPresent: true, path: gitignorePath, updated: false };
   }
 
-  const needsNewline = content.length > 0 && !content.endsWith("\n");
-  const header = content.includes("# khulnasoftui-agents-md") ? "" : "# khulnasoftui-agents-md\n";
-  const newContent = content + (needsNewline ? "\n" : "") + header + `${GITIGNORE_ENTRY}\n`;
+  const needsNewline = content.length > 0 && !content.endsWith('\n');
+  const header = content.includes('# khulnasoftui-agents-md')
+    ? ''
+    : '# khulnasoftui-agents-md\n';
+  const newContent =
+    content + (needsNewline ? '\n' : '') + header + `${GITIGNORE_ENTRY}\n`;
 
-  fs.writeFileSync(gitignorePath, newContent, "utf-8");
+  fs.writeFileSync(gitignorePath, newContent, 'utf-8');
 
-  return {alreadyPresent: false, path: gitignorePath, updated: true};
+  return { alreadyPresent: false, path: gitignorePath, updated: true };
 }

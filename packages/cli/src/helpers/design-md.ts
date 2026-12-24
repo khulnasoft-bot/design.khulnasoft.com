@@ -1,7 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
+import fs from 'node:fs';
+import path from 'node:path';
 
-export type DesignPlatform = "react" | "native";
+export type DesignPlatform = 'react' | 'native';
 
 export function designMdUrl(selection: DesignPlatform): string {
   return `https://khulnasoft.com/${selection}/DESIGN.md`;
@@ -16,18 +16,18 @@ export async function downloadDesignMd(sourceUrl: string): Promise<Buffer> {
     }
 
     const content = Buffer.from(await response.arrayBuffer());
-    const text = content.toString("utf-8");
-    const contentType = response.headers.get("content-type") ?? "";
+    const text = content.toString('utf-8');
+    const contentType = response.headers.get('content-type') ?? '';
 
     if (!text.trim()) {
-      throw new Error("The response is empty; expected Markdown.");
+      throw new Error('The response is empty; expected Markdown.');
     }
 
     if (
       /\b(?:text\/html|application\/xhtml\+xml)\b/i.test(contentType) ||
       /^\s*(?:<!doctype\s+html\b|<html\b)/i.test(text)
     ) {
-      throw new Error("The response is HTML; expected Markdown.");
+      throw new Error('The response is HTML; expected Markdown.');
     }
 
     return content;
@@ -42,15 +42,17 @@ export async function downloadDesignMd(sourceUrl: string): Promise<Buffer> {
 export function writeDesignMd(outputFile: string, content: Buffer): void {
   const directory = path.dirname(outputFile);
 
-  fs.mkdirSync(directory, {recursive: true});
-  const staging = fs.mkdtempSync(path.join(directory, ".khulnasoftui-design-md-"));
+  fs.mkdirSync(directory, { recursive: true });
+  const staging = fs.mkdtempSync(
+    path.join(directory, '.khulnasoftui-design-md-'),
+  );
 
   try {
-    const stagedFile = path.join(staging, "DESIGN.md");
+    const stagedFile = path.join(staging, 'DESIGN.md');
 
     fs.writeFileSync(stagedFile, content);
     fs.renameSync(stagedFile, outputFile);
   } finally {
-    fs.rmSync(staging, {force: true, recursive: true});
+    fs.rmSync(staging, { force: true, recursive: true });
   }
 }

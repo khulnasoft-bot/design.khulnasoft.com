@@ -19,7 +19,7 @@
   /* Hover state */
   @media (hover: hover) {
     &:hover,
-    &[data-hovered="true"] {
+    &[data-hovered='true'] {
       @apply underline decoration-muted/50;
 
       .link__icon {
@@ -30,7 +30,7 @@
 
   /* Pressed state */
   &:active,
-  &[data-pressed="true"] {
+  &[data-pressed='true'] {
     @apply underline decoration-muted;
 
     .link__icon {
@@ -40,7 +40,7 @@
 
   /* Focus state */
   &:focus-visible:not([data-focused]),
-  &[data-focus-visible="true"] {
+  &[data-focus-visible='true'] {
     @apply status-focused;
 
     .link__icon {
@@ -49,7 +49,7 @@
   }
 
   /* Disabled state */
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     @apply status-disabled;
   }
 
@@ -68,7 +68,7 @@
     }
   }
 
-  .link__icon[data-default-icon="true"] {
+  .link__icon[data-default-icon='true'] {
     @apply ms-1 pb-1.5;
   }
 

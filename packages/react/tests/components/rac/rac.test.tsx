@@ -4,7 +4,7 @@ import {
   I18nProvider as RacI18nProvider,
   OverlayTriggerStateContext as RacOverlayTriggerStateContext,
   Pressable as RacPressable,
-} from "react-aria-components";
+} from 'react-aria-components';
 
 import {
   DisclosureStateContext,
@@ -12,9 +12,9 @@ import {
   I18nProvider,
   OverlayTriggerStateContext,
   Pressable,
-} from "@/components/rac";
+} from '@/components/rac';
 
-describe("RAC re-exports", () => {
+describe('RAC re-exports', () => {
   it("exposes Pressable, Focusable, and overlay/disclosure state contexts from KhulnasoftUI's react-aria-components instance", () => {
     expect(Pressable).toBe(RacPressable);
     expect(Focusable).toBe(RacFocusable);

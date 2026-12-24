@@ -1,20 +1,20 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from 'react';
 
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
-import {useFilter} from "react-aria-components/Autocomplete";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
+import { useFilter } from 'react-aria-components/Autocomplete';
 
-import {Autocomplete} from "@/components/autocomplete";
-import {Label} from "@/components/label";
-import {ListBox} from "@/components/list-box";
-import {I18nProvider} from "@/components/rac";
-import {SearchField} from "@/components/search-field";
+import { Autocomplete } from '@/components/autocomplete';
+import { Label } from '@/components/label';
+import { ListBox } from '@/components/list-box';
+import { I18nProvider } from '@/components/rac';
+import { SearchField } from '@/components/search-field';
 
-const wrapper = ({children}: {children: ReactNode}) => (
+const wrapper = ({ children }: { children: ReactNode }) => (
   <I18nProvider locale="en-US">{children}</I18nProvider>
 );
 
-const AutocompleteExample = ({defaultOpen}: {defaultOpen?: boolean}) => {
-  const {contains} = useFilter({sensitivity: "base"});
+const AutocompleteExample = ({ defaultOpen }: { defaultOpen?: boolean }) => {
+  const { contains } = useFilter({ sensitivity: 'base' });
 
   return (
     <Autocomplete
@@ -30,7 +30,12 @@ const AutocompleteExample = ({defaultOpen}: {defaultOpen?: boolean}) => {
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
         <Autocomplete.Filter filter={contains}>
-          <SearchField autoFocus aria-label="Search animals" name="search" variant="secondary">
+          <SearchField
+            autoFocus
+            aria-label="Search animals"
+            name="search"
+            variant="secondary"
+          >
             <SearchField.Group>
               <SearchField.SearchIcon />
               <SearchField.Input placeholder="Search animals..." />
@@ -53,20 +58,21 @@ const AutocompleteExample = ({defaultOpen}: {defaultOpen?: boolean}) => {
   );
 };
 
-describe("Autocomplete SSR", () => {
-  it("renders without hydration mismatch when closed", async () => {
-    await ssrSmoke(<AutocompleteExample />, {wrapper});
+describe('Autocomplete SSR', () => {
+  it('renders without hydration mismatch when closed', async () => {
+    await ssrSmoke(<AutocompleteExample />, { wrapper });
   });
 
-  it("renders without hydration mismatch when defaultOpen", async () => {
-    const {html} = await ssrSmoke(<AutocompleteExample defaultOpen />, {wrapper});
-    const container = document.createElement("div");
+  it('renders without hydration mismatch when defaultOpen', async () => {
+    const { html } = await ssrSmoke(<AutocompleteExample defaultOpen />, {
+      wrapper,
+    });
+    const container = document.createElement('div');
 
     container.innerHTML = html;
 
-    expect(container.querySelector('[data-slot="autocomplete-default-indicator"]')).toHaveAttribute(
-      "data-open",
-      "true",
-    );
+    expect(
+      container.querySelector('[data-slot="autocomplete-default-indicator"]'),
+    ).toHaveAttribute('data-open', 'true');
   });
 });

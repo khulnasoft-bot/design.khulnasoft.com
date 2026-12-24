@@ -1,6 +1,11 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
-import {TooltipArrow, TooltipContent, TooltipRoot, TooltipTrigger} from "./tooltip";
+import {
+  TooltipArrow,
+  TooltipContent,
+  TooltipRoot,
+  TooltipTrigger,
+} from './tooltip';
 
 /* -------------------------------------------------------------------------------------------------
  * Compound Component
@@ -23,7 +28,7 @@ export type Tooltip = {
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow};
+export { TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow };
 
 export type {
   TooltipRootProps,
@@ -31,11 +36,11 @@ export type {
   TooltipArrowProps,
   TooltipContentProps,
   TooltipTriggerProps,
-} from "./tooltip";
+} from './tooltip';
 
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {tooltipVariants} from "@khulnasoft/styles";
+export { tooltipVariants } from '@khulnasoft/styles';
 
-export type {TooltipVariants} from "@khulnasoft/styles";
+export type { TooltipVariants } from '@khulnasoft/styles';

@@ -1,9 +1,9 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const portal = tv({
-  base: "menu__portal",
+  base: 'menu__portal',
 });
 
 /**
@@ -13,7 +13,7 @@ const portal = tv({
  * - `opacity` - Animated for overlay show/hide transitions (idle: 0, open: 1, close: 0)
  */
 const overlay = tv({
-  base: "menu__overlay",
+  base: 'menu__overlay',
 });
 
 /**
@@ -25,11 +25,11 @@ const overlay = tv({
  * - `transformOrigin` - Animated based on placement
  */
 const content = tv({
-  base: "menu__content",
+  base: 'menu__content',
   variants: {
     isSubMenuOpen: {
-      true: "menu__content--is-sub-menu-open",
-      false: "menu__content--is-sub-menu-open-false",
+      true: 'menu__content--is-sub-menu-open',
+      false: 'menu__content--is-sub-menu-open-false',
     },
   },
 });
@@ -40,11 +40,11 @@ const content = tv({
  * content (gradients, images).
  */
 const contentBackground = tv({
-  base: "menu__content-background",
+  base: 'menu__content-background',
 });
 
 const contentBottomSheet = tv({
-  base: "menu__content-bottom-sheet",
+  base: 'menu__content-bottom-sheet',
 });
 
 /**
@@ -53,15 +53,15 @@ const contentBottomSheet = tv({
  */
 
 const close = tv({
-  base: "",
+  base: '',
 });
 
 const label = tv({
-  base: "menu__label",
+  base: 'menu__label',
 });
 
 const group = tv({
-  base: "",
+  base: '',
 });
 
 /**
@@ -72,36 +72,36 @@ const group = tv({
  * - `transform` (scale) - Animated for press feedback (1 → 0.98 on press)
  */
 const item = tv({
-  base: "menu__item",
+  base: 'menu__item',
   variants: {
     isDisabled: {
-      true: "disabled:element-disabled",
+      true: 'disabled:element-disabled',
     },
     isOutsideSubMenuOnOpen: {
-      true: "menu__item--is-outside-sub-menu-on-open",
+      true: 'menu__item--is-outside-sub-menu-on-open',
     },
   },
 });
 
 const itemTitle = tv({
-  base: "menu__item-title",
+  base: 'menu__item-title',
   variants: {
     variant: {
-      default: "menu__item-title--variant-default",
-      danger: "menu__item-title--variant-danger",
+      default: 'menu__item-title--variant-default',
+      danger: 'menu__item-title--variant-danger',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
 const itemDescription = tv({
-  base: "menu__item-description",
+  base: 'menu__item-description',
 });
 
 const itemIndicator = tv({
-  base: "menu__item-indicator",
+  base: 'menu__item-indicator',
 });
 
 export const menuClassNames = combineStyles({
@@ -121,16 +121,16 @@ export const menuClassNames = combineStyles({
 
 export const menuStyleSheet = StyleSheet.create({
   contentWrapper: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     right: 0,
     bottom: 0,
     left: 0,
     // Pivot custom scale/rotate Keyframes at the top edge, where the wrapper's
     // centre was before it filled the portal.
-    transformOrigin: "top",
+    transformOrigin: 'top',
   },
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

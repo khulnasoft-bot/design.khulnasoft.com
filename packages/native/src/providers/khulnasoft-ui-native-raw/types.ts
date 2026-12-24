@@ -1,5 +1,5 @@
-import type {ReactNode} from "react";
-import type {KhulnasoftUINativeConfig} from "../khulnasoft-ui-native/types";
+import type { ReactNode } from 'react';
+import type { KhulnasoftUINativeConfig } from '../khulnasoft-ui-native/types';
 
 /**
  * Configuration object for KhulnasoftUINativeProviderRaw
@@ -10,7 +10,7 @@ import type {KhulnasoftUINativeConfig} from "../khulnasoft-ui-native/types";
  */
 export type KhulnasoftUINativeConfigRaw = Pick<
   KhulnasoftUINativeConfig,
-  "textProps" | "textInputProps" | "animation" | "devInfo" | "isRTL"
+  'textProps' | 'textInputProps' | 'animation' | 'devInfo' | 'isRTL'
 >;
 
 /**

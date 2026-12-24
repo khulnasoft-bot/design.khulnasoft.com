@@ -1,13 +1,13 @@
-import type {Key} from "react-aria-components";
+import type { Key } from 'react-aria-components';
 
-import {ComboBox} from "@/components/combo-box";
-import {FieldError} from "@/components/field-error";
-import {Input} from "@/components/input";
-import {Label} from "@/components/label";
-import {ListBox} from "@/components/list-box";
+import { ComboBox } from '@/components/combo-box';
+import { FieldError } from '@/components/field-error';
+import { Input } from '@/components/input';
+import { Label } from '@/components/label';
+import { ListBox } from '@/components/list-box';
 
 export type ComboBoxFixtureProps = {
-  items?: {id: string; name: string}[];
+  items?: { id: string; name: string }[];
   isDisabled?: boolean;
   isInvalid?: boolean;
   defaultValue?: string;
@@ -31,9 +31,9 @@ export const ComboBoxFixture = (props: ComboBoxFixtureProps = {}) => (
       <ListBox>
         {(
           props.items ?? [
-            {id: "cat", name: "Cat"},
-            {id: "dog", name: "Dog"},
-            {id: "panda", name: "Panda"},
+            { id: 'cat', name: 'Cat' },
+            { id: 'dog', name: 'Dog' },
+            { id: 'panda', name: 'Panda' },
           ]
         ).map((item) => (
           <ListBox.Item key={item.id} id={item.id} textValue={item.name}>

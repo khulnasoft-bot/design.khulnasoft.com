@@ -1,30 +1,36 @@
-import {forwardRef, useCallback, useLayoutEffect, useMemo, useRef} from "react";
-import {View, type LayoutChangeEvent, type ViewStyle} from "react-native";
-import {GestureDetector} from "react-native-gesture-handler";
-import Animated from "react-native-reanimated";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {cn, colorKit} from "../../helpers/external/utils";
+import {
+  forwardRef,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from 'react';
+import { View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
+import Animated from 'react-native-reanimated';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { cn, colorKit } from '../../helpers/external/utils';
 import {
   CloseIcon,
   KhulnasoftText,
   PortalGestureRoot,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {createContext} from "../../helpers/internal/utils";
-import {composeRefs} from "../../primitives/slot/utils";
-import * as ToastPrimitive from "../../primitives/toast";
-import {useToastConfig} from "../../providers/toast/toast-config.context";
-import {useToastItem} from "../../providers/toast/toast-item.context";
-import type {ToastComponentProps} from "../../providers/toast/types";
-import {Button} from "../button";
-import {flattenColorOverBackground} from "../glass-view/glass-view.utils";
-import {useToastRootAnimation} from "./toast.animation";
-import {DISPLAY_NAME} from "./toast.constants";
-import {useCoverBackgroundStyle} from "./toast.hooks";
-import {toastClassNames, toastStyleSheet} from "./toast.styles";
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { createContext } from '../../helpers/internal/utils';
+import { composeRefs } from '../../primitives/slot/utils';
+import * as ToastPrimitive from '../../primitives/toast';
+import { useToastConfig } from '../../providers/toast/toast-config.context';
+import { useToastItem } from '../../providers/toast/toast-item.context';
+import type { ToastComponentProps } from '../../providers/toast/types';
+import { Button } from '../button';
+import { flattenColorOverBackground } from '../glass-view/glass-view.utils';
+import { useToastRootAnimation } from './toast.animation';
+import { DISPLAY_NAME } from './toast.constants';
+import { useCoverBackgroundStyle } from './toast.hooks';
+import { toastClassNames, toastStyleSheet } from './toast.styles';
 import type {
   DefaultToastProps,
   ToastActionProps,
@@ -34,7 +40,7 @@ import type {
   ToastDescriptionProps,
   ToastRootProps,
   ToastTitleProps,
-} from "./toast.types";
+} from './toast.types';
 
 const AnimatedToastRoot = Animated.createAnimatedComponent(ToastPrimitive.Root);
 
@@ -45,11 +51,11 @@ const AnimatedToastRoot = Animated.createAnimatedComponent(ToastPrimitive.Root);
 type MeasurableElement = {
   offsetHeight?: unknown;
   offsetWidth?: unknown;
-  parentElement?: {offsetWidth?: unknown} | null;
+  parentElement?: { offsetWidth?: unknown } | null;
 };
 
 const [ToastProvider, useToast] = createContext<ToastContextValue>({
-  name: "ToastContext",
+  name: 'ToastContext',
 });
 
 // --------------------------------------------------
@@ -63,19 +69,21 @@ const [ToastProvider, useToast] = createContext<ToastContextValue>({
  * to host arbitrary content (gradients, images) with the container's
  * positioning and clipping applied.
  */
-const ToastBackground = forwardRef<ViewRef, ToastBackgroundProps>(({className, ...props}, ref) => {
-  const backgroundClassName = toastClassNames.background({className});
+const ToastBackground = forwardRef<ViewRef, ToastBackgroundProps>(
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = toastClassNames.background({ className });
 
-  return (
-    <ThemeBackground
-      ref={ref}
-      className={backgroundClassName}
-      fallbackColor="overlay"
-      forceFallbackColor
-      {...props}
-    />
-  );
-});
+    return (
+      <ThemeBackground
+        ref={ref}
+        className={backgroundClassName}
+        fallbackColor="overlay"
+        forceFallbackColor
+        {...props}
+      />
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -104,14 +112,14 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
   /**
    * Merge global config with local props, ensuring local props take precedence
    */
-  const variant = localVariant ?? globalConfig?.variant ?? "default";
-  const placement = localPlacement ?? globalConfig?.placement ?? "top";
+  const variant = localVariant ?? globalConfig?.variant ?? 'default';
+  const placement = localPlacement ?? globalConfig?.placement ?? 'top';
   const animation = localAnimation ?? globalConfig?.animation;
   const isSwipeable = localIsSwipeable ?? globalConfig?.isSwipeable;
 
   // Access id from props (id is omitted from ToastRootProps type but available at runtime)
-  const toastProps = props as ToastRootProps & Pick<ToastComponentProps, "id">;
-  const {id} = toastProps;
+  const toastProps = props as ToastRootProps & Pick<ToastComponentProps, 'id'>;
+  const { id } = toastProps;
 
   const rootClassName = toastClassNames.root({
     className,
@@ -125,7 +133,10 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
 
   const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
-  const [themeColorOverlay, themeColorBackground] = useThemeColor(["overlay", "background"]);
+  const [themeColorOverlay, themeColorBackground] = useThemeColor([
+    'overlay',
+    'background',
+  ]);
 
   /**
    * On themes with default background content (e.g. glass) the root's
@@ -138,13 +149,16 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
     () =>
       hasDefaultThemeBackground
         ? {
-            backgroundColor: flattenColorOverBackground(themeColorOverlay, themeColorBackground),
+            backgroundColor: flattenColorOverBackground(
+              themeColorOverlay,
+              themeColorBackground,
+            ),
           }
         : undefined,
     [hasDefaultThemeBackground, themeColorOverlay, themeColorBackground],
   );
 
-  const {isBehindStack, stack, getStack, frontDrag, timers} = useToastItem();
+  const { isBehindStack, stack, getStack, frontDrag, timers } = useToastItem();
 
   const {
     rContainerStyle,
@@ -195,9 +209,9 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
     const offsetWidth = node?.offsetWidth;
     const parentWidth = node?.parentElement?.offsetWidth;
     if (
-      typeof offsetHeight === "number" &&
-      typeof offsetWidth === "number" &&
-      typeof parentWidth === "number" &&
+      typeof offsetHeight === 'number' &&
+      typeof offsetWidth === 'number' &&
+      typeof parentWidth === 'number' &&
       offsetHeight > 0 &&
       parentWidth > 0 &&
       offsetWidth <= parentWidth + 1
@@ -238,7 +252,8 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
    * Background layer rendered behind the toast surface. `undefined` falls
    * back to the theme-aware default; `null` removes the layer.
    */
-  const backgroundElement = background === undefined ? <ToastBackground /> : background;
+  const backgroundElement =
+    background === undefined ? <ToastBackground /> : background;
 
   return (
     <AnimationSettingsProvider value={animationSettingsContextValue}>
@@ -250,7 +265,10 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
           and never flashes into view.
         */}
         <Animated.View
-          className={cn("absolute right-0 left-0", placement === "top" ? "top-0" : "bottom-0")}
+          className={cn(
+            'absolute right-0 left-0',
+            placement === 'top' ? 'top-0' : 'bottom-0',
+          )}
           entering={isBehindStack ? undefined : entering}
           exiting={isBehindStack ? undefined : exiting}
         >
@@ -277,7 +295,9 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
                   view against its unscaled bounds, so the root only animates
                   its height and clips its content unscaled.
                 */}
-                <Animated.View style={isAnimatedStyleActive ? rContainerStyle : undefined}>
+                <Animated.View
+                  style={isAnimatedStyleActive ? rContainerStyle : undefined}
+                >
                   <AnimatedToastRoot
                     ref={composedRef}
                     className={rootClassName}
@@ -312,7 +332,11 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
                       accessibilityElementsHidden
                       importantForAccessibility="no-hide-descendants"
                       className={toastClassNames.cover()}
-                      style={[coverBackgroundStyle, coverFallbackStyle, rCoverStyle]}
+                      style={[
+                        coverBackgroundStyle,
+                        coverFallbackStyle,
+                        rCoverStyle,
+                      ]}
                     />
                   )}
                   {isAnimatedStyleActive && (
@@ -322,7 +346,11 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
                       accessibilityElementsHidden
                       importantForAccessibility="no-hide-descendants"
                       className={toastClassNames.coverEdge()}
-                      style={[coverBackgroundStyle, coverFallbackStyle, rCoverEdgeStyle]}
+                      style={[
+                        coverBackgroundStyle,
+                        coverFallbackStyle,
+                        rCoverEdgeStyle,
+                      ]}
                     />
                   )}
                 </Animated.View>
@@ -338,9 +366,9 @@ const ToastRoot = forwardRef<ViewRef, ToastRootProps>((props, ref) => {
 // --------------------------------------------------
 
 const ToastTitle = forwardRef<ViewRef, ToastTitleProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+  const { children, className, ...restProps } = props;
 
-  const {variant} = useToast();
+  const { variant } = useToast();
 
   const labelClassName = toastClassNames.label({
     variant,
@@ -356,26 +384,35 @@ const ToastTitle = forwardRef<ViewRef, ToastTitleProps>((props, ref) => {
 
 // --------------------------------------------------
 
-const ToastDescription = forwardRef<ViewRef, ToastDescriptionProps>((props, ref) => {
-  const {children, className, ...restProps} = props;
+const ToastDescription = forwardRef<ViewRef, ToastDescriptionProps>(
+  (props, ref) => {
+    const { children, className, ...restProps } = props;
 
-  const descriptionClassName = toastClassNames.description({
-    className,
-  });
+    const descriptionClassName = toastClassNames.description({
+      className,
+    });
 
-  return (
-    <KhulnasoftText ref={ref} className={descriptionClassName} {...restProps}>
-      {children}
-    </KhulnasoftText>
-  );
-});
+    return (
+      <KhulnasoftText ref={ref} className={descriptionClassName} {...restProps}>
+        {children}
+      </KhulnasoftText>
+    );
+  },
+);
 
 // --------------------------------------------------
 
 const ToastAction = forwardRef<ViewRef, ToastActionProps>((props, ref) => {
-  const {children, variant, size = "sm", animation, className, ...restProps} = props;
+  const {
+    children,
+    variant,
+    size = 'sm',
+    animation,
+    className,
+    ...restProps
+  } = props;
 
-  const {variant: toastVariant} = useToast();
+  const { variant: toastVariant } = useToast();
 
   const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
@@ -391,28 +428,28 @@ const ToastAction = forwardRef<ViewRef, ToastActionProps>((props, ref) => {
     themeColorWarningHover,
     themeColorDangerHover,
   ] = useThemeColor([
-    "default-hover",
-    "accent-hover",
-    "success-hover",
-    "warning-hover",
-    "danger-hover",
+    'default-hover',
+    'accent-hover',
+    'success-hover',
+    'warning-hover',
+    'danger-hover',
   ]);
 
   const highlightColorMap = useMemo(() => {
     switch (toastVariant) {
       // Themes with default background content (e.g. glass) render a
       // translucent surface, so the hover overlay uses a subtler alpha.
-      case "default":
+      case 'default':
         return hasDefaultThemeBackground
           ? colorKit.setAlpha(themeColorDefaultHover, 0.1).hex()
           : themeColorDefaultHover;
-      case "accent":
+      case 'accent':
         return themeColorAccentHover;
-      case "success":
+      case 'success':
         return themeColorSuccessHover;
-      case "warning":
+      case 'warning':
         return themeColorWarningHover;
-      case "danger":
+      case 'danger':
         return themeColorDangerHover;
     }
   }, [
@@ -429,28 +466,32 @@ const ToastAction = forwardRef<ViewRef, ToastActionProps>((props, ref) => {
     if (variant) return variant;
 
     switch (toastVariant) {
-      case "accent":
-        return "primary";
-      case "danger":
-        return "danger";
+      case 'accent':
+        return 'primary';
+      case 'danger':
+        return 'danger';
       default:
-        return "tertiary";
+        return 'tertiary';
     }
   }, [toastVariant, variant]);
 
   const defaultHighlightConfig = useMemo(
     () => ({
-      backgroundColor: {value: highlightColorMap},
-      opacity: {value: [0, 1] as [number, number]},
+      backgroundColor: { value: highlightColorMap },
+      opacity: { value: [0, 1] as [number, number] },
     }),
     [highlightColorMap],
   );
 
   const resolvedAnimation =
-    typeof animation === "object" && animation !== null ? animation : undefined;
+    typeof animation === 'object' && animation !== null ? animation : undefined;
 
-  const mergedAnimation = useMemo<ToastActionProps["animation"]>(() => {
-    if (animation === false || animation === "disabled" || animation === "disable-all") {
+  const mergedAnimation = useMemo<ToastActionProps['animation']>(() => {
+    if (
+      animation === false ||
+      animation === 'disabled' ||
+      animation === 'disable-all'
+    ) {
       return animation;
     }
 
@@ -479,10 +520,17 @@ const ToastAction = forwardRef<ViewRef, ToastActionProps>((props, ref) => {
 // --------------------------------------------------
 
 const ToastClose = forwardRef<ViewRef, ToastCloseProps>((props, ref) => {
-  const {children, iconProps, size = "sm", className, onPress, ...restProps} = props;
-  const {hide, id} = useToast();
+  const {
+    children,
+    iconProps,
+    size = 'sm',
+    className,
+    onPress,
+    ...restProps
+  } = props;
+  const { hide, id } = useToast();
 
-  const themeColorMuted = useThemeColor("muted");
+  const themeColorMuted = useThemeColor('muted');
 
   /**
    * Handle close button press
@@ -493,7 +541,7 @@ const ToastClose = forwardRef<ViewRef, ToastCloseProps>((props, ref) => {
     if (hide && id) {
       hide(id);
     }
-    if (onPress && typeof onPress === "function") {
+    if (onPress && typeof onPress === 'function') {
       onPress(event);
     }
   };
@@ -510,7 +558,10 @@ const ToastClose = forwardRef<ViewRef, ToastCloseProps>((props, ref) => {
       {...restProps}
     >
       {children ?? (
-        <CloseIcon size={iconProps?.size ?? 16} color={iconProps?.color ?? themeColorMuted} />
+        <CloseIcon
+          size={iconProps?.size ?? 16}
+          color={iconProps?.color ?? themeColorMuted}
+        />
       )}
     </Button>
   );
@@ -544,14 +595,14 @@ export function DefaultToast(props: DefaultToastProps) {
   /**
    * Merge global config with local props, ensuring local props take precedence
    */
-  const variant = localVariant ?? globalConfig?.variant ?? "default";
-  const placement = localPlacement ?? globalConfig?.placement ?? "top";
+  const variant = localVariant ?? globalConfig?.variant ?? 'default';
+  const placement = localPlacement ?? globalConfig?.placement ?? 'top';
   const isSwipeable = localIsSwipeable ?? globalConfig?.isSwipeable;
   const animation = localAnimation ?? globalConfig?.animation;
 
   const handleActionPress = () => {
     if (onActionPress) {
-      onActionPress({show, hide});
+      onActionPress({ show, hide });
     }
   };
 
@@ -572,7 +623,9 @@ export function DefaultToast(props: DefaultToastProps) {
         {label && <ToastTitle>{label}</ToastTitle>}
         {description && <ToastDescription>{description}</ToastDescription>}
       </View>
-      {actionLabel && <ToastAction onPress={handleActionPress}>{actionLabel}</ToastAction>}
+      {actionLabel && (
+        <ToastAction onPress={handleActionPress}>{actionLabel}</ToastAction>
+      )}
     </ToastRoot>
   );
 }

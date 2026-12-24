@@ -1,27 +1,27 @@
-import type {Meta, StoryObj} from "@storybook/react";
+import type { Meta, StoryObj } from '@storybook/react';
 
-import {Icon} from "@iconify/react";
-import React, {useState} from "react";
+import { Icon } from '@iconify/react';
+import React, { useState } from 'react';
 
-import {Button} from "../button";
-import {Chip} from "../chip";
-import {Description} from "../description";
-import {FieldError} from "../field-error";
-import {Kbd} from "../kbd";
-import {Label} from "../label";
-import {Spinner} from "../spinner";
-import {TextField} from "../textfield";
-import {Tooltip} from "../tooltip";
+import { Button } from '../button';
+import { Chip } from '../chip';
+import { Description } from '../description';
+import { FieldError } from '../field-error';
+import { Kbd } from '../kbd';
+import { Label } from '../label';
+import { Spinner } from '../spinner';
+import { TextField } from '../textfield';
+import { Tooltip } from '../tooltip';
 
-import {InputGroup} from "./index";
+import { InputGroup } from './index';
 
 const meta: Meta<typeof InputGroup> = {
   component: InputGroup,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
-  title: "Components/Forms/InputGroup",
+  tags: ['autodocs'],
+  title: 'Components/Forms/InputGroup',
 };
 
 export default meta;
@@ -137,7 +137,11 @@ export const WithPrefixAndSuffix: Story = {
 
 export const WithTextPrefix: Story = {
   render: () => (
-    <TextField className="w-[280px]" defaultValue="khulnasoft.com" name="website">
+    <TextField
+      className="w-[280px]"
+      defaultValue="khulnasoft.com"
+      name="website"
+    >
       <Label>Website</Label>
       <InputGroup>
         <InputGroup.Prefix>https://</InputGroup.Prefix>
@@ -176,7 +180,11 @@ export const WithIconPrefixAndTextSuffix: Story = {
 
 export const WithCopySuffix: Story = {
   render: () => (
-    <TextField className="w-[280px]" defaultValue="khulnasoft.com" name="website">
+    <TextField
+      className="w-[280px]"
+      defaultValue="khulnasoft.com"
+      name="website"
+    >
       <Label>Website</Label>
       <InputGroup>
         <InputGroup.Input className="w-[280px]" />
@@ -192,7 +200,11 @@ export const WithCopySuffix: Story = {
 
 export const WithIconPrefixAndCopySuffix: Story = {
   render: () => (
-    <TextField className="w-[280px]" defaultValue="khulnasoft.com" name="website">
+    <TextField
+      className="w-[280px]"
+      defaultValue="khulnasoft.com"
+      name="website"
+    >
       <Label>Website</Label>
       <InputGroup>
         <InputGroup.Prefix>
@@ -219,20 +231,20 @@ export const PasswordWithToggle: Story = {
         <InputGroup>
           <InputGroup.Input
             className="w-[280px]"
-            type={isVisible ? "text" : "password"}
-            value={isVisible ? "87$2h.3diua" : "••••••••"}
+            type={isVisible ? 'text' : 'password'}
+            value={isVisible ? '87$2h.3diua' : '••••••••'}
           />
           <InputGroup.Suffix className="pe-0">
             <Button
               isIconOnly
-              aria-label={isVisible ? "Hide password" : "Show password"}
+              aria-label={isVisible ? 'Hide password' : 'Show password'}
               size="sm"
               variant="ghost"
               onPress={() => setIsVisible(!isVisible)}
             >
               <Icon
                 className="size-4"
-                icon={isVisible ? "gravity-ui:eye" : "gravity-ui:eye-slash"}
+                icon={isVisible ? 'gravity-ui:eye' : 'gravity-ui:eye-slash'}
               />
             </Button>
           </InputGroup.Suffix>
@@ -300,14 +312,21 @@ export const Required: Story = {
           <InputGroup.Prefix>
             <Icon className="size-4 text-muted" icon="gravity-ui:envelope" />
           </InputGroup.Prefix>
-          <InputGroup.Input className="w-[280px]" placeholder="name@email.com" />
+          <InputGroup.Input
+            className="w-[280px]"
+            placeholder="name@email.com"
+          />
         </InputGroup>
       </TextField>
       <TextField isRequired name="price">
         <Label>Set a price</Label>
         <InputGroup>
           <InputGroup.Prefix>$</InputGroup.Prefix>
-          <InputGroup.Input className="w-[200px]" placeholder="0" type="number" />
+          <InputGroup.Input
+            className="w-[200px]"
+            placeholder="0"
+            type="number"
+          />
           <InputGroup.Suffix>USD</InputGroup.Suffix>
         </InputGroup>
         <Description>What customers would pay</Description>
@@ -325,7 +344,10 @@ export const Invalid: Story = {
           <InputGroup.Prefix>
             <Icon className="size-4 text-muted" icon="gravity-ui:envelope" />
           </InputGroup.Prefix>
-          <InputGroup.Input className="w-[280px]" placeholder="name@email.com" />
+          <InputGroup.Input
+            className="w-[280px]"
+            placeholder="name@email.com"
+          />
         </InputGroup>
         <FieldError>Please enter a valid email address</FieldError>
       </TextField>
@@ -333,7 +355,11 @@ export const Invalid: Story = {
         <Label>Set a price</Label>
         <InputGroup>
           <InputGroup.Prefix>$</InputGroup.Prefix>
-          <InputGroup.Input className="w-[200px]" placeholder="0" type="number" />
+          <InputGroup.Input
+            className="w-[200px]"
+            placeholder="0"
+            type="number"
+          />
           <InputGroup.Suffix>USD</InputGroup.Suffix>
         </InputGroup>
         <FieldError>Price must be greater than 0</FieldError>
@@ -345,7 +371,12 @@ export const Invalid: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      <TextField isDisabled className="w-[280px]" defaultValue="name@email.com" name="email">
+      <TextField
+        isDisabled
+        className="w-[280px]"
+        defaultValue="name@email.com"
+        name="email"
+      >
         <Label>Email address</Label>
         <InputGroup>
           <InputGroup.Prefix>
@@ -354,7 +385,12 @@ export const Disabled: Story = {
           <InputGroup.Input className="w-[280px]" />
         </InputGroup>
       </TextField>
-      <TextField isDisabled className="w-[280px]" defaultValue="10" name="price">
+      <TextField
+        isDisabled
+        className="w-[280px]"
+        defaultValue="10"
+        name="price"
+      >
         <Label>Set a price</Label>
         <InputGroup>
           <InputGroup.Prefix>$</InputGroup.Prefix>
@@ -368,7 +404,7 @@ export const Disabled: Story = {
 
 export const WithTextArea: Story = {
   render: () => {
-    const [value, setValue] = useState("");
+    const [value, setValue] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleSubmit = () => {
@@ -378,7 +414,7 @@ export const WithTextArea: Story = {
 
       setTimeout(() => {
         setIsSubmitting(false);
-        setValue("");
+        setValue('');
       }, 1000);
     };
 
@@ -405,7 +441,12 @@ export const WithTextArea: Story = {
           />
           <InputGroup.Suffix className="flex w-full items-center gap-1.5 px-3 py-0">
             <Tooltip delay={0}>
-              <Button isIconOnly aria-label="Attach file" size="sm" variant="tertiary">
+              <Button
+                isIconOnly
+                aria-label="Attach file"
+                size="sm"
+                variant="tertiary"
+              >
                 <Icon icon="gravity-ui:plus" />
               </Button>
               <Tooltip.Content>
@@ -413,7 +454,12 @@ export const WithTextArea: Story = {
               </Tooltip.Content>
             </Tooltip>
             <Tooltip delay={0}>
-              <Button isIconOnly aria-label="Connect Apps" size="sm" variant="tertiary">
+              <Button
+                isIconOnly
+                aria-label="Connect Apps"
+                size="sm"
+                variant="tertiary"
+              >
                 <Icon icon="gravity-ui:plug-connection" />
               </Button>
               <Tooltip.Content>
@@ -422,7 +468,12 @@ export const WithTextArea: Story = {
             </Tooltip>
             <div className="ms-auto flex items-center gap-1.5">
               <Tooltip delay={0}>
-                <Button isIconOnly aria-label="Voice input" size="sm" variant="ghost">
+                <Button
+                  isIconOnly
+                  aria-label="Voice input"
+                  size="sm"
+                  variant="ghost"
+                >
                   <Icon icon="gravity-ui:microphone" />
                 </Button>
                 <Tooltip.Content>
@@ -437,7 +488,7 @@ export const WithTextArea: Story = {
                   isPending={isSubmitting}
                   onPress={handleSubmit}
                 >
-                  {({isPending}) =>
+                  {({ isPending }) =>
                     isPending ? (
                       <Spinner color="current" size="sm" />
                     ) : (
@@ -470,7 +521,10 @@ export const AllVariations: Story = {
             <InputGroup.Prefix>
               <Icon className="size-4 text-muted" icon="gravity-ui:envelope" />
             </InputGroup.Prefix>
-            <InputGroup.Input className="w-[280px]" placeholder="name@email.com" />
+            <InputGroup.Input
+              className="w-[280px]"
+              placeholder="name@email.com"
+            />
           </InputGroup>
           <Description>We'll never share this with anyone else</Description>
         </TextField>
@@ -478,7 +532,10 @@ export const AllVariations: Story = {
         <TextField className="w-[280px]" name="email2">
           <Label>Email address *</Label>
           <InputGroup>
-            <InputGroup.Input className="w-[280px]" placeholder="name@email.com" />
+            <InputGroup.Input
+              className="w-[280px]"
+              placeholder="name@email.com"
+            />
             <InputGroup.Suffix>
               <Icon className="size-4 text-muted" icon="gravity-ui:envelope" />
             </InputGroup.Suffix>
@@ -496,7 +553,11 @@ export const AllVariations: Story = {
           <Description>What customers would pay</Description>
         </TextField>
 
-        <TextField className="w-[280px]" defaultValue="khulnasoft.com" name="website1">
+        <TextField
+          className="w-[280px]"
+          defaultValue="khulnasoft.com"
+          name="website1"
+        >
           <Label>Website</Label>
           <InputGroup>
             <InputGroup.Prefix>https://</InputGroup.Prefix>
@@ -504,7 +565,11 @@ export const AllVariations: Story = {
           </InputGroup>
         </TextField>
 
-        <TextField className="w-[280px]" defaultValue="khulnasoft" name="website2">
+        <TextField
+          className="w-[280px]"
+          defaultValue="khulnasoft"
+          name="website2"
+        >
           <Label>Website</Label>
           <InputGroup>
             <InputGroup.Input className="w-[280px]" />
@@ -512,7 +577,11 @@ export const AllVariations: Story = {
           </InputGroup>
         </TextField>
 
-        <TextField className="w-[280px]" defaultValue="khulnasoft" name="website3">
+        <TextField
+          className="w-[280px]"
+          defaultValue="khulnasoft"
+          name="website3"
+        >
           <Label>Website</Label>
           <InputGroup>
             <InputGroup.Prefix>
@@ -523,19 +592,33 @@ export const AllVariations: Story = {
           </InputGroup>
         </TextField>
 
-        <TextField className="w-[280px]" defaultValue="khulnasoft.com" name="website4">
+        <TextField
+          className="w-[280px]"
+          defaultValue="khulnasoft.com"
+          name="website4"
+        >
           <Label>Website</Label>
           <InputGroup>
             <InputGroup.Input className="w-[280px]" />
             <InputGroup.Suffix className="pe-0">
-              <Button isIconOnly aria-label="Copy" className="h-auto p-0" size="sm" variant="ghost">
+              <Button
+                isIconOnly
+                aria-label="Copy"
+                className="h-auto p-0"
+                size="sm"
+                variant="ghost"
+              >
                 <Icon className="size-4" icon="gravity-ui:copy" />
               </Button>
             </InputGroup.Suffix>
           </InputGroup>
         </TextField>
 
-        <TextField className="w-[280px]" defaultValue="khulnasoft.com" name="website5">
+        <TextField
+          className="w-[280px]"
+          defaultValue="khulnasoft.com"
+          name="website5"
+        >
           <Label>Website</Label>
           <InputGroup>
             <InputGroup.Prefix>
@@ -543,7 +626,13 @@ export const AllVariations: Story = {
             </InputGroup.Prefix>
             <InputGroup.Input className="w-[280px]" />
             <InputGroup.Suffix className="pe-0">
-              <Button isIconOnly aria-label="Copy" className="h-auto p-0" size="sm" variant="ghost">
+              <Button
+                isIconOnly
+                aria-label="Copy"
+                className="h-auto p-0"
+                size="sm"
+                variant="ghost"
+              >
                 <Icon className="size-4" icon="gravity-ui:copy" />
               </Button>
             </InputGroup.Suffix>

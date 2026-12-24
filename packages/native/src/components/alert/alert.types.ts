@@ -1,5 +1,5 @@
-import type {ViewProps} from "react-native";
-import type * as AlertPrimitiveTypes from "../../primitives/alert/alert.types";
+import type { ViewProps } from 'react-native';
+import type * as AlertPrimitiveTypes from '../../primitives/alert/alert.types';
 
 /**
  * Props for the Alert.Background sub-component.
@@ -57,7 +57,8 @@ export interface AlertRootProps extends AlertPrimitiveTypes.RootProps {
  * Props for the Alert.Indicator component.
  * Renders a status icon by default when no children are provided.
  */
-export interface AlertIndicatorProps extends AlertPrimitiveTypes.IndicatorProps {
+export interface AlertIndicatorProps
+  extends AlertPrimitiveTypes.IndicatorProps {
   /**
    * Custom children to render instead of the default status icon
    */
@@ -91,7 +92,10 @@ export interface AlertContentProps extends AlertPrimitiveTypes.ContentProps {
  * Props for the Alert.Title component.
  * Renders the alert heading with status-based text color.
  */
-export interface AlertTitleProps extends Omit<AlertPrimitiveTypes.TitleProps, "asChild"> {
+export interface AlertTitleProps extends Omit<
+  AlertPrimitiveTypes.TitleProps,
+  'asChild'
+> {
   /**
    * Title text content
    */
@@ -108,7 +112,7 @@ export interface AlertTitleProps extends Omit<AlertPrimitiveTypes.TitleProps, "a
  */
 export interface AlertDescriptionProps extends Omit<
   AlertPrimitiveTypes.DescriptionProps,
-  "asChild"
+  'asChild'
 > {
   /**
    * Description text content

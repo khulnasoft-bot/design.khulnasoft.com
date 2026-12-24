@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type {RefObject} from "react";
+import type { RefObject } from 'react';
 
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from 'react';
 
-import {useSafeLayoutEffect} from "./use-safe-layout-effect";
+import { useSafeLayoutEffect } from './use-safe-layout-effect';
 
 export const useMeasuredHeight = (ref: RefObject<HTMLDivElement | null>) => {
   const [height, setHeight] = useState<number | undefined>(undefined);
@@ -18,7 +18,7 @@ export const useMeasuredHeight = (ref: RefObject<HTMLDivElement | null>) => {
 
     const previousHeight = element.style.height;
 
-    element.style.height = "auto";
+    element.style.height = 'auto';
     const measuredHeight = element.offsetHeight;
 
     element.style.height = previousHeight;
@@ -49,7 +49,7 @@ export const useMeasuredHeight = (ref: RefObject<HTMLDivElement | null>) => {
     const mutationObserver = new MutationObserver(scheduleMeasure);
 
     mutationObserver.observe(element, {
-      attributeFilter: ["class"],
+      attributeFilter: ['class'],
       attributes: true,
       characterData: true,
       childList: true,

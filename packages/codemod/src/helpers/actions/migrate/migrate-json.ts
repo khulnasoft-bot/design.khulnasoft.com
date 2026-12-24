@@ -1,11 +1,15 @@
-import type {SAFE_ANY} from '@helpers/type';
+import type { SAFE_ANY } from '@helpers/type';
 
-import {Logger} from '@helpers/logger';
+import { Logger } from '@helpers/logger';
 
-import {KHULNASOFTUI_PREFIX, NEXTUI_PREFIX} from '../../../constants/prefix';
-import {fetchPackageLatestVersion} from '../../https';
-import {safeParseJson} from '../../parse';
-import {getStore, updateAffectedFiles, writeFileAndUpdateStore} from '../../store';
+import { KHULNASOFTUI_PREFIX, NEXTUI_PREFIX } from '../../../constants/prefix';
+import { fetchPackageLatestVersion } from '../../https';
+import { safeParseJson } from '../../parse';
+import {
+  getStore,
+  updateAffectedFiles,
+  writeFileAndUpdateStore,
+} from '../../store';
 
 const DEFAULT_INDENT = 2;
 const LATEST_VERSION = 'latest';
@@ -17,7 +21,9 @@ export function detectIndent(content: string): number {
 }
 
 function filterKhulnasoftUIPkgs(pkgs: string[]) {
-  return pkgs.filter((pkg) => pkg.includes(KHULNASOFTUI_PREFIX) || pkg.includes(NEXTUI_PREFIX));
+  return pkgs.filter(
+    (pkg) => pkg.includes(KHULNASOFTUI_PREFIX) || pkg.includes(NEXTUI_PREFIX),
+  );
 }
 
 export async function migrateJson(files: string[]) {
@@ -28,41 +34,52 @@ export async function migrateJson(files: string[]) {
         const dirtyFlag = content.includes(NEXTUI_PREFIX);
 
         if (dirtyFlag) {
-          const replacedContent = content.replaceAll(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX);
+          const replacedContent = content.replaceAll(
+            NEXTUI_PREFIX,
+            KHULNASOFTUI_PREFIX,
+          );
           const json = safeParseJson(replacedContent);
 
           try {
             await Promise.all([
-              ...filterKhulnasoftUIPkgs(Object.keys(json.dependencies)).map(async (key) => {
-                try {
-                  const version = await fetchPackageLatestVersion(key);
+              ...filterKhulnasoftUIPkgs(Object.keys(json.dependencies)).map(
+                async (key) => {
+                  try {
+                    const version = await fetchPackageLatestVersion(key);
 
-                  json.dependencies[key] = version;
-                } catch (error) {
-                  json.dependencies[key] = LATEST_VERSION;
-                }
-              }),
-              ...filterKhulnasoftUIPkgs(Object.keys(json.devDependencies)).map(async (key) => {
-                try {
-                  const version = await fetchPackageLatestVersion(key);
+                    json.dependencies[key] = version;
+                  } catch (error) {
+                    json.dependencies[key] = LATEST_VERSION;
+                  }
+                },
+              ),
+              ...filterKhulnasoftUIPkgs(Object.keys(json.devDependencies)).map(
+                async (key) => {
+                  try {
+                    const version = await fetchPackageLatestVersion(key);
 
-                  json.devDependencies[key] = version;
-                } catch (error) {
-                  json.devDependencies[key] = LATEST_VERSION;
-                }
-              })
+                    json.devDependencies[key] = version;
+                  } catch (error) {
+                    json.devDependencies[key] = LATEST_VERSION;
+                  }
+                },
+              ),
             ]);
           } catch (error) {
             Logger.warn(
-              `Migrate ${file} failed\n${error}\nYou need to manually migrate the rest of the packages.`
+              `Migrate ${file} failed\n${error}\nYou need to manually migrate the rest of the packages.`,
             );
           }
           const indent = detectIndent(content);
 
-          writeFileAndUpdateStore(file, 'rawContent', JSON.stringify(json, null, indent));
+          writeFileAndUpdateStore(
+            file,
+            'rawContent',
+            JSON.stringify(json, null, indent),
+          );
           updateAffectedFiles(file);
         }
-      })
+      }),
     );
   } catch (error) {
     Logger.error(`Migrate package.json failed: ${error}`);
@@ -71,12 +88,13 @@ export async function migrateJson(files: string[]) {
 }
 
 export function migrateNextuiToKhulnasoftui(json: Record<string, SAFE_ANY>) {
-  const {dependencies, devDependencies} = json;
+  const { dependencies, devDependencies } = json;
 
   if (dependencies) {
     Object.keys(dependencies).forEach((key) => {
       if (key.includes(NEXTUI_PREFIX)) {
-        dependencies[key.replace(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX)] = dependencies[key];
+        dependencies[key.replace(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX)] =
+          dependencies[key];
         delete dependencies[key];
       }
     });
@@ -85,7 +103,8 @@ export function migrateNextuiToKhulnasoftui(json: Record<string, SAFE_ANY>) {
   if (devDependencies) {
     Object.keys(devDependencies).forEach((key) => {
       if (key.includes(NEXTUI_PREFIX)) {
-        devDependencies[key.replace(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX)] = devDependencies[key];
+        devDependencies[key.replace(NEXTUI_PREFIX, KHULNASOFTUI_PREFIX)] =
+          devDependencies[key];
         delete devDependencies[key];
       }
     });

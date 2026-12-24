@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { StyleSheet } from 'react-native';
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 /**
  * Main skeleton component styles
@@ -35,7 +35,7 @@ import {combineStyles} from "../../helpers/internal/utils";
  * set `isAnimatedStyleActive={false}` on `Skeleton`.
  */
 const root = tv({
-  base: "skeleton__root",
+  base: 'skeleton__root',
 });
 
 export const skeletonClassNames = combineStyles({
@@ -44,6 +44,6 @@ export const skeletonClassNames = combineStyles({
 
 export const skeletonStyleSheet = StyleSheet.create({
   borderCurve: {
-    borderCurve: "continuous",
+    borderCurve: 'continuous',
   },
 });

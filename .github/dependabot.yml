@@ -8,6 +8,6 @@ updates:
     groups:
       actions:
         patterns:
-          - "*"
+          - '*'
     schedule:
       interval: daily

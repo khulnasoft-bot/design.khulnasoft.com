@@ -1,25 +1,29 @@
-import type {ViewProps, ViewStyle} from "react-native";
-import type {AnimatedProps, EntryOrExitLayoutType, WithSpringConfig} from "react-native-reanimated";
+import type { ViewProps, ViewStyle } from 'react-native';
+import type {
+  AnimatedProps,
+  EntryOrExitLayoutType,
+  WithSpringConfig,
+} from 'react-native-reanimated';
 import type {
   Animation,
   AnimationRoot,
   AnimationValue,
   ElementSlots,
   LayoutTransition,
-} from "../../helpers/internal/types";
+} from '../../helpers/internal/types';
 import type {
   ContentProps as PrimitiveContentProps,
   IndicatorProps as PrimitiveIndicatorProps,
   ItemProps as PrimitiveItemProps,
   RootProps as PrimitiveRootProps,
   TriggerProps as PrimitiveTriggerProps,
-} from "../../primitives/accordion";
-import type {RootSlots} from "./accordion.styles";
+} from '../../primitives/accordion';
+import type { RootSlots } from './accordion.styles';
 
 /**
  * Variant types for the Accordion component
  */
-export type AccordionVariant = "default" | "surface";
+export type AccordionVariant = 'default' | 'surface';
 
 /**
  * Props for the Accordion.Background sub-component.
@@ -65,7 +69,10 @@ export type AccordionRootAnimation = AnimationRoot<{
 /**
  * Props for the Accordion root component
  */
-export type AccordionRootProps = Omit<AnimatedProps<PrimitiveRootProps>, "layout"> & {
+export type AccordionRootProps = Omit<
+  AnimatedProps<PrimitiveRootProps>,
+  'layout'
+> & {
   /**
    * Children elements to be rendered inside the accordion
    */
@@ -129,11 +136,15 @@ export type AccordionItemRenderProps = {
 /**
  * Props for the Accordion.Item component
  */
-export interface AccordionItemProps extends Omit<AnimatedProps<PrimitiveItemProps>, "children"> {
+export interface AccordionItemProps extends Omit<
+  AnimatedProps<PrimitiveItemProps>,
+  'children'
+> {
   /**
    * Children elements to be rendered inside the accordion item, or a render function
    */
-  children?: React.ReactNode | ((props: AccordionItemRenderProps) => React.ReactNode);
+  children?:
+    React.ReactNode | ((props: AccordionItemRenderProps) => React.ReactNode);
   /**
    * Additional CSS classes
    */

@@ -1,10 +1,10 @@
-import {cacheData, getCacheData, isExpired} from "src/scripts/cache/cache";
+import { cacheData, getCacheData, isExpired } from 'src/scripts/cache/cache';
 
 const DOCS_CONTENT_URL =
-  "https://raw.githubusercontent.com/khulnasoft/design.khulnasoft.com/v3/apps/docs/content/docs/en/react/components";
+  'https://raw.githubusercontent.com/khulnasoft/design.khulnasoft.com/v3/apps/docs/content/docs/en/react/components';
 
 const CATALOG_URL = `${DOCS_CONTENT_URL}/meta.json`;
-const CATALOG_CACHE_KEY = "docs:react:components:meta";
+const CATALOG_CACHE_KEY = 'docs:react:components:meta';
 
 export interface ComponentPage {
   path: string;
@@ -22,8 +22,8 @@ interface ComponentCatalog {
 export function toComponentSlug(input: string): string {
   return input
     .trim()
-    .replace(/([\da-z])([A-Z])/g, "$1-$2")
-    .replace(/[\s_]+/g, "-")
+    .replace(/([\da-z])([A-Z])/g, '$1-$2')
+    .replace(/[\s_]+/g, '-')
     .toLowerCase();
 }
 
@@ -34,13 +34,17 @@ export function componentDocsUrl(slug: string): string {
 /**
  * Keep component pages from the docs catalog and drop section labels and the index.
  */
-export function parseComponentCatalog(catalog: ComponentCatalog): ComponentPage[] {
+export function parseComponentCatalog(
+  catalog: ComponentCatalog,
+): ComponentPage[] {
   return (catalog.pages ?? [])
-    .filter((page) => page !== "index" && !page.startsWith("---"))
+    .filter((page) => page !== 'index' && !page.startsWith('---'))
     .map((page) => {
-      const slug = page.includes("/") ? page.slice(page.lastIndexOf("/") + 1) : page;
+      const slug = page.includes('/')
+        ? page.slice(page.lastIndexOf('/') + 1)
+        : page;
 
-      return {path: page, slug};
+      return { path: page, slug };
     });
 }
 
@@ -57,8 +61,8 @@ export function findComponentPage(
  * Return the API Reference section, from its heading through the line before the next h2.
  */
 export function extractApiReference(markdown: string): string | null {
-  const lines = markdown.split("\n");
-  const start = lines.findIndex((line) => line.trim() === "## API Reference");
+  const lines = markdown.split('\n');
+  const start = lines.findIndex((line) => line.trim() === '## API Reference');
 
   if (start === -1) {
     return null;
@@ -67,13 +71,13 @@ export function extractApiReference(markdown: string): string | null {
   let end = lines.length;
 
   for (let index = start + 1; index < lines.length; index++) {
-    if (lines[index]?.startsWith("## ")) {
+    if (lines[index]?.startsWith('## ')) {
       end = index;
       break;
     }
   }
 
-  const section = lines.slice(start, end).join("\n").trim();
+  const section = lines.slice(start, end).join('\n').trim();
 
   return section || null;
 }
@@ -90,7 +94,9 @@ async function fetchText(url: string): Promise<string> {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`Failed to download ${url}: ${response.status} ${response.statusText}`);
+    throw new Error(
+      `Failed to download ${url}: ${response.status} ${response.statusText}`,
+    );
   }
 
   return response.text();
@@ -102,14 +108,14 @@ async function loadCached(key: string, url: string): Promise<string> {
   if (!isExpired(key, data)) {
     const cached = data[key]?.execResult;
 
-    if (typeof cached === "string") {
+    if (typeof cached === 'string') {
       return cached;
     }
   }
 
   const text = await fetchText(url);
 
-  cacheData(key, {execResult: text}, data);
+  cacheData(key, { execResult: text }, data);
 
   return text;
 }
@@ -120,6 +126,8 @@ export async function loadComponentCatalog(): Promise<ComponentPage[]> {
   return parseComponentCatalog(JSON.parse(raw) as ComponentCatalog);
 }
 
-export async function loadComponentMarkdown(page: ComponentPage): Promise<string> {
+export async function loadComponentMarkdown(
+  page: ComponentPage,
+): Promise<string> {
   return loadCached(pageCacheKey(page.slug), pageUrl(page));
 }

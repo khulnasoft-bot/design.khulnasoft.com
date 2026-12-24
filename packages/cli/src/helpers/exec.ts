@@ -1,7 +1,7 @@
-import {type CommonExecOptions, execSync} from "node:child_process";
+import { type CommonExecOptions, execSync } from 'node:child_process';
 
-import {CLIError} from "./errors";
-import {Logger} from "./logger";
+import { CLIError } from './errors';
+import { Logger } from './logger';
 
 /**
  * Options for the exec function
@@ -25,8 +25,11 @@ export interface ExecOptions extends CommonExecOptions {
  * means nothing is captured and there is nothing to cache here. Use
  * `getCacheExecData` from the cache module when you need the output.
  */
-export async function exec(cmd: string, options?: ExecOptions): Promise<string> {
-  const {logCmd = true, ...execOptions} = options || {};
+export async function exec(
+  cmd: string,
+  options?: ExecOptions,
+): Promise<string> {
+  const { logCmd = true, ...execOptions } = options || {};
 
   if (logCmd) {
     Logger.newLine();
@@ -35,11 +38,11 @@ export async function exec(cmd: string, options?: ExecOptions): Promise<string> 
 
   try {
     const stdout = execSync(cmd, {
-      stdio: "inherit",
+      stdio: 'inherit',
       ...execOptions,
     });
 
-    return stdout?.toString() ?? "";
+    return stdout?.toString() ?? '';
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
 

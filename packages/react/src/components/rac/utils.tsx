@@ -1,3 +1,3 @@
-"use client";
+'use client';
 
-export {parseColor} from "react-aria-components";
+export { parseColor } from 'react-aria-components';

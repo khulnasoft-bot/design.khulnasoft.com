@@ -1,6 +1,6 @@
 name: Bug report
 description: Report a reproducible bug in Khulnasoft UI
-title: "[Bug]: "
+title: '[Bug]: '
 labels:
   - kind/bug
 body:
@@ -15,11 +15,11 @@ body:
       label: Package
       description: Which package is affected?
       options:
-        - "@khulnasoft/react"
-        - "@khulnasoft/styles"
-        - "@khulnasoft/storybook"
-        - "@khulnasoft/testing"
-        - "@khulnasoft/standard"
+        - '@khulnasoft/react'
+        - '@khulnasoft/styles'
+        - '@khulnasoft/storybook'
+        - '@khulnasoft/testing'
+        - '@khulnasoft/standard'
         - Other
     validations:
       required: true

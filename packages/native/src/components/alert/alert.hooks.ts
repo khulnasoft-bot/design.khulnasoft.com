@@ -1,26 +1,26 @@
-import {useThemeColor} from "../../helpers/external/hooks";
-import type {AlertStatus} from "../../primitives/alert/alert.types";
+import { useThemeColor } from '../../helpers/external/hooks';
+import type { AlertStatus } from '../../primitives/alert/alert.types';
 
 /**
  * Resolves the default icon color based on the current alert status.
  */
 export function useStatusColor(status: AlertStatus): string {
   const [foreground, accent, success, warning, danger] = useThemeColor([
-    "foreground",
-    "accent-soft-foreground",
-    "success-soft-foreground",
-    "warning-soft-foreground",
-    "danger-soft-foreground",
+    'foreground',
+    'accent-soft-foreground',
+    'success-soft-foreground',
+    'warning-soft-foreground',
+    'danger-soft-foreground',
   ]);
 
   switch (status) {
-    case "accent":
+    case 'accent':
       return accent;
-    case "success":
+    case 'success':
       return success;
-    case "warning":
+    case 'warning':
       return warning;
-    case "danger":
+    case 'danger':
       return danger;
     default:
       return foreground;

@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import type {InputOTPVariants} from "@khulnasoft/styles";
-import type {ComponentPropsWithRef} from "react";
-import type {ValidationResult} from "react-aria-components/CheckboxGroup";
+import type { InputOTPVariants } from '@khulnasoft/styles';
+import type { ComponentPropsWithRef } from 'react';
+import type { ValidationResult } from 'react-aria-components/CheckboxGroup';
 
-import {inputOTPVariants} from "@khulnasoft/styles";
-import {OTPInput, OTPInputContext} from "input-otp";
-import React, {createContext, use} from "react";
-import {FieldErrorContext} from "react-aria-components/FieldError";
+import { inputOTPVariants } from '@khulnasoft/styles';
+import { OTPInput, OTPInputContext } from 'input-otp';
+import React, { createContext, use } from 'react';
+import { FieldErrorContext } from 'react-aria-components/FieldError';
 
-import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName} from "../../utils/compose";
+import { dataAttr } from '../../utils/assertion';
+import { composeSlotClassName } from '../../utils/compose';
 
 const EMPTY_VALIDATION_ERRORS: string[] = [];
 
@@ -33,7 +33,10 @@ const InputOTPContext = createContext<InputOTPContext>({
  * -----------------------------------------------------------------------------------------------*/
 interface InputOTPRootProps
   extends
-    Omit<ComponentPropsWithRef<typeof OTPInput>, "disabled" | "containerClassName" | "render">,
+    Omit<
+      ComponentPropsWithRef<typeof OTPInput>,
+      'disabled' | 'containerClassName' | 'render'
+    >,
     InputOTPVariants {
   isDisabled?: boolean;
   isInvalid?: boolean;
@@ -53,7 +56,7 @@ const InputOTPRoot = ({
   variant,
   ...props
 }: InputOTPRootProps) => {
-  const slots = React.useMemo(() => inputOTPVariants({variant}), [variant]);
+  const slots = React.useMemo(() => inputOTPVariants({ variant }), [variant]);
 
   const validation = React.useMemo(
     () =>
@@ -65,7 +68,7 @@ const InputOTPRoot = ({
     [isInvalid, validationErrors, validationDetails],
   );
   const contextValue = React.useMemo(
-    () => ({slots, isDisabled, isInvalid}),
+    () => ({ slots, isDisabled, isInvalid }),
     [slots, isDisabled, isInvalid],
   );
 
@@ -74,8 +77,8 @@ const InputOTPRoot = ({
       <FieldErrorContext value={validation}>
         <OTPInput
           // OTP Input package uses the `className` prop for the actual `input` element which is not visible to the user so no need to pass it to the base container
-          className={slots.input({className: inputClassName})}
-          containerClassName={slots.base({className})}
+          className={slots.input({ className: inputClassName })}
+          containerClassName={slots.base({ className })}
           data-disabled={dataAttr(isDisabled)}
           data-invalid={dataAttr(isInvalid)}
           data-slot="input-otp"
@@ -87,16 +90,16 @@ const InputOTPRoot = ({
   );
 };
 
-InputOTPRoot.displayName = "KhulnasoftUI.InputOTP";
+InputOTPRoot.displayName = 'KhulnasoftUI.InputOTP';
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Group
  * -----------------------------------------------------------------------------------------------*/
 
-interface InputOTPGroupProps extends ComponentPropsWithRef<"div"> {}
+interface InputOTPGroupProps extends ComponentPropsWithRef<'div'> {}
 
-const InputOTPGroup = ({className, ...props}: InputOTPGroupProps) => {
-  const {slots} = use(InputOTPContext);
+const InputOTPGroup = ({ className, ...props }: InputOTPGroupProps) => {
+  const { slots } = use(InputOTPContext);
 
   return (
     <div
@@ -107,20 +110,20 @@ const InputOTPGroup = ({className, ...props}: InputOTPGroupProps) => {
   );
 };
 
-InputOTPGroup.displayName = "KhulnasoftUI.InputOTP.Group";
+InputOTPGroup.displayName = 'KhulnasoftUI.InputOTP.Group';
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Slot
  * -----------------------------------------------------------------------------------------------*/
-interface InputOTPSlotProps extends ComponentPropsWithRef<"div"> {
+interface InputOTPSlotProps extends ComponentPropsWithRef<'div'> {
   index: number;
 }
 
-const InputOTPSlot = ({className, index, ...props}: InputOTPSlotProps) => {
-  const {isDisabled, isInvalid, slots} = use(InputOTPContext);
+const InputOTPSlot = ({ className, index, ...props }: InputOTPSlotProps) => {
+  const { isDisabled, isInvalid, slots } = use(InputOTPContext);
 
   const inputOTPContext = use(OTPInputContext);
-  const {char, hasFakeCaret, isActive} = inputOTPContext?.slots[index] ?? {};
+  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};
 
   return (
     <div
@@ -144,17 +147,17 @@ const InputOTPSlot = ({className, index, ...props}: InputOTPSlotProps) => {
   );
 };
 
-InputOTPSlot.displayName = "KhulnasoftUI.InputOTP.Slot";
+InputOTPSlot.displayName = 'KhulnasoftUI.InputOTP.Slot';
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Separator
  * -----------------------------------------------------------------------------------------------*/
-interface InputOTPSeparatorProps extends ComponentPropsWithRef<"div"> {
+interface InputOTPSeparatorProps extends ComponentPropsWithRef<'div'> {
   className?: string;
 }
 
-const InputOTPSeparator = ({className, ...props}: InputOTPSeparatorProps) => {
-  const {slots} = use(InputOTPContext);
+const InputOTPSeparator = ({ className, ...props }: InputOTPSeparatorProps) => {
+  const { slots } = use(InputOTPContext);
 
   return (
     <div
@@ -165,11 +168,16 @@ const InputOTPSeparator = ({className, ...props}: InputOTPSeparatorProps) => {
   );
 };
 
-InputOTPSeparator.displayName = "KhulnasoftUI.InputOTP.Separator";
+InputOTPSeparator.displayName = 'KhulnasoftUI.InputOTP.Separator';
 
 /* -------------------------------------------------------------------------------------------------
  * Exports
  * -----------------------------------------------------------------------------------------------*/
-export {InputOTPRoot, InputOTPGroup, InputOTPSlot, InputOTPSeparator};
+export { InputOTPRoot, InputOTPGroup, InputOTPSlot, InputOTPSeparator };
 
-export type {InputOTPRootProps, InputOTPGroupProps, InputOTPSlotProps, InputOTPSeparatorProps};
+export type {
+  InputOTPRootProps,
+  InputOTPGroupProps,
+  InputOTPSlotProps,
+  InputOTPSeparatorProps,
+};

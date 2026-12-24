@@ -2,7 +2,14 @@
 // The code is licensed under the MIT License.
 // https://github.com/radix-ui/primitives/tree/main
 
-import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 /**
  * Parameters for the useControllableState hook
@@ -57,18 +64,20 @@ function useControllableState<T>({
     prevPropRef.current = prop;
   }, [prop, setUncontrolledProp]);
 
-  const setValue: React.Dispatch<React.SetStateAction<T | undefined>> = useCallback(
-    (nextValue) => {
-      if (isControlled) {
-        const setter = nextValue as SetStateFn<T>;
-        const val = typeof nextValue === "function" ? setter(prop) : nextValue;
-        if (val !== prop) handleChange(val as T);
-      } else {
-        setUncontrolledProp(nextValue);
-      }
-    },
-    [isControlled, prop, setUncontrolledProp, handleChange],
-  );
+  const setValue: React.Dispatch<React.SetStateAction<T | undefined>> =
+    useCallback(
+      (nextValue) => {
+        if (isControlled) {
+          const setter = nextValue as SetStateFn<T>;
+          const val =
+            typeof nextValue === 'function' ? setter(prop) : nextValue;
+          if (val !== prop) handleChange(val as T);
+        } else {
+          setUncontrolledProp(nextValue);
+        }
+      },
+      [isControlled, prop, setUncontrolledProp, handleChange],
+    );
 
   return [value, setValue] as const;
 }
@@ -79,7 +88,7 @@ function useControllableState<T>({
 function useUncontrolledState<T>({
   defaultProp,
   onChange,
-}: Omit<UseControllableStateParams<T>, "prop">) {
+}: Omit<UseControllableStateParams<T>, 'prop'>) {
   const uncontrolledState = useState<T | undefined>(defaultProp);
   const [value] = uncontrolledState;
   const prevValueRef = useRef(value);
@@ -99,7 +108,9 @@ function useUncontrolledState<T>({
  * A custom hook that converts a callback to a ref to avoid triggering re-renders when passed as a
  * prop or avoid re-executing effects when passed as a dependency
  */
-function useCallbackRef<T extends (...args: any[]) => any>(callback: T | undefined): T {
+function useCallbackRef<T extends (...args: any[]) => any>(
+  callback: T | undefined,
+): T {
   const callbackRef = useRef(callback);
 
   useEffect(() => {
@@ -110,4 +121,4 @@ function useCallbackRef<T extends (...args: any[]) => any>(callback: T | undefin
   return useMemo(() => ((...args) => callbackRef.current?.(...args)) as T, []);
 }
 
-export {useControllableState};
+export { useControllableState };

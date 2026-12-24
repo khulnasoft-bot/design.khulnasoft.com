@@ -1,5 +1,5 @@
-export {default as Spinner} from "./spinner";
-export {spinnerClassNames} from "./spinner.styles";
+export { default as Spinner } from './spinner';
+export { spinnerClassNames } from './spinner.styles';
 export type {
   SpinnerColor,
   SpinnerContextValue,
@@ -7,4 +7,4 @@ export type {
   SpinnerIndicatorProps,
   SpinnerProps,
   SpinnerSize,
-} from "./spinner.types";
+} from './spinner.types';

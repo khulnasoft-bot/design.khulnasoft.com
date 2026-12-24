@@ -1,25 +1,28 @@
-import {forwardRef, useMemo} from "react";
-import type {ImageSourcePropType} from "react-native";
-import Animated from "react-native-reanimated";
-import {useThemeColor} from "../../helpers/external/hooks";
+import { forwardRef, useMemo } from 'react';
+import type { ImageSourcePropType } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useThemeColor } from '../../helpers/external/hooks';
 import {
   KhulnasoftText,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {AnimationSettingsProvider} from "../../helpers/internal/contexts";
-import type {ViewRef} from "../../helpers/internal/types";
-import {childrenToString} from "../../helpers/internal/utils";
-import * as AvatarPrimitives from "../../primitives/avatar";
-import type {ImageProps} from "../../primitives/avatar/avatar.types";
+} from '../../helpers/internal/components';
+import { AnimationSettingsProvider } from '../../helpers/internal/contexts';
+import type { ViewRef } from '../../helpers/internal/types';
+import { childrenToString } from '../../helpers/internal/utils';
+import * as AvatarPrimitives from '../../primitives/avatar';
+import type { ImageProps } from '../../primitives/avatar/avatar.types';
 import {
   useAvatarFallbackAnimation,
   useAvatarImageAnimation,
   useAvatarRootAnimation,
-} from "./avatar.animation";
-import {AVATAR_DEFAULT_ICON_SIZE, AVATAR_DISPLAY_NAME} from "./avatar.constants";
-import {AvatarProvider, useInnerAvatarContext} from "./avatar.context";
-import {avatarClassNames, avatarStyleSheet} from "./avatar.styles";
+} from './avatar.animation';
+import {
+  AVATAR_DEFAULT_ICON_SIZE,
+  AVATAR_DISPLAY_NAME,
+} from './avatar.constants';
+import { AvatarProvider, useInnerAvatarContext } from './avatar.context';
+import { avatarClassNames, avatarStyleSheet } from './avatar.styles';
 import type {
   AvatarBackgroundProps,
   AvatarColor,
@@ -30,11 +33,13 @@ import type {
   AvatarRootProps,
   AvatarRootRef,
   AvatarSize,
-} from "./avatar.types";
-import type {PersonIconProps} from "./person-icon";
-import {PersonIcon} from "./person-icon";
+} from './avatar.types';
+import type { PersonIconProps } from './person-icon';
+import { PersonIcon } from './person-icon';
 
-const AnimatedFallback = Animated.createAnimatedComponent(AvatarPrimitives.Fallback);
+const AnimatedFallback = Animated.createAnimatedComponent(
+  AvatarPrimitives.Fallback,
+);
 
 /**
  * Hook to access Avatar primitive root context
@@ -53,8 +58,8 @@ const useAvatar = AvatarPrimitives.useRootContext;
  * positioning and clipping applied.
  */
 const AvatarBackground = forwardRef<ViewRef, AvatarBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const backgroundClassName = avatarClassNames.background({className});
+  ({ className, ...props }, ref) => {
+    const backgroundClassName = avatarClassNames.background({ className });
 
     return (
       <ThemeBackground
@@ -72,9 +77,9 @@ const AvatarBackground = forwardRef<ViewRef, AvatarBackgroundProps>(
 const AvatarRoot = forwardRef<AvatarRootRef, AvatarRootProps>((props, ref) => {
   const {
     children,
-    size = "md",
-    variant = "default",
-    color = "accent",
+    size = 'md',
+    variant = 'default',
+    color = 'accent',
     className,
     style,
     animation,
@@ -91,7 +96,7 @@ const AvatarRoot = forwardRef<AvatarRootRef, AvatarRootProps>((props, ref) => {
     className,
   });
 
-  const {isAllAnimationsDisabled} = useAvatarRootAnimation({
+  const { isAllAnimationsDisabled } = useAvatarRootAnimation({
     animation,
   });
 
@@ -122,7 +127,7 @@ const AvatarRoot = forwardRef<AvatarRootRef, AvatarRootProps>((props, ref) => {
     background !== undefined ? (
       background
     ) : hasDefaultThemeBackground &&
-      (variant === "default" || (variant === "soft" && color === "default")) ? (
+      (variant === 'default' || (variant === 'soft' && color === 'default')) ? (
       <AvatarBackground />
     ) : null;
 
@@ -145,48 +150,71 @@ const AvatarRoot = forwardRef<AvatarRootRef, AvatarRootProps>((props, ref) => {
 
 // --------------------------------------------------
 
-const AvatarImage = forwardRef<AvatarImageRef, AvatarImageProps>((props, ref) => {
-  const {className, style: styleProp, source, asChild, children, ...restProps} = props;
+const AvatarImage = forwardRef<AvatarImageRef, AvatarImageProps>(
+  (props, ref) => {
+    const {
+      className,
+      style: styleProp,
+      source,
+      asChild,
+      children,
+      ...restProps
+    } = props;
 
-  const animation = asChild ? undefined : "animation" in props ? props.animation : undefined;
+    const animation = asChild
+      ? undefined
+      : 'animation' in props
+        ? props.animation
+        : undefined;
 
-  const isAnimatedStyleActive = asChild
-    ? true
-    : "isAnimatedStyleActive" in props
-      ? (props.isAnimatedStyleActive ?? true)
-      : true;
+    const isAnimatedStyleActive = asChild
+      ? true
+      : 'isAnimatedStyleActive' in props
+        ? (props.isAnimatedStyleActive ?? true)
+        : true;
 
-  const {rImageStyle} = useAvatarImageAnimation({
-    animation,
-  });
+    const { rImageStyle } = useAvatarImageAnimation({
+      animation,
+    });
 
-  const imageClassName = avatarClassNames.image({
-    className,
-  });
+    const imageClassName = avatarClassNames.image({
+      className,
+    });
 
-  const imageStyle = isAnimatedStyleActive ? [rImageStyle, styleProp] : styleProp;
+    const imageStyle = isAnimatedStyleActive
+      ? [rImageStyle, styleProp]
+      : styleProp;
 
-  if (asChild) {
+    if (asChild) {
+      return (
+        <AvatarPrimitives.Image
+          ref={ref}
+          source={source}
+          className={imageClassName}
+          style={styleProp}
+          asChild
+          {...(restProps as Omit<ImageProps, 'source' | 'style' | 'asChild'>)}
+        >
+          {children}
+        </AvatarPrimitives.Image>
+      );
+    }
+
     return (
       <AvatarPrimitives.Image
         ref={ref}
-        source={source}
-        className={imageClassName}
-        style={styleProp}
+        source={source as ImageSourcePropType}
         asChild
-        {...(restProps as Omit<ImageProps, "source" | "style" | "asChild">)}
       >
-        {children}
+        <Animated.Image
+          style={imageStyle}
+          className={imageClassName}
+          {...restProps}
+        />
       </AvatarPrimitives.Image>
     );
-  }
-
-  return (
-    <AvatarPrimitives.Image ref={ref} source={source as ImageSourcePropType} asChild>
-      <Animated.Image style={imageStyle} className={imageClassName} {...restProps} />
-    </AvatarPrimitives.Image>
-  );
-});
+  },
+);
 
 // --------------------------------------------------
 
@@ -194,7 +222,7 @@ const DefaultFallbackIcon: React.FC<{
   sizeVariant: AvatarSize;
   colorVariant: AvatarColor;
   iconProps?: PersonIconProps;
-}> = ({sizeVariant, colorVariant, iconProps}) => {
+}> = ({ sizeVariant, colorVariant, iconProps }) => {
   const [
     themeColorDefaultForeground,
     themeColorAccent,
@@ -202,11 +230,11 @@ const DefaultFallbackIcon: React.FC<{
     themeColorWarning,
     themeColorDanger,
   ] = useThemeColor([
-    "default-soft-foreground",
-    "accent-soft-foreground",
-    "success-soft-foreground",
-    "warning-soft-foreground",
-    "danger-soft-foreground",
+    'default-soft-foreground',
+    'accent-soft-foreground',
+    'success-soft-foreground',
+    'warning-soft-foreground',
+    'danger-soft-foreground',
   ]);
 
   const iconSize = iconProps?.size ?? AVATAR_DEFAULT_ICON_SIZE[sizeVariant];
@@ -226,73 +254,79 @@ const DefaultFallbackIcon: React.FC<{
 
 // --------------------------------------------------
 
-const AvatarFallback = forwardRef<AvatarFallbackRef, AvatarFallbackProps>((props, ref) => {
-  const {size, color: contextColor} = useInnerAvatarContext();
+const AvatarFallback = forwardRef<AvatarFallbackRef, AvatarFallbackProps>(
+  (props, ref) => {
+    const { size, color: contextColor } = useInnerAvatarContext();
 
-  const {
-    children,
-    color: colorProp,
-    className,
-    classNames,
-    style,
-    styles,
-    textProps,
-    iconProps,
-    delayMs,
-    animation,
-    ...restProps
-  } = props;
+    const {
+      children,
+      color: colorProp,
+      className,
+      classNames,
+      style,
+      styles,
+      textProps,
+      iconProps,
+      delayMs,
+      animation,
+      ...restProps
+    } = props;
 
-  const stringifiedChildren = childrenToString(children);
+    const stringifiedChildren = childrenToString(children);
 
-  const color = colorProp ?? contextColor;
+    const color = colorProp ?? contextColor;
 
-  const {container, text} = avatarClassNames.fallback({
-    size,
-    color,
-  });
+    const { container, text } = avatarClassNames.fallback({
+      size,
+      color,
+    });
 
-  const fallbackContainerClassName = container({
-    className: [className, classNames?.container],
-  });
+    const fallbackContainerClassName = container({
+      className: [className, classNames?.container],
+    });
 
-  const fallbackTextClassName = text({
-    className: [classNames?.text, textProps?.className],
-  });
+    const fallbackTextClassName = text({
+      className: [classNames?.text, textProps?.className],
+    });
 
-  const {entering} = useAvatarFallbackAnimation({
-    animation,
-    delayMs,
-  });
+    const { entering } = useAvatarFallbackAnimation({
+      animation,
+      delayMs,
+    });
 
-  return (
-    <AnimatedFallback
-      key={AVATAR_DISPLAY_NAME.FALLBACK}
-      ref={ref}
-      entering={entering}
-      className={fallbackContainerClassName}
-      style={[avatarStyleSheet.borderCurve, style, styles?.container]}
-      {...restProps}
-    >
-      {children ? (
-        stringifiedChildren ? (
-          <KhulnasoftText
-            className={fallbackTextClassName}
-            style={styles?.text}
-            maxFontSizeMultiplier={1.4}
-            {...textProps}
-          >
-            {stringifiedChildren}
-          </KhulnasoftText>
+    return (
+      <AnimatedFallback
+        key={AVATAR_DISPLAY_NAME.FALLBACK}
+        ref={ref}
+        entering={entering}
+        className={fallbackContainerClassName}
+        style={[avatarStyleSheet.borderCurve, style, styles?.container]}
+        {...restProps}
+      >
+        {children ? (
+          stringifiedChildren ? (
+            <KhulnasoftText
+              className={fallbackTextClassName}
+              style={styles?.text}
+              maxFontSizeMultiplier={1.4}
+              {...textProps}
+            >
+              {stringifiedChildren}
+            </KhulnasoftText>
+          ) : (
+            children
+          )
         ) : (
-          children
-        )
-      ) : (
-        <DefaultFallbackIcon sizeVariant={size} colorVariant={color} iconProps={iconProps} />
-      )}
-    </AnimatedFallback>
-  );
-});
+          <DefaultFallbackIcon
+            sizeVariant={size}
+            colorVariant={color}
+            iconProps={iconProps}
+          />
+        )}
+      </AnimatedFallback>
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -332,4 +366,4 @@ const Avatar = Object.assign(AvatarRoot, {
 });
 
 export default Avatar;
-export {Avatar, useAvatar};
+export { Avatar, useAvatar };

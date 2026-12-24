@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import type {ScrollShadowVisibility} from "./scroll-shadow";
-import type {RefObject} from "react";
+import type { ScrollShadowVisibility } from './scroll-shadow';
+import type { RefObject } from 'react';
 
-import {useCallback, useEffect, useRef} from "react";
+import { useCallback, useEffect, useRef } from 'react';
 
 export interface UseScrollShadowProps {
   containerRef: RefObject<HTMLElement>;
-  orientation: "vertical" | "horizontal";
+  orientation: 'vertical' | 'horizontal';
   offset: number;
   visibility: ScrollShadowVisibility;
   isEnabled: boolean;
@@ -15,7 +15,14 @@ export interface UseScrollShadowProps {
 }
 
 export const useScrollShadow = (props: UseScrollShadowProps) => {
-  const {containerRef, isEnabled, offset, onVisibilityChange, orientation, visibility} = props;
+  const {
+    containerRef,
+    isEnabled,
+    offset,
+    onVisibilityChange,
+    orientation,
+    visibility,
+  } = props;
 
   // Consumers usually pass an inline callback. Reading it through a ref keeps
   // checkOverflow stable, so the scroll listener and ResizeObserver are not
@@ -40,7 +47,7 @@ export const useScrollShadow = (props: UseScrollShadowProps) => {
 
     if (!el) return;
 
-    const isVertical = orientation === "vertical";
+    const isVertical = orientation === 'vertical';
     const scrollStart = isVertical ? el.scrollTop : Math.abs(el.scrollLeft);
     const scrollSize = isVertical ? el.scrollHeight : el.scrollWidth;
     const clientSize = isVertical ? el.clientHeight : el.clientWidth;
@@ -60,7 +67,7 @@ export const useScrollShadow = (props: UseScrollShadowProps) => {
     }
 
     // Update state cache
-    prevStateRef.current = {hasScrollBefore, hasScrollAfter};
+    prevStateRef.current = { hasScrollBefore, hasScrollAfter };
 
     // Cancel previous pending update
     if (rafIdRef.current !== null) {
@@ -75,45 +82,45 @@ export const useScrollShadow = (props: UseScrollShadowProps) => {
 
       if (isVertical) {
         if (hasScrollBefore && hasScrollAfter) {
-          el.dataset["topBottomScroll"] = "true";
-          delete el.dataset["topScroll"];
-          delete el.dataset["bottomScroll"];
+          el.dataset['topBottomScroll'] = 'true';
+          delete el.dataset['topScroll'];
+          delete el.dataset['bottomScroll'];
 
-          notify?.("both");
+          notify?.('both');
         } else {
-          el.dataset["topScroll"] = String(hasScrollBefore);
-          el.dataset["bottomScroll"] = String(hasScrollAfter);
-          delete el.dataset["topBottomScroll"];
+          el.dataset['topScroll'] = String(hasScrollBefore);
+          el.dataset['bottomScroll'] = String(hasScrollAfter);
+          delete el.dataset['topBottomScroll'];
 
           if (notify) {
             if (hasScrollBefore) {
-              notify("top");
+              notify('top');
             } else if (hasScrollAfter) {
-              notify("bottom");
+              notify('bottom');
             } else {
-              notify("none");
+              notify('none');
             }
           }
         }
       } else {
         if (hasScrollBefore && hasScrollAfter) {
-          el.dataset["leftRightScroll"] = "true";
-          delete el.dataset["leftScroll"];
-          delete el.dataset["rightScroll"];
+          el.dataset['leftRightScroll'] = 'true';
+          delete el.dataset['leftScroll'];
+          delete el.dataset['rightScroll'];
 
-          notify?.("both");
+          notify?.('both');
         } else {
-          el.dataset["leftScroll"] = String(hasScrollBefore);
-          el.dataset["rightScroll"] = String(hasScrollAfter);
-          delete el.dataset["leftRightScroll"];
+          el.dataset['leftScroll'] = String(hasScrollBefore);
+          el.dataset['rightScroll'] = String(hasScrollAfter);
+          delete el.dataset['leftRightScroll'];
 
           if (notify) {
             if (hasScrollBefore) {
-              notify("left");
+              notify('left');
             } else if (hasScrollAfter) {
-              notify("right");
+              notify('right');
             } else {
-              notify("none");
+              notify('none');
             }
           }
         }
@@ -124,13 +131,13 @@ export const useScrollShadow = (props: UseScrollShadowProps) => {
   useEffect(() => {
     const el = containerRef.current;
 
-    if (!el || !isEnabled || visibility !== "auto") return;
+    if (!el || !isEnabled || visibility !== 'auto') return;
 
     // Initial check
     checkOverflow();
 
     // Use passive listener for better scroll performance
-    el.addEventListener("scroll", checkOverflow, {passive: true});
+    el.addEventListener('scroll', checkOverflow, { passive: true });
 
     // Monitor size changes
     const resizeObserver = new ResizeObserver(checkOverflow);
@@ -146,7 +153,7 @@ export const useScrollShadow = (props: UseScrollShadowProps) => {
     const mutationObserver = new MutationObserver(checkOverflow);
 
     mutationObserver.observe(el, {
-      attributeFilter: ["class", "style"],
+      attributeFilter: ['class', 'style'],
       attributes: true,
       characterData: true,
       childList: true,
@@ -154,7 +161,7 @@ export const useScrollShadow = (props: UseScrollShadowProps) => {
     });
 
     return () => {
-      el.removeEventListener("scroll", checkOverflow);
+      el.removeEventListener('scroll', checkOverflow);
       resizeObserver.disconnect();
       mutationObserver.disconnect();
 

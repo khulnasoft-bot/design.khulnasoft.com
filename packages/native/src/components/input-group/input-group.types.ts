@@ -1,6 +1,6 @@
-import type {ViewProps} from "react-native";
-import type {AnimationRootDisableAll} from "../../helpers/internal/types";
-import type {InputProps} from "../input";
+import type { ViewProps } from 'react-native';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types';
+import type { InputProps } from '../input';
 
 /**
  * Context value provided by InputGroup root to child components.

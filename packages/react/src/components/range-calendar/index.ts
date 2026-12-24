@@ -1,4 +1,4 @@
-import type {ComponentProps} from "react";
+import type { ComponentProps } from 'react';
 
 import {
   CalendarYearPickerCell,
@@ -7,7 +7,7 @@ import {
   CalendarYearPickerTrigger,
   CalendarYearPickerTriggerHeading,
   CalendarYearPickerTriggerIndicator,
-} from "../calendar-year-picker";
+} from '../calendar-year-picker';
 
 import {
   RangeCalendarCell,
@@ -20,7 +20,7 @@ import {
   RangeCalendarHeading,
   RangeCalendarNavButton,
   RangeCalendarRoot,
-} from "./range-calendar";
+} from './range-calendar';
 
 /* -------------------------------------------------------------------------------------------------
 | * Compound Component
@@ -57,8 +57,12 @@ export type RangeCalendar = {
   CellProps: ComponentProps<typeof RangeCalendarCell>;
   CellIndicatorProps: ComponentProps<typeof RangeCalendarCellIndicator>;
   YearPickerTriggerProps: ComponentProps<typeof CalendarYearPickerTrigger>;
-  YearPickerTriggerHeadingProps: ComponentProps<typeof CalendarYearPickerTriggerHeading>;
-  YearPickerTriggerIndicatorProps: ComponentProps<typeof CalendarYearPickerTriggerIndicator>;
+  YearPickerTriggerHeadingProps: ComponentProps<
+    typeof CalendarYearPickerTriggerHeading
+  >;
+  YearPickerTriggerIndicatorProps: ComponentProps<
+    typeof CalendarYearPickerTriggerIndicator
+  >;
   YearPickerGridProps: ComponentProps<typeof CalendarYearPickerGrid>;
   YearPickerGridBodyProps: ComponentProps<typeof CalendarYearPickerGridBody>;
   YearPickerCellProps: ComponentProps<typeof CalendarYearPickerCell>;
@@ -92,17 +96,21 @@ export type {
   RangeCalendarHeaderCellProps,
   RangeCalendarCellProps,
   RangeCalendarCellIndicatorProps,
-} from "./range-calendar";
+} from './range-calendar';
 
 /* -------------------------------------------------------------------------------------------------
 | * YearPickerContext (re-exported from calendar-year-picker for convenience)
 | * -----------------------------------------------------------------------------------------------*/
-export {YearPickerContext, useYearPicker, useCalendarOrRangeState} from "../calendar-year-picker";
-export type {YearPickerContextValue} from "../calendar-year-picker";
+export {
+  YearPickerContext,
+  useYearPicker,
+  useCalendarOrRangeState,
+} from '../calendar-year-picker';
+export type { YearPickerContextValue } from '../calendar-year-picker';
 
 /* -------------------------------------------------------------------------------------------------
 | * Variants
 | * -----------------------------------------------------------------------------------------------*/
-export {rangeCalendarVariants} from "@khulnasoft/styles";
+export { rangeCalendarVariants } from '@khulnasoft/styles';
 
-export type {RangeCalendarVariants} from "@khulnasoft/styles";
+export type { RangeCalendarVariants } from '@khulnasoft/styles';

@@ -1,15 +1,15 @@
-import {addons} from "storybook/manager-api";
+import { addons } from 'storybook/manager-api';
 
 import {
   DEFAULT_THEME,
   THEME_EVENT_NAME,
   THEME_GLOBAL_TYPE_ID,
   ensureThemeKey,
-} from "../../addons/theme/constants";
-import {themes} from "../../styles/theme";
+} from '../../addons/theme/constants';
+import { themes } from '../../styles/theme';
 
 // Register addon to hook into the manager lifecycle properly
-addons.register("khulnasoftui-theme-manager", (api) => {
+addons.register('khulnasoftui-theme-manager', (api) => {
   let lastTheme = DEFAULT_THEME;
 
   const updateManagerTheme = (theme: string) => {
@@ -51,24 +51,28 @@ addons.register("khulnasoftui-theme-manager", (api) => {
     applyTheme(DEFAULT_THEME);
 
     // Listen for custom theme event
-    channel.on(THEME_EVENT_NAME, (event: {theme: string}) => {
+    channel.on(THEME_EVENT_NAME, (event: { theme: string }) => {
       applyTheme(event?.theme);
     });
 
     // Listen for globals updates
-    channel.on("GLOBALS_UPDATED", (payload: {globals?: Record<string, unknown>}) => {
-      const theme = payload?.globals?.[THEME_GLOBAL_TYPE_ID] as string | undefined;
+    channel.on(
+      'GLOBALS_UPDATED',
+      (payload: { globals?: Record<string, unknown> }) => {
+        const theme = payload?.globals?.[THEME_GLOBAL_TYPE_ID] as
+          string | undefined;
 
-      if (theme) applyTheme(theme);
-    });
+        if (theme) applyTheme(theme);
+      },
+    );
 
     // Replay on lifecycle events to override defaults
     const replayEvents = [
-      "STORIES_CONFIGURED",
-      "SET_STORIES",
-      "SELECT_STORY",
-      "STORY_RENDERED",
-      "DOCS_RENDERED",
+      'STORIES_CONFIGURED',
+      'SET_STORIES',
+      'SELECT_STORY',
+      'STORY_RENDERED',
+      'DOCS_RENDERED',
     ] as const;
 
     replayEvents.forEach((eventName) => {

@@ -1,11 +1,11 @@
-import {forwardRef, useLayoutEffect, useMemo, useRef} from "react";
-import type {GestureResponderEvent} from "react-native";
-import {StyleSheet, useWindowDimensions, View} from "react-native";
-import {GestureDetector} from "react-native-gesture-handler";
-import Animated from "react-native-reanimated";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {cn} from "../../helpers/external/utils";
+import { forwardRef, useLayoutEffect, useMemo, useRef } from 'react';
+import type { GestureResponderEvent } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
+import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { cn } from '../../helpers/external/utils';
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -14,33 +14,40 @@ import {
   PortalGestureRoot,
   ThemeBackground,
   useHasDefaultThemeBackground,
-} from "../../helpers/internal/components";
-import {PopupSheetContent} from "../../helpers/internal/components/popup-sheet-content";
-import {AnimationSettingsProvider, useAnimationSettings} from "../../helpers/internal/contexts";
+} from '../../helpers/internal/components';
+import { PopupSheetContent } from '../../helpers/internal/components/popup-sheet-content';
+import {
+  AnimationSettingsProvider,
+  useAnimationSettings,
+} from '../../helpers/internal/contexts';
 import {
   usePopupDialogContentAnimation,
   usePopupOverlayAnimation,
   usePopupPopoverContentAnimation,
   usePopupRootAnimation,
-} from "../../helpers/internal/hooks";
-import type {PressableRef, TextRef, ViewRef} from "../../helpers/internal/types";
-import * as SelectPrimitives from "../../primitives/select";
-import * as SelectPrimitivesTypes from "../../primitives/select/select.types";
-import type {BottomSheetRef} from "../bottom-sheet/bottom-sheet.types";
-import {CloseButton} from "../close-button";
+} from '../../helpers/internal/hooks';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types';
+import * as SelectPrimitives from '../../primitives/select';
+import * as SelectPrimitivesTypes from '../../primitives/select/select.types';
+import type { BottomSheetRef } from '../bottom-sheet/bottom-sheet.types';
+import { CloseButton } from '../close-button';
 import {
   SelectAnimationProvider,
   useSelectAnimation,
   useSelectTriggerIndicatorAnimation,
-} from "./select.animation";
+} from './select.animation';
 import {
   DEFAULT_ALIGN_OFFSET,
   DEFAULT_ICON_SIZE,
   DEFAULT_INSETS,
   DEFAULT_OFFSET,
   DISPLAY_NAME,
-} from "./select.constants";
-import {selectClassNames, selectStyleSheet} from "./select.styles";
+} from './select.constants';
+import { selectClassNames, selectStyleSheet } from './select.styles';
 import type {
   SelectCloseProps,
   SelectContentBackgroundProps,
@@ -61,11 +68,15 @@ import type {
   SelectTriggerIndicatorProps,
   SelectTriggerProps,
   SelectValueProps,
-} from "./select.types";
+} from './select.types';
 
-const AnimatedOverlay = Animated.createAnimatedComponent(SelectPrimitives.Overlay);
+const AnimatedOverlay = Animated.createAnimatedComponent(
+  SelectPrimitives.Overlay,
+);
 
-const AnimatedPopoverContent = Animated.createAnimatedComponent(SelectPrimitives.PopoverContent);
+const AnimatedPopoverContent = Animated.createAnimatedComponent(
+  SelectPrimitives.PopoverContent,
+);
 
 const AnimatedTriggerIndicator = Animated.createAnimatedComponent(
   SelectPrimitives.TriggerIndicator,
@@ -77,7 +88,7 @@ const useSelectItem = SelectPrimitives.useItemContext;
 
 // --------------------------------------------------
 
-function SelectRoot<M extends SelectPrimitivesTypes.SelectionMode = "single">({
+function SelectRoot<M extends SelectPrimitivesTypes.SelectionMode = 'single'>({
   children,
   ref,
   isOpen,
@@ -88,10 +99,14 @@ function SelectRoot<M extends SelectPrimitivesTypes.SelectionMode = "single">({
 }: SelectRootProps<M> & {
   ref?: React.Ref<SelectPrimitivesTypes.RootRef>;
 }) {
-  const {progress, isDragging, isGestureReleaseAnimationRunning, isAllAnimationsDisabled} =
-    usePopupRootAnimation({
-      animation,
-    });
+  const {
+    progress,
+    isDragging,
+    isGestureReleaseAnimationRunning,
+    isAllAnimationsDisabled,
+  } = usePopupRootAnimation({
+    animation,
+  });
 
   const animationContextValue = useMemo(
     () => ({
@@ -135,31 +150,42 @@ function SelectRoot<M extends SelectPrimitivesTypes.SelectionMode = "single">({
  * other themes render nothing. Pass `children` to host arbitrary content
  * (gradients, images) with the container's positioning and clipping applied.
  */
-const SelectTriggerBackground = forwardRef<ViewRef, SelectTriggerBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const triggerBackgroundClassName = selectClassNames.triggerBackground({
-      className,
-    });
+const SelectTriggerBackground = forwardRef<
+  ViewRef,
+  SelectTriggerBackgroundProps
+>(({ className, ...props }, ref) => {
+  const triggerBackgroundClassName = selectClassNames.triggerBackground({
+    className,
+  });
 
-    return (
-      <ThemeBackground
-        ref={ref}
-        className={triggerBackgroundClassName}
-        fallbackColor="surface"
-        {...props}
-      />
-    );
-  },
-);
+  return (
+    <ThemeBackground
+      ref={ref}
+      className={triggerBackgroundClassName}
+      fallbackColor="surface"
+      {...props}
+    />
+  );
+});
 
 // --------------------------------------------------
 
-const SelectTrigger = forwardRef<SelectPrimitivesTypes.TriggerRef, SelectTriggerProps>(
+const SelectTrigger = forwardRef<
+  SelectPrimitivesTypes.TriggerRef,
+  SelectTriggerProps
+>(
   (
-    {variant = "default", isDisabled: isDisabledProp, className, children, background, ...props},
+    {
+      variant = 'default',
+      isDisabled: isDisabledProp,
+      className,
+      children,
+      background,
+      ...props
+    },
     ref,
   ) => {
-    const {isDisabled} = useSelect();
+    const { isDisabled } = useSelect();
     const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
     const triggerClassName = selectClassNames.trigger({
@@ -177,14 +203,19 @@ const SelectTrigger = forwardRef<SelectPrimitivesTypes.TriggerRef, SelectTrigger
      * Skipped entirely when `asChild` is set — the Slot pattern requires a
      * single child element.
      */
-    const backgroundElement = props.asChild ? null : background !== undefined ? (
+    const backgroundElement = props.asChild ? null : background !==
+      undefined ? (
       background
-    ) : hasDefaultThemeBackground && variant === "default" ? (
+    ) : hasDefaultThemeBackground && variant === 'default' ? (
       <SelectTriggerBackground />
     ) : null;
 
     return (
-      <SelectPrimitives.Trigger ref={ref} className={triggerClassName} {...props}>
+      <SelectPrimitives.Trigger
+        ref={ref}
+        className={triggerClassName}
+        {...props}
+      >
         {backgroundElement == null ? (
           children
         ) : (
@@ -200,65 +231,74 @@ const SelectTrigger = forwardRef<SelectPrimitivesTypes.TriggerRef, SelectTrigger
 
 // --------------------------------------------------
 
-const SelectValue = forwardRef<SelectPrimitivesTypes.ValueRef, SelectValueProps>(
-  ({className, ...props}, ref) => {
-    const {value} = useSelect();
+const SelectValue = forwardRef<
+  SelectPrimitivesTypes.ValueRef,
+  SelectValueProps
+>(({ className, ...props }, ref) => {
+  const { value } = useSelect();
 
-    const isSelected = Array.isArray(value) ? value.length > 0 : Boolean(value?.value);
+  const isSelected = Array.isArray(value)
+    ? value.length > 0
+    : Boolean(value?.value);
 
-    const valueClassName = selectClassNames.value({
-      isSelected,
-      className,
-    });
+  const valueClassName = selectClassNames.value({
+    isSelected,
+    className,
+  });
 
-    return <SelectPrimitives.Value ref={ref} className={valueClassName} {...props} />;
-  },
-);
+  return (
+    <SelectPrimitives.Value ref={ref} className={valueClassName} {...props} />
+  );
+});
 
 // --------------------------------------------------
 
-const SelectTriggerIndicator = forwardRef<ViewRef, SelectTriggerIndicatorProps>((props, ref) => {
-  const {
-    children,
-    className,
-    iconProps,
-    animation,
-    isAnimatedStyleActive = true,
-    style,
-    ...restProps
-  } = props;
+const SelectTriggerIndicator = forwardRef<ViewRef, SelectTriggerIndicatorProps>(
+  (props, ref) => {
+    const {
+      children,
+      className,
+      iconProps,
+      animation,
+      isAnimatedStyleActive = true,
+      style,
+      ...restProps
+    } = props;
 
-  const {isOpen} = useSelect();
+    const { isOpen } = useSelect();
 
-  const themeColorForeground = useThemeColor("foreground");
+    const themeColorForeground = useThemeColor('foreground');
 
-  const triggerIndicatorClassName = selectClassNames.triggerIndicator({
-    className,
-  });
+    const triggerIndicatorClassName = selectClassNames.triggerIndicator({
+      className,
+    });
 
-  const {rContainerStyle} = useSelectTriggerIndicatorAnimation({
-    animation,
-    isOpen,
-  });
+    const { rContainerStyle } = useSelectTriggerIndicatorAnimation({
+      animation,
+      isOpen,
+    });
 
-  const triggerIndicatorStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const triggerIndicatorStyle = isAnimatedStyleActive
+      ? [rContainerStyle, style]
+      : style;
 
-  return (
-    <AnimatedTriggerIndicator
-      ref={ref}
-      className={triggerIndicatorClassName}
-      style={triggerIndicatorStyle}
-      {...restProps}
-    >
-      {children ?? (
-        <ChevronDownIcon
-          size={iconProps?.size ?? DEFAULT_ICON_SIZE}
-          color={iconProps?.color ?? themeColorForeground}
-        />
-      )}
-    </AnimatedTriggerIndicator>
-  );
-});
+    return (
+      <AnimatedTriggerIndicator
+        ref={ref}
+        className={triggerIndicatorClassName}
+        style={triggerIndicatorStyle}
+        {...restProps}
+      >
+        {children ?? (
+          <ChevronDownIcon
+            size={iconProps?.size ?? DEFAULT_ICON_SIZE}
+            color={iconProps?.color ?? themeColorForeground}
+          />
+        )}
+      </AnimatedTriggerIndicator>
+    );
+  },
+);
 
 // --------------------------------------------------
 
@@ -269,11 +309,11 @@ const SelectPortal = ({
   unstable_accessibilityContainerViewIsModal,
   ...props
 }: SelectPortalProps) => {
-  const {presentation} = useSelect();
+  const { presentation } = useSelect();
   const animationSettingsContext = useAnimationSettings();
   const animationContext = useSelectAnimation();
 
-  const portalClassName = selectClassNames.portal({className});
+  const portalClassName = selectClassNames.portal({ className });
 
   /**
    * The bottom sheet presents natively above everything, so it skips the
@@ -289,7 +329,7 @@ const SelectPortal = ({
     <SelectPrimitives.Portal {...props}>
       <AnimationSettingsProvider value={animationSettingsContext}>
         <SelectAnimationProvider value={animationContext}>
-          {presentation === "bottom-sheet" ? (
+          {presentation === 'bottom-sheet' ? (
             content
           ) : (
             <FullWindowOverlay
@@ -309,27 +349,38 @@ const SelectPortal = ({
 
 // --------------------------------------------------
 
-const SelectOverlay = forwardRef<SelectPrimitivesTypes.OverlayRef, SelectOverlayProps>(
-  ({className, style, animation, isAnimatedStyleActive = true, ...props}, ref) => {
-    const {isOpen, presentation} = useSelect();
-    const {progress, isDragging, isGestureReleaseAnimationRunning} = useSelectAnimation();
+const SelectOverlay = forwardRef<
+  SelectPrimitivesTypes.OverlayRef,
+  SelectOverlayProps
+>(
+  (
+    { className, style, animation, isAnimatedStyleActive = true, ...props },
+    ref,
+  ) => {
+    const { isOpen, presentation } = useSelect();
+    const { progress, isDragging, isGestureReleaseAnimationRunning } =
+      useSelectAnimation();
 
     const overlayClassName = selectClassNames.overlay({
       className,
     });
 
-    const {rContainerStyle, entering, exiting} = usePopupOverlayAnimation({
-      progress: presentation === "dialog" ? progress : undefined,
-      isDragging: presentation === "dialog" ? isDragging : undefined,
+    const { rContainerStyle, entering, exiting } = usePopupOverlayAnimation({
+      progress: presentation === 'dialog' ? progress : undefined,
+      isDragging: presentation === 'dialog' ? isDragging : undefined,
       isGestureReleaseAnimationRunning:
-        presentation === "dialog" ? isGestureReleaseAnimationRunning : undefined,
+        presentation === 'dialog'
+          ? isGestureReleaseAnimationRunning
+          : undefined,
       animation,
     });
 
-    const overlayStyle = isAnimatedStyleActive ? [rContainerStyle, style] : style;
+    const overlayStyle = isAnimatedStyleActive
+      ? [rContainerStyle, style]
+      : style;
 
     // The bottom sheet dims the screen natively.
-    if (presentation === "bottom-sheet") {
+    if (presentation === 'bottom-sheet') {
       return null;
     }
 
@@ -344,7 +395,7 @@ const SelectOverlay = forwardRef<SelectPrimitivesTypes.OverlayRef, SelectOverlay
           ref={ref}
           className={overlayClassName}
           style={overlayStyle}
-          pointerEvents={isOpen ? "auto" : "none"}
+          pointerEvents={isOpen ? 'auto' : 'none'}
           {...props}
         />
       </Animated.View>
@@ -362,26 +413,33 @@ const SelectOverlay = forwardRef<SelectPrimitivesTypes.OverlayRef, SelectOverlay
  * host arbitrary content (gradients, images) with the container's
  * positioning and clipping applied.
  */
-const SelectContentBackground = forwardRef<ViewRef, SelectContentBackgroundProps>(
-  ({className, ...props}, ref) => {
-    const contentBackgroundClassName = selectClassNames.contentBackground({
-      className,
-    });
+const SelectContentBackground = forwardRef<
+  ViewRef,
+  SelectContentBackgroundProps
+>(({ className, ...props }, ref) => {
+  const contentBackgroundClassName = selectClassNames.contentBackground({
+    className,
+  });
 
-    return <ThemeBackground ref={ref} className={contentBackgroundClassName} {...props} />;
-  },
-);
+  return (
+    <ThemeBackground
+      ref={ref}
+      className={contentBackgroundClassName}
+      {...props}
+    />
+  );
+});
 
 // --------------------------------------------------
 
 const SelectContentPopover = forwardRef<
   SelectPrimitivesTypes.ContentRef,
-  SelectContentProps & {presentation?: "popover"}
+  SelectContentProps & { presentation?: 'popover' }
 >(
   (
     {
-      placement = "bottom",
-      align = "center",
+      placement = 'bottom',
+      align = 'center',
       avoidCollisions = true,
       offset = DEFAULT_OFFSET,
       alignOffset = DEFAULT_ALIGN_OFFSET,
@@ -394,10 +452,10 @@ const SelectContentPopover = forwardRef<
     },
     ref,
   ) => {
-    const {contentLayout} = useSelect();
+    const { contentLayout } = useSelect();
 
     const safeAreaInsets = useSafeAreaInsets();
-    const {height: screenHeight} = useWindowDimensions();
+    const { height: screenHeight } = useWindowDimensions();
 
     // Initially useRelativePosition returns { position: 'absolute', opacity: 0, top: dimensions.height }
     // So we need to wait for the content to be ready before showing it
@@ -414,18 +472,20 @@ const SelectContentPopover = forwardRef<
       className,
     });
 
-    const {isDrivenEntering, rEnteringStyle, entering, exiting} = usePopupPopoverContentAnimation({
-      placement,
-      offset,
-      animation,
-      isReady,
-    });
+    const { isDrivenEntering, rEnteringStyle, entering, exiting } =
+      usePopupPopoverContentAnimation({
+        placement,
+        offset,
+        animation,
+        isReady,
+      });
 
     /**
      * Background layer rendered behind the select content. `undefined`
      * falls back to the theme-aware default; `null` removes the layer.
      */
-    const backgroundElement = background === undefined ? <SelectContentBackground /> : background;
+    const backgroundElement =
+      background === undefined ? <SelectContentBackground /> : background;
 
     const contentChildren = (
       <>
@@ -456,7 +516,7 @@ const SelectContentPopover = forwardRef<
             alignOffset={alignOffset}
             insets={insets}
             collapsable={false}
-            pointerEvents={isReady ? undefined : "none"}
+            pointerEvents={isReady ? undefined : 'none'}
             className={contentClassName}
             style={[selectStyleSheet.contentContainer, style, rEnteringStyle]}
             {...props}
@@ -502,7 +562,7 @@ const SelectContentPopover = forwardRef<
           offset={offset}
           alignOffset={alignOffset}
           insets={insets}
-          className={cn(contentClassName, "absolute opacity-0")}
+          className={cn(contentClassName, 'absolute opacity-0')}
           style={[selectStyleSheet.contentContainer, style]}
           {...props}
         >
@@ -515,55 +575,79 @@ const SelectContentPopover = forwardRef<
 
 // --------------------------------------------------
 
-const SelectContentBottomSheet = forwardRef<BottomSheetRef, SelectContentBottomSheetProps>(
-  ({children, presentation: _presentation, ...props}, ref) => {
-    const {isOpen, onOpenChange} = useSelect();
+const SelectContentBottomSheet = forwardRef<
+  BottomSheetRef,
+  SelectContentBottomSheetProps
+>(({ children, presentation: _presentation, ...props }, ref) => {
+  const { isOpen, onOpenChange } = useSelect();
 
-    return (
-      <PopupSheetContent ref={ref} isOpen={isOpen} onOpenChange={onOpenChange} {...props}>
-        {children}
-      </PopupSheetContent>
-    );
-  },
-);
+  return (
+    <PopupSheetContent
+      ref={ref}
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      {...props}
+    >
+      {children}
+    </PopupSheetContent>
+  );
+});
 
 // --------------------------------------------------
 
 const SelectContentDialog = forwardRef<
   SelectPrimitivesTypes.ContentRef,
-  SelectContentProps & {presentation: "dialog"}
+  SelectContentProps & { presentation: 'dialog' }
 >(
   (
-    {classNames, styles, style, children, background, animation, isSwipeable = true, ...props},
+    {
+      classNames,
+      styles,
+      style,
+      children,
+      background,
+      animation,
+      isSwipeable = true,
+      ...props
+    },
     ref,
   ) => {
-    const {isOpen, onOpenChange} = useSelect();
+    const { isOpen, onOpenChange } = useSelect();
 
-    const {progress, isDragging, isGestureReleaseAnimationRunning} = useSelectAnimation();
+    const { progress, isDragging, isGestureReleaseAnimationRunning } =
+      useSelectAnimation();
 
-    const {wrapper, content} = selectClassNames.dialogContent();
+    const { wrapper, content } = selectClassNames.dialogContent();
 
-    const wrapperClassName = wrapper({className: classNames?.wrapper});
-    const contentClassName = content({className: classNames?.content});
+    const wrapperClassName = wrapper({ className: classNames?.wrapper });
+    const contentClassName = content({ className: classNames?.content });
 
     const dragContainerRef = useRef<ViewRef>(null);
 
-    const {contentY, contentHeight, panGesture, rDragContainerStyle, entering, exiting} =
-      usePopupDialogContentAnimation({
-        progress,
-        isDragging,
-        isGestureReleaseAnimationRunning,
-        isOpen,
-        onOpenChange,
-        animation,
-        isSwipeable,
-      });
+    const {
+      contentY,
+      contentHeight,
+      panGesture,
+      rDragContainerStyle,
+      entering,
+      exiting,
+    } = usePopupDialogContentAnimation({
+      progress,
+      isDragging,
+      isGestureReleaseAnimationRunning,
+      isOpen,
+      onOpenChange,
+      animation,
+      isSwipeable,
+    });
 
     useLayoutEffect(() => {
-      dragContainerRef.current?.measure((_x, _y, _width, height, _pageX, pageY) => {
-        contentY.set(pageY);
-        contentHeight.set(height);
-      });
+      dragContainerRef.current?.measure(
+        (_x, _y, _width, height, _pageX, pageY) => {
+          contentY.set(pageY);
+          contentHeight.set(height);
+        },
+      );
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -571,10 +655,15 @@ const SelectContentDialog = forwardRef<
      * Background layer rendered behind the select content. `undefined`
      * falls back to the theme-aware default; `null` removes the layer.
      */
-    const backgroundElement = background === undefined ? <SelectContentBackground /> : background;
+    const backgroundElement =
+      background === undefined ? <SelectContentBackground /> : background;
 
     return (
-      <View className={wrapperClassName} style={styles?.wrapper} pointerEvents="box-none">
+      <View
+        className={wrapperClassName}
+        style={styles?.wrapper}
+        pointerEvents="box-none"
+      >
         <PortalGestureRoot>
           <GestureDetector gesture={panGesture}>
             <Animated.View
@@ -584,11 +673,18 @@ const SelectContentDialog = forwardRef<
               exiting={exiting}
               collapsable={false}
             >
-              <Animated.View style={rDragContainerStyle} pointerEvents="box-none">
+              <Animated.View
+                style={rDragContainerStyle}
+                pointerEvents="box-none"
+              >
                 <SelectPrimitives.DialogContent
                   ref={ref}
                   className={contentClassName}
-                  style={[selectStyleSheet.contentContainer, styles?.content, style]}
+                  style={[
+                    selectStyleSheet.contentContainer,
+                    styles?.content,
+                    style,
+                  ]}
                   {...props}
                 >
                   {backgroundElement}
@@ -609,8 +705,8 @@ const SelectContent = forwardRef<
   SelectPrimitivesTypes.ContentRef | BottomSheetRef,
   SelectContentProps
 >((props, ref) => {
-  const presentation = props.presentation || "popover";
-  const {presentation: contextPresentation} = useSelect();
+  const presentation = props.presentation || 'popover';
+  const { presentation: contextPresentation } = useSelect();
 
   if (__DEV__) {
     if (presentation !== contextPresentation) {
@@ -620,7 +716,7 @@ const SelectContent = forwardRef<
     }
   }
 
-  if (presentation === "bottom-sheet") {
+  if (presentation === 'bottom-sheet') {
     return (
       <SelectContentBottomSheet
         ref={ref as React.Ref<BottomSheetRef>}
@@ -629,7 +725,7 @@ const SelectContent = forwardRef<
     );
   }
 
-  if (presentation === "dialog") {
+  if (presentation === 'dialog') {
     return (
       <SelectContentDialog
         ref={ref as React.Ref<SelectPrimitivesTypes.ContentRef>}
@@ -649,12 +745,12 @@ const SelectContent = forwardRef<
 // --------------------------------------------------
 
 const SelectClose = forwardRef<PressableRef, SelectCloseProps>((props, ref) => {
-  const {onPress: onPressProp, ...restProps} = props;
-  const {onOpenChange} = useSelect();
+  const { onPress: onPressProp, ...restProps } = props;
+  const { onOpenChange } = useSelect();
 
   const onPress = (ev: GestureResponderEvent) => {
     onOpenChange(false);
-    if (typeof onPressProp === "function") {
+    if (typeof onPressProp === 'function') {
       onPressProp(ev);
     }
   };
@@ -665,15 +761,25 @@ const SelectClose = forwardRef<PressableRef, SelectCloseProps>((props, ref) => {
 // --------------------------------------------------
 
 const SelectItem = forwardRef<SelectPrimitivesTypes.ItemRef, SelectItemProps>(
-  ({children, className, disabled = false, value: itemValue, label, ...props}, ref) => {
-    const {value} = useSelect();
+  (
+    {
+      children,
+      className,
+      disabled = false,
+      value: itemValue,
+      label,
+      ...props
+    },
+    ref,
+  ) => {
+    const { value } = useSelect();
 
     const isSelected = Array.isArray(value)
       ? value.some((v) => v?.value === itemValue)
       : value?.value === itemValue;
     const isDisabled = disabled ?? false;
 
-    const itemClassName = selectClassNames.item({className});
+    const itemClassName = selectClassNames.item({ className });
 
     const renderProps: SelectItemRenderProps = {
       isSelected,
@@ -682,7 +788,7 @@ const SelectItem = forwardRef<SelectPrimitivesTypes.ItemRef, SelectItemProps>(
     };
 
     const content =
-      typeof children === "function"
+      typeof children === 'function'
         ? children(renderProps)
         : (children ?? (
             <>
@@ -708,24 +814,30 @@ const SelectItem = forwardRef<SelectPrimitivesTypes.ItemRef, SelectItemProps>(
 
 // --------------------------------------------------
 
-const SelectItemLabel = forwardRef<SelectPrimitivesTypes.ItemLabelRef, SelectItemLabelProps>(
-  ({className, ...props}, ref) => {
-    const {label} = useSelectItem();
+const SelectItemLabel = forwardRef<
+  SelectPrimitivesTypes.ItemLabelRef,
+  SelectItemLabelProps
+>(({ className, ...props }, ref) => {
+  const { label } = useSelectItem();
 
-    const itemLabelClassName = selectClassNames.itemLabel({className});
+  const itemLabelClassName = selectClassNames.itemLabel({ className });
 
-    return (
-      <KhulnasoftText ref={ref} accessibilityRole="text" className={itemLabelClassName} {...props}>
-        {label}
-      </KhulnasoftText>
-    );
-  },
-);
+  return (
+    <KhulnasoftText
+      ref={ref}
+      accessibilityRole="text"
+      className={itemLabelClassName}
+      {...props}
+    >
+      {label}
+    </KhulnasoftText>
+  );
+});
 
 // --------------------------------------------------
 
 const SelectItemDescription = forwardRef<TextRef, SelectItemDescriptionProps>(
-  ({className, ...props}, ref) => {
+  ({ className, ...props }, ref) => {
     const itemDescriptionClassName = selectClassNames.itemDescription({
       className,
     });
@@ -746,16 +858,22 @@ const SelectItemDescription = forwardRef<TextRef, SelectItemDescriptionProps>(
 const SelectItemIndicator = forwardRef<
   SelectPrimitivesTypes.ItemIndicatorRef,
   SelectItemIndicatorProps
->(({className, children, iconProps, ...props}, ref) => {
-  const themeColorAccentSoftForeground = useThemeColor("accent-soft-foreground");
+>(({ className, children, iconProps, ...props }, ref) => {
+  const themeColorAccentSoftForeground = useThemeColor(
+    'accent-soft-foreground',
+  );
 
   const iconSize = iconProps?.size ?? 16;
   const iconColor = iconProps?.color ?? themeColorAccentSoftForeground;
 
-  const itemIndicatorClassName = selectClassNames.itemIndicator({className});
+  const itemIndicatorClassName = selectClassNames.itemIndicator({ className });
 
   return (
-    <SelectPrimitives.ItemIndicator ref={ref} className={itemIndicatorClassName} {...props}>
+    <SelectPrimitives.ItemIndicator
+      ref={ref}
+      className={itemIndicatorClassName}
+      {...props}
+    >
       {children || <CheckIcon size={iconSize} color={iconColor} />}
     </SelectPrimitives.ItemIndicator>
   );
@@ -763,22 +881,23 @@ const SelectItemIndicator = forwardRef<
 
 // --------------------------------------------------
 
-const SelectListLabel = forwardRef<SelectPrimitivesTypes.GroupLabelRef, SelectListLabelProps>(
-  ({className, ...props}, ref) => {
-    const listLabelClassName = selectClassNames.listLabel({
-      className,
-    });
+const SelectListLabel = forwardRef<
+  SelectPrimitivesTypes.GroupLabelRef,
+  SelectListLabelProps
+>(({ className, ...props }, ref) => {
+  const listLabelClassName = selectClassNames.listLabel({
+    className,
+  });
 
-    return (
-      <KhulnasoftText
-        ref={ref}
-        className={listLabelClassName}
-        accessibilityRole="header"
-        {...props}
-      />
-    );
-  },
-);
+  return (
+    <KhulnasoftText
+      ref={ref}
+      className={listLabelClassName}
+      accessibilityRole="header"
+      {...props}
+    />
+  );
+});
 
 // --------------------------------------------------
 
@@ -876,5 +995,5 @@ const Select = Object.assign(SelectRoot, {
   Close: SelectClose,
 });
 
-export {useSelect, useSelectAnimation, useSelectItem};
+export { useSelect, useSelectAnimation, useSelectItem };
 export default Select;

@@ -1,43 +1,43 @@
 {
   "name": "design.khulnasoft.com",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khulnasoft/design.khulnasoft.com"
+  },
   "license": "Apache-2.0",
   "author": {
     "name": "KhulnaSoft",
     "email": "support@khulnasoft.com",
     "url": "https://khulnasoft.com/"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/khulnasoft/design.khulnasoft.com"
-  },
   "scripts": {
-    "dev": "dotenv -- turbo dev --filter=@khulnasoft/storybook",
     "build": "turbo build --filter './packages/**' --concurrency 2",
     "build:react": "turbo build --filter=@khulnasoft/react",
-    "build:storybook": "dotenv -- turbo build --filter=@khulnasoft/storybook",
     "build:sb": "dotenv -- pnpm build:storybook",
-    "start:storybook": "dotenv -- turbo start --filter=@khulnasoft/storybook",
+    "build:storybook": "dotenv -- turbo build --filter=@khulnasoft/storybook",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test",
+    "clean": "pnpm clean:cache && pnpm i",
+    "clean:cache": "find . \\( -name '.turbo' -o -name '.next' -o -name 'dist' -o -name 'node_modules' -o -name '.source' -o -name '.contentlayer' -o -name '.vitest-attachments' -o -name 'coverage' -o -name 'bundle-sizes.json'  -o -name 'tsconfig.tsbuildinfo'  -o -name 'pnpm-lock.yaml' \\) -prune -exec rm -rf '{}' +",
+    "dev": "dotenv -- turbo dev --filter=@khulnasoft/storybook",
+    "format": "prettier --ignore-path .prettierignore --write .",
+    "format:check": "prettier --ignore-path .prettierignore --check .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:react": "turbo lint --filter=@khulnasoft/react",
     "lint:storybook": "dotenv -- turbo lint --filter=@khulnasoft/storybook",
-    "format": "prettier --ignore-path .prettierignore --write .",
-    "typecheck": "turbo typecheck --filter './packages/**'",
-    "typecheck:react": "turbo typecheck --filter=@khulnasoft/react",
-    "typecheck:storybook": "dotenv -- turbo typecheck --filter=@khulnasoft/storybook",
+    "prepare": "husky",
+    "release": "pnpm run build && bumpp package.json packages/react/package.json packages/styles/package.json --all",
+    "start:storybook": "dotenv -- turbo start --filter=@khulnasoft/storybook",
     "test": "turbo test --filter './packages/**'",
     "test:browser": "turbo test:browser --filter=@khulnasoft/react",
     "test:coverage": "turbo test:coverage --filter=@khulnasoft/react",
-    "version:bump": "bumpp package.json packages/react/package.json packages/styles/package.json",
-    "release": "pnpm run build && bumpp package.json packages/react/package.json packages/styles/package.json --all",
-    "clean": "pnpm clean:cache && pnpm i",
-    "clean:cache": "find . \\( -name '.turbo' -o -name '.next' -o -name 'dist' -o -name 'node_modules' -o -name '.source' -o -name '.contentlayer' -o -name '.vitest-attachments' -o -name 'coverage' -o -name 'bundle-sizes.json'  -o -name 'tsconfig.tsbuildinfo'  -o -name 'pnpm-lock.yaml' \\) -prune -exec rm -rf '{}' +",
+    "typecheck": "turbo typecheck --filter './packages/**'",
+    "typecheck:react": "turbo typecheck --filter=@khulnasoft/react",
+    "typecheck:storybook": "dotenv -- turbo typecheck --filter=@khulnasoft/storybook",
     "upli": "pnpm up --filter \"./**\"  -L -i",
-    "prepare": "husky",
-    "format:check": "prettier --ignore-path .prettierignore --check .",
-    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test"
+    "version:bump": "bumpp package.json packages/react/package.json packages/styles/package.json"
   },
   "devDependencies": {
     "@babel/core": "8.1.9",
@@ -92,9 +92,9 @@
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
   },
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": "^24.15.0 || ^26.0.0",
     "pnpm": ">=12.23.0"
-  },
-  "packageManager": "pnpm@12.30.1"
+  }
 }

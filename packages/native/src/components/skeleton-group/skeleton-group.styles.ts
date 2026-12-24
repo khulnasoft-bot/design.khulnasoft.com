@@ -1,8 +1,8 @@
-import {tv} from "../../helpers/external/utils/cn";
-import {combineStyles} from "../../helpers/internal/utils";
+import { tv } from '../../helpers/external/utils/cn';
+import { combineStyles } from '../../helpers/internal/utils';
 
 const root = tv({
-  base: "",
+  base: '',
 });
 
 export const skeletonGroupClassNames = combineStyles({

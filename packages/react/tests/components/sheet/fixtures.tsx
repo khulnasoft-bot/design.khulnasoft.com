@@ -1,10 +1,10 @@
-import type {ComponentPropsWithRef, ReactNode} from "react";
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import {useState} from "react";
+import { useState } from 'react';
 
-import {Button} from "@/components/button";
-import {Modal} from "@/components/modal";
-import {Sheet} from "@/components/sheet";
+import { Button } from '@/components/button';
+import { Modal } from '@/components/modal';
+import { Sheet } from '@/components/sheet';
 
 export function SheetFixture({
   backdropProps,
@@ -13,11 +13,11 @@ export function SheetFixture({
   contentProps,
   dialogProps,
   ...props
-}: Sheet["Props"] & {
-  backdropProps?: Sheet["BackdropProps"];
+}: Sheet['Props'] & {
+  backdropProps?: Sheet['BackdropProps'];
   closeProps?: ComponentPropsWithRef<typeof Button>;
-  contentProps?: Sheet["ContentProps"];
-  dialogProps?: Sheet["DialogProps"];
+  contentProps?: Sheet['ContentProps'];
+  dialogProps?: Sheet['DialogProps'];
   children?: ReactNode;
 }) {
   return (
@@ -55,7 +55,9 @@ export const SheetInModalFixture = () => {
       <Modal.Backdrop>
         <Modal.Container size="full">
           <Modal.Dialog aria-label="Modal">
-            <Button onPress={() => setIsSheetOpen(true)}>Open nested sheet</Button>
+            <Button onPress={() => setIsSheetOpen(true)}>
+              Open nested sheet
+            </Button>
             <Sheet isOpen={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <Sheet.Backdrop>
                 <Sheet.Content>

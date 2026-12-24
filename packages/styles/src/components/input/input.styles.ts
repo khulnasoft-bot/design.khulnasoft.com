@@ -1,21 +1,21 @@
-import type {VariantProps} from "tailwind-variants";
+import type { VariantProps } from 'tailwind-variants';
 
-import {tv} from "tailwind-variants";
+import { tv } from 'tailwind-variants';
 
 export const inputVariants = tv({
-  base: "input",
+  base: 'input',
   defaultVariants: {
     fullWidth: false,
-    variant: "primary",
+    variant: 'primary',
   },
   variants: {
     fullWidth: {
-      false: "",
-      true: "input--full-width",
+      false: '',
+      true: 'input--full-width',
     },
     variant: {
-      primary: "input--primary",
-      secondary: "input--secondary",
+      primary: 'input--primary',
+      secondary: 'input--secondary',
     },
   },
 });

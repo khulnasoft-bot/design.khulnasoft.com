@@ -1,39 +1,44 @@
-import {forwardRef} from "react";
-import {useThemeColor} from "../../helpers/external/hooks";
-import {CloseIcon} from "../../helpers/internal/components";
-import type {PressableRef} from "../../helpers/internal/types";
-import {Button} from "../button";
-import {DISPLAY_NAME} from "./close-button.constants";
-import closeButtonClassNames from "./close-button.styles";
-import type {CloseButtonProps} from "./close-button.types";
+import { forwardRef } from 'react';
+import { useThemeColor } from '../../helpers/external/hooks';
+import { CloseIcon } from '../../helpers/internal/components';
+import type { PressableRef } from '../../helpers/internal/types';
+import { Button } from '../button';
+import { DISPLAY_NAME } from './close-button.constants';
+import closeButtonClassNames from './close-button.styles';
+import type { CloseButtonProps } from './close-button.types';
 
 // --------------------------------------------------
 
-const CloseButtonRoot = forwardRef<PressableRef, CloseButtonProps>((props, ref) => {
-  const {iconProps, className, children, ...restProps} = props;
+const CloseButtonRoot = forwardRef<PressableRef, CloseButtonProps>(
+  (props, ref) => {
+    const { iconProps, className, children, ...restProps } = props;
 
-  const themeColorMuted = useThemeColor("muted");
+    const themeColorMuted = useThemeColor('muted');
 
-  /** Resolved root className from close-button styles */
-  const rootClassName = closeButtonClassNames.root({className});
+    /** Resolved root className from close-button styles */
+    const rootClassName = closeButtonClassNames.root({ className });
 
-  return (
-    <Button
-      ref={ref}
-      variant="tertiary"
-      size="sm"
-      isIconOnly
-      aria-label="Close"
-      className={rootClassName}
-      hitSlop={12}
-      {...restProps}
-    >
-      {children ?? (
-        <CloseIcon size={iconProps?.size ?? 18} color={iconProps?.color ?? themeColorMuted} />
-      )}
-    </Button>
-  );
-});
+    return (
+      <Button
+        ref={ref}
+        variant="tertiary"
+        size="sm"
+        isIconOnly
+        aria-label="Close"
+        className={rootClassName}
+        hitSlop={12}
+        {...restProps}
+      >
+        {children ?? (
+          <CloseIcon
+            size={iconProps?.size ?? 18}
+            color={iconProps?.color ?? themeColorMuted}
+          />
+        )}
+      </Button>
+    );
+  },
+);
 
 // --------------------------------------------------
 

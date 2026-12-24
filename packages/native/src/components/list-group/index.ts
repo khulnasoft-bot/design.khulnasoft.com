@@ -1,8 +1,8 @@
 // Component export
-export {default as ListGroup} from "./list-group";
+export { default as ListGroup } from './list-group';
 
 // ClassNames export for external reuse
-export {listGroupClassNames} from "./list-group.styles";
+export { listGroupClassNames } from './list-group.styles';
 
 // Type exports (named exports for better tree-shaking)
 export type {
@@ -14,4 +14,4 @@ export type {
   ListGroupItemSuffixProps,
   ListGroupItemTitleProps,
   ListGroupRootProps,
-} from "./list-group.types";
+} from './list-group.types';

@@ -1,8 +1,8 @@
-import type {ColorVariableValue} from "../../hooks/use-color-variables";
+import type { ColorVariableValue } from '../../hooks/use-color-variables';
 
-import React from "react";
+import React from 'react';
 
-import {groupVariablesByCategory} from "../../hooks/use-color-variables";
+import { groupVariablesByCategory } from '../../hooks/use-color-variables';
 
 interface ColorVariablesListProps {
   variables: ColorVariableValue[];
@@ -13,11 +13,11 @@ interface ColorSwatchProps {
   name: string;
 }
 
-function ColorSwatch({name, value}: ColorSwatchProps) {
+function ColorSwatch({ name, value }: ColorSwatchProps) {
   return (
     <div
       className="size-6 shrink-0 rounded border border-border/50"
-      style={{backgroundColor: value}}
+      style={{ backgroundColor: value }}
       title={`${name}: ${value}`}
     />
   );
@@ -27,8 +27,8 @@ interface ColorVariableRowProps {
   variable: ColorVariableValue;
 }
 
-function ColorVariableRow({variable}: ColorVariableRowProps) {
-  const displayValue = variable.computedValue || variable.rawValue || "unset";
+function ColorVariableRow({ variable }: ColorVariableRowProps) {
+  const displayValue = variable.computedValue || variable.rawValue || 'unset';
 
   return (
     <div className="flex items-start gap-2 py-1">
@@ -39,37 +39,39 @@ function ColorVariableRow({variable}: ColorVariableRowProps) {
           </span>
           <ColorSwatch name={variable.name} value={displayValue} />
         </div>
-        <span className="font-mono text-xs wrap-anywhere text-accent">{displayValue}</span>
+        <span className="font-mono text-xs wrap-anywhere text-accent">
+          {displayValue}
+        </span>
       </div>
     </div>
   );
 }
 
-export function ColorVariablesList({variables}: ColorVariablesListProps) {
+export function ColorVariablesList({ variables }: ColorVariablesListProps) {
   const groupedVariables = groupVariablesByCategory(variables);
 
   const categoryOrder = [
-    "primitive",
-    "base",
-    "surface",
-    "overlay",
-    "semantic",
-    "accent",
-    "status",
-    "field",
-    "border",
+    'primitive',
+    'base',
+    'surface',
+    'overlay',
+    'semantic',
+    'accent',
+    'status',
+    'field',
+    'border',
   ];
 
   const categoryLabels: Record<string, string> = {
-    primitive: "Primitives",
-    base: "Base",
-    surface: "Surface",
-    overlay: "Overlay",
-    semantic: "Semantic",
-    accent: "Accent",
-    status: "Status",
-    field: "Fields",
-    border: "Borders",
+    primitive: 'Primitives',
+    base: 'Base',
+    surface: 'Surface',
+    overlay: 'Overlay',
+    semantic: 'Semantic',
+    accent: 'Accent',
+    status: 'Status',
+    field: 'Fields',
+    border: 'Borders',
   };
 
   return (

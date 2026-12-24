@@ -1,9 +1,12 @@
-import type {ReactNode} from "react";
-import {useMemo} from "react";
-import {Platform, View} from "react-native";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {AboveNativeSheet, FullWindowOverlay} from "../../helpers/internal/components";
-import type {ToastInsets} from "./types";
+import type { ReactNode } from 'react';
+import { useMemo } from 'react';
+import { Platform, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  AboveNativeSheet,
+  FullWindowOverlay,
+} from '../../helpers/internal/components';
+import type { ToastInsets } from './types';
 
 interface InsetsContainerProps {
   /**
@@ -63,8 +66,10 @@ export function InsetsContainer({
 
   const finalInsets = useMemo(() => {
     return {
-      top: insets?.top ?? safeAreaInsets.top + (Platform.OS === "ios" ? 0 : 12),
-      bottom: insets?.bottom ?? safeAreaInsets.bottom + (Platform.OS === "ios" ? 6 : 12),
+      top: insets?.top ?? safeAreaInsets.top + (Platform.OS === 'ios' ? 0 : 12),
+      bottom:
+        insets?.bottom ??
+        safeAreaInsets.bottom + (Platform.OS === 'ios' ? 6 : 12),
       left: insets?.left ?? safeAreaInsets.left + 12,
       right: insets?.right ?? safeAreaInsets.right + 12,
     };
@@ -84,14 +89,16 @@ export function InsetsContainer({
     </View>
   );
 
-  if (Platform.OS !== "ios") {
+  if (Platform.OS !== 'ios') {
     return <AboveNativeSheet>{content}</AboveNativeSheet>;
   }
 
   return (
     <FullWindowOverlay
       disableFullWindowOverlay={disableFullWindowOverlay}
-      unstable_accessibilityContainerViewIsModal={unstable_accessibilityContainerViewIsModal}
+      unstable_accessibilityContainerViewIsModal={
+        unstable_accessibilityContainerViewIsModal
+      }
     >
       {content}
     </FullWindowOverlay>

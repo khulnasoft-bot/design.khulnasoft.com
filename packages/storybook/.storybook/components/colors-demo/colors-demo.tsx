@@ -1,13 +1,16 @@
-import type {ColorVariable, OklchColor} from "../../utils/oklch-utils";
+import type { ColorVariable, OklchColor } from '../../utils/oklch-utils';
 
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-import {buildThemeCssVars, generateThemeColors} from "../../utils/apcach-colors";
-import {COLOR_VARIABLES, parseOklch} from "../../utils/oklch-utils";
+import {
+  buildThemeCssVars,
+  generateThemeColors,
+} from '../../utils/apcach-colors';
+import { COLOR_VARIABLES, parseOklch } from '../../utils/oklch-utils';
 
-import {ColorControls} from "./color-controls";
-import {ColorVariablesList} from "./color-variables-list";
-import {PreviewColumn} from "./preview-column";
+import { ColorControls } from './color-controls';
+import { ColorVariablesList } from './color-variables-list';
+import { PreviewColumn } from './preview-column';
 
 interface ColorVariableValue {
   name: string;
@@ -36,20 +39,22 @@ export function ColorsDemo() {
     const element = lightRef.current || document.documentElement;
     const computedStyle = getComputedStyle(element);
 
-    const values: ColorVariableValue[] = COLOR_VARIABLES.map((variable: ColorVariable) => {
-      const rawValue = computedStyle.getPropertyValue(variable.name).trim();
-      const computedValue = rawValue || "unset";
-      const oklch = parseOklch(computedValue);
+    const values: ColorVariableValue[] = COLOR_VARIABLES.map(
+      (variable: ColorVariable) => {
+        const rawValue = computedStyle.getPropertyValue(variable.name).trim();
+        const computedValue = rawValue || 'unset';
+        const oklch = parseOklch(computedValue);
 
-      return {
-        name: variable.name,
-        label: variable.label,
-        category: variable.category,
-        rawValue,
-        computedValue,
-        oklch,
-      };
-    });
+        return {
+          name: variable.name,
+          label: variable.label,
+          category: variable.category,
+          rawValue,
+          computedValue,
+          oklch,
+        };
+      },
+    );
 
     setVariables(values);
   }, []);
@@ -67,8 +72,8 @@ export function ColorsDemo() {
     (hue: number, chroma: number) => {
       // Create or update the style element
       if (!styleRef.current) {
-        styleRef.current = document.createElement("style");
-        styleRef.current.id = "colors-demo-overrides";
+        styleRef.current = document.createElement('style');
+        styleRef.current.id = 'colors-demo-overrides';
         document.head.appendChild(styleRef.current);
       }
 
@@ -76,8 +81,8 @@ export function ColorsDemo() {
       const colors = generateThemeColors(hue, chroma);
 
       // Build CSS for both light and dark themes
-      const lightCss = buildThemeCssVars(colors, "light");
-      const darkCss = buildThemeCssVars(colors, "dark");
+      const lightCss = buildThemeCssVars(colors, 'light');
+      const darkCss = buildThemeCssVars(colors, 'dark');
 
       // Generate CSS with high specificity selectors
       styleRef.current.textContent = `
@@ -133,7 +138,7 @@ export function ColorsDemo() {
 
     // Read current accent color from CSS
     const computedStyle = getComputedStyle(document.documentElement);
-    const accentValue = computedStyle.getPropertyValue("--accent").trim();
+    const accentValue = computedStyle.getPropertyValue('--accent').trim();
     const accentOklch = parseOklch(accentValue);
 
     let initialHue = 245; // Default blue hue
@@ -143,7 +148,7 @@ export function ColorsDemo() {
     }
 
     // Read current background chroma
-    const bgValue = computedStyle.getPropertyValue("--background").trim();
+    const bgValue = computedStyle.getPropertyValue('--background').trim();
     const bgOklch = parseOklch(bgValue);
     let initialChroma = 0.0015; // Very subtle default
 

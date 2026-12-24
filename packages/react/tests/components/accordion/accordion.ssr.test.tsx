@@ -1,11 +1,11 @@
-import {ssrSmoke} from "@khulnasoft/testing/helpers";
+import { ssrSmoke } from '@khulnasoft/testing/helpers';
 
-import {Accordion} from "@/components/accordion";
+import { Accordion } from '@/components/accordion';
 
-describe("Accordion SSR", () => {
-  it("renders without hydration mismatch with one expanded item", async () => {
-    const {html} = await ssrSmoke(
-      <Accordion data-testid="accordion" defaultExpandedKeys={["faq-1"]}>
+describe('Accordion SSR', () => {
+  it('renders without hydration mismatch with one expanded item', async () => {
+    const { html } = await ssrSmoke(
+      <Accordion data-testid="accordion" defaultExpandedKeys={['faq-1']}>
         <Accordion.Item id="faq-1">
           <Accordion.Heading>
             <Accordion.Trigger>
@@ -14,7 +14,9 @@ describe("Accordion SSR", () => {
             </Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body>Browse our products and proceed to checkout.</Accordion.Body>
+            <Accordion.Body>
+              Browse our products and proceed to checkout.
+            </Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item id="faq-2">
