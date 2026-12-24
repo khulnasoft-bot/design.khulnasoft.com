@@ -8,6 +8,7 @@
 **/dist
 **/build
 **/storybook-static
+packages/native/lib
 .rollup.cache
 .rollup.cache/**
 **/node_modules/

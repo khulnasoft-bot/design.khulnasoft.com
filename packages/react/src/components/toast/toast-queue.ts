@@ -554,10 +554,10 @@ function createToastFunction(queue: ToastQueue<ToastContentValue>) {
   };
 
   // Shows a loading toast that settles in place when the promise resolves or rejects; the auto-dismiss countdown starts at that point.
-  toastFn.promise = <T>(
+  toastFn.promise = function <T>(
     promise: Promise<T> | (() => Promise<T>),
     options: ToastPromiseOptions<T>,
-  ): string => {
+  ): string {
     const promiseFn = typeof promise === 'function' ? promise() : promise;
     const loadingId = queue.add(
       createContent(options.loading, { isLoading: true }),
